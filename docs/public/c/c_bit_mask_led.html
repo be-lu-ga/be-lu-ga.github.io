@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>/*c-topic-theme:init*/(function(){try{var s=localStorage.getItem('notes-theme');var d=s?s==='dark':(window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)').matches:false);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0x08 为什么是「3 号位」</title>
+<style>
+:root{
+  --ink:#1f2937; --muted:#64748b; --line:#e2e8f0;
+  --blue:#2563eb; --blue-soft:#dbeafe;
+  --amber:#b45309; --amber-soft:#fef3c7; --amber-line:#d97706;
+  --red:#dc2626; --green:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+  font-size:19px;line-height:1.75}
+.wrap{max-width:1020px;margin:0 auto;padding:30px 22px 80px}
+h1{font-size:31px;margin:0 0 6px;color:#0f172a}
+h2{font-size:25px;margin:0 0 14px;color:#0f172a}
+h3{font-size:21px;margin:22px 0 8px}
+.lead{font-size:20px;color:#334155;margin:0 0 22px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.07);
+  padding:22px 26px;margin:18px 0}
+code{background:#f1f5f9;padding:2px 7px;border-radius:6px;font-size:17px;
+  font-family:Consolas,"Courier New",monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 18px;border-radius:12px;
+  font-size:16.5px;line-height:1.7;overflow-x:auto;
+  font-family:Consolas,"Courier New",monospace;margin:12px 0}
+pre .kw{color:#7dd3fc}pre .num{color:#fca5a5}pre .cm{color:#94a3b8}
+pre .hl{background:#334155;display:inline-block;width:100%;border-radius:4px}
+pre .bad{color:#f87171;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:18px;margin:14px 0;background:#fff}
+th,td{border:1px solid #cbd5e1;padding:8px 12px;text-align:left}
+th{background:#eff6ff;color:#1e3a8a}
+
+/* 位寄存器 */
+.reg{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.regrow{display:flex;align-items:center;gap:8px}
+.rlab{width:96px;flex:none;font-size:14px;color:var(--muted);font-family:Consolas,monospace}
+.cell{width:46px;height:58px;flex:none;border-radius:10px;border:2px solid #cbd5e1;
+  background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;font-family:Consolas,monospace;transition:background .12s,border-color .12s}
+.cell .v{font-size:20px;font-weight:800;line-height:1.1}
+.cell .i{font-size:12px;line-height:1.2;color:#94a3b8}
+.cell.zero .v{color:#cbd5e1}
+.cell.one{background:var(--blue-soft);border-color:var(--blue)}
+.cell.one .v{color:#1d4ed8}
+.cell.one .i{color:#3b82f6}
+.cell.target{background:var(--amber-soft);border-color:var(--amber-line);
+  box-shadow:0 0 0 3px #fde68a}
+.cell.target .v{color:var(--amber)}
+.cell.target .i{color:#b45309}
+.cell:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+
+/* 读数面板 */
+.readout{background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin:12px 0;font-size:19px}
+.readout .big{font-size:23px;font-weight:800;color:#0f766e;font-family:Consolas,monospace}
+.readout .row{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+.readout .k{font-size:15px;color:var(--muted)}
+.bin{margin-top:10px;font-family:Consolas,monospace;font-size:17px;letter-spacing:1px;
+  word-break:break-all}
+.nib{padding:1px 3px;border-radius:4px}
+.nib.hit{background:var(--amber-soft);color:var(--amber);font-weight:800}
+.nib.blue{background:var(--blue-soft);color:#1d4ed8;font-weight:800}
+
+.btn{font-size:18px;padding:9px 18px;border-radius:10px;border:2px solid #94a3b8;
+  background:#fff;cursor:pointer;font-weight:700;color:#334155;margin:4px 6px 4px 0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.btn.warn{background:#fff;border-color:var(--amber-line);color:var(--amber)}
+.btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.tip{background:#fef9c3;border-left:5px solid #eab308;padding:10px 16px;
+  border-radius:8px;font-size:18px;margin:14px 0}
+.tip.red{background:#fee2e2;border-color:#ef4444}
+.tip.blue{background:var(--blue-soft);border-color:var(--blue)}
+.note{color:var(--muted);font-size:17px}
+.opline{font-family:Consolas,monospace;font-size:18px;background:#0f172a;color:#e2e8f0;
+  padding:12px 16px;border-radius:10px;margin:10px 0;overflow-x:auto}
+.opline .del{color:#f87171}
+.opline .add{color:#4ade80}
+footer{text-align:center;color:var(--muted);font-size:16px;margin-top:44px}
+@media (max-width:760px){
+  .cell{width:36px;height:50px}
+  .cell .v{font-size:17px}
+  .cell .i{font-size:11px}
+  .rlab{width:78px;font-size:13px}
+}
+@media print{
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid var(--line)}
+}
+
+  /* ===== 主题切换按钮（与其他 C 语言资料一致） ===== */
+  .themebtn{
+    position:fixed; right:18px; bottom:18px; z-index:2147483000;
+    width:46px; height:46px; border-radius:50%; cursor:pointer; padding:0;
+    border:1.5px solid #CBD5E1; background:#FFFFFF; color:#334155;
+    font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(15,23,42,.15); font-family:inherit;
+    transition:background .16s, border-color .16s, transform .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .themebtn:hover{border-color:#2463EB}
+  .themebtn:active{transform:scale(.95)}
+  .themebtn:focus-visible{outline:3px solid #2563EB; outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.themebtn{transition:none}}
+  @media print{.themebtn{display:none !important}}
+
+/* ================= 深色模式 ================= */
+@media screen{
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --d-bg:#12161C; --d-card:#1A2028; --d-panel:#1E262F; --d-line:#2E3844;
+  --d-ink:#E8EDF2; --d-muted:#AAB6C2;
+  --d-blue:#4C9AFF; --d-green:#35C3B5; --d-red:#E85D5D;
+  --d-amber:#FFB84D; --d-purple:#B49BFF;
+  --d-blue-soft:rgba(76,154,255,.16);
+  --d-green-soft:rgba(53,195,181,.14);
+  --d-amber-soft:rgba(255,184,77,.15);
+  --d-orange-soft:rgba(232,93,93,.13);
+}
+html[data-theme="dark"] body{background:var(--d-bg); color:var(--d-ink)}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2{color:var(--d-ink)}
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .figcap,
+html[data-theme="dark"] footer{color:var(--d-muted)}
+
+/* 卡片与面板 */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .g-row,
+html[data-theme="dark"] table{background:var(--d-card)}
+html[data-theme="dark"] .card{box-shadow:0 2px 14px rgba(0,0,0,.5)}
+html[data-theme="dark"] .vars,
+html[data-theme="dark"] .readout{background:var(--d-panel); border-color:var(--d-line)}
+html[data-theme="dark"] .vars b{color:var(--d-green)}
+html[data-theme="dark"] .vars .bad{color:#FF8A8A}
+html[data-theme="dark"] .vars .ok{color:#4EE3D4}
+html[data-theme="dark"] .readout .big{color:#4EE3D4}
+
+/* 表格 */
+html[data-theme="dark"] th,
+html[data-theme="dark"] td{border-color:#39434F}
+html[data-theme="dark"] th{background:#2E3947; color:#DCE3EC}
+html[data-theme="dark"] tbody tr:nth-child(even){background:#161C24}
+
+/* 行内代码 / 变量名 */
+html[data-theme="dark"] code{background:#2A3440; color:#DCE3EC}
+
+/* 代码块与日志：原本就是深色，保持不变，只调边界 */
+html[data-theme="dark"] pre,
+html[data-theme="dark"] .log,
+html[data-theme="dark"] .opline{background:#0C1218; border:1px solid #2E3844}
+
+/* chip / pill */
+html[data-theme="dark"] .chip{background:var(--d-blue-soft); color:#9CC7FF}
+html[data-theme="dark"] .chip.o{background:var(--d-orange-soft); color:#FF9E9E}
+html[data-theme="dark"] .chip.g{background:var(--d-green-soft); color:#4EE3D4}
+html[data-theme="dark"] .pill{background:var(--d-blue-soft); color:#9CC7FF}
+html[data-theme="dark"] .pill.done{background:var(--d-green-soft); color:#4EE3D4}
+
+/* 提示条 */
+html[data-theme="dark"] .tip{background:rgba(255,184,77,.13); border-left-color:var(--d-amber); color:var(--d-ink)}
+html[data-theme="dark"] .tip.red{background:rgba(232,93,93,.14); border-color:var(--d-red)}
+html[data-theme="dark"] .tip.blue{background:var(--d-blue-soft); border-color:var(--d-blue)}
+
+/* 按钮与标签页 */
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] .subtab,
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .cell{background:var(--d-card); border-color:#3A4552; color:var(--d-ink)}
+html[data-theme="dark"] .tab[aria-selected="true"],
+html[data-theme="dark"] .subtab[aria-selected="true"]{color:#0C1218}
+html[data-theme="dark"] .subtab[aria-selected="true"]{background:var(--d-green); border-color:var(--d-green)}
+html[data-theme="dark"] .btn.primary{background:var(--d-green); border-color:var(--d-green); color:#0C1218}
+html[data-theme="dark"] .btn.blue[aria-pressed="true"]{background:var(--d-blue); border-color:var(--d-blue); color:#0C1218}
+html[data-theme="dark"] .btn.warn{background:var(--d-card); border-color:var(--d-amber); color:var(--d-amber)}
+html[data-theme="dark"] input[type="number"]{background:var(--d-panel); border-color:#3A4552; color:var(--d-ink)}
+
+/* 位掩码格子 */
+html[data-theme="dark"] .cell .i{color:#8A96A6}
+html[data-theme="dark"] .cell.zero .v{color:#4A5666}
+html[data-theme="dark"] .cell.one{background:var(--d-blue-soft); border-color:var(--d-blue)}
+html[data-theme="dark"] .cell.one .v{color:#9CC7FF}
+html[data-theme="dark"] .cell.one .i{color:#7FB3F0}
+html[data-theme="dark"] .cell.target{background:var(--d-amber-soft); border-color:var(--d-amber); box-shadow:0 0 0 3px rgba(255,184,77,.25)}
+html[data-theme="dark"] .cell.target .v{color:var(--d-amber)}
+html[data-theme="dark"] .cell.target .i{color:#E0A44F}
+html[data-theme="dark"] .nib.hit{background:var(--d-amber-soft); color:var(--d-amber)}
+html[data-theme="dark"] .nib.blue{background:var(--d-blue-soft); color:#9CC7FF}
+
+/* 流程图 */
+html[data-theme="dark"] .ann{fill:var(--d-muted)}
+html[data-theme="dark"] .nterm rect{fill:#2A3440; stroke:#6B7A8C}
+html[data-theme="dark"] .nb rect{fill:var(--d-blue-soft); stroke:var(--d-blue)}
+html[data-theme="dark"] .nb2 rect{fill:var(--d-orange-soft); stroke:var(--d-red)}
+html[data-theme="dark"] .nb3 rect{fill:var(--d-green-soft); stroke:var(--d-green)}
+html[data-theme="dark"] .nd polygon{fill:var(--d-amber-soft); stroke:var(--d-amber)}
+html[data-theme="dark"] .nlab,
+html[data-theme="dark"] .nsm{fill:var(--d-ink)}
+html[data-theme="dark"] .flow{stroke:#7A8798}
+html[data-theme="dark"] .arrlab.y{fill:#4EE3D4}
+html[data-theme="dark"] .arrlab.n{fill:#FF8A8A}
+html[data-theme="dark"] text[fill="#64748b"],
+html[data-theme="dark"] .ann{fill:#AAB6C2}
+html[data-theme="dark"] g.dn.lit rect,
+html[data-theme="dark"] g.dn.lit polygon{fill:var(--d-amber); stroke:#B4770F}
+html[data-theme="dark"] g.dn.lit text{fill:#3A2600}
+
+/* 高亮行 */
+html[data-theme="dark"] .g-row.lit{background:rgba(255,184,77,.18); border-color:var(--d-amber)}
+html[data-theme="dark"] .cond-lab{color:var(--d-ink)}
+}
+
+html[data-theme="dark"] .themebtn{
+  background:var(--d-card); color:var(--d-ink); border-color:#3A4552;
+  box-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] .themebtn:hover{border-color:var(--d-blue)}
+html[data-theme="dark"] .themebtn:focus-visible{outline-color:var(--d-blue)}
+
+/* ===== 深色对比度补丁 ===== */
+html[data-theme="dark"] .lead{color:#C7D0DB}
+html[data-theme="dark"] .lead strong,
+html[data-theme="dark"] .lead b{color:#F2F6FA}
+html[data-theme="dark"] .tip{color:#F2F6FA}
+html[data-theme="dark"] .tip b{color:#FFD79A}
+html[data-theme="dark"] .note{color:#B6C2CE}
+html[data-theme="dark"] .figcap{color:#B6C2CE}
+html[data-theme="dark"] .rlab{color:#B6C2CE}
+html[data-theme="dark"] .readout .k{color:#B6C2CE}
+html[data-theme="dark"] .cell .i{color:#A6B2C0}
+html[data-theme="dark"] .cell.zero .v{color:#66768A}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>0x08 为什么是「3 号位」</h1>
+<p class="lead">答案就一个字：<strong>0x08 的二进制只有一位是 1，而且是从 0 数起的第 3 位</strong>。</p>
+
+<section class="card">
+  <h2>① 拆开看：0x08 = 0000 1000</h2>
+
+  <p>十六进制<strong>一位</strong>，正好等于二进制<strong>四位</strong>。</p>
+
+  <table>
+    <tr><th>十六进制位</th><th>二进制</th><th>哪一位是 1</th></tr>
+    <tr><td><code>0x1</code></td><td>0001</td><td>第 0 位（最低位）</td></tr>
+    <tr><td><code>0x2</code></td><td>0010</td><td>第 1 位</td></tr>
+    <tr><td><code>0x4</code></td><td>0100</td><td>第 2 位</td></tr>
+    <tr><td><strong><code>0x8</code></strong></td><td><strong>1000</strong></td><td><strong>第 3 位</strong></td></tr>
+    <tr><td><code>0x10</code></td><td>0001 0000</td><td>第 4 位（进到下一位十六进制）</td></tr>
+    <tr><td><code>0x20</code></td><td>0010 0000</td><td>第 5 位</td></tr>
+  </table>
+
+  <p>所以进位的规律是：<strong>掩码的十六进制末位按 1、2、4、8 循环</strong>，循环一圈就往前进一位。</p>
+
+  <div class="tip blue">
+    <strong>换算公式：</strong>第 n 位的掩码 = 2<sup>n</sup> = <code>1 &lt;&lt; n</code>。<br>
+    第 3 位 → 2³ = <strong>8</strong> = <code>0x00000008</code>。
+  </div>
+
+  <h3>32 位寄存器长什么样（点任意一位试试）</h3>
+  <p class="note">位编号<strong>从最右边的 0 号开始</strong>，往左递增。点一个格子，看它的掩码变成什么。</p>
+
+  <div class="reg" id="maskReg" role="group" aria-label="32 位掩码寄存器，可点击选择位"></div>
+
+  <div class="readout" id="maskOut" aria-live="polite"></div>
+
+  <div class="tip">
+    <strong>为什么叫「3 号」而不是「第 3 位」？</strong><br>
+    课件规定<strong>最低位接 0 号 LED</strong>，位编号与 LED 编号一一对应。<br>
+    所以 bit 3 就是 <strong>3 号 LED</strong>；如果从 1 开始数，它是第 4 个 LED。做题时对一下题目的编号起点。
+  </div>
+</section>
+
+<section class="card">
+  <h2>② 三种操作：只动第 3 位，其他 31 位不许变</h2>
+
+  <p>下面这个寄存器就是 <code>led_s</code>。拨几个位模拟当前的 LED 状态，再点三个按钮，看<strong>只有第 3 格在变</strong>。</p>
+
+  <div class="reg" id="ledReg" role="group" aria-label="led_s 的 32 位状态"></div>
+
+  <p>
+    <span class="note">初始值：</span>
+    <button type="button" class="btn" data-led="0x0000000F">0x0000000F</button>
+    <button type="button" class="btn" data-led="0x00000000">0x00000000</button>
+    <button type="button" class="btn" data-led="0x000000FF">0x000000FF</button>
+    <button type="button" class="btn" data-led="0xFFFFFFFF">0xFFFFFFFF</button>
+  </p>
+
+  <p>
+    <button type="button" class="btn warn" id="btnClear">清零第 3 位 &nbsp;&amp;= ~0x08</button>
+    <button type="button" class="btn warn" id="btnSet">置一第 3 位 &nbsp;|= 0x08</button>
+    <button type="button" class="btn warn" id="btnToggle">翻转第 3 位 &nbsp;^= 0x08</button>
+    <button type="button" class="btn" id="btnReset">还原</button>
+  </p>
+
+  <div class="readout" id="ledOut" aria-live="polite"></div>
+
+  <div class="opline" id="ledOp">（点上面任一操作，这里显示运算过程）</div>
+
+  <div class="tip">
+    <strong>三件套口诀：</strong>清零用 <code>&amp;=~</code>，置一用 <code>|=</code>，翻转用 <code>^=</code>。<br>
+    共同点：<strong>掩码永远只有第 3 位是 1</strong>，所以其他位碰不到。
+  </div>
+</section>
+
+<section class="card">
+  <h2>③ 读取要加括号——课件这里少了一对</h2>
+
+  <p>课件写的是：</p>
+<pre>读取 3 号 LED 状态：led_s &amp; 0x00000008 &gt;&gt; 3   <span class="bad">← 少了括号</span></pre>
+
+  <p><strong>C 语言里移位运算符的优先级高于按位与</strong>，所以这句实际会算成：</p>
+
+<pre><span class="cm">/* 编译器看到的是 */</span>
+led_s &amp; (0x00000008 &gt;&gt; 3)
+     = led_s &amp; 0x00000001     <span class="bad">← 读到的是 0 号位</span></pre>
+
+  <table>
+    <tr><th>优先级</th><th>运算符</th><th>说明</th></tr>
+    <tr><td>高</td><td><code>&lt;&lt;</code> &nbsp;<code>&gt;&gt;</code></td><td>移位</td></tr>
+    <tr><td>↓</td><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>关系</td></tr>
+    <tr><td>↓</td><td><code>==</code> <code>!=</code></td><td>相等</td></tr>
+    <tr><td>↓</td><td><code>&amp;</code></td><td>按位与</td></tr>
+    <tr><td>↓</td><td><code>^</code></td><td>按位异或</td></tr>
+    <tr><td>低</td><td><code>|</code></td><td>按位或</td></tr>
+  </table>
+
+  <p>正确写法，<strong>先把那一位抠出来，再右移到位</strong>：</p>
+
+<pre>(led_s &amp; 0x00000008) &gt;&gt; 3      <span class="cm">/* 得到 0 或 1 */</span>
+
+<span class="cm">/* 课件里的"读 3、4 号"同理 */</span>
+(led_s &amp; 0x00000018) &gt;&gt; 3      <span class="cm">/* 得到 0~3，两位的状态 */</span></pre>
+
+  <div class="tip red">
+    <strong>记法：位运算里只要混了移位，先把掩码运算括起来。</strong><br>
+    括号不加不会报错，只会<strong>悄悄读到错的那一位</strong>——这类错误编译器不提醒。
+  </div>
+</section>
+
+<footer>点格子看掩码 · 完全离线可用</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+function hex8(v){ return "0x"+(v>>>0).toString(16).toUpperCase().padStart(8,"0"); }
+function binHTML(v, target){
+  var s=(v>>>0).toString(2).padStart(32,"0"), out=[];
+  for(var g=7; g>=0; g--){
+    var chunk=s.substr((7-g)*4,4);
+    var isHit = target>=0 && Math.floor(target/4)===g;
+    out.push('<span class="nib'+(isHit?" hit":"")+'">'+chunk+'</span>');
+  }
+  return out.join(" ");
+}
+function buildReg(box, value, target, onPick){
+  box.innerHTML="";
+  for(var r=0; r<4; r++){
+    var row=document.createElement("div");
+    row.className="regrow";
+    var top=31-r*8, bot=top-7;
+    var lab=document.createElement("div");
+    lab.className="rlab";
+    lab.textContent="b"+top+"–b"+bot;
+    row.appendChild(lab);
+    for(var b=top; b>=bot; b--){
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.className="cell";
+      var bitVal=((value>>>0)>>>b)&1;
+      btn.classList.add(bitVal?"one":"zero");
+      if(b===target) btn.classList.add("target");
+      btn.setAttribute("aria-label","第 "+b+" 位，当前值 "+bitVal+(b===target?"，正在操作":""));
+      btn.dataset.bit=b;
+      btn.innerHTML='<span class="v">'+bitVal+'</span><span class="i">'+b+'</span>';
+      if(onPick) btn.addEventListener("click",function(e){ onPick(Number(e.currentTarget.dataset.bit)); });
+      else btn.style.cursor="default";
+      row.appendChild(btn);
+    }
+    box.appendChild(row);
+  }
+}
+
+/* ---------- ① 掩码生成器 ---------- */
+var maskBit=3;
+
+function renderMask(){
+  var mask=Math.pow(2,maskBit);
+  buildReg($("maskReg"), mask, maskBit, function(b){ maskBit=b; renderMask(); });
+  $("maskOut").innerHTML =
+    '<div class="row">'+
+      '<span><span class="k">选中位</span> <span class="big">bit '+maskBit+'</span></span>'+
+      '<span><span class="k">2<sup>'+maskBit+'</sup> =</span> <span class="big">'+mask+'</span></span>'+
+      '<span><span class="k">掩码</span> <span class="big">'+hex8(mask)+'</span></span>'+
+    '</div>'+
+    '<div class="bin">二进制：'+binHTML(mask, maskBit)+'</div>';
+}
+
+/* ---------- ② led_s 三种操作 ---------- */
+var ledInit=0x0000000F, ledState=ledInit;
+var BIT3=0x00000008;
+
+function renderLed(opHTML){
+  buildReg($("ledReg"), ledState, 3, null);
+  var bit3 = (ledState & BIT3) ? 1 : 0;
+  $("ledOut").innerHTML =
+    '<div class="row">'+
+      '<span><span class="k">当前值</span> <span class="big">'+hex8(ledState)+'</span></span>'+
+      '<span><span class="k">第 3 位</span> <span class="big">'+bit3+'</span></span>'+
+    '</div>'+
+    '<div class="bin">二进制：'+binHTML(ledState, 3)+'</div>';
+  if(opHTML) $("ledOp").innerHTML=opHTML;
+}
+
+function doOp(kind){
+  var before=ledState>>>0, after, expr, note;
+  if(kind==="clear"){
+    after=(before & ~BIT3)>>>0;
+    expr='led_s &amp;= ~0x00000008;   <span class="cm">/* ~0x08 = 0xFFFFFFF7 */</span>';
+    note='除第 3 位外全保留';
+  }else if(kind==="set"){
+    after=(before | BIT3)>>>0;
+    expr='led_s |= 0x00000008;';
+    note='第 3 位强置 1';
+  }else{
+    after=(before ^ BIT3)>>>0;
+    expr='led_s ^= 0x00000008;';
+    note='第 3 位取反';
+  }
+  var changed=(before^after)>>>0;
+  var otherChanged = (changed & ~BIT3)>>>0;
+  var verdict = otherChanged===0 ? '<span class="add">其他位全未变 ✓</span>'
+                                 : '<span class="del">其他位被改了 ✗</span>';
+  ledState=after;
+  var out = expr+
+    '<br><span class="cm">运算前</span> '+hex8(before)+
+    '<br><span class="cm">运算后</span> '+hex8(after)+
+    '<br>'+note+' —— '+verdict;
+  renderLed(out);
+  if(before===after){
+    $("ledOp").innerHTML = out + '<br><span class="cm">（这一位本来就是目标值，所以数值没变）</span>';
+  }
+}
+
+$("btnClear").addEventListener("click",function(){ doOp("clear"); });
+$("btnSet").addEventListener("click",function(){ doOp("set"); });
+$("btnToggle").addEventListener("click",function(){ doOp("toggle"); });
+$("btnReset").addEventListener("click",function(){
+  ledState=ledInit; renderLed("（已还原）");
+});
+document.querySelectorAll("button[data-led]").forEach(function(b){
+  b.addEventListener("click",function(){
+    ledInit=parseInt(b.dataset.led,10)>>>0;
+    ledState=ledInit;
+    renderLed('已加载 '+hex8(ledInit));
+  });
+});
+
+renderMask();
+renderLed();
+})();
+</script>
+<script>/*c-topic-theme:toggle*/
+(function(){
+  'use strict';
+  var root=document.documentElement, KEY='notes-theme';
+  var btn=null, mem=null, store=null;
+  try{
+    var probe='__t'+Math.random().toString(36).slice(2);
+    window.localStorage.setItem(probe,'1');
+    window.localStorage.removeItem(probe);
+    store=window.localStorage;
+  }catch(e){ store=null; }
+
+  function read(){
+    if(mem) return mem;
+    if(store){
+      try{ var v=store.getItem(KEY); if(v==='dark'||v==='light') return v; }catch(e){ store=null; }
+    }
+    return null;
+  }
+  function write(t){
+    mem=t;
+    if(store){ try{ store.setItem(KEY,t); }catch(e){ store=null; } }
+  }
+  function sync(){
+    if(!btn) return;
+    var dark = root.getAttribute('data-theme')==='dark';
+    btn.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+    btn.setAttribute('aria-pressed', dark ? 'true':'false');
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    btn.setAttribute('title', (dark ? '切换到浅色模式' : '切换到深色模式') + '（Alt+D）');
+  }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    sync();
+  }
+  function toggle(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next); write(next);
+  }
+
+  /* 初始主题：存储 > 系统偏好 > 默认 */
+  var init = read();
+  if(!init){
+    init = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+      ? 'light' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : null);
+  }
+  apply(init || (false ? 'dark' : 'light'));
+
+  function mount(){
+    if(btn) return;
+    btn=document.createElement('button');
+    btn.type='button';
+    btn.className='themebtn';
+    btn.id='themebtn';
+    btn.addEventListener('click', toggle);
+    document.body.appendChild(btn);
+    sync();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+
+  document.addEventListener('keydown', function(e){
+    if(!(e.altKey||e.metaKey) || e.ctrlKey || e.shiftKey) return;
+    if(e.key==='d'||e.key==='D'){ e.preventDefault(); toggle(); }
+  });
+})();
+</script>
+</body>
+</html>

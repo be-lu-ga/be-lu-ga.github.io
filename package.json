@@ -1,0 +1,20 @@
+{
+  "name": "c-kb",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "C 语言知识库：复习笔记 Markdown（由 HTML 经 pandoc 转换）+ PTA 题解 Markdown → VitePress 静态站点",
+  "scripts": {
+    "sync": "pwsh -NoProfile -File ./sync-content.ps1",
+    "notes": "pwsh -NoProfile -File ./tools/convert/convert-all.ps1",
+    "dev": "npm run sync && vitepress dev docs --port 5173",
+    "build": "npm run sync && vitepress build docs",
+    "build:docs": "vitepress build docs",
+    "preview": "vitepress preview docs --port 4173"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.0",
+    "vue": "^3.5.13"
+  }
+}

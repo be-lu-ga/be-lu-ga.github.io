@@ -1,0 +1,34 @@
+/* 用例卡：pandoc 过滤器把原 HTML 的 <div class="tests"> 写成「粗体标签 + 两列表」，
+   表头是两个空 <th>。整行表头都为空时直接隐藏，避免多出一条空行和一条分隔线。 */
+.vp-doc table thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* 课程总览页的资料表：首列是「第 1 章」「附录 A」这类短标签，
+   中文可在任意字之间断行，窄列里会被拆成两三行，这里固定成单行。
+   表头同理（「函数题」「多文件题」在右对齐的数字列里会被逐字折行）。 */
+.vp-doc .c-overview td:first-child,
+.vp-doc .c-overview th {
+  white-space: nowrap;
+}
+
+/* 题集表的数字列只放 3–4 个字。table-layout: fixed 下列宽按表头分配，
+   把余量全给「内容」列，否则它只剩 130px，一句简介要折 6 行。 */
+.vp-doc .c-pta table {
+  table-layout: fixed;
+}
+.vp-doc .c-pta th:nth-child(2),
+.vp-doc .c-pta th:nth-child(3),
+.vp-doc .c-pta th:nth-child(5) {
+  width: 5.5em;
+}
+.vp-doc .c-pta th:nth-child(4) {
+  width: 6.5em;
+}
+
+/* 笔记表的标题列给一个宽度下限：「专题页索引与覆盖说明」这类标题
+   否则只剩 8 个字宽，会被挤成三行。 */
+.vp-doc .c-notes th:nth-child(2) {
+  min-width: 12em;
+}
+

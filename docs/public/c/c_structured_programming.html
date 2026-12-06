@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>/*c-topic-theme:init*/(function(){try{var s=localStorage.getItem('notes-theme');var d=s?s==='dark':(window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)').matches:false);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C 语言 · 结构化程序设计图解</title>
+<style>
+:root{
+  --blue:#2563eb; --blue-soft:#dbeafe;
+  --orange:#ea580c; --orange-soft:#ffedd5;
+  --green:#16a34a; --green-soft:#dcfce7;
+  --red:#dc2626; --purple:#7c3aed;
+  --ink:#1f2937; --muted:#64748b; --line:#e2e8f0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+  font-size:19px;line-height:1.75}
+.wrap{max-width:1060px;margin:0 auto;padding:30px 20px 90px}
+header{text-align:center;margin-bottom:8px}
+h1{font-size:33px;margin:6px 0 4px;color:#0f172a}
+.sub{font-size:20px;color:var(--muted)}
+h2{font-size:26px;margin:44px 0 14px;padding-left:14px;border-left:6px solid var(--blue);color:#0f172a}
+h3{font-size:22px;margin:22px 0 10px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.07);
+  padding:22px 26px;margin:16px 0}
+.cards3{display:flex;gap:14px;flex-wrap:wrap}
+.cards3 .card{flex:1 1 280px;margin:0}
+.card h3{margin-top:0}
+.chip{display:inline-block;background:#eef2ff;color:#3730a3;padding:5px 14px;
+  border-radius:999px;font-size:18px;margin:4px 6px 4px 0;font-weight:600}
+.chip.o{background:var(--orange-soft);color:#9a3412}
+.chip.g{background:var(--green-soft);color:#166534}
+code{background:#f1f5f9;padding:2px 7px;border-radius:6px;font-size:17px;
+  font-family:Consolas,"Courier New",monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:12px;
+  font-size:16.5px;line-height:1.6;overflow-x:auto;
+  font-family:Consolas,"Courier New",monospace;margin:12px 0}
+pre .kw{color:#7dd3fc}pre .num{color:#fca5a5}pre .cm{color:#94a3b8}
+pre .fn{color:#a5b4fc}pre .hl{background:#334155;display:inline-block;width:100%;border-radius:4px}
+pre .mk{color:#fbbf24;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:18px;margin:12px 0;background:#fff}
+th,td{border:1px solid #cbd5e1;padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#eff6ff;color:#1e3a8a}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tab{font-size:19px;padding:10px 26px;border-radius:12px;border:2px solid #cbd5e1;
+  background:#fff;cursor:pointer;font-weight:700;color:#334155}
+.tab[aria-selected="true"]{color:#fff}
+.tab.st1[aria-selected="true"]{background:var(--blue);border-color:var(--blue)}
+.tab.st2[aria-selected="true"]{background:var(--orange);border-color:var(--orange)}
+.tab.st3[aria-selected="true"]{background:var(--green);border-color:var(--green)}
+.subtab{font-size:18px;padding:8px 18px;border-radius:10px;border:2px solid #cbd5e1;
+  background:#fff;cursor:pointer;font-weight:600;color:#334155}
+.subtab[aria-selected="true"]{background:#166534;border-color:#166534;color:#fff}
+.row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.row>div{flex:1 1 380px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.figcap{text-align:center;color:var(--muted);font-size:17px;margin-top:10px}
+.ann{fill:#64748b;font-size:16px}
+.nterm rect{fill:#e2e8f0;stroke:#475569;stroke-width:2}
+.nb rect{fill:var(--blue-soft);stroke:var(--blue);stroke-width:2}
+.nb2 rect{fill:var(--orange-soft);stroke:var(--orange);stroke-width:2}
+.nb3 rect{fill:var(--green-soft);stroke:var(--green);stroke-width:2}
+.nd polygon{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.nlab{font-size:18px;font-weight:600;fill:#1f2937}
+.nsm{font-size:16px;font-weight:600;fill:#1f2937}
+.flow{stroke:#64748b;stroke-width:2.5;fill:none}
+.arrlab{font-size:16px;font-weight:700}
+.arrlab.y{fill:#166534}.arrlab.n{fill:#b91c1c}
+g.dn rect,g.dn polygon{transition:fill .15s,stroke .15s}
+g.dn.lit rect,g.dn.lit polygon{fill:#fbbf24;stroke:#b45309;stroke-width:3.5}
+g.dn.lit text{fill:#7c2d12;font-weight:800}
+.btn{font-size:18px;padding:9px 22px;border-radius:10px;border:2px solid #94a3b8;
+  background:#fff;cursor:pointer;font-weight:700;color:#334155;margin:4px 6px 4px 0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.blue[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:4px 16px;
+  border-radius:999px;font-size:17px;font-weight:800}
+.pill.done{background:#dcfce7;color:#166534}
+.vars{font-size:19px;background:#f8fafc;border:1.5px solid var(--line);
+  border-radius:12px;padding:10px 18px;margin:10px 0}
+.vars b{font-size:23px;color:#0f766e}
+.vars .bad{color:#b91c1c}.vars .ok{color:#15803d}
+.log{font-size:17px;max-height:280px;overflow:auto;background:#0f172a;color:#e2e8f0;
+  border-radius:12px;padding:12px 18px;font-family:Consolas,monospace;line-height:1.65}
+.log .lc{color:#4ade80}.log .lw{color:#c084fc}.log .lb{color:#f87171}.log .lf{color:#fbbf24;font-weight:700}
+.tip{background:#fef9c3;border-left:5px solid #eab308;padding:10px 16px;
+  border-radius:8px;font-size:18px;margin:12px 0}
+.tip.red{background:#fee2e2;border-color:#ef4444}
+.tip.blue{background:#dbeafe;border-color:#2563eb}
+.note{color:var(--muted);font-size:17px}
+.g-row{display:flex;justify-content:space-between;gap:10px;padding:7px 16px;
+  border-radius:10px;border:1.5px solid var(--line);margin:6px 0;font-size:18px;background:#fff}
+.g-row.lit{background:#fde68a;border-color:#b45309;font-weight:800}
+.cond-lab{font-size:18px;font-weight:700;margin:4px 0}
+footer{text-align:center;color:var(--muted);font-size:17px;margin-top:50px}
+input[type="number"]{font-size:20px;padding:8px 12px;border:2px solid #cbd5e1;
+  border-radius:10px;width:130px}
+@media print{
+  .no-print{display:none!important}
+  [hidden]{display:block!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid var(--line)}
+  pre{white-space:pre-wrap}
+}
+.print-only{display:none}
+@media print{.print-only{display:block}}
+
+  /* ===== 主题切换按钮（与其他 C 语言资料一致） ===== */
+  .themebtn{
+    position:fixed; right:18px; bottom:18px; z-index:2147483000;
+    width:46px; height:46px; border-radius:50%; cursor:pointer; padding:0;
+    border:1.5px solid #CBD5E1; background:#FFFFFF; color:#334155;
+    font-size:20px; line-height:1; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(15,23,42,.15); font-family:inherit;
+    transition:background .16s, border-color .16s, transform .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .themebtn:hover{border-color:#2463EB}
+  .themebtn:active{transform:scale(.95)}
+  .themebtn:focus-visible{outline:3px solid #2563EB; outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.themebtn{transition:none}}
+  @media print{.themebtn{display:none !important}}
+
+/* ================= 深色模式 ================= */
+@media screen{
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --d-bg:#12161C; --d-card:#1A2028; --d-panel:#1E262F; --d-line:#2E3844;
+  --d-ink:#E8EDF2; --d-muted:#AAB6C2;
+  --d-blue:#4C9AFF; --d-green:#35C3B5; --d-red:#E85D5D;
+  --d-amber:#FFB84D; --d-purple:#B49BFF;
+  --d-blue-soft:rgba(76,154,255,.16);
+  --d-green-soft:rgba(53,195,181,.14);
+  --d-amber-soft:rgba(255,184,77,.15);
+  --d-orange-soft:rgba(232,93,93,.13);
+}
+html[data-theme="dark"] body{background:var(--d-bg); color:var(--d-ink)}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2{color:var(--d-ink)}
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .figcap,
+html[data-theme="dark"] footer{color:var(--d-muted)}
+
+/* 卡片与面板 */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .g-row,
+html[data-theme="dark"] table{background:var(--d-card)}
+html[data-theme="dark"] .card{box-shadow:0 2px 14px rgba(0,0,0,.5)}
+html[data-theme="dark"] .vars,
+html[data-theme="dark"] .readout{background:var(--d-panel); border-color:var(--d-line)}
+html[data-theme="dark"] .vars b{color:var(--d-green)}
+html[data-theme="dark"] .vars .bad{color:#FF8A8A}
+html[data-theme="dark"] .vars .ok{color:#4EE3D4}
+html[data-theme="dark"] .readout .big{color:#4EE3D4}
+
+/* 表格 */
+html[data-theme="dark"] th,
+html[data-theme="dark"] td{border-color:#39434F}
+html[data-theme="dark"] th{background:#2E3947; color:#DCE3EC}
+html[data-theme="dark"] tbody tr:nth-child(even){background:#161C24}
+
+/* 行内代码 / 变量名 */
+html[data-theme="dark"] code{background:#2A3440; color:#DCE3EC}
+
+/* 代码块与日志：原本就是深色，保持不变，只调边界 */
+html[data-theme="dark"] pre,
+html[data-theme="dark"] .log,
+html[data-theme="dark"] .opline{background:#0C1218; border:1px solid #2E3844}
+
+/* chip / pill */
+html[data-theme="dark"] .chip{background:var(--d-blue-soft); color:#9CC7FF}
+html[data-theme="dark"] .chip.o{background:var(--d-orange-soft); color:#FF9E9E}
+html[data-theme="dark"] .chip.g{background:var(--d-green-soft); color:#4EE3D4}
+html[data-theme="dark"] .pill{background:var(--d-blue-soft); color:#9CC7FF}
+html[data-theme="dark"] .pill.done{background:var(--d-green-soft); color:#4EE3D4}
+
+/* 提示条 */
+html[data-theme="dark"] .tip{background:rgba(255,184,77,.13); border-left-color:var(--d-amber); color:var(--d-ink)}
+html[data-theme="dark"] .tip.red{background:rgba(232,93,93,.14); border-color:var(--d-red)}
+html[data-theme="dark"] .tip.blue{background:var(--d-blue-soft); border-color:var(--d-blue)}
+
+/* 按钮与标签页 */
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] .subtab,
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .cell{background:var(--d-card); border-color:#3A4552; color:var(--d-ink)}
+html[data-theme="dark"] .tab[aria-selected="true"],
+html[data-theme="dark"] .subtab[aria-selected="true"]{color:#0C1218}
+html[data-theme="dark"] .subtab[aria-selected="true"]{background:var(--d-green); border-color:var(--d-green)}
+html[data-theme="dark"] .btn.primary{background:var(--d-green); border-color:var(--d-green); color:#0C1218}
+html[data-theme="dark"] .btn.blue[aria-pressed="true"]{background:var(--d-blue); border-color:var(--d-blue); color:#0C1218}
+html[data-theme="dark"] .btn.warn{background:var(--d-card); border-color:var(--d-amber); color:var(--d-amber)}
+html[data-theme="dark"] input[type="number"]{background:var(--d-panel); border-color:#3A4552; color:var(--d-ink)}
+
+/* 位掩码格子 */
+html[data-theme="dark"] .cell .i{color:#8A96A6}
+html[data-theme="dark"] .cell.zero .v{color:#4A5666}
+html[data-theme="dark"] .cell.one{background:var(--d-blue-soft); border-color:var(--d-blue)}
+html[data-theme="dark"] .cell.one .v{color:#9CC7FF}
+html[data-theme="dark"] .cell.one .i{color:#7FB3F0}
+html[data-theme="dark"] .cell.target{background:var(--d-amber-soft); border-color:var(--d-amber); box-shadow:0 0 0 3px rgba(255,184,77,.25)}
+html[data-theme="dark"] .cell.target .v{color:var(--d-amber)}
+html[data-theme="dark"] .cell.target .i{color:#E0A44F}
+html[data-theme="dark"] .nib.hit{background:var(--d-amber-soft); color:var(--d-amber)}
+html[data-theme="dark"] .nib.blue{background:var(--d-blue-soft); color:#9CC7FF}
+
+/* 流程图 */
+html[data-theme="dark"] .ann{fill:var(--d-muted)}
+html[data-theme="dark"] .nterm rect{fill:#2A3440; stroke:#6B7A8C}
+html[data-theme="dark"] .nb rect{fill:var(--d-blue-soft); stroke:var(--d-blue)}
+html[data-theme="dark"] .nb2 rect{fill:var(--d-orange-soft); stroke:var(--d-red)}
+html[data-theme="dark"] .nb3 rect{fill:var(--d-green-soft); stroke:var(--d-green)}
+html[data-theme="dark"] .nd polygon{fill:var(--d-amber-soft); stroke:var(--d-amber)}
+html[data-theme="dark"] .nlab,
+html[data-theme="dark"] .nsm{fill:var(--d-ink)}
+html[data-theme="dark"] .flow{stroke:#7A8798}
+html[data-theme="dark"] .arrlab.y{fill:#4EE3D4}
+html[data-theme="dark"] .arrlab.n{fill:#FF8A8A}
+html[data-theme="dark"] text[fill="#64748b"],
+html[data-theme="dark"] .ann{fill:#AAB6C2}
+html[data-theme="dark"] g.dn.lit rect,
+html[data-theme="dark"] g.dn.lit polygon{fill:var(--d-amber); stroke:#B4770F}
+html[data-theme="dark"] g.dn.lit text{fill:#3A2600}
+
+/* 高亮行 */
+html[data-theme="dark"] .g-row.lit{background:rgba(255,184,77,.18); border-color:var(--d-amber)}
+html[data-theme="dark"] .cond-lab{color:var(--d-ink)}
+}
+
+html[data-theme="dark"] .themebtn{
+  background:var(--d-card); color:var(--d-ink); border-color:#3A4552;
+  box-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] .themebtn:hover{border-color:var(--d-blue)}
+html[data-theme="dark"] .themebtn:focus-visible{outline-color:var(--d-blue)}
+
+/* ===== 深色对比度补丁 ===== */
+html[data-theme="dark"] .lead{color:#C7D0DB}
+html[data-theme="dark"] .lead strong,
+html[data-theme="dark"] .lead b{color:#F2F6FA}
+html[data-theme="dark"] .tip{color:#F2F6FA}
+html[data-theme="dark"] .tip b{color:#FFD79A}
+html[data-theme="dark"] .note{color:#B6C2CE}
+html[data-theme="dark"] .figcap{color:#B6C2CE}
+html[data-theme="dark"] .rlab{color:#B6C2CE}
+html[data-theme="dark"] .readout .k{color:#B6C2CE}
+html[data-theme="dark"] .cell .i{color:#A6B2C0}
+html[data-theme="dark"] .cell.zero .v{color:#66768A}
+</style>
+</head>
+<body>
+<!-- 共享箭头标记 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arwR" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <h1>C 语言 · 结构化程序设计</h1>
+  <p class="sub">三种基本结构 × 语句体系 × 交互演示 —— 点标签、玩演示，看懂每条语句怎么走</p>
+</header>
+
+<!-- ① 总览 -->
+<section>
+  <h2>① 什么是结构化程序设计</h2>
+  <div class="cards3">
+    <div class="card"><h3>🧭 自顶向下，逐步求精</h3>
+      <p>先想<strong>整体框架</strong>，再一层层拆成小步骤。</p>
+      <p class="note">像搭积木：先定大块，再雕细节。</p></div>
+    <div class="card"><h3>🧱 模块化设计</h3>
+      <p>每个功能写成一个<strong>函数</strong>，各管各的。</p>
+      <p class="note">主函数只负责"调度"，细节下放。</p></div>
+    <div class="card"><h3>🚪 单入口、单出口</h3>
+      <p>每个结构<strong>只有一个进口、一个出口</strong>。</p>
+      <p class="note">程序再复杂，也能顺着一条线读懂。</p></div>
+  </div>
+
+  <div class="card">
+    <h3>理论基石：只需三种基本结构</h3>
+    <p><strong>顺序、选择、循环</strong> —— 三种结构组合起来，就能写出<strong>任何算法</strong>。</p>
+    <p class="note">这是 1966 年 Bohm 和 Jacopini 证明的"结构定理"，是结构化程序设计的理论根基。</p>
+    <p style="margin-top:14px"><strong>C 语言的语句分五类：</strong></p>
+    <p>
+      <span class="chip">表达式语句 <code>x = a + b;</code></span>
+      <span class="chip">函数调用语句 <code>printf("hi");</code></span>
+      <span class="chip o">控制语句（9 种）</span>
+      <span class="chip g">复合语句 <code>{ ... }</code></span>
+      <span class="chip">空语句 <code>;</code></span>
+    </p>
+    <p class="note">控制语句 9 种：<code>if~else</code>、<code>for</code>、<code>while</code>、<code>do~while</code>、<code>continue</code>、<code>break</code>、<code>switch</code>、<code>goto</code>、<code>return</code>。本页重点讲前 8 种怎么用、怎么走。</p>
+  </div>
+</section>
+
+<!-- ② 三种基本结构 -->
+<section>
+  <h2>② 三种基本结构（点标签切换）</h2>
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="三种基本结构">
+      <button type="button" class="tab st1" role="tab" id="tab-seq" aria-selected="true" aria-controls="panel-seq">➡️ 顺序结构</button>
+      <button type="button" class="tab st2" role="tab" id="tab-sel" aria-selected="false" aria-controls="panel-sel">🔀 选择结构</button>
+      <button type="button" class="tab st3" role="tab" id="tab-loop" aria-selected="false" aria-controls="panel-loop">🔁 循环结构</button>
+    </div>
+
+    <!-- 顺序 -->
+    <div id="panel-seq" role="tabpanel" aria-labelledby="tab-seq">
+      <div class="row">
+        <div>
+          <svg viewBox="0 0 520 500" role="img" aria-label="顺序结构流程图">
+            <title>顺序结构流程图</title>
+            <desc>开始后自上而下依次执行语句1、语句2、语句3，最后结束，没有分支也没有回头。</desc>
+            <g class="nterm"><rect x="190" y="20" width="140" height="46" rx="23"/><text class="nlab" x="260" y="50" text-anchor="middle">开始</text></g>
+            <line class="flow" x1="260" y1="66" x2="260" y2="94" marker-end="url(#arw)"/>
+            <g class="nb"><rect x="150" y="100" width="220" height="52"/><text class="nlab" x="260" y="132" text-anchor="middle">语句 1：读入数据</text></g>
+            <line class="flow" x1="260" y1="152" x2="260" y2="180" marker-end="url(#arw)"/>
+            <g class="nb"><rect x="150" y="186" width="220" height="52"/><text class="nlab" x="260" y="218" text-anchor="middle">语句 2：计算处理</text></g>
+            <line class="flow" x1="260" y1="238" x2="260" y2="266" marker-end="url(#arw)"/>
+            <g class="nb"><rect x="150" y="272" width="220" height="52"/><text class="nlab" x="260" y="304" text-anchor="middle">语句 3：输出结果</text></g>
+            <line class="flow" x1="260" y1="324" x2="260" y2="352" marker-end="url(#arw)"/>
+            <g class="nterm"><rect x="190" y="358" width="140" height="46" rx="23"/><text class="nlab" x="260" y="388" text-anchor="middle">结束</text></g>
+            <text class="ann" x="260" y="440" text-anchor="middle">单入口 → 自上而下逐句执行 → 单出口</text>
+            <text class="ann" x="260" y="468" text-anchor="middle">没有判断、没有回头</text>
+          </svg>
+        </div>
+        <div>
+          <h3>特点</h3>
+          <p>程序像流水线：<strong>从上到下，一句不落</strong>。</p>
+          <p><strong>执行完一句，紧接着下一句</strong>，不走岔路。</p>
+          <h3>对应语句</h3>
+          <p><span class="chip">赋值语句</span><span class="chip">函数调用语句</span><span class="chip">空语句</span><span class="chip">复合语句</span></p>
+          <pre><span class="cm">/* 典型的顺序程序 */</span>
+<span class="kw">int</span> a, b, s;
+scanf(<span class="fn">"%d%d"</span>, &amp;a, &amp;b);   <span class="cm">/* 读入 */</span>
+s = a + b;              <span class="cm">/* 计算 */</span>
+printf(<span class="fn">"%d"</span>, s);        <span class="cm">/* 输出 */</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 选择 -->
+    <div id="panel-sel" role="tabpanel" aria-labelledby="tab-sel" hidden>
+      <div class="row">
+        <div>
+          <svg viewBox="0 0 660 520" role="img" aria-label="if else 双分支流程图">
+            <title>if-else 双分支流程图</title>
+            <desc>条件成立走语句块1，不成立走语句块2，两条路最后汇合到同一出口。</desc>
+            <g class="nterm"><rect x="260" y="16" width="140" height="46" rx="23"/><text class="nlab" x="330" y="46" text-anchor="middle">开始</text></g>
+            <line class="flow" x1="330" y1="62" x2="330" y2="92" marker-end="url(#arw)"/>
+            <g class="nd"><polygon points="330,96 470,160 330,224 190,160"/><text class="nlab" x="330" y="166" text-anchor="middle">条件成立？</text></g>
+            <polyline class="flow" points="190,160 120,160 120,270" marker-end="url(#arw)"/>
+            <text class="arrlab y" x="150" y="150" text-anchor="middle">成立 Y</text>
+            <polyline class="flow" points="470,160 540,160 540,270" marker-end="url(#arw)"/>
+            <text class="arrlab n" x="510" y="150" text-anchor="middle">不成立 N</text>
+            <g class="nb2"><rect x="50" y="274" width="180" height="52"/><text class="nlab" x="140" y="306" text-anchor="middle">语句块 1</text></g>
+            <g class="nb2"><rect x="430" y="274" width="180" height="52"/><text class="nlab" x="520" y="306" text-anchor="middle">语句块 2</text></g>
+            <polyline class="flow" points="140,326 140,400 322,400"/>
+            <polyline class="flow" points="520,326 520,400 338,400"/>
+            <line class="flow" x1="330" y1="400" x2="330" y2="428" marker-end="url(#arw)"/>
+            <g class="nterm"><rect x="260" y="432" width="140" height="46" rx="23"/><text class="nlab" x="330" y="462" text-anchor="middle">结束</text></g>
+            <text class="ann" x="330" y="506" text-anchor="middle">两条路只走一条，最后汇合到同一出口</text>
+          </svg>
+          <p class="figcap">if ~ else 双分支</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 760 470" role="img" aria-label="switch 多分支示意图">
+            <title>switch 多分支示意图</title>
+            <desc>switch按表达式的值跳到对应case入口，执行完遇到break才到出口；漏写break会贯穿到下一个case。</desc>
+            <g class="nterm"><rect x="280" y="16" width="200" height="46" rx="12"/><text class="nlab" x="380" y="46" text-anchor="middle">switch（表达式）</text></g>
+            <polyline class="flow" points="380,62 380,80 95,80 95,98" marker-end="url(#arw)"/>
+            <polyline class="flow" points="380,62 380,80 285,80 285,98" marker-end="url(#arw)"/>
+            <polyline class="flow" points="380,62 380,80 475,80 475,98" marker-end="url(#arw)"/>
+            <polyline class="flow" points="380,62 380,80 665,80 665,98" marker-end="url(#arw)"/>
+            <g class="nb2"><rect x="25" y="100" width="140" height="44"/><text class="nsm" x="95" y="129" text-anchor="middle">case ①</text></g>
+            <g class="nb2"><rect x="215" y="100" width="140" height="44"/><text class="nsm" x="285" y="129" text-anchor="middle">case ②</text></g>
+            <g class="nb2"><rect x="405" y="100" width="140" height="44"/><text class="nsm" x="475" y="129" text-anchor="middle">case ③</text></g>
+            <g class="nb2"><rect x="595" y="100" width="140" height="44"/><text class="nsm" x="665" y="129" text-anchor="middle">default</text></g>
+            <g class="nb3"><rect x="25" y="196" width="140" height="48"/><text class="nsm" x="95" y="226" text-anchor="middle">语句 A</text></g>
+            <g class="nb3"><rect x="215" y="196" width="140" height="48"/><text class="nsm" x="285" y="226" text-anchor="middle">语句 B</text></g>
+            <g class="nb3"><rect x="405" y="196" width="140" height="48"/><text class="nsm" x="475" y="226" text-anchor="middle">语句 C</text></g>
+            <g class="nb3"><rect x="595" y="196" width="140" height="48"/><text class="nsm" x="665" y="226" text-anchor="middle">语句 D</text></g>
+            <line x1="355" y1="220" x2="403" y2="220" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arwR)"/>
+            <text x="379" y="264" text-anchor="middle" fill="#dc2626" font-size="15" font-weight="700">漏 break → 贯穿</text>
+            <line class="flow" x1="95" y1="244" x2="95" y2="320"/>
+            <line class="flow" x1="285" y1="244" x2="285" y2="320"/>
+            <line class="flow" x1="475" y1="244" x2="475" y2="320"/>
+            <line class="flow" x1="665" y1="244" x2="665" y2="320"/>
+            <line class="flow" x1="95" y1="320" x2="665" y2="320"/>
+            <line class="flow" x1="380" y1="320" x2="380" y2="348" marker-end="url(#arw)"/>
+            <text class="arrlab y" x="115" y="276" text-anchor="middle">break</text>
+            <g class="nterm"><rect x="240" y="352" width="280" height="48" rx="12"/><text class="nlab" x="380" y="382" text-anchor="middle">出口（有 break 才能到这）</text></g>
+            <text class="ann" x="380" y="440" text-anchor="middle">case 只是入口标签，不是围栏</text>
+          </svg>
+          <p class="figcap">switch 多分支</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div>
+          <h3>特点</h3>
+          <p>到岔路口了：<strong>条件成立走这边，不成立走那边</strong>。</p>
+          <p><strong>每次只选一条路</strong>，选完汇合继续。</p>
+        </div>
+        <div>
+          <h3>对应语句</h3>
+          <p><span class="chip o">if 单分支</span><span class="chip o">if ~ else 双分支</span><span class="chip o">if ~ else if ~ else 多分支</span><span class="chip o">switch ~ case</span></p>
+          <p class="note">范围判断用 if 链；固定几个整型档位用 switch。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 循环 -->
+    <div id="panel-loop" role="tabpanel" aria-labelledby="tab-loop" hidden>
+      <div class="tabs" role="tablist" aria-label="三种循环">
+        <button type="button" class="subtab" role="tab" id="lt-while" aria-selected="true" aria-controls="lp-while">while · 先判断</button>
+        <button type="button" class="subtab" role="tab" id="lt-dw" aria-selected="false" aria-controls="lp-dw">do~while · 先执行</button>
+        <button type="button" class="subtab" role="tab" id="lt-for" aria-selected="false" aria-controls="lp-for">for · 三要素集中</button>
+      </div>
+      <div id="lp-while" role="tabpanel" aria-labelledby="lt-while">
+        <div class="row">
+          <div>
+            <svg viewBox="0 0 560 560" role="img" aria-label="while 循环流程图">
+              <title>while 循环流程图</title>
+              <desc>先判断条件，成立才执行循环体和更新，然后回头再判断；不成立直接结束。</desc>
+              <g class="nterm"><rect x="210" y="16" width="140" height="46" rx="23"/><text class="nlab" x="280" y="46" text-anchor="middle">开始</text></g>
+              <line class="flow" x1="280" y1="62" x2="280" y2="92" marker-end="url(#arw)"/>
+              <g class="nd"><polygon points="280,96 420,170 280,244 140,170"/><text class="nlab" x="280" y="176" text-anchor="middle">条件成立？</text></g>
+              <line class="flow" x1="280" y1="244" x2="280" y2="276" marker-end="url(#arw)"/>
+              <text class="arrlab y" x="314" y="266" text-anchor="middle">成立 Y</text>
+              <g class="nb3"><rect x="180" y="282" width="200" height="54"/><text class="nlab" x="280" y="315" text-anchor="middle">循环体</text></g>
+              <line class="flow" x1="280" y1="336" x2="280" y2="366" marker-end="url(#arw)"/>
+              <g class="nb3"><rect x="180" y="372" width="200" height="50"/><text class="nsm" x="280" y="403" text-anchor="middle">更新（写在体内）</text></g>
+              <polyline class="flow" points="180,397 80,397 80,170 132,170" marker-end="url(#arw)"/>
+              <polyline class="flow" points="420,170 500,170 500,497 358,497" marker-end="url(#arw)"/>
+              <text class="arrlab n" x="452" y="158" text-anchor="middle">不成立 N</text>
+              <g class="nterm"><rect x="210" y="474" width="140" height="46" rx="23"/><text class="nlab" x="280" y="504" text-anchor="middle">结束</text></g>
+              <text class="ann" x="280" y="546" text-anchor="middle">先判断后执行：条件一开始就假 → 循环体一次都不跑</text>
+            </svg>
+          </div>
+          <div>
+            <h3>while：先看条件，再干活</h3>
+            <p><strong>条件成立</strong> → 干活 → 回头再看条件。</p>
+            <p><strong>条件不成立</strong> → 直接结束，最少 0 次。</p>
+            <pre><span class="cm">/* 三要素：初始化、条件、更新 */</span>
+i = <span class="num">1</span>;              <span class="cm">/* ① 初始化 */</span>
+<span class="kw">while</span> (i &lt;= <span class="num">100</span>) {  <span class="cm">/* ② 条件 */</span>
+    sum += i;
+    i++;             <span class="cm">/* ③ 更新（忘了就死循环！）*/</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+      <div id="lp-dw" role="tabpanel" aria-labelledby="lt-dw" hidden>
+        <div class="row">
+          <div>
+            <svg viewBox="0 0 560 560" role="img" aria-label="do while 循环流程图">
+              <title>do-while 循环流程图</title>
+              <desc>先执行循环体和更新，再判断条件；成立回头再来一轮，不成立结束。</desc>
+              <g class="nterm"><rect x="210" y="16" width="140" height="46" rx="23"/><text class="nlab" x="280" y="46" text-anchor="middle">开始</text></g>
+              <line class="flow" x1="280" y1="62" x2="280" y2="90" marker-end="url(#arw)"/>
+              <g class="nb3"><rect x="180" y="96" width="200" height="54"/><text class="nlab" x="280" y="129" text-anchor="middle">循环体（先执行）</text></g>
+              <line class="flow" x1="280" y1="150" x2="280" y2="180" marker-end="url(#arw)"/>
+              <g class="nb3"><rect x="180" y="186" width="200" height="50"/><text class="nsm" x="280" y="217" text-anchor="middle">更新</text></g>
+              <line class="flow" x1="280" y1="236" x2="280" y2="272" marker-end="url(#arw)"/>
+              <g class="nd"><polygon points="280,276 420,350 280,424 140,350"/><text class="nlab" x="280" y="356" text-anchor="middle">条件成立？</text></g>
+              <polyline class="flow" points="140,350 80,350 80,123 172,123" marker-end="url(#arw)"/>
+              <text class="arrlab y" x="150" y="340" text-anchor="middle">成立 Y</text>
+              <line class="flow" x1="280" y1="424" x2="280" y2="466" marker-end="url(#arw)"/>
+              <text class="arrlab n" x="308" y="448" text-anchor="middle">不成立 N</text>
+              <g class="nterm"><rect x="210" y="470" width="140" height="46" rx="23"/><text class="nlab" x="280" y="500" text-anchor="middle">结束</text></g>
+              <text class="ann" x="280" y="546" text-anchor="middle">后判断：至少执行 1 次；while(条件) 后的分号不能少</text>
+            </svg>
+          </div>
+          <div>
+            <h3>do ~ while：先干活，再检查</h3>
+            <p><strong>先执行一遍循环体</strong>，再看条件要不要继续。</p>
+            <p>所以它<strong>至少执行 1 次</strong>。</p>
+            <pre><span class="cm">/* 适合"至少做一次"的场景 */</span>
+<span class="kw">do</span> {
+    scanf(<span class="fn">"%d"</span>, &amp;s);
+} <span class="kw">while</span> (s &lt; <span class="num">0</span> || s &gt; <span class="num">100</span>);
+<span class="cm">/*  ↑ 注意这个分号，漏了编译报错 */</span></pre>
+          </div>
+        </div>
+      </div>
+      <div id="lp-for" role="tabpanel" aria-labelledby="lt-for" hidden>
+        <div class="row">
+          <div>
+            <svg viewBox="0 0 560 620" role="img" aria-label="for 循环流程图">
+              <title>for 循环流程图</title>
+              <desc>表达式1初始化只做一次，然后判断表达式2，成立执行循环体再执行表达式3更新，回头再判断；不成立结束。</desc>
+              <g class="nterm"><rect x="210" y="16" width="140" height="46" rx="23"/><text class="nlab" x="280" y="46" text-anchor="middle">开始</text></g>
+              <line class="flow" x1="280" y1="62" x2="280" y2="90" marker-end="url(#arw)"/>
+              <g class="nb"><rect x="160" y="96" width="240" height="50"/><text class="nsm" x="280" y="127" text-anchor="middle">表达式 1：初始化（只做一次）</text></g>
+              <line class="flow" x1="280" y1="146" x2="280" y2="176" marker-end="url(#arw)"/>
+              <g class="nd"><polygon points="280,180 420,254 280,328 140,254"/><text class="nsm" x="280" y="260" text-anchor="middle">表达式 2 条件成立？</text></g>
+              <line class="flow" x1="280" y1="328" x2="280" y2="356" marker-end="url(#arw)"/>
+              <text class="arrlab y" x="314" y="348" text-anchor="middle">成立 Y</text>
+              <g class="nb3"><rect x="180" y="362" width="200" height="52"/><text class="nlab" x="280" y="394" text-anchor="middle">循环体</text></g>
+              <line class="flow" x1="280" y1="414" x2="280" y2="442" marker-end="url(#arw)"/>
+              <g class="nb"><rect x="180" y="448" width="200" height="50"/><text class="nsm" x="280" y="479" text-anchor="middle">表达式 3：更新</text></g>
+              <polyline class="flow" points="180,473 80,473 80,254 132,254" marker-end="url(#arw)"/>
+              <polyline class="flow" points="420,254 500,254 500,539 358,539" marker-end="url(#arw)"/>
+              <text class="arrlab n" x="452" y="242" text-anchor="middle">不成立 N</text>
+              <g class="nterm"><rect x="210" y="516" width="140" height="46" rx="23"/><text class="nlab" x="280" y="546" text-anchor="middle">结束</text></g>
+              <text class="ann" x="280" y="600" text-anchor="middle">三个表达式都可省略，但两个分号不能省</text>
+            </svg>
+          </div>
+          <div>
+            <h3>for：三要素写在同一行</h3>
+            <p><code>for(①初始化; ②条件; ③更新)</code></p>
+            <p><strong>次数已知</strong>的重复，首选 for。</p>
+            <pre><span class="cm">/* 求 1~100 的和，一行看全三要素 */</span>
+<span class="kw">for</span> (i = <span class="num">1</span>; i &lt;= <span class="num">100</span>; i++) {
+    sum += i;
+}
+<span class="cm">/* for(;;) 是合法的死循环写法 */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 交互演示 -->
+<section>
+  <h2>③ 交互演示（动手玩）</h2>
+
+  <!-- 演示 A -->
+  <div class="card">
+    <h3>演示 A · 成绩分级：if 链 vs switch</h3>
+    <p>输入一个分数，看<strong>两条分支链分别点亮哪一档</strong>。</p>
+    <div class="row">
+      <div>
+        <p><label for="scoreIn">分数（0~100）：</label>
+        <input type="number" id="scoreIn" min="0" max="100" placeholder="0~100" aria-describedby="scoreTip"></p>
+        <p id="scoreTip" class="note">可点下面的快捷值试试，包括非法值 120。</p>
+        <p>
+          <button type="button" class="btn blue" data-s="95" aria-pressed="false">95</button>
+          <button type="button" class="btn blue" data-s="76" aria-pressed="false">76</button>
+          <button type="button" class="btn blue" data-s="55" aria-pressed="false">55</button>
+          <button type="button" class="btn blue" data-s="120" aria-pressed="false">120（非法）</button>
+        </p>
+        <p class="cond-lab">if ~ else if 链</p>
+        <div id="ifChain">
+          <div class="g-row" data-g="0"><span>if (s&lt;0 || s&gt;100)</span><span>输入非法</span></div>
+          <div class="g-row" data-g="1"><span>else if (s&gt;=90)</span><span>A</span></div>
+          <div class="g-row" data-g="2"><span>else if (s&gt;=80)</span><span>B</span></div>
+          <div class="g-row" data-g="3"><span>else if (s&gt;=70)</span><span>C</span></div>
+          <div class="g-row" data-g="4"><span>else if (s&gt;=60)</span><span>D</span></div>
+          <div class="g-row" data-g="5"><span>else（s&lt;60）</span><span>E</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="cond-lab">switch (s/10)</p>
+        <div id="swChain">
+          <div class="g-row" data-g="0"><span>case 10: case 9:</span><span>A</span></div>
+          <div class="g-row" data-g="1"><span>case 8:</span><span>B</span></div>
+          <div class="g-row" data-g="2"><span>case 7:</span><span>C</span></div>
+          <div class="g-row" data-g="3"><span>case 6:</span><span>D</span></div>
+          <div class="g-row" data-g="4"><span>default:</span><span>E（其余全部）</span></div>
+        </div>
+        <p style="margin-top:14px"><strong>结果：</strong></p>
+        <p id="gradeOut" aria-live="polite" style="font-size:21px;font-weight:700;color:#0f766e">输入一个分数试试</p>
+        <div class="tip" id="gradeTip" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演示 B -->
+  <div class="card">
+    <h3>演示 B · 循环步进器：看着变量走一圈</h3>
+    <p>程序：求 1 加到 5（<code>sum = 1+2+3+4+5</code>）。<strong>点"单步"看每一步</strong>：哪个框亮，就是在执行哪一步。</p>
+    <p>
+      <button type="button" class="btn blue" id="bModeWhile" aria-pressed="false">while 版</button>
+      <button type="button" class="btn blue" id="bModeDw" aria-pressed="false">do~while 版</button>
+      <button type="button" class="btn blue" id="bModeFor" aria-pressed="true">for 版</button>
+      <span style="display:inline-block;margin-left:14px">
+        <button type="button" class="btn blue" id="bCondN" aria-pressed="true">条件 i&lt;=5</button>
+        <button type="button" class="btn blue" id="bCondF" aria-pressed="false">条件 i&lt;=0（一开始就假）</button>
+      </span>
+    </p>
+    <div class="row">
+      <div>
+        <div id="bSvgFor">
+          <svg viewBox="0 0 520 480" role="img" aria-label="for 循环步进图">
+            <title>for 循环步进图</title>
+            <desc>初始化、条件判断、循环体、更新四个节点可被步进高亮。</desc>
+            <g class="nterm"><rect x="190" y="14" width="140" height="42" rx="21"/><text class="nlab" x="260" y="42" text-anchor="middle">开始</text></g>
+            <line class="flow" x1="260" y1="56" x2="260" y2="82" marker-end="url(#arw)"/>
+            <g class="dn nb" id="fo-init"><rect x="160" y="88" width="200" height="46"/><text class="nsm" x="260" y="117" text-anchor="middle">i = 1（表达式 1）</text></g>
+            <line class="flow" x1="260" y1="134" x2="260" y2="160" marker-end="url(#arw)"/>
+            <g class="dn nd" id="fo-cond"><polygon points="260,164 400,234 260,304 120,234"/><text class="nlab" x="260" y="240" text-anchor="middle">条件成立？</text></g>
+            <line class="flow" x1="260" y1="304" x2="260" y2="332" marker-end="url(#arw)"/>
+            <text class="arrlab y" x="288" y="324" text-anchor="middle">Y</text>
+            <g class="dn nb3" id="fo-body"><rect x="160" y="338" width="200" height="46"/><text class="nsm" x="260" y="367" text-anchor="middle">sum += i</text></g>
+            <line class="flow" x1="260" y1="384" x2="260" y2="408" marker-end="url(#arw)"/>
+            <g class="dn nb" id="fo-upd"><rect x="160" y="414" width="200" height="44"/><text class="nsm" x="260" y="442" text-anchor="middle">i++（表达式 3）</text></g>
+            <polyline class="flow" points="160,436 70,436 70,234 112,234" marker-end="url(#arw)"/>
+            <polyline class="flow" points="400,234 470,234 470,452 338,452" marker-end="url(#arw)"/>
+            <text class="arrlab n" x="436" y="222" text-anchor="middle">N</text>
+            <g class="nterm" id="fo-exit"><rect x="190" y="430" width="140" height="44" rx="22"/><text class="nlab" x="260" y="459" text-anchor="middle">输出 sum</text></g>
+          </svg>
+        </div>
+        <div id="bSvgWhile" hidden>
+          <svg viewBox="0 0 520 480" role="img" aria-label="while 循环步进图">
+            <title>while 循环步进图</title>
+            <desc>先判断条件，再执行循环体和更新。</desc>
+            <g class="nterm"><rect x="190" y="14" width="140" height="42" rx="21"/><text class="nlab" x="260" y="42" text-anchor="middle">开始</text></g>
+            <line class="flow" x1="260" y1="56" x2="260" y2="84" marker-end="url(#arw)"/>
+            <g class="dn nd" id="wa-cond"><polygon points="260,88 400,158 260,228 120,158"/><text class="nlab" x="260" y="164" text-anchor="middle">条件成立？</text></g>
+            <line class="flow" x1="260" y1="228" x2="260" y2="254" marker-end="url(#arw)"/>
+            <text class="arrlab y" x="288" y="246" text-anchor="middle">Y</text>
+            <g class="dn nb3" id="wa-body"><rect x="160" y="260" width="200" height="48"/><text class="nsm" x="260" y="290" text-anchor="middle">sum += i</text></g>
+            <line class="flow" x1="260" y1="308" x2="260" y2="330" marker-end="url(#arw)"/>
+            <g class="dn nb" id="wa-upd"><rect x="160" y="336" width="200" height="44"/><text class="nsm" x="260" y="364" text-anchor="middle">i++</text></g>
+            <polyline class="flow" points="160,358 70,358 70,158 112,158" marker-end="url(#arw)"/>
+            <polyline class="flow" points="400,158 470,158 470,452 338,452" marker-end="url(#arw)"/>
+            <text class="arrlab n" x="436" y="146" text-anchor="middle">N</text>
+            <g class="nterm" id="wa-exit"><rect x="190" y="430" width="140" height="44" rx="22"/><text class="nlab" x="260" y="459" text-anchor="middle">输出 sum</text></g>
+          </svg>
+        </div>
+        <div id="bSvgDw" hidden>
+          <svg viewBox="0 0 520 480" role="img" aria-label="do while 循环步进图">
+            <title>do-while 循环步进图</title>
+            <desc>先执行循环体和更新，再判断条件。</desc>
+            <g class="nterm"><rect x="190" y="14" width="140" height="42" rx="21"/><text class="nlab" x="260" y="42" text-anchor="middle">开始</text></g>
+            <line class="flow" x1="260" y1="56" x2="260" y2="82" marker-end="url(#arw)"/>
+            <g class="dn nb3" id="db-body"><rect x="160" y="88" width="200" height="48"/><text class="nsm" x="260" y="118" text-anchor="middle">sum += i（先执行）</text></g>
+            <line class="flow" x1="260" y1="136" x2="260" y2="158" marker-end="url(#arw)"/>
+            <g class="dn nb" id="db-upd"><rect x="160" y="164" width="200" height="44"/><text class="nsm" x="260" y="192" text-anchor="middle">i++</text></g>
+            <line class="flow" x1="260" y1="208" x2="260" y2="232" marker-end="url(#arw)"/>
+            <g class="dn nd" id="db-cond"><polygon points="260,236 400,306 260,376 120,306"/><text class="nlab" x="260" y="312" text-anchor="middle">条件成立？</text></g>
+            <polyline class="flow" points="120,306 70,306 70,112 152,112" marker-end="url(#arw)"/>
+            <text class="arrlab y" x="146" y="296" text-anchor="middle">Y</text>
+            <line class="flow" x1="260" y1="376" x2="260" y2="422" marker-end="url(#arw)"/>
+            <text class="arrlab n" x="288" y="404" text-anchor="middle">N</text>
+            <g class="nterm" id="db-exit"><rect x="190" y="426" width="140" height="44" rx="22"/><text class="nlab" x="260" y="455" text-anchor="middle">输出 sum</text></g>
+          </svg>
+        </div>
+        <p class="figcap" id="bCondCap">当前条件：i &lt;= 5</p>
+      </div>
+      <div>
+        <p class="cond-lab">对应代码</p>
+        <pre id="bCode"></pre>
+        <p><span class="pill" id="bProg">第 0 / 0 步</span></p>
+        <p class="vars" id="bVars">点「单步执行」开始走</p>
+        <p>
+          <button type="button" class="btn primary" id="bStep">单步执行 ▶</button>
+          <button type="button" class="btn" id="bAll">一步到底 ⏭</button>
+          <button type="button" class="btn" id="bReset">重置 ↺</button>
+        </p>
+        <div class="log" id="bLog" aria-live="polite" style="min-height:70px">（执行记录会出现在这里）</div>
+        <div class="tip" id="bTip" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演示 C -->
+  <div class="card">
+    <h3>演示 C · break 与 continue：一个断整条，一个跳本次</h3>
+    <p>同一个"1 加到 10"，换不同的跳转语句，看执行记录有什么不同。</p>
+    <p>
+      <button type="button" class="btn blue" id="cNone" aria-pressed="true">不加跳转</button>
+      <button type="button" class="btn blue" id="cCont" aria-pressed="false">加 continue（跳过偶数）</button>
+      <button type="button" class="btn blue" id="cBrk" aria-pressed="false">加 break（到 7 就停）</button>
+      <button type="button" class="btn primary" id="cRun">运行 ▶</button>
+    </p>
+    <div class="row">
+      <div>
+        <pre id="cCode"></pre>
+      </div>
+      <div>
+        <div class="log" id="cLog" aria-live="polite" style="max-height:340px">选好变体，点「运行」看逐圈记录</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 易错清单 -->
+<section>
+  <h2>④ 高频易错清单</h2>
+  <div class="card">
+    <table>
+      <tr><th>错误写法 / 写法</th><th>后果</th><th>正确姿势</th></tr>
+      <tr><td><code>if (a = 5)</code></td><td>赋值 5 恒为真，判断永远成立</td><td>判断相等写 <code>==</code>：<code>if (a == 5)</code></td></tr>
+      <tr><td>if 链条件顺序随意</td><td><code>s&gt;=60</code> 排在 <code>s&gt;=90</code> 前面，90 分也会先掉进 D</td><td>范围判断<strong>从大到小</strong>排</td></tr>
+      <tr><td>悬空 else</td><td>else 只配对<strong>最近的 if</strong>，容易理解错</td><td>内层 if 一律加花括号 <code>{ }</code></td></tr>
+      <tr><td>switch 漏写 break</td><td>贯穿：本 case 执行完继续执行下一个 case</td><td>每个 case 末尾写 <code>break;</code>（有意贯穿要注释说明）</td></tr>
+      <tr><td><code>do {…} while()</code> 漏分号</td><td>编译报错</td><td>结尾补上 <code>;</code></td></tr>
+      <tr><td><code>for (i=1; i&lt;=10; i++);</code></td><td>多个分号 = 循环体是空语句，白转十圈</td><td>删掉误写的分号</td></tr>
+      <tr><td>while 里忘更新 i</td><td>条件永远成立 → <strong>死循环</strong></td><td>循环体内必须有让条件趋向不成立的更新</td></tr>
+      <tr><td><code>fabs(x-y)==0</code> 比浮点</td><td>浮点有精度误差，很难恰好等于 0</td><td>用 <code>fabs(x-y) &lt; 1e-6</code> 判"足够接近"</td></tr>
+    </table>
+    <p class="print-only">打印提示：完整内容包括三种结构的流程图、三个交互演示与易错清单。</p>
+  </div>
+</section>
+
+<footer>
+  本页完全离线可用 · 双击即可打开 · 点标签切换结构，点按钮玩演示
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- ② 主标签 ---------- */
+var mainTabs=[["tab-seq","panel-seq"],["tab-sel","panel-sel"],["tab-loop","panel-loop"]];
+function setMainTab(idx){
+  mainTabs.forEach(function(p,i){
+    $(p[0]).setAttribute("aria-selected", i===idx?"true":"false");
+    $(p[1]).hidden = (i!==idx);
+  });
+}
+mainTabs.forEach(function(p,i){
+  $(p[0]).addEventListener("click",function(){setMainTab(i);});
+});
+
+/* ---------- ② 循环子标签 ---------- */
+var loopTabs=[["lt-while","lp-while"],["lt-dw","lp-dw"],["lt-for","lp-for"]];
+function setLoopTab(idx){
+  loopTabs.forEach(function(p,i){
+    $(p[0]).setAttribute("aria-selected", i===idx?"true":"false");
+    $(p[1]).hidden = (i!==idx);
+  });
+}
+loopTabs.forEach(function(p,i){
+  $(p[0]).addEventListener("click",function(){setLoopTab(i);});
+});
+
+/* ---------- 演示 A ---------- */
+var gradeRows=[$("ifChain"),$("swChain")];
+function renderGrade(){
+  var raw=$("scoreIn").value;
+  var s=Number(raw);
+  var has = raw!=="" && isFinite(s);
+  var gIf=-1,gSw=-1,out="输入一个分数试试",tipEl=$("gradeTip"),tip="";
+  tipEl.hidden=true;
+  gradeRows.forEach(function(box){
+    box.querySelectorAll(".g-row").forEach(function(r){r.classList.remove("lit");});
+  });
+  $("scoreIn").parentElement.querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", (has&&Number(b.dataset.s)===s)?"true":"false");
+  });
+  if(!has){$("gradeOut").textContent=out;$("gradeOut").style.color="#0f766e";return;}
+  if(s<0||s>100){gIf=0;}else if(s>=90){gIf=1;}else if(s>=80){gIf=2;}else if(s>=70){gIf=3;}else if(s>=60){gIf=4;}else{gIf=5;}
+  var q=Math.floor(s/10);
+  if(q===10||q===9){gSw=0;}else if(q===8){gSw=1;}else if(q===7){gSw=2;}else if(q===6){gSw=3;}else{gSw=4;}
+  var letters=["非法","A","B","C","D","E"], swL=["A","B","C","D","E"];
+  var ifTxt = gIf===0?"输入非法":letters[gIf];
+  var swTxt = swL[gSw];
+  litRow($("ifChain"),gIf); litRow($("swChain"),gSw);
+  var ok = (gIf===0) ? false : (letters[gIf]===swTxt);
+  out="输入 "+s+" → if 链："+ifTxt+" · switch："+swTxt+(gIf===0?" ⚠":(ok?" ✓ 一致":""));
+  $("gradeOut").textContent=out;
+  $("gradeOut").style.color = gIf===0?"#b91c1c":"#0f766e";
+  if(gIf===0){
+    tip="⚠ 非法值 120 经 s/10 得 12，落进 default 被当成 E —— switch 表达不了范围，所以真实程序常先用 if 过滤非法输入。";
+    tipEl.textContent=tip;tipEl.hidden=false;
+  }
+}
+function litRow(box,idx){
+  var rows=box.querySelectorAll(".g-row");
+  if(idx>=0&&idx<rows.length){rows[idx].classList.add("lit");}
+}
+$("scoreIn").addEventListener("input",renderGrade);
+document.querySelectorAll("button[data-s]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("scoreIn").value=b.dataset.s;
+    renderGrade();
+  });
+});
+renderGrade();
+
+/* ---------- 演示 B ---------- */
+var bMode="for", bCond="normal", bSteps=[], bP=0;
+var bPrefix={while:"wa",dowhile:"db",for:"fo"};
+var bBtn={while:$("bModeWhile"),dowhile:$("bModeDw"),for:$("bModeFor")};
+var bCondBtn={normal:$("bCondN"),false:$("bCondF")};
+function bBuild(){
+  var limit = bCond==="normal"?5:0;
+  var st=[]; var i=1,sum=0;
+  st.push({ph:"init",i:1,sum:0});
+  var g;
+  if(bMode==="dowhile"){
+    for(g=0;g<80;g++){
+      sum+=i; st.push({ph:"body",i:i,sum:sum});
+      i++;    st.push({ph:"update",i:i,sum:sum});
+      var ok=i<=limit;
+      st.push({ph:"cond",i:i,sum:sum,ok:ok});
+      if(!ok){st.push({ph:"exit",i:i,sum:sum});break;}
+    }
+  }else{
+    for(g=0;g<80;g++){
+      var ok2=i<=limit;
+      st.push({ph:"cond",i:i,sum:sum,ok:ok2});
+      if(!ok2){st.push({ph:"exit",i:i,sum:sum});break;}
+      sum+=i; st.push({ph:"body",i:i,sum:sum});
+      i++;    st.push({ph:"update",i:i,sum:sum});
+    }
+  }
+  st.push({ph:"out",i:i,sum:sum});
+  bSteps=st; bP=0;
+}
+function bCodeText(){
+  var c = bCond==="normal"?"i <= 5":"i <= 0";
+  if(bMode==="while")return 'sum = 0;  i = 1;\nwhile ('+c+') {\n    sum += i;\n    i++;\n}\nprintf("sum = %d\\n", sum);';
+  if(bMode==="dowhile")return 'sum = 0;  i = 1;\ndo {\n    sum += i;\n    i++;\n} while ('+c+');\nprintf("sum = %d\\n", sum);';
+  return 'sum = 0;\nfor (i = 1; '+c+'; i++) {\n    sum += i;\n}\nprintf("sum = %d\\n", sum);';
+}
+function bClearLit(){
+  ["wa","db","fo"].forEach(function(p){
+    ["-init","-cond","-body","-upd","-exit"].forEach(function(suf){
+      var el=$(p+suf); if(el)el.classList.remove("lit");
+    });
+  });
+}
+function bRender(){
+  ["bSvgWhile","bSvgDw","bSvgFor"].forEach(function(id){$(id).hidden=true;});
+  $( bMode==="for"?"bSvgFor":(bMode==="while"?"bSvgWhile":"bSvgDw") ).hidden=false;
+  $("bCondCap").textContent = "当前条件：i <= "+(bCond==="normal"?"5":"0")+(bCond==="false"?"（一开始就不成立）":"");
+  $("bCode").innerHTML=bCodeText();
+  bClearLit();
+  var total=bSteps.length;
+  $("bProg").textContent="第 "+bP+" / "+total+" 步"+(bP===total?" ✓ 已完成":"");
+  $("bProg").className="pill"+(bP===total?" done":"");
+  var logLines=[];
+  var firstCondIdx=-1;
+  bSteps.forEach(function(s,k){if(s.ph==="cond"&&firstCondIdx<0)firstCondIdx=k;});
+  for(var k=0;k<bP;k++){
+    var s=bSteps[k],line="";
+    if(s.ph==="init")line="① 初始化：i=1，sum=0";
+    else if(s.ph==="cond"){
+      var condStr="i("+s.i+") <= "+(bCond==="normal"?5:0);
+      line="② 判断 "+condStr+" → "+(s.ok?"成立 ✓":"不成立 ✗");
+    }
+    else if(s.ph==="body")line="③ 循环体：sum += "+s.i+" → sum="+s.sum;
+    else if(s.ph==="update")line="④ 更新：i++ → i="+s.i;
+    else if(s.ph==="exit")line="条件不成立 → 跳出循环";
+    else if(s.ph==="out")line="最终输出：sum = "+s.sum;
+    var cls="";
+    if(s.ph==="cond")cls=s.ok?"lc":"lb";
+    if(s.ph==="out"||s.ph==="exit")cls="lf";
+    logLines.push({t:(k+1)+". "+line,c:cls});
+  }
+  var logEl=$("bLog");
+  logEl.innerHTML = bP===0 ? "（执行记录会出现在这里）" : logLines.map(function(x){
+    return '<div class="'+x.c+'">'+x.t+"</div>";
+  }).join("");
+  logEl.scrollTop=logEl.scrollHeight;
+  if(bP>0){
+    var cur=bSteps[bP-1];
+    var el=$(bPrefix[bMode]+"-"+cur.ph);
+    if(el)el.classList.add("lit");
+    var vt;
+    if(cur.ph==="cond")vt='i=<b>'+cur.i+"</b>　sum=<b>"+cur.sum+'</b>　条件 <span class="'+(cur.ok?"ok":"bad")+'">'+(cur.ok?"成立 ✓":"不成立 ✗")+"</span>";
+    else if(cur.ph==="exit"||cur.ph==="out")vt='循环结束：sum = <b>'+cur.sum+"</b>";
+    else vt='i=<b>'+cur.i+"</b>　sum=<b>"+cur.sum+"</b>";
+    $("bVars").innerHTML=vt;
+  }else{
+    $("bVars").textContent="点「单步执行」开始走";
+  }
+  var tip=$("bTip");
+  if(bMode==="dowhile"&&bCond==="false"&&bP>firstCondIdx){
+    tip.textContent="⚠ 看到了吗？条件一开始就不成立，do~while 还是先把循环体执行了 1 次（sum 已经等于 1）。这就是它与 while 的本质区别。";
+    tip.hidden=false;
+  }else if(bCond==="false"&&bMode!=="dowhile"&&bP>firstCondIdx){
+    tip.textContent="条件一开始就不成立 → 循环体一次都没执行，sum 保持 0。while 与 for 属于\"先判断\"型。";
+    tip.hidden=false;
+  }else{tip.hidden=true;}
+}
+function bSetMode(m){
+  bMode=m;
+  Object.keys(bBtn).forEach(function(k){bBtn[k].setAttribute("aria-pressed",k===m?"true":"false");});
+  bBuild();bRender();
+}
+function bSetCond(c){
+  bCond=c;
+  Object.keys(bCondBtn).forEach(function(k){bCondBtn[k].setAttribute("aria-pressed",k===c?"true":"false");});
+  bBuild();bRender();
+}
+Object.keys(bBtn).forEach(function(k){bBtn[k].addEventListener("click",function(){bSetMode(k);});});
+Object.keys(bCondBtn).forEach(function(k){bCondBtn[k].addEventListener("click",function(){bSetCond(k);});});
+$("bStep").addEventListener("click",function(){
+  if(bP<bSteps.length){bP++;bRender();}
+});
+$("bAll").addEventListener("click",function(){bP=bSteps.length;bRender();});
+$("bReset").addEventListener("click",function(){bBuild();bRender();});
+bBuild();bRender();
+
+/* ---------- 演示 C ---------- */
+var cVar="none";
+var cBtn={none:$("cNone"),cont:$("cCont"),brk:$("cBrk")};
+function cCodeText(){
+  if(cVar==="cont")return 'sum = 0;\nfor (i = 1; i <= 10; i++) {\n    <span class="hl">if (i % 2 == 0) continue;</span>  <span class="mk">← 偶数：跳过本次</span>\n    sum += i;\n}\nprintf("sum = %d\\n", sum);';
+  if(cVar==="brk")return 'sum = 0;\nfor (i = 1; i <= 10; i++) {\n    <span class="hl">if (i == 7) break;</span>  <span class="mk">← 到 7：终止整个循环</span>\n    sum += i;\n}\nprintf("sum = %d\\n", sum);';
+  return 'sum = 0;\nfor (i = 1; i <= 10; i++) {\n    sum += i;\n}\nprintf("sum = %d\\n", sum);';
+}
+function cRenderCode(){$("cCode").innerHTML=cCodeText();}
+function cRun(){
+  var lines=[];var sum=0;
+  for(var i=1;i<=10;i++){
+    if(cVar==="cont"&&i%2===0){lines.push({t:"i="+i+"：偶数 → continue，本次跳过（sum 仍是 "+sum+"）",c:"lw"});continue;}
+    if(cVar==="brk"&&i===7){lines.push({t:"i="+i+"：命中 7 → break，直接跳出循环",c:"lb"});break;}
+    sum+=i;
+    lines.push({t:"i="+i+"：sum += "+i+" → sum = "+sum,c:""});
+  }
+  lines.push({t:"循环结束，最终 sum = "+sum+(cVar==="cont"?"（只剩奇数相加）":cVar==="brk"?"（只加到 6）":""),c:"lf"});
+  $("cLog").innerHTML=lines.map(function(x){return '<div class="'+x.c+'">'+x.t+"</div>";}).join("");
+}
+function cSet(v){
+  cVar=v;
+  Object.keys(cBtn).forEach(function(k){cBtn[k].setAttribute("aria-pressed",k===v?"true":"false");});
+  cRenderCode();
+  $("cLog").textContent="选好变体，点「运行」看逐圈记录";
+}
+Object.keys(cBtn).forEach(function(k){cBtn[k].addEventListener("click",function(){cSet(k);});});
+$("cRun").addEventListener("click",cRun);
+cRenderCode();
+})();
+</script>
+<script>/*c-topic-theme:toggle*/
+(function(){
+  'use strict';
+  var root=document.documentElement, KEY='notes-theme';
+  var btn=null, mem=null, store=null;
+  try{
+    var probe='__t'+Math.random().toString(36).slice(2);
+    window.localStorage.setItem(probe,'1');
+    window.localStorage.removeItem(probe);
+    store=window.localStorage;
+  }catch(e){ store=null; }
+
+  function read(){
+    if(mem) return mem;
+    if(store){
+      try{ var v=store.getItem(KEY); if(v==='dark'||v==='light') return v; }catch(e){ store=null; }
+    }
+    return null;
+  }
+  function write(t){
+    mem=t;
+    if(store){ try{ store.setItem(KEY,t); }catch(e){ store=null; } }
+  }
+  function sync(){
+    if(!btn) return;
+    var dark = root.getAttribute('data-theme')==='dark';
+    btn.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+    btn.setAttribute('aria-pressed', dark ? 'true':'false');
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    btn.setAttribute('title', (dark ? '切换到浅色模式' : '切换到深色模式') + '（Alt+D）');
+  }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    sync();
+  }
+  function toggle(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next); write(next);
+  }
+
+  /* 初始主题：存储 > 系统偏好 > 默认 */
+  var init = read();
+  if(!init){
+    init = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+      ? 'light' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : null);
+  }
+  apply(init || (false ? 'dark' : 'light'));
+
+  function mount(){
+    if(btn) return;
+    btn=document.createElement('button');
+    btn.type='button';
+    btn.className='themebtn';
+    btn.id='themebtn';
+    btn.addEventListener('click', toggle);
+    document.body.appendChild(btn);
+    sync();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+
+  document.addEventListener('keydown', function(e){
+    if(!(e.altKey||e.metaKey) || e.ctrlKey || e.shiftKey) return;
+    if(e.key==='d'||e.key==='D'){ e.preventDefault(); toggle(); }
+  });
+})();
+</script>
+</body>
+</html>
