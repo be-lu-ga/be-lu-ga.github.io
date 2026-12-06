@@ -55,23 +55,11 @@ function setRank(dir: string): number {
   return i === -1 ? SET_ORDER.length : i
 }
 
-/** 专题页：已转成 Markdown 的，走站内路由（docs/c/topics/） */
+/** 专题页：已转成 Markdown，走站内路由（docs/c/topics/） */
 const TOPIC_PAGES: { text: string; link: string }[] = [
   { text: '格式说明符', link: '/c/topics/format-spec' },
   { text: '数学函数', link: '/c/topics/math-func' },
   { text: '字符串函数', link: '/c/topics/string-func' }
-]
-
-/** 专题页：仍是 docs/public/c 里的独立 HTML，站内路由拦不住，要整页跳转 */
-const TOPIC_HTML: Record<string, string> = {
-  'c_structured_programming.html': '结构化程序设计',
-  'c_bit_mask_led.html': '位运算与 LED'
-}
-
-/** 导航 / 侧栏里「专题」一组的条目：Markdown 页在前，独立 HTML 在后 */
-const topicItems = () => [
-  ...TOPIC_PAGES,
-  ...Object.entries(TOPIC_HTML).map(([file, label]) => ({ text: label, link: `/c/${file}`, target: '_self' }))
 ]
 
 const byName = (a: string, b: string) => a.localeCompare(b, 'zh-Hans-CN', { numeric: true })
@@ -201,18 +189,9 @@ export default defineConfig({
       { text: '💻 C 语言', link: '/c/' },
       { text: '📝 复习笔记', link: '/c/notes/ch01' },
       { text: '🧩 PTA 题解', link: '/c/pta/计算导论与程序设计2026习题集/' },
-      {
-        text: '📚 专题',
-        items: [
-          { text: '🧭 知识点总目录', link: '/c/知识点总目录.html', target: '_self' },
-          ...topicItems()
-        ]
-      },
-      {
-        // 转换前的独立 HTML，留作对照；校对完 Markdown 版可以删掉这一项
-        text: '📄 原版 HTML',
-        items: [{ text: 'C 语言复习笔记（转换前）', link: '/c/C语言复习笔记.html', target: '_self' }]
-      }
+      // 导航里只放站内路由页；独立的 .html 专题页（知识点总目录、结构化程序设计、
+      // 位运算与 LED、原版笔记）不在这里出现，它们只在侧栏「专题与索引」里保留。
+      ...TOPIC_PAGES
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
@@ -222,13 +201,9 @@ export default defineConfig({
         { text: '📝 复习笔记', collapsed: false, items: buildNotesSidebar() },
         { text: '🧩 PTA 题解', collapsed: true, items: buildPtaSidebar() },
         {
-          text: '📚 专题与索引',
+          text: '📚 专题',
           collapsed: true,
-          items: [
-            { text: '🧭 知识点总目录', link: '/c/知识点总目录.html' },
-            ...topicItems(),
-            { text: '📄 复习笔记原版 HTML', link: '/c/C语言复习笔记.html' }
-          ]
+          items: [...TOPIC_PAGES]
         }
       ]
     },

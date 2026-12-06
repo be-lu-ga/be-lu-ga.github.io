@@ -1,12 +1,10 @@
-# 配套图解（与本笔记同目录）
+# 配套速查页
 
 | 文件 | 内容 |
 |----|----|
 | [格式说明符](/c/topics/format-spec) | 数据类型 × 格式符对照 |
 | [数学函数](/c/topics/math-func) | `math.h` 常用数学函数一览与易错点 |
 | [字符串函数](/c/topics/string-func) | `string.h` 常用字符串函数一览与易错点 |
-| [`c_structured_programming.html`](/c/c_structured_programming.html) | 结构化程序设计图解（三种基本结构） |
-| [`c_bit_mask_led.html`](/c/c_bit_mask_led.html) | 位运算取位：`0x08` 为什么是 3 号位 |
 
 ------------------------------------------------------------------------
 
