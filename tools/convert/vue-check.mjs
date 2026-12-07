@@ -16,7 +16,10 @@ if (!targets.length) {
 }
 
 const cfg = (await import('../../docs/.vitepress/config.mts')).default
-const md = await createMarkdownRenderer(process.cwd(), cfg.markdown, '/', {})
+// 第四参是 shiki 的 logger：VitePress 在遇到未加载的代码语言时会调 logger.warn，
+// 传 {} 会直接 TypeError。这里给个空实现，语言回退的警告不重要。
+const quiet = { info() {}, warn() {}, error() {}, debug() {} }
+const md = await createMarkdownRenderer(process.cwd(), cfg.markdown, '/', quiet)
 
 function* walk(p) {
   const st = fs.statSync(p)
@@ -34,7 +37,10 @@ for (const t of targets) {
   if (!fs.existsSync(t)) { console.error(`not found: ${t}`); process.exit(2) }
   for (const file of walk(t)) {
     total++
-    const html = md.render(fs.readFileSync(file, 'utf8'))
+    // 必须把 relativePath 交给渲染器：主题里的插件按它判断「这页属于哪个课程」
+    // （例如 stm32-markdown 只对 docs/stm32/ 生效）。不传的话等于测了个空跑。
+    const relativePath = path.relative(path.join(process.cwd(), 'docs'), file).split(path.sep).join('/')
+    const html = md.render(fs.readFileSync(file, 'utf8'), { relativePath })
     const vue = compileTemplate({ source: `<div>${html}</div>`, filename: file, id: 'x' })
     if (vue.errors.length) {
       const first = vue.errors[0]

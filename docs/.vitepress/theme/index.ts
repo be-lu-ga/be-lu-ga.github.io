@@ -1,11 +1,20 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import { nextTick, onMounted, watch } from 'vue'
+import { useRoute } from 'vitepress'
 import './style.css'
+import './stm32.css'
+import QuizBank from './components/QuizBank.vue'
+import StickScene from './components/StickScene.vue'
 
 // 只在默认主题上叠加少量样式（见 style.css）；要改布局/组件时在这里 extends
 export default {
   extends: DefaultTheme,
-  enhanceApp() {
+  enhanceApp({ app }) {
+    // STM32 教程正文里的两个自定义组件（来自上游仓库，CC BY 4.0）
+    app.component('QuizBank', QuizBank)
+    app.component('StickScene', StickScene)
+
     if (typeof window === 'undefined') return
     // docs/public 里的静态页（原版 HTML、专题页、PDF）不在 SPA 路由表里，但侧栏 / 导航 / 正文里都有它们的链接。
     // VitePress 路由会拦截站内 <a> 做软跳转，结果落到 404；它的 click 处理器会放过带 target 属性的链接
@@ -15,5 +24,42 @@ export default {
       const a = e.target instanceof Element ? e.target.closest('a') : null
       if (a && /^\/.*\.(html|pdf)(#|$)/.test(a.getAttribute('href') ?? '')) a.setAttribute('target', '_self')
     }, true)
+  },
+  setup() {
+    const route = useRoute()
+    if (typeof window === 'undefined') return
+
+    // 宽参考表做成可聚焦区域：键盘读者的滚动能力与触屏读者一致。
+    const enhanceStm32Tables = () => {
+      document.querySelectorAll<HTMLElement>('.stm32 .reference-index .table-scroll').forEach((table) => {
+        table.tabIndex = 0
+        table.setAttribute('role', 'region')
+        if (!table.getAttribute('aria-label')) {
+          const heading = table.previousElementSibling
+          const label = heading?.matches('h2,h3,h4,h5,h6') ? heading.textContent?.replace(/#$/, '').trim() : ''
+          table.setAttribute('aria-label', `${label ? `${label}：` : ''}参考表，可横向滚动`)
+        }
+      })
+    }
+    onMounted(enhanceStm32Tables)
+    watch(() => route.path, () => nextTick(enhanceStm32Tables), { flush: 'post' })
+
+    // 打印时展开所有折叠块；PDF/EPUB 管线同样这么做，读者不会拿到被截断的答案。
+    let printDetailsState: Map<HTMLDetailsElement, boolean> | null = null
+    window.addEventListener('beforeprint', () => {
+      if (printDetailsState) return
+      printDetailsState = new Map()
+      document.querySelectorAll<HTMLDetailsElement>('details').forEach((item) => {
+        printDetailsState?.set(item, item.open)
+        item.open = true
+      })
+    })
+    window.addEventListener('afterprint', () => {
+      if (!printDetailsState) return
+      printDetailsState.forEach((open, item) => {
+        item.open = open
+      })
+      printDetailsState = null
+    })
   }
 } satisfies Theme

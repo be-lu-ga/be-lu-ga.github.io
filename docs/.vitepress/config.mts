@@ -3,20 +3,75 @@ import type { RenderRule } from 'markdown-it'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stm32Markdown } from './plugins/stm32-markdown.mts'
 
 /**
  * 站点结构：一门课一个一级目录（docs/<课程>/），首页是入口。
- *   docs/index.md      首页：按课程分类的入口卡片 + 待整理课程
+ *   docs/index.md      首页：按课程分类的入口卡片
  *   docs/c/index.md    C 语言课程总览
  *   docs/c/notes/      复习笔记（pandoc 转换，npm run notes）
  *   docs/c/pta/        PTA 题解（npm run sync 从 output\pta 同步，派生内容）
  *   docs/public/c/     原版 HTML / 专题页 / 题面图片：静态文件，不进路由表，访问路径 /c/<文件名>
+ *   docs/stm32/        STM32 教程（从 github.com/zhuguang-ZFG/STM32 导入，CC BY 4.0，
+ *                      脚本 tools/import-stm32.mjs；派生内容，勿手改，改脚本后重跑）
  * 新加一门课：建 docs/<课程>/index.md，在 nav 和 sidebar 各加一项，首页加一张卡片。
  */
 const docsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const cRoot = path.join(docsRoot, 'c')
 const notesRoot = path.join(cRoot, 'notes')
 const ptaRoot = path.join(cRoot, 'pta')
+const stm32Root = path.join(docsRoot, 'stm32')
+
+/** STM32 教程的卷册结构（来自导入时带过来的 manifest，不手写章节清单） */
+const stm32Manifest = JSON.parse(
+  fs.readFileSync(path.join(docsRoot, '.vitepress', 'data', 'stm32-manifest.json'), 'utf8')
+) as {
+  title: string
+  subtitle?: string
+  parts: { id: string; title: string; chapters: { title: string; file: string }[] }[]
+  appendices?: { title: string; file: string }[]
+}
+
+/** 章节文件（v1-drivers/09-gpio.md）→ 站点路由（/stm32/v1-drivers/09-gpio） */
+const stm32Link = (file: string) => '/stm32/' + file.replace(/\.md$/, '')
+
+/** 手绘动画场景表：<!-- stick-scene: id --> → <StickScene scene="id" /> */
+const stm32Scenes = JSON.parse(
+  fs.readFileSync(path.join(docsRoot, '.vitepress', 'data', 'scenes.json'), 'utf8')
+) as Record<string, { label: string; caption: string; fallback: string }>
+
+/** STM32 教程侧栏：卷 → 章 + 速查表 + 附录 */
+function buildStm32Sidebar(): DefaultTheme.SidebarItem[] {
+  const groups: DefaultTheme.SidebarItem[] = [
+    { text: '📖 教程总览', link: '/stm32/' }
+  ]
+  for (const part of stm32Manifest.parts) {
+    if (!part.chapters.length) continue
+    groups.push({
+      text: part.title,
+      collapsed: false,
+      items: part.chapters.map((ch) => ({ text: ch.title, link: stm32Link(ch.file) }))
+    })
+  }
+  const csDir = path.join(stm32Root, 'cheatsheets')
+  if (fs.existsSync(csDir)) {
+    const items = fs
+      .readdirSync(csDir)
+      .filter((f) => f.endsWith('.md') && f !== 'README.md')
+      .sort((a, b) => byName(a, b))
+      .map((f) => ({ text: titleOf(path.join(csDir, f)), link: '/stm32/cheatsheets/' + f.replace(/\.md$/, '') }))
+    if (items.length) groups.push({ text: '📋 速查表', collapsed: true, items })
+  }
+  const apx = stm32Manifest.appendices ?? []
+  if (apx.length) {
+    groups.push({
+      text: '附录',
+      collapsed: true,
+      items: apx.map((a) => ({ text: a.title, link: stm32Link(a.file) }))
+    })
+  }
+  return groups
+}
 
 /** 站内指向静态文件（docs/public 里的 .html / .pdf）的链接：不在路由表里，必须整页跳转 */
 const STATIC_FILE = /^\/.*\.(html|pdf)(#|$)/
@@ -181,13 +236,20 @@ export default defineConfig({
         ?? ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
       md.renderer.rules.code_inline = (tokens, idx, options, env, self) =>
         defaultCode(tokens, idx, options, env, self).replace(/^<code(?=[\s>])/, '<code v-pre')
+
+      // STM32 教程带来的扩展：图注 <figure>、表格横向滚动、图片宽高与懒加载、
+      // <!-- stick-scene --> → <StickScene>。只在 /stm32/ 生效（用相对路径判断）。
+      stm32Markdown(md, { base: '/', docsRoot, scenes: stm32Scenes })
     }
   },
 
   themeConfig: {
-    // 一级导航只留「C 语言」一个入口；复习笔记、PTA 题解、专题都在课程侧栏里，
-    // 进课程后再切换，避免顶层堆一排同级项。新加课程时在这里加一个一级项即可。
-    nav: [{ text: '💻 C 语言', link: '/c/' }],
+    // 一级导航只留两门课：C 语言、STM32。复习笔记、PTA 题解、专题都在
+    // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
+    nav: [
+      { text: '💻 C 语言', link: '/c/' },
+      { text: '🔧 STM32', link: '/stm32/' }
+    ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
     sidebar: {
@@ -200,7 +262,8 @@ export default defineConfig({
           collapsed: true,
           items: [...TOPIC_PAGES]
         }
-      ]
+      ],
+      '/stm32/': buildStm32Sidebar()
     },
 
     outline: { level: [2, 3], label: '本页目录' },

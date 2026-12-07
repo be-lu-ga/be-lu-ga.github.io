@@ -1,0 +1,473 @@
+/* STM32 教程区（/stm32/）的书版排版。
+   来源：github.com/zhuguang-ZFG/STM32 的 docs/.vitepress/theme/style.css（CC BY 4.0）。
+   本站做了两处改动：
+   1) 全部规则收进 `.stm32` 作用域 —— pageClass 落在 Layout 根节点上，
+      只有 STM32 页面吃到这套版式，C 语言课程保持原样；
+   2) 去掉了上游对全局品牌色 / 全局 :root 变量的覆盖（那会让整站导航换色），
+      只保留正文钟意的暖纸色调，品牌色仍用本站默认。 */
+
+.stm32 {
+  --book-ink: #26221b;
+  --book-muted: #6e6b60;
+  --book-rule: #d8d2c0;
+  --book-accent: #1f4680;
+  --book-code: #f4eee0;
+  --book-paper: #ffffff;
+  --book-quote: #faf4e4;
+  --book-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC",
+    "STSong", "SimSun", serif;
+  --book-sans: "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei",
+    "PingFang SC", system-ui, sans-serif;
+  --book-mono: "Cascadia Mono", "JetBrains Mono", "Sarasa Mono SC", Consolas,
+    "Courier New", monospace;
+}
+
+.dark .stm32 {
+  --book-ink: #e6e1d3;
+  --book-muted: #a39d8d;
+  --book-rule: #4a453a;
+  --book-accent: #8fb0e6;
+  --book-code: #2a2620;
+  --book-paper: #1b1813;
+  --book-quote: #25211a;
+}
+
+/* 阅读列宽：与印刷版量过的约 46rem 对齐 */
+.stm32 .VPDoc .content-container {
+  max-width: 46rem;
+}
+
+.stm32 .vp-doc {
+  font-family: var(--book-serif);
+  line-height: 1.82;
+  color: var(--book-ink);
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: break-word;
+}
+
+.stm32 .vp-doc h1,
+.stm32 .vp-doc h2,
+.stm32 .vp-doc h3,
+.stm32 .vp-doc h4,
+.stm32 .vp-doc h5,
+.stm32 .vp-doc h6,
+.stm32 .vp-doc table,
+.stm32 .vp-doc figcaption {
+  font-family: var(--book-sans);
+}
+
+.stm32 .vp-doc h1 {
+  font-size: 2rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.stm32 .vp-doc h2 {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--book-rule);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.stm32 .vp-doc h3 {
+  font-size: 1.18rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.stm32 .vp-doc p {
+  margin: 0.7em 0;
+}
+
+.stm32 .vp-doc p + p {
+  text-indent: 2em;
+}
+
+.stm32 .vp-doc li > p,
+.stm32 .vp-doc blockquote p,
+.stm32 .vp-doc figure p,
+.stm32 .vp-doc td p,
+.stm32 .vp-doc th p,
+.stm32 .vp-doc .quiz p {
+  text-indent: 0;
+}
+
+.stm32 .vp-doc blockquote {
+  margin: 1.4em 0;
+  padding: 0.65em 1.1em;
+  color: #4a4234;
+  background: var(--book-quote);
+  border-left: 3px solid var(--book-rule);
+}
+
+.dark .stm32 .vp-doc blockquote {
+  color: #cfc8b6;
+}
+
+.stm32 .vp-doc pre {
+  background: var(--book-code);
+  border: 1px solid var(--book-rule);
+  border-radius: 4px;
+  line-height: 1.55;
+  text-align: left;
+  font-size: 0.86rem;
+  overflow-wrap: normal;
+}
+
+.stm32 .vp-doc code {
+  background: var(--book-code);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.stm32 .vp-doc :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.stm32 .vp-doc pre code {
+  background: transparent;
+  font-size: inherit;
+}
+
+/* 寄存器表在窄屏里自己横向滚动，不把版面撑破 */
+.stm32 .vp-doc .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.4em 0;
+}
+
+.stm32 .vp-doc .table-scroll table {
+  margin: 0;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+  display: table;
+}
+
+/* 第 46 章那张全量依赖索引是「参考板」：固定列宽 + 可横滚 */
+.stm32 .vp-doc details.reference-index {
+  margin: 1.4em 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--book-rule);
+  border-radius: 4px;
+}
+
+.stm32 .vp-doc .reference-index > summary {
+  cursor: pointer;
+  font-family: var(--book-sans);
+  font-weight: 600;
+  text-align: left;
+}
+
+.stm32 .vp-doc .reference-index > summary::marker {
+  color: var(--book-accent);
+}
+
+.stm32 .vp-doc .reference-index .table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.stm32 .vp-doc .reference-index .table-scroll:focus-visible {
+  outline: 2px solid var(--book-accent);
+  outline-offset: 3px;
+}
+
+.stm32 .vp-doc .reference-index .table-scroll table {
+  min-width: 760px;
+  table-layout: fixed;
+}
+
+.stm32 .vp-doc .reference-index .table-scroll th:first-child,
+.stm32 .vp-doc .reference-index .table-scroll td:first-child {
+  width: 150px;
+}
+
+.stm32 .vp-doc .reference-index .table-scroll th:nth-child(2),
+.stm32 .vp-doc .reference-index .table-scroll td:nth-child(2) {
+  width: 96px;
+}
+
+.stm32 .vp-doc th,
+.stm32 .vp-doc td {
+  border: 1px solid var(--book-rule);
+  padding: 0.45rem 0.65rem;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.stm32 .vp-doc thead th {
+  background: #f3ecdc;
+  font-weight: 600;
+}
+
+.dark .stm32 .vp-doc thead th {
+  background: #2a2620;
+}
+
+.stm32 .vp-doc tbody tr:nth-child(even) {
+  background: #fbf7ec;
+}
+
+.dark .stm32 .vp-doc tbody tr:nth-child(even) {
+  background: #211d17;
+}
+
+/* 带图注的图：图注取 Markdown 的 alt，点图开原图 */
+.stm32 .vp-doc figure.book-figure {
+  margin: 1.9em 0;
+  text-align: center;
+}
+
+.stm32 .vp-doc figure.book-figure img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.stm32 .vp-doc figure.book-figure.fig-s img {
+  max-width: min(100%, 28rem);
+}
+
+.stm32 .vp-doc figure.book-figure.fig-m img {
+  max-width: min(100%, 42rem);
+}
+
+.stm32 .vp-doc figure.book-figure.fig-l img {
+  max-width: 100%;
+}
+
+.stm32 .vp-doc a.figure-zoom {
+  display: block;
+  cursor: zoom-in;
+}
+
+.stm32 .vp-doc figure.book-figure figcaption {
+  max-width: 36em;
+  margin: 0.65em auto 0;
+  color: var(--book-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 手绘动画舞台在深色模式也保持纸色：墨线依赖浅色卡片 */
+.stm32 .vp-doc figure.book-scene {
+  border: 1px solid var(--book-rule);
+  border-radius: 8px;
+  background: #fff;
+  background-image: radial-gradient(#e3ddca 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  padding: 0.9rem 0.6rem 0.5rem;
+}
+
+.stm32 .vp-doc figure.book-scene stick-scene {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.stm32 .vp-doc figure.book-scene noscript img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 章末测验：答案折叠 */
+.stm32 .vp-doc .quiz {
+  border: 1px solid var(--book-rule);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  margin: 1.8rem 0;
+}
+
+.stm32 .vp-doc .quiz h3 {
+  margin-top: 0;
+}
+
+.stm32 .vp-doc .quiz-q {
+  margin-top: 0.8em;
+}
+
+.stm32 .vp-doc .quiz-options {
+  margin: 0.35em 0 0.7em;
+}
+
+.stm32 .vp-doc .quiz-answer {
+  margin: 0.4em 0 0.2em;
+}
+
+.stm32 .vp-doc .quiz-answer summary {
+  cursor: pointer;
+  color: var(--book-accent);
+}
+
+/* 手机档关掉两端对齐：390px 列宽 + 不可断的行内代码芯片，
+   会把上一行 CJK 拉出「同 优 先 级 …」式的空隙行。 */
+@media (max-width: 700px) {
+  .stm32 .vp-doc {
+    text-align: left;
+  }
+
+  .stm32 .vp-doc h1 {
+    font-size: 1.7rem;
+  }
+
+  .stm32 .vp-doc h2 {
+    font-size: 1.35rem;
+  }
+
+  .stm32 .vp-doc .table-scroll table {
+    font-size: 0.84rem;
+    /* 手机档给表格一个可读下限：中文可在任意字间断行，
+       auto 布局会把「合闸与填表」这种表头压成一字一行的竖条。
+       宁可让 .table-scroll 横向滚动，也不要把列压扁。 */
+    min-width: 30rem;
+  }
+
+  /* 首列多为「合闸与填表」「发令」这类短标签，保持单行最省宽度 */
+  .stm32 .vp-doc .table-scroll td:first-child,
+  .stm32 .vp-doc .table-scroll th:first-child {
+    white-space: nowrap;
+  }
+
+  .stm32 .vp-doc th,
+  .stm32 .vp-doc td {
+    padding: 0.35rem 0.45rem;
+  }
+}
+
+/* 「仓库 / 文件 / 看什么」式开源表（首格是链接、恰三列）：
+   auto 布局会把长路径列压成 1–2 字符的竖条，固定列宽让它折行。 */
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) {
+  table-layout: fixed;
+}
+
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) th:nth-child(1),
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) td:nth-child(1),
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) th:nth-child(2),
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) td:nth-child(2) {
+  width: 27%;
+}
+
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) th:nth-child(3),
+.stm32 .vp-doc table:has(td:first-child a):has(td:nth-child(3):last-child) td:nth-child(3) {
+  width: 46%;
+}
+
+/* 只打印单章时给出书版栏宽，而不是导航壳 + 被裁的横向视口 */
+@media print {
+  .stm32 .vp-doc {
+    color: #26221b;
+    background: #fff;
+    text-align: justify;
+  }
+
+  .stm32 .vp-doc h1,
+  .stm32 .vp-doc h2,
+  .stm32 .vp-doc h3,
+  .stm32 .vp-doc h4,
+  .stm32 .vp-doc summary {
+    break-after: avoid;
+  }
+
+  .stm32 .vp-doc p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .stm32 .vp-doc .table-scroll,
+  .stm32 .vp-doc .reference-index .table-scroll {
+    overflow: visible;
+    max-width: none;
+    scrollbar-gutter: auto;
+  }
+
+  .stm32 .vp-doc .table-scroll table,
+  .stm32 .vp-doc .reference-index .table-scroll table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .stm32 .vp-doc th,
+  .stm32 .vp-doc td {
+    overflow-wrap: anywhere;
+    font-size: 9pt;
+  }
+
+  .stm32 .vp-doc thead {
+    display: table-header-group;
+  }
+
+  .stm32 .vp-doc tr {
+    break-inside: avoid;
+  }
+
+  .stm32 .vp-doc pre,
+  .stm32 .vp-doc pre code,
+  .stm32 .vp-doc div[class*='language-'],
+  .stm32 .vp-doc div[class*='language-'] pre,
+  .stm32 .vp-doc div[class*='language-'] code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    background: #f4eee0 !important;
+    color: #26221b !important;
+  }
+
+  .stm32 .vp-doc div[class*='language-'] span {
+    color: #26221b !important;
+  }
+
+  .stm32 .vp-doc button.copy {
+    display: none;
+  }
+
+  .dark .stm32 .vp-doc blockquote {
+    color: #4a4234;
+  }
+
+  .dark .stm32 .vp-doc thead th {
+    background: #f3ecdc;
+  }
+
+  .dark .stm32 .vp-doc tbody tr:nth-child(even) {
+    background: #fbf7ec;
+  }
+
+  .stm32 .vp-doc figure.book-figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .stm32 .vp-doc figure.book-figure img {
+    max-height: 180mm;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .stm32 .vp-doc details {
+    break-inside: auto;
+  }
+
+  .stm32 .vp-doc details.reference-index {
+    padding: 0;
+    border: 0;
+  }
+
+  .stm32 .vp-doc details > summary {
+    list-style: none;
+  }
+}
