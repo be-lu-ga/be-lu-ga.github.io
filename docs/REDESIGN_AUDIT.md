@@ -1,6 +1,6 @@
 # Rysta 2.0 · T0 架构审计报告
 
-> 阶段：T0（只读审计）· 状态：**已由用户确认**（2026-12-07）· **T0.5 内容修复已完成**（记录见 §7）
+> 阶段：T0（只读审计）· 状态：**已由用户确认**（2026-12-07）· **T0.5 内容修复已完成**（记录见 §7）· **T1 设计系统已落地、待验收**（记录见 §8）
 > 仓库：`C:\Users\Rysta\Documents\deepseek-harness\default-workspace\c-kb`
 > 审计分支：`main`（与 `origin/main` 同步，工作区干净）；实施分支：`feature/rysta-2.0`
 > 审计性质：T0 全程只读，未改动仓库文件；本文件是在用户确认 10 项决策后补提交的审计归档。
@@ -599,6 +599,7 @@ def fold_inline_math(md):
 - **必须整链跑**：`build_md.py → append_md.py → build_index.py`。只跑第一段会重写文件、丢掉 `append_md.py` 追加的「知识点 / 解题思路 / 参考代码」块（KP-APPEND），本次曾误跑一次，已用改前副本 `_tmp/pta-before-math` 全量还原（360 个文件逐字节比对，不一致 0 个）。
 - 环境坑：控制台是 GBK，脚本 `print` ✅ 会 `UnicodeEncodeError` 退出 1；跑之前设 `$env:PYTHONIOENCODING='utf-8'`，解释器用 `C:\Users\Rysta\AppData\Roaming\uv\python\cpython-3.12.14-windows-x86_64-none\python.exe`（`python` 不在 PATH）。
 - 差异证据：改前副本 vs 改后 `output\pta`，360 vs 360 文件，**61 个文件、128 行**，逐行断言 `old.replace('$$','$') == new` **128/128 成立，unexpected 0**；仅剩 1 处 `$$` 是 `7-35 实验4_5_求幂值.md:16` 的独立块级公式（应保留）。
+- **可复现材料（仓库内，T1 补齐）**：`tools/pta/fold-inline-math.py`（把同一补丁打到 `build_md.py`，已打补丁则输出 `[skip]`）、`tools/pta/verify-inline-math.py`（扫描 360 个 md：块级公式应只剩 1 处、行内残留应为 0）、`tools/pta/README.md`（背景 / 根因 / 三步整链命令 / 环境坑 / 首次 diff 预期 / 已知取舍）。补丁脚本不改生成器以外的任何文件，重复执行安全。
 
 ### 7.3 锚点：新旧都可跳
 
@@ -643,6 +644,61 @@ def fold_inline_math(md):
 
 ---
 
+## 8. T1 · 设计系统执行记录（2026-12-07）
+
+> 依据任务书 §9 T1 与已确认决策 1/2/3；详细规范见 [`DESIGN.md`](./DESIGN.md)。T1 只动样式层，**未改任何 Markdown、组件、配置与 URL**。
+
+### 8.1 改动清单
+
+| 文件 | 类型 | 内容 |
+|---|---|---|
+| `docs/.vitepress/theme/tokens.css` | 新增（203→210 行） | 全站唯一 Token 源：色板 / 字体 / 字号 / 间距 / 圆角 / 版式宽度 + `--vp-*` 映射层；明暗只改 `:root` 与 `.dark` |
+| `docs/.vitepress/theme/foundation.css` | 新增（585 行） | 9 段基础样式：基础 / 外壳 / 正文 / 代码 / 表格 / 提示与图注 / 文档页脚 / 首页 / 页脚 |
+| `docs/.vitepress/theme/index.ts` | 修改（2 行） | 引入顺序 `tokens → style → stm32 → foundation` |
+| `docs/.vitepress/theme/stm32.css` | 修改（7 处） | `--book-*` 映射到 `--r-*`；正文改无衬线、标题保留宋体；内容宽改 `--r-content-width`；去掉段首缩进与两端对齐 |
+| `docs/DESIGN.md` | 新增 | 设计系统说明与维护手册 |
+
+组件处理：**REUSE / RESTYLE / EXTEND 全部在 CSS 层完成，REPLACE 0、CREATE 0**。QuizBank、StickScene、`stm32Markdown` 插件、`config.mts`、`style.css` 未改动。
+
+### 8.2 关键实测数据（1600×1000 与多断点）
+
+| 项 | T0 基线 | T1 现状 |
+|---|---|---|
+| 正文宽 | 688px | **780px**（1280–1439 用 `calc(100vw - 560px)`） |
+| 右侧目录 | 224px | **208px** |
+| 左侧栏 | 272px 变量 / 元素 352 | **256px** |
+| 导航高 | 64px | **60px** |
+| 正文字体 | C 页 Inter 16/24 | Inter **16.5px / 29.7px（1.8）** |
+| 标题字体 | C 页无衬线，STM32 全文宋体 | 标题**宋体**，STM32 正文**无衬线** |
+| H1 / H2 / H3 | 默认 32 / 24 / 20 | **40 / 28 / 21** |
+| 横向溢出 | 无 | 无（各断点 `scrollWidth == 视口宽`） |
+
+对比度校正（决策 1 的落地细节）：品牌色 `#527DAA` 在浅色底只有 **4.06:1**，达不到 AA 正文要求，因此新增 `--r-link`（Light `#476F9B` = 4.92:1 / Dark `#9CBBDA` = 8.93:1）承担文字链接与激活态；`--r-accent` 只用于图标、边线、填充。按钮底色改用 `--r-accent-strong`（白字 5.85:1）。全部配对见 `DESIGN.md` §2.3。
+
+### 8.3 主题切换与防闪烁
+
+沿用 DefaultTheme 三态（auto / light / dark）与 `localStorage.vitepress-theme-appearance`，未新增机制；暗色由 VitePress 首帧前写的 `<html class="dark">` 生效。shiki 双主题（github-light / github-dark）随之一并切换，代码块无需改动。
+
+### 8.4 预览（实拍，均从生产构建产物截图）
+
+| 页面 | 亮色 | 暗色 |
+|---|---|---|
+| 首页 | `_tmp/shots/t1-home-light.png` | `_tmp/shots/t1-home-dark.png` |
+| C 文章（`/c/notes/ch05`） | `t1-c-light.png` | `t1-c-dark.png` |
+| STM32 文章（`/stm32/v1-drivers/09-gpio`） | `t1-stm32-light.png` | `t1-stm32-dark.png` |
+| 移动端 390（C 文章） | `t1-c-mobile.png` | — |
+| Logo 三方向 | `t1-logo-1600.png`、`t1-logo-430.png` | 页内可切暗色 |
+
+### 8.5 未完成 / 留给后续阶段
+
+- 首页仍是默认 hero 结构（只收敛了视觉），结构改造在 T2。
+- 桌面端仍无「回到顶部」按钮（决策 10：T4 再定）。
+- 移动端 C 课程的两列表格仍会被挤成逐字竖排；STM32 有插件插入的 `.table-scroll`，C 课程没有，T3 一并处理。
+- Logo 只有 3 个方向草图，未出正式版（等用户选定）。
+- 构建后必须重启 `vitepress preview`（sirv 启动时索引 dist），已写入 `DESIGN.md` §9。
+
+---
+
 ## 附录 A · 证据清单
 
 | 项 | 位置 / 值 |
@@ -651,19 +707,22 @@ def fold_inline_math(md):
 | 截图（暗色桌面） | `_tmp/shots/ch05-dark-1600.png`、`gpio-dark-1600.png` |
 | 截图（移动端 390） | `_tmp/shots/ch05-mobile-390.png`、`gpio-mobile-390.png`、`pta-math-mobile-390.png`、`home-mobile-390.png` |
 | 截图（T0.5 回归） | `_tmp/shots/t05-pta-math.png`、`t05-dma-new-anchor.png`、`t05-dma-old-anchor.png` |
+| 截图（T1 设计系统） | `_tmp/shots/t1-home-light.png`、`t1-home-dark.png`、`t1-c-light.png`、`t1-c-dark.png`、`t1-stm32-light.png`、`t1-stm32-dark.png`、`t1-c-mobile.png`、`t1-logo-1600.png`、`t1-logo-430.png` |
+| Logo 方向页源文件 | `_tmp/t1/logo-directions.html`（自包含，无外部字体；可用浏览器直接打开） |
 | 链接/锚点脚本 | `_tmp/linkcheck.mjs`（只读；T0 基线 2289 链接 / 0 坏链 / 1 坏锚点；T0.5 后 2289 链接 / 0 坏链 / 0 坏锚点） |
 | 产物回归脚本 | `_tmp/verify-dist.mjs`（孤儿页、字面 `$$`、锚点 id、组件计数） |
+| 公式可复现材料 | `tools/pta/README.md`、`tools/pta/fold-inline-math.py`、`tools/pta/verify-inline-math.py` |
 | 干净构建 | `_tmp/rysta-build`（clone + junction node_modules，`npm run build:docs`，42.28s，1684 文件） |
-| 预览服务 | `http://localhost:4173`（读 dist，后台 job `pwsh-09f0b247946f4a22`） |
+| 预览服务 | `http://localhost:4173`（读 dist；T1 期间后台 job `pwsh-03be250185ed4588`，验收后关闭） |
 
 ## 附录 B · 与任务书条款的偏差
 
 | 任务书条款 | 现状 | 建议 |
 |---|---|---|
-| 「学术期刊式排版」 | 正文 688px / 行高 1.6 / 无衬线 | T1 统一 token 后达成 |
-| 「首页体现研究工作室气质」 | 默认 hero + 2 卡片 | T2 重写首页内容层 |
-| 「支持浅色与深色」 | 已支持且无闪烁 | 保留，只换色板 |
+| 「学术期刊式排版」 | 正文 688px / 行高 1.6 / 无衬线 | ✅ T1 达成：780px / 1.8 / 16.5px + 宋体标题（§8.2） |
+| 「首页体现研究工作室气质」 | 默认 hero + 2 卡片 | T2 重写首页内容层（T1 只收敛视觉） |
+| 「支持浅色与深色」 | 已支持且无闪烁 | ✅ T1 全量 token 化，两套色板单一来源 |
 | 「Recently Updated 必须有可靠来源」 | 无 | 不做（或先加 `updated:` 字段从下一版开始积累） |
 | 「不虚构数据」 | 首页「专题 5 篇」不实 | ✅ T0.5 已改 3 篇 |
-| 「公式不能被截断」 | 61 页泄漏 | ✅ T0.5 已归零（§7.2） |
-| 「回到顶部」 | 桌面无按钮 | T4 CREATE 或删项 |
+| 「公式不能被截断」 | 61 页泄漏 | ✅ T0.5 已归零（§7.2），T1 新增复现脚本（`tools/pta/`） |
+| 「回到顶部」 | 桌面无按钮 | T4 决策 10：允许 CREATE ~30 行，需先确认内置不可行 |
