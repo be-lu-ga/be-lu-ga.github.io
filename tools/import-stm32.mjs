@@ -119,6 +119,15 @@ for (const d of [...CONTENT_DIRS, '']) {
 // superpowers/ 是写作过程文档，不导入，所以也不能被当成有效站内目标
 for (const f of [...EXISTING]) if (f.startsWith('superpowers/')) EXISTING.delete(f)
 
+// ── 0b) docs/stm32/ 下本站自己加、不来自上游的页面 ─────────
+// 这些文件在重跑导入时必须保留（脚本只写 CONTENT_DIRS，不会碰它们），
+// 同时要登记进 EXISTING，否则上游正文里指向它们的链接会被误判成
+// 「站内目标不存在」而改写成 GitHub 外链。
+const LOCAL_ONLY = ['index.md', 'guides/clion-cubemx.md']
+for (const rel of LOCAL_ONLY) {
+  if (fs.existsSync(path.join(DEST, rel))) EXISTING.add(rel)
+}
+
 // ── 1) 内容目录 ──────────────────────────────────────────
 const written = []
 for (const d of CONTENT_DIRS) {

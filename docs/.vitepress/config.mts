@@ -40,11 +40,21 @@ const stm32Scenes = JSON.parse(
   fs.readFileSync(path.join(docsRoot, '.vitepress', 'data', 'scenes.json'), 'utf8')
 ) as Record<string, { label: string; caption: string; fallback: string }>
 
-/** STM32 教程侧栏：卷 → 章 + 速查表 + 附录 */
+/** STM32 教程侧栏：本站指南 → 卷 → 章 + 速查表 + 附录 */
 function buildStm32Sidebar(): DefaultTheme.SidebarItem[] {
   const groups: DefaultTheme.SidebarItem[] = [
     { text: '📖 教程总览', link: '/stm32/' }
   ]
+  // 本站自己写的工具链指南（不来自上游），放最前面：换 IDE 的人第一件事就是找它
+  const guidesDir = path.join(stm32Root, 'guides')
+  if (fs.existsSync(guidesDir)) {
+    const items = fs
+      .readdirSync(guidesDir)
+      .filter((f) => f.endsWith('.md'))
+      .sort((a, b) => byName(a, b))
+      .map((f) => ({ text: titleOf(path.join(guidesDir, f)), link: '/stm32/guides/' + f.replace(/\.md$/, '') }))
+    if (items.length) groups.push({ text: '🛠 本站操作指南', collapsed: false, items })
+  }
   for (const part of stm32Manifest.parts) {
     if (!part.chapters.length) continue
     groups.push({
