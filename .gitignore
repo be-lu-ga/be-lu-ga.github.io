@@ -11,3 +11,5 @@ Thumbs.db
 # 只在「把 HTML 笔记转成 Markdown」时用到，属一次性工具，不入库。
 # 需要重跑转换时：本机 tools/pandoc 下保留的那份，或自行下载 pandoc 3.14
 tools/pandoc/
+# Playwright CLI 会话快照（本地预览用，不提交）
+.playwright-cli/
