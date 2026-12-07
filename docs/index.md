@@ -9,7 +9,7 @@ hero:
 features:
   - icon: 💻
     title: 计算导论与程序设计（C 语言）
-    details: 复习笔记 7 章 + 易错点总表 + 配套图解 · PTA 题解 3 个题集 343 题 · 专题页 5 篇 · 知识点总目录
+    details: 复习笔记 7 章 + 易错点总表 + 配套图解 · PTA 题解 3 个题集 343 题 · 专题页 3 篇 · 知识点总目录
     link: /c/
     linkText: 进入课程
   - icon: 🔧
