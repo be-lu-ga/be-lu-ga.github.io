@@ -1,0 +1,208 @@
+/* Rysta 2.0 · 设计 Token（T1）
+   ------------------------------------------------
+   这里是全站唯一的颜色 / 字体 / 间距 / 版式来源。
+   业务样式一律引用 --r-*；需要覆盖 VitePress 默认主题时，
+   在下方「映射层」把 --vp-* 指向 --r-*，不要在组件里硬编码色值。
+
+   明暗两套只改 :root 与 .dark 里的 --r-*，映射层写一次即可。 */
+
+:root {
+  /* ---- 色板 · 浅色（低饱和，偏冷的中性底 + 单一石板蓝强调色） ---- */
+  --r-bg-page: #f7f8fa;
+  --r-bg-surface: #ffffff;
+  --r-bg-muted: #f1f3f6;
+  --r-bg-subtle: #fafbfc;
+  --r-bg-warm: #faf8f3; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
+
+  --r-text-1: #232a33;
+  --r-text-2: #5c6673;
+  --r-text-3: #68717d;
+
+  --r-border: #e4e7ec;
+  --r-border-strong: #d0d6df;
+
+  --r-accent: #527daa;
+  --r-accent-strong: #3f688f;
+  --r-accent-subtle: #edf2f7;
+  /* 正文链接 / 激活项专用：accent 在白底只有 4.06:1，达不到 AA 正文要求，
+     所以文字类强调单独用这一档（4.92:1，soft 底 4.64:1）。
+     accent 仍用于图标、边框、填充等非文字元素。 */
+  --r-link: #476f9b;
+
+  --r-code-bg: #f6f8fa;
+  --r-code-border: #e3e8ee;
+  --r-code-text: #2b3440;
+
+  --r-nav-bg: rgba(247, 248, 250, 0.86);
+  --r-selection: rgba(82, 125, 170, 0.18);
+
+  --r-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --r-shadow-md: 0 6px 18px -6px rgba(16, 24, 40, 0.12);
+
+  /* ---- 字体 ---- */
+  --r-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
+    "SimSun", Georgia, "Times New Roman", serif;
+  --r-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, sans-serif;
+  --r-font-mono: "JetBrains Mono", "Cascadia Code", "Sarasa Mono SC", Consolas,
+    "SFMono-Regular", "Menlo", monospace;
+
+  /* ---- 字号 / 行高（依据已确认的决策 3 与任务书 3.4） ---- */
+  --r-fs-body: 16.5px;
+  --r-fs-small: 14px;
+  --r-fs-caption: 13px;
+  --r-fs-h1: 40px;
+  --r-fs-h2: 28px;
+  --r-fs-h3: 21px;
+  --r-fs-h4: 17.5px;
+  --r-fs-code: 13.5px;
+
+  --r-lh-body: 1.8;
+  --r-lh-tight: 1.35;
+  --r-lh-heading: 1.25;
+
+  /* ---- 间距：4px 基准 ---- */
+  --r-space-1: 4px;
+  --r-space-2: 8px;
+  --r-space-3: 12px;
+  --r-space-4: 16px;
+  --r-space-6: 24px;
+  --r-space-8: 32px;
+  --r-space-12: 48px;
+  --r-space-16: 64px;
+  --r-space-24: 96px;
+
+  /* ---- 圆角 / 描边 / 动效 ---- */
+  --r-radius-sm: 4px;
+  --r-radius-md: 6px;
+  --r-radius-lg: 8px;
+  --r-radius-xl: 12px;
+
+  --r-border-width: 1px;
+  --r-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --r-dur: 160ms;
+
+  /* ---- 版式宽度（决策 3：桌面正文 780px） ---- */
+  --r-content-width: 780px;
+  --r-home-width: 1200px;
+  --r-sidebar-width: 256px;
+  --r-aside-width: 208px;
+
+  /* ---- VitePress 映射层 · 颜色 ---- */
+  --vp-c-bg: var(--r-bg-page);
+  --vp-c-bg-alt: var(--r-bg-page);
+  --vp-c-bg-soft: var(--r-bg-muted);
+  --vp-c-bg-elv: var(--r-bg-surface);
+  --vp-c-bg-mute: var(--r-bg-muted);
+
+  --vp-c-text-1: var(--r-text-1);
+  --vp-c-text-2: var(--r-text-2);
+  --vp-c-text-3: var(--r-text-3);
+
+  --vp-c-divider: var(--r-border);
+  --vp-c-border: var(--r-border-strong);
+  --vp-c-gutter: var(--r-border);
+
+  --vp-c-brand-1: var(--r-link);
+  --vp-c-brand-2: var(--r-accent-strong);
+  --vp-c-brand-3: var(--r-accent-strong);
+  --vp-c-brand-soft: var(--r-accent-subtle);
+
+  --vp-c-default-1: var(--r-border);
+  --vp-c-default-soft: var(--r-bg-muted);
+
+  --vp-c-tip-1: var(--r-link);
+  --vp-c-tip-soft: var(--r-accent-subtle);
+  --vp-c-note-1: var(--r-link);
+  --vp-c-note-soft: var(--r-accent-subtle);
+  --vp-c-important-1: #5a5e8c;
+  --vp-c-important-soft: #f1f0f8;
+  --vp-c-warning-1: #8a5e22;
+  --vp-c-warning-soft: #faf4e6;
+  --vp-c-danger-1: #93423f;
+  --vp-c-danger-soft: #faf0ef;
+
+  /* 代码 */
+  --vp-code-block-bg: var(--r-code-bg);
+  --vp-code-bg: var(--r-bg-muted);
+  --vp-code-color: var(--r-code-text);
+  --vp-code-line-highlight-color: rgba(82, 125, 170, 0.08);
+  --vp-code-copy-code-bg: var(--r-bg-surface);
+  --vp-code-copy-code-hover-bg: var(--r-bg-muted);
+  --vp-code-copy-code-border-color: var(--r-border);
+
+  /* 按钮 / 标注：实心按钮用 accent-strong（白字 5.85:1），accent 只做描边与图标 */
+  --vp-button-brand-bg: var(--r-accent-strong);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--r-accent-strong) 86%, #000000);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-bg: color-mix(in srgb, var(--r-accent-strong) 78%, #000000);
+  --vp-button-brand-active-border: transparent;
+
+  /* 首页 Hero：默认主题给名字加了渐变，这里收掉 */
+  --vp-home-hero-name-color: var(--r-text-1);
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  /* 外壳尺寸 */
+  --vp-nav-height: 60px;
+  --vp-sidebar-width: var(--r-sidebar-width);
+  --vp-layout-max-width: 1440px;
+}
+
+.dark {
+  --r-bg-page: #15181d;
+  --r-bg-surface: #1c2128;
+  --r-bg-muted: #232a33;
+  --r-bg-subtle: #1a1f26;
+  --r-bg-warm: #211f1a;
+
+  --r-text-1: #e4e8ee;
+  --r-text-2: #a3adba;
+  --r-text-3: #7a8493;
+
+  --r-border: #2d3540;
+  --r-border-strong: #3c4652;
+
+  --r-accent: #83a9d2;
+  --r-accent-strong: #a3c2e2;
+  --r-accent-subtle: #1f2c3a;
+  --r-link: #9cbbda;
+
+  --r-code-bg: #1a1f26;
+  --r-code-border: #2b333e;
+  --r-code-text: #d7dee8;
+
+  --r-nav-bg: rgba(21, 24, 29, 0.84);
+  --r-selection: rgba(131, 169, 210, 0.24);
+
+  --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --r-shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.56);
+
+  --vp-c-important-1: #a5a8d6;
+  --vp-c-important-soft: #23253a;
+  --vp-c-warning-1: #d3a763;
+  --vp-c-warning-soft: #2b2618;
+  --vp-c-danger-1: #d99a97;
+  --vp-c-danger-soft: #2e2120;
+
+  --vp-code-line-highlight-color: rgba(131, 169, 210, 0.12);
+  --vp-button-brand-text: #10161d;
+  --vp-button-brand-hover-text: #10161d;
+}
+
+/* 中文排版：只在中文语境启用标点挤压会更稳，这里保持浏览器默认，
+   仅统一字距与抗锯齿，避免 Windows 下宋体发虚。 */
+html {
+  scroll-padding-top: calc(var(--vp-nav-height) + var(--r-space-6));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--r-selection);
+}
