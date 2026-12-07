@@ -1,10 +1,10 @@
 # Rysta 2.0 · T0 架构审计报告
 
-> 阶段：T0（只读审计）· 状态：**已由用户确认**（2026-12-07）
+> 阶段：T0（只读审计）· 状态：**已由用户确认**（2026-12-07）· **T0.5 内容修复已完成**（记录见 §7）
 > 仓库：`C:\Users\Rysta\Documents\deepseek-harness\default-workspace\c-kb`
 > 审计分支：`main`（与 `origin/main` 同步，工作区干净）；实施分支：`feature/rysta-2.0`
-> 审计性质：全程只读，未改动仓库文件；本文件是在用户确认 10 项决策后补提交的审计归档。
-> 结论：**可以按「扩展 DefaultTheme + CSS Token」推进，不需要重建主题；3 个内容级问题已排入 T0.5。**
+> 审计性质：T0 全程只读，未改动仓库文件；本文件是在用户确认 10 项决策后补提交的审计归档。
+> 结论：**可以按「扩展 DefaultTheme + CSS Token」推进，不需要重建主题；3 个内容级问题已在 T0.5 修复。**
 
 ---
 
@@ -64,6 +64,8 @@
 | **P2** | `23-context-switch-porting.md` 重复嵌入同一个 `ch23-pendsv` 场景两次 | 渲染出两段相同动画，内容层小瑕疵 |
 | **P2** | 搜索首屏需加载 6.1MB 索引（gzip 1.27MB） | 首次搜索有等待感 |
 | **P2** | 正文优先使用 Inter（默认主题自带），中文靠系统回退 | 中英混排基线不稳，T1 改字体栈 |
+
+> **T0.5 已完成（2026-12-07）**：上表 3 个 P0（公式、坏锚点、专题页文案）与 P1 的「孤儿 HTML」已修复——61 页字面 `$$` 归零、新旧锚点均可跳转、文案改为 3 篇、4 个 HTML 移出 `public/`（产物少 4 页、约 4MB）。执行与回归证据见 §7。
 
 ---
 
@@ -527,7 +529,7 @@ theme/index.ts        ← 只增加一行 import
 
 | 阶段 | 任务 | 验收 |
 |---|---|---|
-| **T0.5（已批准）** | 修 `$$` 派生脚本并重跑 sync、补坏锚点、总览文案 5→3、4 个孤儿 HTML 移出 `public/` | 61 页泄漏归零；链接脚本 0 坏锚点；发布体积减约 4MB |
+| **T0.5（已批准）** | 修 `$$` 派生脚本并重跑 sync、补坏锚点、总览文案 5→3、4 个孤儿 HTML 移出 `public/` | ✅ 已完成：泄漏 61 页 → 0；0 坏链 0 坏锚点；产物少 4 页 / 约 4MB（§7） |
 | **T1** | `tokens.css` + `base.css`；`--vp-*` 映射；排版尺度；对比度校验；Logo 3 个方向草图（SVG） | 三页（首页 / C 文章 / STM32 章节）× 三档（390/768/1600）× 两主题截图 |
 | **T2** | 首页：Hero 品牌语、搜索入口、Research Areas、Current Work、Footer | 不改 URL；不虚构数据；移动端单栏 |
 | **T3** | 三栏布局、正文排版、代码/表格/图片/提示块、STM32 统一 token | C 与 STM32 代表页视觉一致；表格局部横滚；无整页横溢 |
@@ -562,6 +564,85 @@ theme/index.ts        ← 只增加一行 import
 
 ---
 
+## 7. T0.5 · 内容修复执行记录（2026-12-07）
+
+> 依据 §5.7 决策 6/7/8 与用户 2026-12-07 的 10 项确认执行。顺序：先确认源文件与引用关系，再改派生脚本，再重跑同步，最后回归。
+
+### 7.1 四项改动一览
+
+| # | 项 | 改了什么 | 落地位置 | 结果 |
+|---|---|---|---|---|
+| 1 | 行内公式泄漏（P0） | 在 PTA 派生脚本里把**行内** `$$x$$` 归一化成 `$x$`；块级公式保持 `$$…$$` | `output\playwright\pta\build_md.py`（仓库外）→ 重跑整链 → `docs/c/pta` 61 个页面 | 61 页 / 128 行变化，全部是 `$$`→`$`；内容页字面 `$$` 归零 |
+| 2 | 坏锚点（P0） | 给 `14-dma.md` 的 §8 标题加显式 id（历史链接用的无标点形式），并加一个指向旧自动 id 的别名锚点 | `docs/stm32/v1-drivers/14-dma.md:254` | 新旧锚点都能跳到「八、缓冲区的寿命：三条时间轴」 |
+| 3 | 总览文案不实（P0） | 「专题页 5 篇」→「专题页 3 篇」 | `docs/index.md:12` | 与 `TOPIC_PAGES`（3 条）和 `docs/c/topics/` 实际文件一致 |
+| 4 | 孤儿 HTML（P1） | 4 个入口已下线的单页 HTML 移出 `docs/public/`，不改内容；扩 `$skipHtml` 防回流 | `docs/.vitepress/archive/standalone-html/` + `sync-content.ps1` | 不再进产物；文件保留（含来源说明 README） |
+
+### 7.2 公式：为什么必须改派生脚本
+
+- 现象根因：`markdown-it-mathjax3` 只把**行首独立成块**的 `$$…$$` 当 display math，正文里的 `$$S_1$$` 原样输出。PTA 题面里的数学都是行内的，所以是**数据形态问题**，不是渲染配置问题（改 `config.mts` 的 math 配置救不了单侧 `$$`）。
+- 源与引用关系（改前已核实）：`output\pta` 有 360 个 md（3 题集）；`docs/c/pta` 是 `sync-content.ps1` 全量重写的派生目录（无手改内容）；生成器 `output\playwright\pta\build_md.py` 由 `refresh_pta_status.ps1:304` 调用；raw JSON 里 1618 个 `$$`、0 对跨行。
+- 补丁（在 `normalize_content()` 之前执行；备份 `build_md.py.bak-20261207-212346`）：
+
+```python
+def fold_inline_math(md):
+    out = []
+    for line in md.split("\n"):
+        n = line.count("$$")
+        # 行首独立成块的 display math 保持原样（整行只有一对 $$）
+        is_block = n == 2 and re.fullmatch(r"\s*\$\$.+\$\$\s*", line) is not None
+        if n and n % 2 == 0 and not is_block:
+            line = re.sub(r"\$\$([^$\n]+?)\$\$", r"$\1$", line)
+        out.append(line)
+    return "\n".join(out)
+```
+
+- **必须整链跑**：`build_md.py → append_md.py → build_index.py`。只跑第一段会重写文件、丢掉 `append_md.py` 追加的「知识点 / 解题思路 / 参考代码」块（KP-APPEND），本次曾误跑一次，已用改前副本 `_tmp/pta-before-math` 全量还原（360 个文件逐字节比对，不一致 0 个）。
+- 环境坑：控制台是 GBK，脚本 `print` ✅ 会 `UnicodeEncodeError` 退出 1；跑之前设 `$env:PYTHONIOENCODING='utf-8'`，解释器用 `C:\Users\Rysta\AppData\Roaming\uv\python\cpython-3.12.14-windows-x86_64-none\python.exe`（`python` 不在 PATH）。
+- 差异证据：改前副本 vs 改后 `output\pta`，360 vs 360 文件，**61 个文件、128 行**，逐行断言 `old.replace('$$','$') == new` **128/128 成立，unexpected 0**；仅剩 1 处 `$$` 是 `7-35 实验4_5_求幂值.md:16` 的独立块级公式（应保留）。
+
+### 7.3 锚点：新旧都可跳
+
+- 实际渲染 id（改前）是 `八、缓冲区的寿命-三条时间轴`（VitePress 保留 `、`、把 `：` 换成 `-`），而站内链接与旧 HTML 版用的是无标点形式 `八缓冲区的寿命三条时间轴` → 所以 404。
+- 改法（`docs/stm32/v1-drivers/14-dma.md:254`）：
+
+```markdown
+### 八、缓冲区的寿命：三条时间轴 {#八缓冲区的寿命三条时间轴}
+
+<a id="八、缓冲区的寿命-三条时间轴" aria-hidden="true"></a>先把三件事画在同一时间方向上，再谈 HAL：
+```
+
+- 验证：产物 `14-dma.html` 同时含 `id="八缓冲区的寿命三条时间轴"`（标题，显式 id，历史链接命中）与 `id="八、缓冲区的寿命-三条时间轴"`（别名，旧自动 id 仍可达）；浏览器实测两条 hash 都落到该节（截图 `t05-dma-new-anchor.png` / `t05-dma-old-anchor.png`）。
+
+### 7.4 孤儿 HTML：路径、引用与发布
+
+- 4 个文件（`docs/public/c/` → 归档）：`知识点总目录.html`（3.4MB）、`C语言复习笔记.html`（532KB）、`c_structured_programming.html`（57KB）、`c_bit_mask_led.html`（23KB）。
+- 引用核对：`docs/**/*.md` 中指向它们的链接 **0 处**（此前已下线入口）；它们唯一的「用途」是 `C语言复习笔记.html` 作为 `sync-content.ps1` 在题解锚点解析失败时的 fallback 目标——当前 368 处「复习笔记」链接的 250 个锚点**全部解析成功**，fallback 未触发。
+- 处理：`git mv` 进 `docs/.vitepress/archive/standalone-html/`（VitePress 不发布 `.vitepress` 下的非路由文件），并在同目录写 `README.md` 说明来源、为什么移出、如何临时发布。
+- 防回流：`sync-content.ps1` 的 `$skipHtml` 增加这 4 个文件名（原先只有 3 个已转 Markdown 的速查页），同步时不再复制进 `public/`。
+
+### 7.5 回归结果（全部实跑）
+
+| 检查 | 命令 / 方法 | 结果 |
+|---|---|---|
+| 生产构建 | `npm run build:docs`（仓库内，Node 24.22.0） | **三次构建均 exit 0**：`build complete in 38.21s`、`51.05s`、`39.72s`；仅 10 条 `language 'ld'` 降级警告 |
+| 产物规模 | 自写 `_tmp/verify-dist.mjs` + `Get-ChildItem` 复核 | 1683 文件 / 180.6MB / 422 HTML（421 个 Markdown 页面 + 404）；较审计基线多 1 篇本报告、少 4 个孤儿页 |
+| 孤儿页 | 同上 | 4 个文件在产物中**均不存在** |
+| 字面 `$$` | 同上 | 内容页 **0**；仅本报告 §7.2 的代码样例里 39 处（`REDESIGN_AUDIT.html`） |
+| 公式渲染 | `实验3-3 简单计算器.html` | 17 个 `<mjx-container>`、0 字面 `$$`；截图 `t05-pta-math.png` 中 S₁/S₂/n₁/n₂ 均为真下标 |
+| 坏链 / 坏锚点 | `_tmp/linkcheck.mjs`（已改为跳过行内代码） | 421 文件 / 2289 链接 / **0 坏链 / 0 坏锚点** |
+| 组件未受影响 | 产物计数 | `quiz=13`、`stick-scene=15`、`book-figure=331`、`table-scroll=528`、复制按钮 1997 |
+| 首页文案 | 产物 grep | 「专题页 3 篇」✔，无「5 篇」残留 |
+
+### 7.6 遗留与风险
+
+- **生成器在仓库外**：`output\playwright\pta\build_md.py` 与 `output\pta` 都不在 `c-kb` 仓库（工作区本身不是 git 仓库）。本节的补丁代码是唯一可复现记录；若重建环境，需按 §7.2 重新打补丁，否则下次同步会退回 `$$` 形态。
+- **fallback 口径变化**：`C语言复习笔记.html` 不再发布后，若未来题解出现无法解析的笔记锚点，`sync-content.ps1` 会退回到指向该 HTML 的链接——那个链接现在会 404。当前 368 处链接全部解析成功，风险为 0；若以后出现警告，需扩展 Markdown 版笔记的锚点或调整 fallback。
+- `docs/c/pta` 仍是**全量派生**：任何格式偏好都要落在生成器/`sync-content.ps1`，不能手改这 346 个页面。
+- 本次同步改写了 61 个派生页，git 里 `LF will be replaced by CRLF` 警告属 `core.autocrlf` 行为，diff 只有数学定界符那 128 行。
+- T1 起的设计工作不受影响；§5.3 的基线数值仍然有效（正文 688px 等），T1 才动布局。
+
+---
+
 ## 附录 A · 证据清单
 
 | 项 | 位置 / 值 |
@@ -569,7 +650,9 @@ theme/index.ts        ← 只增加一行 import
 | 截图（亮色桌面） | `_tmp/shots/home-light-1600.png`、`c-index-light-1600.png`、`ch05-light-1600.png`、`gpio-light-1600.png`、`pta-math-1600.png`、`search-cn-1600.png` |
 | 截图（暗色桌面） | `_tmp/shots/ch05-dark-1600.png`、`gpio-dark-1600.png` |
 | 截图（移动端 390） | `_tmp/shots/ch05-mobile-390.png`、`gpio-mobile-390.png`、`pta-math-mobile-390.png`、`home-mobile-390.png` |
-| 链接/锚点脚本 | `_tmp/linkcheck.mjs`（只读，输出 2289 链接 / 0 坏链 / 1 坏锚点 / 850 个 `$$`） |
+| 截图（T0.5 回归） | `_tmp/shots/t05-pta-math.png`、`t05-dma-new-anchor.png`、`t05-dma-old-anchor.png` |
+| 链接/锚点脚本 | `_tmp/linkcheck.mjs`（只读；T0 基线 2289 链接 / 0 坏链 / 1 坏锚点；T0.5 后 2289 链接 / 0 坏链 / 0 坏锚点） |
+| 产物回归脚本 | `_tmp/verify-dist.mjs`（孤儿页、字面 `$$`、锚点 id、组件计数） |
 | 干净构建 | `_tmp/rysta-build`（clone + junction node_modules，`npm run build:docs`，42.28s，1684 文件） |
 | 预览服务 | `http://localhost:4173`（读 dist，后台 job `pwsh-09f0b247946f4a22`） |
 
@@ -581,6 +664,6 @@ theme/index.ts        ← 只增加一行 import
 | 「首页体现研究工作室气质」 | 默认 hero + 2 卡片 | T2 重写首页内容层 |
 | 「支持浅色与深色」 | 已支持且无闪烁 | 保留，只换色板 |
 | 「Recently Updated 必须有可靠来源」 | 无 | 不做（或先加 `updated:` 字段从下一版开始积累） |
-| 「不虚构数据」 | 首页「专题 5 篇」不实 | T0.5 修正 |
-| 「公式不能被截断」 | 61 页泄漏 | T0.5 修正 |
+| 「不虚构数据」 | 首页「专题 5 篇」不实 | ✅ T0.5 已改 3 篇 |
+| 「公式不能被截断」 | 61 页泄漏 | ✅ T0.5 已归零（§7.2） |
 | 「回到顶部」 | 桌面无按钮 | T4 CREATE 或删项 |
