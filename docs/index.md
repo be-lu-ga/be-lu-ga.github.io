@@ -53,8 +53,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">计算导论与程序设计 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">从计算机基础到指针与文件，按课程整理的 7 章复习笔记，配 343 道 PTA 题解与 3 篇专题。</p>
-          <p class="r-metrics">7 章笔记 · 易错点总表 · 3 题集 343 题 · 3 篇专题</p>
+          <p class="r-course-desc">从计算机基础、数据类型与运算一路到指针与文件，一门课把复习笔记、PTA 题解和速查专题串起来。</p>
+          <p class="r-metrics">7 章笔记 · 易错点总表 · 3 个题集 343 题 · 3 篇专题</p>
         </div>
         <div class="r-course-links">
           <a href="/c/notes/ch01">第 1 章 <span aria-hidden="true">→</span></a>
@@ -64,8 +64,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">STM32 嵌入式 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">从点亮一颗灯到交付一个系统：47 章教程（9 个部分）与 6 个附录，57 张原理图、15 个动画场景和 13 套随堂测验。</p>
-          <p class="r-metrics">47 章 + 6 附录 · 57 张原理图 · 15 个动画 · 13 套测验</p>
+          <p class="r-course-desc">从点亮一颗灯到交付一个系统，覆盖裸机驱动、可靠性与 RTOS、多平台连接、运动控制和项目实战。</p>
+          <p class="r-metrics">47 章（9 个部分）+ 6 附录 · 57 张原理图 · 15 个动画 · 13 套测验</p>
         </div>
         <div class="r-course-links">
           <a href="/stm32/onramp/00-from-box-to-blink">从开箱到点灯 <span aria-hidden="true">→</span></a>
