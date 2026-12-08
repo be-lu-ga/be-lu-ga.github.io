@@ -12,19 +12,19 @@ pageClass: stm32
 
 | 模块 | 跳转 |
 | --- | --- |
-| 系统与时钟 | [§1](#1-系统与时钟hal--rcc) |
-| GPIO | [§2](#2-gpiogpio) |
-| EXTI / NVIC | [§3](#3-中断exti--nvic--systick) |
-| 定时器 TIM | [§4](#4-定时器tim) |
-| 串口 UART | [§5](#5-串口-usartuart) |
-| SPI | [§6](#6-spispi) |
-| I2C | [§7](#7-i2ci2c) |
-| ADC / DAC | [§8](#8-adcdacadcdac) |
-| DMA | [§9](#9-dmadma) |
-| RTC / 备份域 | [§10](#10-rtc-与备份域rtc--rtc_ex--pwr) |
-| Flash / IAP | [§11](#11-flashflash--flash_ex) |
-| 看门狗 | [§12](#12-看门狗iwdg--wwdg) |
-| FreeRTOS 常用宏 | [§13](#13-freertos-常用宏) |
+| 系统与时钟 | [§1](#_1-系统与时钟-hal-rcc) |
+| GPIO | [§2](#_2-gpio-gpio) |
+| EXTI / NVIC | [§3](#_3-中断-exti-nvic-systick) |
+| 定时器 TIM | [§4](#_4-定时器-tim) |
+| 串口 UART | [§5](#_5-串口-usart-uart) |
+| SPI | [§6](#_6-spi-spi) |
+| I2C | [§7](#_7-i2c-i2c) |
+| ADC / DAC | [§8](#_8-adc-dac-adc-dac) |
+| DMA | [§9](#_9-dma-dma) |
+| RTC / 备份域 | [§10](#_10-rtc-与备份域-rtc-rtc-ex-pwr) |
+| Flash / IAP | [§11](#_11-flash-flash-flash-ex) |
+| 看门狗 | [§12](#_12-看门狗-iwdg-wwdg) |
+| FreeRTOS 常用宏 | [§13](#_13-freertos-常用宏) |
 
 ## 1. 系统与时钟（HAL / RCC）
 
