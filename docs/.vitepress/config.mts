@@ -196,6 +196,8 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
+    // SVG 优先；ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
     ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#15181d', media: '(prefers-color-scheme: dark)' }]
   ],
@@ -262,7 +264,8 @@ export default defineConfig({
 
   themeConfig: {
     // 导航字标：图形标 + Rysta；明暗各一份，避免深色下用错色。
-    siteTitle: 'Rysta',
+    // 导航字标与首页 Hero / 页脚共用同一字形（RYSTA），站点 <title> 仍用自然大小写
+    siteTitle: 'RYSTA',
     logo: {
       light: '/brand/rysta-mark.svg',
       dark: '/brand/rysta-mark-dark.svg'
