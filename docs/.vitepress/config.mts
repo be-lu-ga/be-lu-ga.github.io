@@ -28,8 +28,13 @@ const stm32Manifest = JSON.parse(
 ) as {
   title: string
   subtitle?: string
-  parts: { id: string; title: string; chapters: { title: string; file: string }[] }[]
-  appendices?: { title: string; file: string }[]
+  // T3.1：章节/附录另带知识元数据 type/domain（见 docs/DESIGN/T3-ARCHITECTURE-DECISIONS.md）
+  parts: {
+    id: string
+    title: string
+    chapters: { title: string; file: string; type?: string; domain?: string }[]
+  }[]
+  appendices?: { title: string; file: string; type?: string; domain?: string }[]
 }
 
 /** 章节文件（v1-drivers/09-gpio.md）→ 站点路由（/stm32/v1-drivers/09-gpio） */

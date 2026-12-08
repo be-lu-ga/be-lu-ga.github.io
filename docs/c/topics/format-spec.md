@@ -1,3 +1,9 @@
+---
+type: cheatsheet
+domain: learn
+description: printf 与 scanf 的格式说明符、宽度精度与转义字符速查。
+---
+
 # 数据类型 × 格式符
 
 C 里输入输出全靠格式符，`scanf` 和 `printf` 用的符号大部分相同，**只有 `double` 输入这一项不一样**：输入必须 `%lf`，输出 `%f` 和 `%lf` 都行。

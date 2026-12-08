@@ -1,5 +1,8 @@
 ---
 title: 通往单片机之路
+description: STM32 教程总览：47 章 + 6 附录，从点亮一颗灯到交付一个系统。
+type: index
+domain: learn
 pageClass: stm32
 ---
 

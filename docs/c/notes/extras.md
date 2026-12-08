@@ -1,3 +1,9 @@
+---
+type: index
+domain: learn
+description: C 语言配套速查页导航：格式说明符、数学函数与字符串函数三份速查。
+---
+
 # 配套速查页
 
 | 文件 | 内容 |

@@ -1,3 +1,9 @@
+---
+type: cheatsheet
+domain: learn
+description: 常用数学函数的原型、参数、返回值与易错边界速查。
+---
+
 # math.h 常用数学函数
 
 参数与返回值几乎都是 `double`，只有 `abs` 家族吃整数、`rand` 返回 `int`。
