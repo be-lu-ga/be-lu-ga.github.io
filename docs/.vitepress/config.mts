@@ -188,10 +188,17 @@ function tokenize(text: string): string[] {
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '个人知识库',
-  description: '按课程组织的复习笔记、知识点索引与 PTA 题解',
+  title: 'Rysta · Quiet Research Workspace',
+  description: '个人知识库：C 语言复习笔记、PTA 题解与 STM32 嵌入式教程',
+  // 页面标题沿用 VitePress 默认模板（页面名 | 站点名）；首页自动只用站点名，不再叠加
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
+    ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#15181d', media: '(prefers-color-scheme: dark)' }]
+  ],
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
   vite: {
@@ -254,11 +261,19 @@ export default defineConfig({
   },
 
   themeConfig: {
+    // 导航字标：图形标 + Rysta；明暗各一份，避免深色下用错色。
+    siteTitle: 'Rysta',
+    logo: {
+      light: '/brand/rysta-mark.svg',
+      dark: '/brand/rysta-mark-dark.svg'
+    },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
+
     // 一级导航只留两门课：C 语言、STM32。复习笔记、PTA 题解、专题都在
     // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
     nav: [
-      { text: '💻 C 语言', link: '/c/' },
-      { text: '🔧 STM32', link: '/stm32/' }
+      { text: 'C 语言', link: '/c/' },
+      { text: 'STM32', link: '/stm32/' }
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
