@@ -18,13 +18,42 @@
     ]
   },
   "stats": {
-    "pages": 448,
-    "contentEdges": 1440,
-    "relatedEdges": 99,
-    "targets": 446,
+    "pages": 451,
+    "contentEdges": 1549,
+    "relatedEdges": 112,
+    "targets": 450,
     "unresolved": 0
   },
   "index": {
+    "/c/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "C 语言"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言"
+          ]
+        }
+      ]
+    },
     "/c/notes/appendix-a": {
       "related": [],
       "content": [
@@ -34,6 +63,22 @@
           "anchors": [],
           "texts": [
             "附录 A",
+            "附录 A 七章易错点总表"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "附录 A 七章易错点总表"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
             "附录 A 七章易错点总表"
           ]
         }
@@ -57,6 +102,24 @@
             "1.3 微型计算机基本构成",
             "1.4 微机的技术指标",
             "第 1 章"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "第一章",
+            "第一章 计算机基础"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "C 第一章",
+            "第一章 计算机基础"
           ]
         },
         {
@@ -89,6 +152,14 @@
             "2.4 C 语言程序的编译与运行",
             "2.5 C 开发环境",
             "第 2 章"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第二章 C 语言概述"
           ]
         },
         {
@@ -563,6 +634,24 @@
           "texts": [
             "§3.1 数据类型",
             "§3.4 运算符与表达式"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "第三章",
+            "第三章 基本数据类型与运算"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "第三章",
+            "第三章 基本数据类型与运算"
           ]
         }
       ]
@@ -3186,6 +3275,24 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 4,
+          "anchors": [],
+          "texts": [
+            "第六章",
+            "第六章 指针"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "第六章",
+            "第六章 指针"
+          ]
+        },
+        {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
           "anchors": [],
@@ -3401,6 +3508,23 @@
           ],
           "texts": [
             "§7.1 结构体"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第七章"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "第七章",
+            "第七章 结构体、共用体、枚举与文件"
           ]
         }
       ]
@@ -8002,6 +8126,31 @@
           ]
         },
         {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "中断上下文与现场保护"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 4,
+          "anchors": [],
+          "texts": [
+            "中断上下文",
+            "中断上下文与现场保护"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "中断上下文与现场保护"
+          ]
+        },
+        {
           "source": "/knowledge/topics/interrupt-and-concurrency",
           "count": 1,
           "anchors": [],
@@ -8035,6 +8184,31 @@
           ]
         },
         {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "寄存器映射与 MMIO"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "MMIO",
+            "寄存器映射与 MMIO"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "寄存器映射与 MMIO"
+          ]
+        },
+        {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
           "anchors": [],
@@ -8056,6 +8230,30 @@
           ]
         },
         {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "环形缓冲区"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "环形缓冲区"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "环形缓冲区"
+          ]
+        },
+        {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
           "anchors": [],
@@ -8068,6 +8266,30 @@
     "/concepts/stack-and-heap": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "栈、堆与对象生命周期"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "栈、堆与对象生命周期"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "栈、堆与对象生命周期"
+          ]
+        },
         {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
@@ -8109,6 +8331,30 @@
           ]
         },
         {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "volatile 与编译器可见性"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "volatile 与编译器可见性"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "volatile 与编译器可见性"
+          ]
+        },
+        {
           "source": "/knowledge/topics/interrupt-and-concurrency",
           "count": 1,
           "anchors": [],
@@ -8118,9 +8364,57 @@
         }
       ]
     },
+    "/knowledge/": {
+      "related": [
+        "/knowledge/maps/computer-organization-map",
+        "/knowledge/maps/embedded-systems-map"
+      ],
+      "content": []
+    },
+    "/knowledge/maps/computer-organization-map": {
+      "related": [
+        "/knowledge/"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理"
+          ]
+        }
+      ]
+    },
+    "/knowledge/maps/embedded-systems-map": {
+      "related": [
+        "/knowledge/"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
+        }
+      ]
+    },
     "/knowledge/topics/communication-and-buffers": {
       "related": [
         "/concepts/ring-buffer",
+        "/knowledge/",
+        "/knowledge/maps/computer-organization-map",
+        "/knowledge/maps/embedded-systems-map",
         "/knowledge/topics/interrupt-and-concurrency",
         "/rc-embedded/examples/perfect-serial",
         "/rc-embedded/examples/serial-idle",
@@ -8143,6 +8437,30 @@
           "anchors": [],
           "texts": [
             "主题：通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
           ]
         },
         {
@@ -8183,6 +8501,9 @@
       "related": [
         "/concepts/interrupt-context",
         "/concepts/volatile-and-compiler",
+        "/knowledge/",
+        "/knowledge/maps/computer-organization-map",
+        "/knowledge/maps/embedded-systems-map",
         "/knowledge/topics/memory-and-address-space",
         "/rc-embedded/examples/race-condition",
         "/rc-embedded/lectures/03-peripherals",
@@ -8213,6 +8534,30 @@
           "anchors": [],
           "texts": [
             "主题：中断、并发与实时"
+          ]
+        },
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "中断、并发与实时"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "中断、并发与实时"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "中断、并发与实时"
           ]
         },
         {
@@ -8254,6 +8599,9 @@
         "/c/notes/ch06",
         "/concepts/mmio",
         "/concepts/stack-and-heap",
+        "/knowledge/",
+        "/knowledge/maps/computer-organization-map",
+        "/knowledge/maps/embedded-systems-map",
         "/knowledge/topics/communication-and-buffers",
         "/stm32/v0-foundations/01-c-memory-model",
         "/stm32/v0-foundations/06-linker-startup-map",
@@ -8283,6 +8631,30 @@
           "anchors": [],
           "texts": [
             "主题：内存与地址空间"
+          ]
+        },
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
           ]
         },
         {
@@ -8322,6 +8694,30 @@
     "/rc-embedded/": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训"
+          ]
+        },
         {
           "source": "/rc-embedded/lectures/01-intro",
           "count": 1,
@@ -8368,6 +8764,22 @@
         "/rc-embedded/lectures/02-environment"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "cmake_template"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "cmake_template"
+          ]
+        },
         {
           "source": "/rc-embedded/",
           "count": 2,
@@ -8427,6 +8839,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "input"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -8457,6 +8877,14 @@
         "/rc-embedded/lectures/03-peripherals"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "input_capture"
+          ]
+        },
         {
           "source": "/rc-embedded/",
           "count": 1,
@@ -8498,6 +8926,14 @@
           "anchors": [],
           "texts": [
             "RC perfect_serial"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "perfect_serial"
           ]
         },
         {
@@ -8598,6 +9034,14 @@
       ],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "perfect_switch"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -8659,6 +9103,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "pwm"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -8688,6 +9140,22 @@
           "anchors": [],
           "texts": [
             "RC race_condition"
+          ]
+        },
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "race_condition"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "race_condition"
           ]
         },
         {
@@ -8727,6 +9195,14 @@
     "/rc-embedded/examples/serial-idle": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "serial_idle"
+          ]
+        },
         {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
@@ -8773,6 +9249,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "serial_it"
+          ]
+        },
+        {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
           "anchors": [],
@@ -8817,6 +9301,14 @@
     "/rc-embedded/examples/simple-serial": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "simple_serial"
+          ]
+        },
         {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
@@ -8905,6 +9397,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 1 讲 导论"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -8935,6 +9435,22 @@
         "/rc-embedded/examples/cmake-template"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 2 讲 环境"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "RC 第 2 讲"
+          ]
+        },
         {
           "source": "/rc-embedded/",
           "count": 1,
@@ -8974,6 +9490,23 @@
           "anchors": [],
           "texts": [
             "RC 第 3 讲：STM32 基础外设开发"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 3 讲 外设"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "STM32 基础外设开发",
+            "第 3 讲"
           ]
         },
         {
@@ -9098,6 +9631,15 @@
         "/rc-embedded/examples/simple-serial"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "RC 第 4 讲",
+            "第 4 讲"
+          ]
+        },
         {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
@@ -9265,6 +9807,30 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "STM32"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 教程"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 教程"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -9393,6 +9959,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 附录 C 习题与自测答案"
+          ]
+        },
+        {
           "source": "/stm32/",
           "count": 1,
           "anchors": [],
@@ -9413,6 +9987,22 @@
     "/stm32/appendix/D-glossary": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "附录 D 术语表"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 附录 D 术语表"
+          ]
+        },
         {
           "source": "/stm32/",
           "count": 1,
@@ -9533,6 +10123,22 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "HAL 速查表"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "HAL 速查表"
+          ]
+        },
+        {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
           "anchors": [],
@@ -9594,6 +10200,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "外设总线与引脚速查表"
+          ]
+        },
+        {
           "source": "/stm32/",
           "count": 1,
           "anchors": [],
@@ -9638,6 +10252,22 @@
     "/stm32/cheatsheets/寄存器速查表": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "寄存器速查表"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "寄存器速查表"
+          ]
+        },
         {
           "source": "/stm32/",
           "count": 1,
@@ -9795,6 +10425,24 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "内存模型",
+            "嵌入式 C 的内存模型与指针"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "嵌入式 C 内存模型",
+            "嵌入式 C 的内存模型与指针"
+          ]
+        },
+        {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
           "anchors": [],
@@ -9897,6 +10545,22 @@
           "anchors": [],
           "texts": [
             "STM32 第 2 章：volatile 与未定义行为"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "volatile、const 与未定义行为"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "volatile、const 与未定义行为"
           ]
         },
         {
@@ -10032,6 +10696,25 @@
           "anchors": [],
           "texts": [
             "STM32 第 3 章：结构体、ABI 与寄存器映射"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "结构体、ABI 与寄存器映射",
+            "结构体与 ABI"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "寄存器组映射",
+            "结构体、ABI 与寄存器映射",
+            "结构体与 ABI"
           ]
         },
         {
@@ -10180,6 +10863,23 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "函数指针、状态机与调用约定",
+            "调用约定"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "函数指针、状态机与调用约定"
+          ]
+        },
+        {
           "source": "/stm32/appendix/A-engineering-deep-read",
           "count": 1,
           "anchors": [],
@@ -10272,6 +10972,23 @@
     "/stm32/v0-foundations/05-toolchain-four-steps": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "四步构建",
+            "工具链与四步构建"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "工具链与四步构建"
+          ]
+        },
         {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
@@ -10385,6 +11102,23 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 6,
+          "anchors": [],
+          "texts": [
+            "链接与启动",
+            "链接脚本、启动与 map 体积审计"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "链接脚本、启动与 map 体积审计"
+          ]
+        },
+        {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
           "anchors": [],
@@ -10479,6 +11213,14 @@
     "/stm32/v0-foundations/07-build-systems-legacy": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "构建系统与遗留坑"
+          ]
+        },
         {
           "source": "/stm32/appendix/B-project-index",
           "count": 1,
@@ -10585,6 +11327,25 @@
           "anchors": [],
           "texts": [
             "STM32 第 8 章：存储器地图与时钟树"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 6,
+          "anchors": [],
+          "texts": [
+            "架构、存储器地图与时钟树",
+            "架构与存储器地图"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 4,
+          "anchors": [],
+          "texts": [
+            "存储器地图",
+            "架构、存储器地图与时钟树",
+            "架构与存储器地图"
           ]
         },
         {
@@ -10817,6 +11578,22 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "GPIO"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "GPIO"
+          ]
+        },
+        {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
           "anchors": [],
@@ -10999,6 +11776,25 @@
           "anchors": [],
           "texts": [
             "STM32 第 10 章：中断、NVIC/EXTI"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "中断",
+            "中断、NVIC/EXTI",
+            "中断、NVIC/EXTI、CLIC 与双核"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "中断、NVIC/EXTI",
+            "中断、NVIC/EXTI、CLIC 与双核"
           ]
         },
         {
@@ -11220,6 +12016,23 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "SysTick 与时基"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "SysTick",
+            "SysTick 与时基"
+          ]
+        },
+        {
           "source": "/stm32/appendix/B-project-index",
           "count": 1,
           "anchors": [],
@@ -11338,6 +12151,14 @@
     "/stm32/v1-drivers/12-timers-pwm": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "定时器与 PWM"
+          ]
+        },
         {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
@@ -11513,6 +12334,23 @@
         "/rc-embedded/lectures/04-communication"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "UART 帧协议"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "UART 与可恢复帧协议",
+            "UART 帧协议"
+          ]
+        },
         {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
@@ -11726,6 +12564,22 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "DMA"
+          ]
+        },
+        {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
           "anchors": [],
@@ -11925,6 +12779,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "ADC/DAC 与采样"
+          ]
+        },
+        {
           "source": "/stm32/appendix/B-project-index",
           "count": 1,
           "anchors": [],
@@ -12003,6 +12865,14 @@
     "/stm32/v1-drivers/16-i2c-spi": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "I2C 与 SPI"
+          ]
+        },
         {
           "source": "/rc-embedded/lectures/04-communication",
           "count": 1,
@@ -12620,6 +13490,14 @@
       ],
       "content": [
         {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "为什么需要 RTOS"
+          ]
+        },
+        {
           "source": "/knowledge/topics/interrupt-and-concurrency",
           "count": 1,
           "anchors": [],
@@ -12729,6 +13607,14 @@
           "anchors": [],
           "texts": [
             "STM32 第 22 章：任务、TCB 与调度器"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "任务、TCB 与调度"
           ]
         },
         {
@@ -12880,6 +13766,22 @@
           ]
         },
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "上下文切换与移植"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "上下文切换与移植"
+          ]
+        },
+        {
           "source": "/knowledge/topics/interrupt-and-concurrency",
           "count": 1,
           "anchors": [],
@@ -12973,6 +13875,14 @@
           "texts": [
             "STM32 第 24 章",
             "STM32 第 24 章：队列、信号量与通知"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "队列、信号量与通知"
           ]
         },
         {
@@ -13093,6 +14003,14 @@
           "anchors": [],
           "texts": [
             "STM32 第 25 章：内存管理"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存管理"
           ]
         },
         {
@@ -13976,6 +14894,23 @@
           "anchors": [],
           "texts": [
             "STM32 第 34 章：多核、Cache 与一致性"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "多核、Cache 与内存一致性",
+            "多核与 Cache"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "多核、Cache 与内存一致性"
           ]
         },
         {

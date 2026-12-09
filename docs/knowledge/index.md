@@ -1,0 +1,70 @@
+---
+type: index
+domain: meta
+description: 知识层统一入口：Topic 横向串主题、Concept 纵向立概念、MOC 给出跨课程全景，并说明三者关系和从哪开始读。
+tags: [知识入口, 导航, MOC, Topic, Concept]
+status: seedling
+related:
+  - /knowledge/maps/embedded-systems-map
+  - /knowledge/maps/computer-organization-map
+  - /knowledge/topics/memory-and-address-space
+  - /knowledge/topics/interrupt-and-concurrency
+  - /knowledge/topics/communication-and-buffers
+---
+
+# 知识入口
+
+> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程总览仍然在 [C 语言](/c/) 与 [STM32](/stm32/) 里。
+
+## 三类资源
+
+| 资源 | 回答的问题 | 形态 | 什么时候用 |
+| --- | --- | --- | --- |
+| **Topic**（主题） | 同一件事在几门课里分别怎么讲？ | 横向长文，跨课程拼接 | 学完某章、想把散落的知识串起来 |
+| **Concept**（概念） | 这个词到底是什么意思、边界在哪？ | 单概念、六段结构 | 遇到一个反复出现但说不清的术语 |
+| **MOC**（知识地图） | 整个领域的知识怎么组织、先学什么？ | 全景导航，链接到 Topic/Concept/课程页 | 开始一个新方向，或想检查自己缺哪块 |
+
+三者关系：
+
+```
+MOC（全景：领域与顺序）
+ ├─ Topic（横向主题线）── 引用 Concept 解释术语
+ ├─ Concept（纵向概念卡）── 链接回 Topic 与课程页
+ └─ 课程页（C / STM32 / RC）── 原始知识与例题
+```
+
+Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。
+
+## 两张知识地图
+
+- [嵌入式系统全景](/knowledge/maps/embedded-systems-map)——六个知识领域、三门课的衔接关系、四阶段学习路径。**适合**刚开始接触嵌入式、或想知道「C 学完该接什么」的人。
+- [计算机组成与运行原理](/knowledge/maps/computer-organization-map)——从数制、内存布局、编译链接到启动、执行与外设访问的八环链条。**适合**想搞清「一段 C 代码到底怎么变成硬件动作」的人。
+
+两张图的分工：全景图管**领域与顺序**，组成图管**运行机制与因果**。先读哪张取决于你的问题，不存在必须的先后。
+
+## 三个主题
+
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本、MCU 存储器映射三套说法怎么对齐。
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与最坏响应时间。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列、DMA 搬运与缓冲区寿命。
+
+## 五个概念
+
+- 内存与地址：[栈、堆与对象生命周期](/concepts/stack-and-heap)、[volatile 与编译器可见性](/concepts/volatile-and-compiler)。
+- 机器与外设：[寄存器映射与 MMIO](/concepts/mmio)。
+- 并发与数据流：[中断上下文与现场保护](/concepts/interrupt-context)、[环形缓冲区](/concepts/ring-buffer)。
+
+## 从哪里开始
+
+| 你的处境 | 建议入口 | 读完的下一步 |
+| --- | --- | --- |
+| 刚学完 C 的指针与结构体 | [内存与地址空间](/knowledge/topics/memory-and-address-space) | 进 [嵌入式系统全景](/knowledge/maps/embedded-systems-map) 的阶段 1 |
+| 正在学 STM32，能点灯但说不清原理 | [寄存器映射与 MMIO](/concepts/mmio) → [计算机组成与运行原理](/knowledge/maps/computer-organization-map) | 读「程序运行路径」一节 |
+| 写串口/中断遇到偶发 bug | [中断上下文与现场保护](/concepts/interrupt-context)、[中断、并发与实时](/knowledge/topics/interrupt-and-concurrency) | 看 [race_condition](/rc-embedded/examples/race-condition) 例程 |
+| 要做机器人队项目 | [嵌入式系统全景](/knowledge/maps/embedded-systems-map) 的阶段 2–3 | [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers) |
+
+## 使用约定
+
+- 本入口与三张图都只链接**真实存在**的页面；Build（工程项目）与 Journal（复盘）目前是规划位，不建空页。
+- 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/) 为准。
+- 新增 MOC 需要走 ADR 决策，不在本页临时挂目录；Topic 与 Concept 的增补同样以决策记录为准。
