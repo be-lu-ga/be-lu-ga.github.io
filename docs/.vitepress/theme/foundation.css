@@ -1,0 +1,722 @@
+/* Rysta 2.0 · 基础样式（T1）
+   ------------------------------------------------
+   只做三件事：
+   1) 把 token 落到 DefaultTheme 的外壳与正文上（版式宽度、字体层级、间距）；
+   2) 统一长文阅读的排版元素（代码、表格、引用、提示框、折叠块、图片、图注）；
+   3) 首页 Hero / 卡片 / 页脚的轻量收敛（首页结构改造在 T2）。
+
+   约定：
+   - 覆盖 DefaultTheme 的布局规则时，选择器一律加 `#app` 提特异性，
+     因为主题的 `.content-container` 等规则带 data-v 作用域属性，普通写法覆盖不住。
+   - 这里不出现任何硬编码色值，全部走 tokens.css 的 --r-*。 */
+
+/* ---------- 1. 基础 ---------- */
+
+body {
+  font-family: var(--r-font-sans);
+  font-size: var(--r-fs-body);
+  color: var(--r-text-1);
+  background-color: var(--r-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 2. 外壳：导航 / 侧栏 / 正文列宽 / 目录 ---------- */
+
+.VPNavBar {
+  border-bottom: 1px solid var(--r-border);
+  background-color: var(--r-nav-bg);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.VPNavBarTitle .title {
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+
+.VPNavBarMenuLink {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.VPNavBarMenuLink.active {
+  color: var(--r-link);
+}
+
+.VPSidebar {
+  background-color: var(--r-bg-page);
+  border-right: 1px solid var(--r-border);
+}
+
+.VPSidebarItem .text {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--r-text-2);
+}
+
+.VPSidebarItem.is-active > .item .text {
+  color: var(--r-link);
+  font-weight: 600;
+}
+
+.VPSidebarItem .link:hover .text {
+  color: var(--r-text-1);
+}
+
+.VPLocalNav {
+  background-color: var(--r-bg-page);
+  border-bottom: 1px solid var(--r-border);
+}
+
+/* 正文列宽：默认主题是 688px（scoped），这里用 #app 提到 780px。
+   1280–1439 之间左侧栏 + 右侧目录会挤压正文，改用可用的剩余宽度。 */
+#app .VPDoc.has-aside .content-container {
+  max-width: var(--r-content-width);
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+  #app .VPDoc.has-aside .content-container {
+    max-width: calc(100vw - 560px);
+  }
+}
+
+/* 右侧目录：208px（默认 224），与正文的间距略收 */
+@media (min-width: 1280px) {
+  #app .VPDoc .aside {
+    max-width: calc(var(--r-aside-width) + var(--r-space-8));
+  }
+
+  #app .VPDoc .aside-container {
+    width: var(--r-aside-width);
+  }
+}
+
+.VPDocAsideOutline .outline-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--r-text-3);
+}
+
+.VPDocAsideOutline .outline-link {
+  font-size: 13px;
+  line-height: 1.6;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  color: var(--r-text-2);
+  transition: color var(--r-dur) var(--r-ease);
+}
+
+.VPDocAsideOutline .outline-link:hover,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--r-link);
+}
+
+.VPDocAsideOutline .outline-marker {
+  width: 2px;
+  background-color: var(--r-accent);
+}
+
+/* 注意：不要给 `.VPDocAside .spacer` 上色 —— 它是 flex-grow 的占位元素，
+   上色会变成目录下方一大块实心灰块（T1 自查时踩过）。 */
+
+/* 导航字标：与首页 RYSTA 用同一套衬线，只改字形，不动布局 */
+.VPNavBarTitle .title span {
+  font-family: var(--r-font-serif);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--r-text-1);
+}
+/* ---------- 3. 正文排版 ---------- */
+
+.vp-doc {
+  font-size: var(--r-fs-body);
+  line-height: var(--r-lh-body);
+  color: var(--r-text-1);
+}
+
+.vp-doc p,
+.vp-doc li {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.vp-doc p {
+  margin: 0 0 1.05em;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+  color: var(--r-text-1);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--r-font-serif);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.vp-doc h5,
+.vp-doc h6 {
+  font-family: var(--r-font-sans);
+  letter-spacing: 0.02em;
+}
+
+.vp-doc h1 {
+  margin: 0 0 var(--r-space-4);
+  font-size: var(--r-fs-h1);
+  line-height: var(--r-lh-heading);
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  margin: var(--r-space-12) 0 var(--r-space-4);
+  padding-top: var(--r-space-6);
+  border-top: 1px solid var(--r-border);
+  font-size: var(--r-fs-h2);
+  line-height: var(--r-lh-tight);
+}
+
+.vp-doc h3 {
+  margin: var(--r-space-8) 0 var(--r-space-3);
+  font-size: var(--r-fs-h3);
+  line-height: var(--r-lh-tight);
+}
+
+.vp-doc h4 {
+  margin: var(--r-space-6) 0 var(--r-space-2);
+  font-size: var(--r-fs-h4);
+  line-height: 1.45;
+}
+
+.vp-doc h5 {
+  margin: var(--r-space-6) 0 var(--r-space-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vp-doc h6 {
+  margin: var(--r-space-6) 0 var(--r-space-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+
+.vp-doc a {
+  color: var(--r-link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--r-link) 34%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--r-dur) var(--r-ease),
+    text-decoration-color var(--r-dur) var(--r-ease);
+}
+
+.vp-doc a:hover {
+  color: var(--r-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.vp-doc li > a,
+.vp-doc p > a {
+  font-weight: 500;
+}
+
+.vp-doc hr {
+  margin: var(--r-space-12) 0;
+  border: 0;
+  border-top: 1px solid var(--r-border);
+}
+
+.vp-doc blockquote {
+  margin: var(--r-space-6) 0;
+  padding: var(--r-space-3) var(--r-space-6);
+  border-left: 2px solid var(--r-accent);
+  border-radius: 0 var(--r-radius-md) var(--r-radius-md) 0;
+  background-color: var(--r-bg-muted);
+  color: var(--r-text-2);
+}
+
+.vp-doc blockquote > p {
+  margin: 0.35em 0;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: inherit;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: var(--r-space-3) 0 var(--r-space-4);
+  padding-left: 1.4em;
+}
+
+.vp-doc li + li {
+  margin-top: var(--r-space-2);
+}
+
+.vp-doc li > p {
+  margin: 0.35em 0;
+}
+
+.vp-doc kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border: 1px solid var(--r-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-bg-surface);
+  font-family: var(--r-font-mono);
+  font-size: 0.82em;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--r-text-2);
+}
+
+/* ---------- 4. 代码 ---------- */
+
+.vp-doc :not(pre) > code {
+  padding: 1px 5px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-bg-muted);
+  font-family: var(--r-font-mono);
+  font-size: 0.86em;
+  color: var(--r-code-text);
+}
+
+.vp-doc div[class*='language-'] {
+  margin: var(--r-space-6) 0;
+  border: 1px solid var(--r-code-border);
+  border-radius: var(--r-radius-lg);
+  background-color: var(--r-code-bg);
+  overflow: hidden;
+}
+
+.vp-doc div[class*='language-'] pre {
+  margin: 0;
+  padding: var(--r-space-4) var(--r-space-6);
+  background-color: transparent;
+  font-size: var(--r-fs-code);
+  line-height: 1.72;
+}
+
+.vp-doc div[class*='language-'] code {
+  font-family: var(--r-font-mono);
+  font-size: var(--r-fs-code);
+}
+
+.vp-doc div[class*='language-'] > span.lang {
+  top: var(--r-space-2);
+  right: var(--r-space-3);
+  font-family: var(--r-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  top: 6px;
+  right: 6px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-bg-surface);
+}
+
+.vp-doc div[class*='language-'] > button.copy:hover {
+  background-color: var(--r-bg-muted);
+}
+
+.vp-doc pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.vp-doc pre::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: var(--r-border-strong);
+}
+
+.vp-doc pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--r-border-strong) transparent;
+}
+
+/* ---------- 5. 表格 ---------- */
+
+.vp-doc table {
+  margin: var(--r-space-6) 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 9px 14px;
+  border: 1px solid var(--r-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.vp-doc th {
+  background-color: var(--r-bg-muted);
+  font-size: var(--r-fs-small);
+  font-weight: 600;
+  color: var(--r-text-2);
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--r-bg-subtle);
+}
+
+/* 窄屏宽表：表格自身横向滚动，单元格保留可读宽度，避免中文逐字竖排。
+   ≤640px 才生效，桌面端布局不变；STM32 已包在 .table-scroll 里的表格不受影响
+   （stm32.css 的 display: table 优先级更高）。 */
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .vp-doc table th,
+  .vp-doc table td {
+    min-width: 7.5em;
+  }
+}
+
+/* ---------- 6. 提示框 / 折叠块 / 图片 / 图注 ---------- */
+
+.vp-doc .custom-block {
+  padding: var(--r-space-3) var(--r-space-6);
+  border-width: 1px;
+  border-radius: var(--r-radius-md);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-weight: 600;
+}
+
+.vp-doc details {
+  margin: var(--r-space-6) 0;
+  padding: 0 var(--r-space-4);
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-md);
+  background-color: var(--r-bg-surface);
+}
+
+.vp-doc details summary {
+  padding: var(--r-space-3) 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--r-text-1);
+  cursor: pointer;
+}
+
+.vp-doc details summary:hover {
+  color: var(--r-link);
+}
+
+.vp-doc details[open] {
+  padding-bottom: var(--r-space-2);
+}
+
+.vp-doc figure {
+  margin: var(--r-space-8) 0;
+}
+
+.vp-doc figure img {
+  border-radius: var(--r-radius-md);
+}
+
+.vp-doc figcaption {
+  margin-top: var(--r-space-3);
+  font-size: var(--r-fs-caption);
+  line-height: 1.6;
+  color: var(--r-text-3);
+  text-align: center;
+}
+
+.vp-doc img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 7. 文档页脚 ---------- */
+
+.VPDocFooter {
+  margin-top: var(--r-space-16);
+  border-top: 1px solid var(--r-border);
+}
+
+.VPDocFooter .pager-link {
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-md);
+  background-color: var(--r-bg-surface);
+  transition: border-color var(--r-dur) var(--r-ease),
+    box-shadow var(--r-dur) var(--r-ease);
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--r-border-strong);
+  box-shadow: var(--r-shadow-sm);
+}
+
+.VPDocFooter .pager-link .title {
+  font-size: 14px;
+  color: var(--r-text-1);
+}
+
+.VPDocFooter .pager-link .desc {
+  font-size: 12.5px;
+  color: var(--r-text-3);
+}
+
+/* ---------- 8. 首页：Quiet Research Workspace（T2） ---------- */
+/* 结构在 docs/index.md（layout: home + 手写 HTML），这里只做版式。
+   所有选择器都挂在 .rysta-home（frontmatter.pageClass）下，不碰课程页。 */
+
+.rysta-home .VPHome,
+.rysta-home .VPHomeContent { padding: 0; }
+.rysta-home .VPHome .vp-doc { max-width: none; padding: 0; }
+/* 首页有自己的品牌页脚，隐藏默认主题的文本页脚，避免两条页脚 */
+.rysta-home .VPFooter { display: none; }
+
+.rysta-home .r-home {
+  max-width: var(--r-home-width);
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* Hero */
+.rysta-home .r-hero { padding: 88px 0; }
+.rysta-home .r-brand,
+.rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
+.rysta-home .r-mark { width: 44px; height: 44px; flex: none; color: var(--r-accent); }
+.rysta-home .r-word {
+  font-family: var(--r-font-serif);
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--r-text-1);
+}
+.rysta-home .r-slogan {
+  margin: 28px 0 0;
+  font-family: var(--r-font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--r-text-1);
+}
+.rysta-home .r-lead {
+  max-width: 640px;
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--r-text-2);
+}
+.rysta-home .r-hint { margin: 22px 0 0; font-size: 13px; color: var(--r-text-3); }
+.rysta-home .r-hint kbd {
+  margin-right: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  background: var(--r-bg-surface);
+  font-size: 11.5px;
+}
+
+/* 区块骨架：首屏之后才需要段间距 */
+.rysta-home .r-sec { margin-top: 96px; }
+.rysta-home .r-hero + .r-sec { margin-top: 0; }
+.rysta-home .r-label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+.rysta-home .r-title {
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 0;
+  font-family: var(--r-font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--r-text-1);
+}
+
+/* 四域 */
+.rysta-home .r-domains {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rysta-home .r-domain {
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  padding: 18px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-md);
+  background: var(--r-bg-surface);
+}
+.rysta-home .r-domain.is-live { border-color: var(--r-border-strong); }
+.rysta-home .r-badge { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--r-text-3); }
+.rysta-home .is-live .r-badge { color: var(--r-link); }
+.rysta-home .r-domain-name {
+  margin: 10px 0 0;
+  font-family: var(--r-font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--r-text-1);
+}
+.rysta-home .r-domain-desc { margin: 6px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--r-text-2); }
+
+/* 学习库 */
+.rysta-home .r-library {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--r-border);
+}
+.rysta-home .r-course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--r-border);
+}
+.rysta-home .r-course-name {
+  margin: 0;
+  font-family: var(--r-font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--r-text-1);
+}
+.rysta-home .r-kind {
+  margin-left: 10px;
+  font-family: var(--r-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+.rysta-home .r-course-desc { margin: 8px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--r-text-2); }
+.rysta-home .r-metrics { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--r-text-3); }
+.rysta-home .r-course-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+/* Featured */
+.rysta-home .r-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rysta-home .r-kicker { font-size: 11.5px; letter-spacing: 0.06em; color: var(--r-text-3); }
+.rysta-home .r-feature-name {
+  margin: 10px 0 0;
+  font-family: var(--r-font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.rysta-home .r-feature-why { margin: 8px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--r-text-2); }
+
+/* 链接与页脚 */
+.rysta-home .r-home a { color: var(--r-link); text-decoration: none; transition: color var(--r-dur) var(--r-ease); }
+.rysta-home .r-feature-name a { color: var(--r-text-1); }
+.rysta-home .r-home a:hover,
+.rysta-home .r-feature-name a:hover { color: var(--r-accent-strong); }
+.rysta-home .r-go { margin-top: 12px; font-size: 13px; }
+.rysta-home .r-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 96px;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--r-border);
+}
+.rysta-home .r-footer .r-mark { width: 20px; height: 20px; }
+.rysta-home .r-footer .r-word { font-size: 13px; }
+.rysta-home .r-footer-links { display: flex; gap: 18px; margin-left: auto; font-size: 13px; }
+.rysta-home .r-copyright { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--r-text-3); }
+
+/* 平板：四域 2×2（960–1279）；Featured 按空间从 3 列降到 2 列（768–1023） */
+@media (max-width: 1279px) {
+  .rysta-home .r-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .rysta-home .r-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 移动端 */
+@media (max-width: 767px) {
+  .rysta-home .r-home { padding: 0 20px; }
+  .rysta-home .r-hero { padding: 56px 0 48px; }
+  .rysta-home .r-brand { gap: 10px; }
+  .rysta-home .r-mark { width: 36px; height: 36px; }
+  .rysta-home .r-word { font-size: 34px; }
+  .rysta-home .r-slogan { margin-top: 22px; font-size: 18px; }
+  .rysta-home .r-lead { font-size: 15.5px; }
+  .rysta-home .r-sec { margin-top: 56px; }
+  .rysta-home .r-hero + .r-sec { margin-top: 0; }
+  .rysta-home .r-title { font-size: 22px; }
+  .rysta-home .r-domains { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rysta-home .r-domain { min-height: 0; }
+  .rysta-home .r-course { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rysta-home .r-course-links { flex-direction: row; justify-content: flex-start; gap: 20px; }
+  .rysta-home .r-featured { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rysta-home .r-footer { margin-top: 56px; }
+  .rysta-home .r-footer-links { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rysta-home .r-home a { transition: none; }
+}
+
+/* ---------- 9. 页脚 ---------- */
+
+.VPFooter {
+  border-top: 1px solid var(--r-border);
+  background-color: transparent;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-size: 12.5px;
+  color: var(--r-text-3);
+}

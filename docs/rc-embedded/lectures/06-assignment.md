@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 摇摇棒大作业：PCB、打板、焊接、程序与调试全流程，综合运用按键与串口模块。
+related:
+  - /rc-embedded/examples/perfect-switch
+  - /rc-embedded/examples/perfect-serial
+---
+
 # 大作业：摇摇棒
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 大作业要求说明，2026.11.29，共 11 页幻灯片。

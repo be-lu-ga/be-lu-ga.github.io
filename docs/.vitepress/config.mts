@@ -28,8 +28,13 @@ const stm32Manifest = JSON.parse(
 ) as {
   title: string
   subtitle?: string
-  parts: { id: string; title: string; chapters: { title: string; file: string }[] }[]
-  appendices?: { title: string; file: string }[]
+  // T3.1：章节/附录另带知识元数据 type/domain（见 docs/DESIGN/T3-ARCHITECTURE-DECISIONS.md）
+  parts: {
+    id: string
+    title: string
+    chapters: { title: string; file: string; type?: string; domain?: string }[]
+  }[]
+  appendices?: { title: string; file: string; type?: string; domain?: string }[]
 }
 
 /** 章节文件（v1-drivers/09-gpio.md）→ 站点路由（/stm32/v1-drivers/09-gpio） */
@@ -127,7 +132,7 @@ const TOPIC_PAGES: { text: string; link: string }[] = [
   { text: '字符串函数', link: '/c/topics/string-func' }
 ]
 
-/** 机器人队嵌入式培训：课件按讲次、例程按学习顺序分组（内容固定，手写清单） */
+/** 机器人队培训（2026 秋）：课件 6 讲，按推荐阅读顺序 */
 const RC_LECTURES: { text: string; link: string }[] = [
   { text: '1 · 嵌入式开发导论', link: '/rc-embedded/lectures/01-intro' },
   { text: '2 · 开发环境搭建（专题）', link: '/rc-embedded/lectures/02-environment' },
@@ -136,10 +141,12 @@ const RC_LECTURES: { text: string; link: string }[] = [
   { text: '5 · 嵌入式软件设计模式', link: '/rc-embedded/lectures/05-design-patterns' },
   { text: '6 · 大作业：摇摇棒', link: '/rc-embedded/lectures/06-assignment' }
 ]
+
+/** 机器人队培训：14 个例程按学习阶段分组 */
 const RC_EXAMPLE_GROUPS: { text: string; collapsed: boolean; items: { text: string; link: string }[] }[] = [
   {
     text: '基础工程与 GPIO',
-    collapsed: true,
+    collapsed: false,
     items: [
       { text: 'cmake_template · 工程模板点灯', link: '/rc-embedded/examples/cmake-template' },
       { text: 'input · 按键控制 LED', link: '/rc-embedded/examples/input' },
@@ -151,7 +158,7 @@ const RC_EXAMPLE_GROUPS: { text: string; collapsed: boolean; items: { text: stri
   },
   {
     text: '定时器与 PWM',
-    collapsed: true,
+    collapsed: false,
     items: [
       { text: 'simple_timer · 定时器闪灯', link: '/rc-embedded/examples/simple-timer' },
       { text: 'pwm · 呼吸灯', link: '/rc-embedded/examples/pwm' },
@@ -161,7 +168,7 @@ const RC_EXAMPLE_GROUPS: { text: string; collapsed: boolean; items: { text: stri
   },
   {
     text: '串口通信',
-    collapsed: true,
+    collapsed: false,
     items: [
       { text: 'simple_serial · 阻塞收发', link: '/rc-embedded/examples/simple-serial' },
       { text: 'serial_it · 中断收发', link: '/rc-embedded/examples/serial-it' },
@@ -170,10 +177,8 @@ const RC_EXAMPLE_GROUPS: { text: string; collapsed: boolean; items: { text: stri
   },
   {
     text: '实战模块',
-    collapsed: true,
-    items: [
-      { text: 'perfect_serial · 实战串口驱动 ★', link: '/rc-embedded/examples/perfect-serial' }
-    ]
+    collapsed: false,
+    items: [{ text: 'perfect_serial · 实战串口驱动 ★', link: '/rc-embedded/examples/perfect-serial' }]
   }
 ]
 
@@ -238,10 +243,19 @@ function tokenize(text: string): string[] {
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '个人知识库',
-  description: '按课程组织的复习笔记、知识点索引与 PTA 题解',
+  title: 'Rysta · Quiet Research Workspace',
+  description: '个人知识库：C 语言复习笔记、PTA 题解与 STM32 嵌入式教程',
+  // 页面标题沿用 VitePress 默认模板（页面名 | 站点名）；首页自动只用站点名，不再叠加
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
+    // SVG 优先；ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
+    ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#15181d', media: '(prefers-color-scheme: dark)' }]
+  ],
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
   vite: {
@@ -304,12 +318,21 @@ export default defineConfig({
   },
 
   themeConfig: {
+    // 导航字标：图形标 + Rysta；明暗各一份，避免深色下用错色。
+    // 导航字标与首页 Hero / 页脚共用同一字形（RYSTA），站点 <title> 仍用自然大小写
+    siteTitle: 'RYSTA',
+    logo: {
+      light: '/brand/rysta-mark.svg',
+      dark: '/brand/rysta-mark-dark.svg'
+    },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
+
     // 一级导航只留两门课：C 语言、STM32。复习笔记、PTA 题解、专题都在
     // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
     nav: [
-      { text: '💻 C 语言', link: '/c/' },
-      { text: '🔧 STM32', link: '/stm32/' },
-      { text: '🤖 机器人队培训', link: '/rc-embedded/' }
+      { text: 'C 语言', link: '/c/' },
+      { text: 'STM32', link: '/stm32/' },
+      { text: '机器人队培训', link: '/rc-embedded/' }
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
@@ -326,8 +349,8 @@ export default defineConfig({
       ],
       '/stm32/': buildStm32Sidebar(),
       '/rc-embedded/': [
-        { text: '📖 课程总览', link: '/rc-embedded/' },
-        { text: '📚 课件（6 讲）', collapsed: false, items: RC_LECTURES },
+        { text: '🤖 课程总览', link: '/rc-embedded/' },
+        { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
       ]
     },

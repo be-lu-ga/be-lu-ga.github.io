@@ -1,3 +1,15 @@
+---
+type: note
+domain: learn
+description: GPIO 输出输入、轮询局限、EXTI、消抖、定时器、PWM 与输入捕获，每节配一个可烧录例程。
+related:
+  - /stm32/v1-drivers/09-gpio
+  - /stm32/v1-drivers/10-interrupts-nvic-exti
+  - /rc-embedded/examples/perfect-switch
+  - /rc-embedded/examples/input-capture
+  - /knowledge/topics/interrupt-and-concurrency
+---
+
 # STM32 基础外设开发
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 嵌入式软件部分，共 28 页幻灯片。

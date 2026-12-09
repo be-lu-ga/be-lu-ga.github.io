@@ -1,5 +1,8 @@
 ---
 title: 通往单片机之路
+description: STM32 教程总览：47 章 + 6 附录，从点亮一颗灯到交付一个系统。
+type: index
+domain: learn
 pageClass: stm32
 ---
 
@@ -44,6 +47,14 @@ pageClass: stm32
 - [附录 D · 术语表](/stm32/appendix/D-glossary)
 - [附录 E · 来源、版本与许可](/stm32/appendix/E-sources-version-license)
 - [附录 F · 开源项目与社区地图](/stm32/appendix/F-open-source-community-map)
+
+## 🔗 跨课程主题
+
+本教程按卷递进；下面三条主题线把 C、STM32 与机器人队培训中的同一批知识点横向串起来，可按主题跳读：
+
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本与 4 GB 存储器映射。
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——EXTI/NVIC、上下文切换、竞态与最坏响应时间。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——UART 帧定界、环形队列、IDLE 与 DMA。
 
 ## 📌 来源与许可
 

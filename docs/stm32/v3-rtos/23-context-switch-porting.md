@@ -2,6 +2,8 @@
 title: "上下文切换与移植"
 platforms: [f407]
 pageClass: stm32
+related:
+  - /knowledge/topics/interrupt-and-concurrency
 ---
 
 # 上下文切换与移植

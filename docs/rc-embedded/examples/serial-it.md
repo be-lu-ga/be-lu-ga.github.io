@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 中断式串口收发：接收中断配环形缓冲，避免阻塞与丢字节。
+related:
+  - /rc-embedded/lectures/04-communication
+  - /stm32/v1-drivers/13-uart-framed-protocol
+---
+
 # serial_it — 中断式串口收发
 
 > 例程目录：`tutorials/serial_it` · 配套课件：[嵌入式设备通信](../lectures/04-communication.md)（非阻塞的通信过程节，Slide 7）

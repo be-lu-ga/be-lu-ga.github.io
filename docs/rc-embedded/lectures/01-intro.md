@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 从 PC 上的 C 语言开发出发，建立「单片机也是一台计算机」与外设即寄存器的底层认知。
+related:
+  - /stm32/
+  - /stm32/v0-foundations/01-c-memory-model
+---
+
 # 嵌入式开发导论
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 嵌入式软件部分，共 15 页幻灯片。

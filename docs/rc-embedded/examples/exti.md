@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: EXTI 外部中断按键的反面教材：在中断里做延时消抖，说明为什么不该这样写。
+related:
+  - /rc-embedded/lectures/03-peripherals
+  - /stm32/v1-drivers/10-interrupts-nvic-exti
+---
+
 # exti — 外部中断按键检测（反面教材）
 
 > 例程目录：`tutorials/exti` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（中断与外部中断节，Slide 9–11）

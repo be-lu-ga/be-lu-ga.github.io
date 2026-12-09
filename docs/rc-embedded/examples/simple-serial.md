@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 阻塞式串口收发：HAL_UART_Transmit 与 Receive 的最小可运行版本。
+related:
+  - /rc-embedded/lectures/04-communication
+  - /stm32/v1-drivers/13-uart-framed-protocol
+---
+
 # simple_serial — 阻塞式串口收发
 
 > 例程目录：`tutorials/simple_serial` · 配套课件：[嵌入式设备通信](../lectures/04-communication.md)（USART 节，Slide 6）

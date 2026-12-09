@@ -1,3 +1,11 @@
+---
+type: note
+domain: learn
+description: 硬件定时器闪灯：TIM 更新中断驱动 LED，替代 HAL_Delay 的阻塞循环。
+related:
+  - /rc-embedded/lectures/03-peripherals
+---
+
 # simple_timer — 硬件定时器闪烁小灯
 
 > 例程目录：`tutorials/simple_timer` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（定时器节，Slide 17–21）

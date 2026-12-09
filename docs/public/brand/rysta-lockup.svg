@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 40" role="img" aria-label="Rysta">
+  <g transform="scale(.4)" fill="none" stroke="#527DAA" stroke-width="10">
+    <path d="M30 84V14H58a20 20 0 0 1 0 40H30"/>
+    <path d="M52 54l22 30"/>
+  </g>
+  <text x="47" y="28" font-family="Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif" font-size="25" letter-spacing="3.6" fill="#232A33">RYSTA</text>
+</svg>

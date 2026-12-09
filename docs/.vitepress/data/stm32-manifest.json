@@ -16,7 +16,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -32,7 +34,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch02",
@@ -41,7 +45,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch03",
@@ -51,7 +57,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch04",
@@ -61,7 +69,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch05",
@@ -70,7 +80,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch06",
@@ -79,7 +91,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch07",
@@ -89,7 +103,9 @@
           "platforms": [
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -107,7 +123,9 @@
             "f407",
             "f103",
             "gd32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch09",
@@ -119,7 +137,9 @@
             "f103",
             "gd32",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch10",
@@ -131,7 +151,9 @@
             "f103",
             "gd32",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch11",
@@ -141,7 +163,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch12",
@@ -152,7 +176,9 @@
             "f407",
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch13",
@@ -164,7 +190,9 @@
             "f103",
             "esp32",
             "gd32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch14",
@@ -174,7 +202,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch15",
@@ -184,7 +214,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch16",
@@ -195,7 +227,9 @@
             "f407",
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch17",
@@ -206,7 +240,9 @@
             "f407",
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -224,7 +260,9 @@
             "f407",
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch19",
@@ -235,7 +273,9 @@
             "f407",
             "f103",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch20",
@@ -245,7 +285,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -262,7 +304,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch22",
@@ -271,7 +315,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch23",
@@ -280,7 +326,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch24",
@@ -289,7 +337,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch25",
@@ -298,7 +348,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch26",
@@ -307,7 +359,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch27",
@@ -316,7 +370,9 @@
           "status": "planned",
           "platforms": [
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -333,7 +389,9 @@
           "platforms": [
             "f407",
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch29",
@@ -342,7 +400,9 @@
           "status": "planned",
           "platforms": [
             "gd32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch30",
@@ -351,7 +411,9 @@
           "status": "planned",
           "platforms": [
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch31",
@@ -360,7 +422,9 @@
           "status": "planned",
           "platforms": [
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch32",
@@ -369,7 +433,9 @@
           "status": "planned",
           "platforms": [
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch33",
@@ -379,7 +445,9 @@
           "platforms": [
             "f407",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch34",
@@ -389,7 +457,9 @@
           "platforms": [
             "esp32",
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch35",
@@ -399,7 +469,9 @@
           "platforms": [
             "f103",
             "f407"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -415,7 +487,9 @@
           "status": "planned",
           "platforms": [
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch37",
@@ -424,7 +498,9 @@
           "status": "planned",
           "platforms": [
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch38",
@@ -433,7 +509,9 @@
           "status": "planned",
           "platforms": [
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch39",
@@ -442,7 +520,9 @@
           "status": "planned",
           "platforms": [
             "f103"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -458,7 +538,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch41",
@@ -468,7 +550,9 @@
           "platforms": [
             "f407",
             "esp32"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch42",
@@ -477,7 +561,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     },
@@ -493,7 +579,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch44",
@@ -502,7 +590,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch45",
@@ -511,7 +601,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         },
         {
           "id": "ch46",
@@ -520,7 +612,9 @@
           "status": "planned",
           "platforms": [
             "generic"
-          ]
+          ],
+          "type": "note",
+          "domain": "learn"
         }
       ]
     }
@@ -530,37 +624,49 @@
       "id": "apA",
       "title": "工程深读",
       "file": "appendix/A-engineering-deep-read.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     },
     {
       "id": "apB",
       "title": "配套工程索引",
       "file": "appendix/B-project-index.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     },
     {
       "id": "apC",
       "title": "习题与自测答案",
       "file": "appendix/C-exercises-answers.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     },
     {
       "id": "apD",
       "title": "术语表",
       "file": "appendix/D-glossary.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     },
     {
       "id": "apE",
       "title": "来源、版本与许可",
       "file": "appendix/E-sources-version-license.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     },
     {
       "id": "apF",
       "title": "开源项目与社区地图",
       "file": "appendix/F-open-source-community-map.md",
-      "status": "planned"
+      "status": "planned",
+      "type": "note",
+      "domain": "learn"
     }
   ]
 }

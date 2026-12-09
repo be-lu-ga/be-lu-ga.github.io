@@ -1,3 +1,9 @@
+---
+type: index
+domain: learn
+description: C 语言课程总览：7 章复习笔记、343 道 PTA 题解与 3 篇速查专题。
+---
+
 # 💻 计算导论与程序设计（C 语言）
 
 这门课的资料分三类：**复习笔记**（按课件整理的 7 章笔记、易错点总表和配套速查）、**PTA 题解**（3 个题集共 343 题）和**专题**（格式说明符、数学函数、字符串函数三份速查表）。本页列出每类资料的内容，最后是一条复习路线；左侧栏按同样的三组组织，在任何笔记或题解页都能直接切换。
@@ -46,6 +52,14 @@
 | [格式说明符](/c/topics/format-spec) | 数据类型 × 格式符对照表 |
 | [数学函数](/c/topics/math-func) | `math.h` 常用数学函数一览与易错点 |
 | [字符串函数](/c/topics/string-func) | `string.h` 常用字符串函数一览与易错点 |
+
+## 🔗 跨课程主题
+
+同一批知识点在 C、STM32、机器人队培训里各出现一次，按主题串起来读会更顺：
+
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——变量、指针、链接脚本与 MCU 存储器映射怎么对上。
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与时限。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列与 DMA 搬运。
 
 ## 🗺️ 复习路线
 

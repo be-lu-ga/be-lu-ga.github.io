@@ -1,3 +1,16 @@
+---
+type: index
+domain: learn
+description: 北京邮电大学机器人队 2026 秋招新培训的嵌入式软件部分：6 讲课件与 14 个可烧录例程的逐字收录。
+tags: [机器人队, 嵌入式培训, STM32F103]
+related:
+  - /stm32/
+  - /stm32/v1-drivers/10-interrupts-nvic-exti
+  - /stm32/v1-drivers/13-uart-framed-protocol
+  - /stm32/v1-drivers/14-dma
+  - /stm32/v0-foundations/04-function-pointer-state-machine
+---
+
 # 机器人队嵌入式培训（2026 秋）
 
 > 北京邮电大学机器人队 2026—2027 学年秋季学期招新培训 · 嵌入式组 · 嵌入式软件部分。
@@ -7,7 +20,7 @@
 
 六讲课件按学习顺序（编号即推荐阅读顺序）：
 
-| # | 课件 | 幻灯片 | 配套例程 |
+| # | 课件 | 页数 | 配套例程 |
 | --- | --- | --- | --- |
 | 1 | [嵌入式开发导论](./lectures/01-intro.md) | 15 | —（概念铺垫） |
 | 2 | [开发环境搭建](./lectures/02-environment.md)（专题） | 5 | [cmake_template](./examples/cmake-template.md) |
@@ -27,6 +40,14 @@
 **串口通信**：[simple_serial](./examples/simple-serial.md) → [serial_it](./examples/serial-it.md) → [serial_idle](./examples/serial-idle.md)
 
 **实战模块**：[perfect_serial](./examples/perfect-serial.md)【重点，建议精读】
+
+## 🔗 跨课程主题
+
+本区例程与 STM32 教程、C 语言笔记共享同一条知识线，按主题读能看清「为什么这样设计」：
+
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——第 3 讲的中断/消抖/竞态，接到 RTOS 的调度与临界区。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——第 4 讲的串口收发，接到环形队列与 DMA 搬运。
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——缓冲区放哪、为什么局部数组传给 DMA 会出事。
 
 ## 学习路线建议
 

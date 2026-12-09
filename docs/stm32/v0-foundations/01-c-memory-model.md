@@ -2,6 +2,8 @@
 title: "嵌入式 C 的内存模型与指针"
 platforms: [generic]
 pageClass: stm32
+related:
+  - /knowledge/topics/memory-and-address-space
 ---
 
 # 嵌入式 C 的内存模型与指针

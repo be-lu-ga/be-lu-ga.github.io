@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 延时消抖版按键：用 10 ms 延时确认抖动，暴露阻塞在实时系统中的代价。
+related:
+  - /rc-embedded/lectures/03-peripherals
+  - /rc-embedded/examples/perfect-switch
+---
+
 # toggle_switch — 按键检测 + 延时消抖
 
 > 例程目录：`tutorials/toggle_switch` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（按键抖动节，Slide 12）

@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 同一任务连续演化五版代码：阻塞、事件驱动、标志位、多文件模块化到观察者模式。
+related:
+  - /stm32/v0-foundations/04-function-pointer-state-machine
+  - /rc-embedded/examples/perfect-serial
+---
+
 # 嵌入式软件设计模式
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 嵌入式软件部分，共 11 页幻灯片。

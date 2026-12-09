@@ -1,3 +1,11 @@
+---
+type: note
+domain: learn
+description: STM32F103 HAL 最小工程：CMake 与 ninja 构建、链接脚本和清理/烧录脚本。
+related:
+  - /rc-embedded/lectures/02-environment
+---
+
 # cmake_template — STM32 HAL 工程模板
 
 > 例程目录：`tutorials/cmake_template` · 配套课件：[嵌入式开发导论](../lectures/01-intro.md)、[开发环境搭建](../lectures/02-environment.md)

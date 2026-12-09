@@ -1,3 +1,11 @@
+---
+type: note
+domain: learn
+description: 输入捕获测距：TIM 捕获超声波回波脉宽，换算距离并处理计数器溢出。
+related:
+  - /rc-embedded/lectures/03-peripherals
+---
+
 # input_capture — 超声波测距（输入捕获）
 
 > 例程目录：`tutorials/input_capture` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（计时与输入捕获节，Slide 22–24）

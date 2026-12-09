@@ -1,3 +1,15 @@
+---
+type: note
+domain: learn
+description: 实战串口驱动：环形队列、空闲中断、DMA、观察者与短临界区的完整实现与逐行解析。
+tags: [重点]
+related:
+  - /rc-embedded/lectures/05-design-patterns
+  - /stm32/v1-drivers/14-dma
+  - /stm32/v1-drivers/13-uart-framed-protocol
+  - /knowledge/topics/communication-and-buffers
+---
+
 # perfect_serial — 实战级串口驱动模块
 
 > 例程目录：`tutorials/perfect_serial` · 配套课件：[嵌入式设备通信](../lectures/04-communication.md)、[嵌入式软件设计模式](../lectures/05-design-patterns.md)

@@ -1,3 +1,14 @@
+---
+type: note
+domain: learn
+description: 从串行时序到 USART 中断收发、空闲中断与 DMA，串口帧协议与逐字节时序对照。
+related:
+  - /stm32/v1-drivers/13-uart-framed-protocol
+  - /stm32/v1-drivers/14-dma
+  - /rc-embedded/examples/perfect-serial
+  - /knowledge/topics/communication-and-buffers
+---
+
 # 嵌入式设备通信
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 嵌入式软件部分，共 12 页幻灯片。

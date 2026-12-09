@@ -1,3 +1,13 @@
+---
+type: note
+domain: learn
+description: 实战按键模块：20 ms 窗口 4 次采样确认、事件回调与状态机，附逐行源码与取舍。
+tags: [重点]
+related:
+  - /rc-embedded/lectures/03-peripherals
+  - /stm32/v1-drivers/10-interrupts-nvic-exti
+---
+
 # perfect_switch — 实战级按键检测模块
 
 > 例程目录：`tutorials/perfect_switch` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（Slide 14）、[嵌入式软件设计模式](../lectures/05-design-patterns.md)

@@ -10,7 +10,11 @@
     "dev": "npm run sync && vitepress dev docs --port 5173",
     "build": "npm run sync && vitepress build docs",
     "build:docs": "vitepress build docs",
-    "preview": "vitepress preview docs --port 4173"
+    "preview": "vitepress preview docs --port 4173",
+    "check:metadata": "node scripts/check-metadata.mjs",
+    "gen:backlinks": "node scripts/gen-backlinks.mjs",
+    "check:backlinks": "node scripts/check-backlinks.mjs",
+    "test:backlinks": "node --test scripts/backlinks.test.mjs"
   },
   "devDependencies": {
     "markdown-it-mathjax3": "^4.3.2",

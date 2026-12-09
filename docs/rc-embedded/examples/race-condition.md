@@ -1,3 +1,13 @@
+---
+type: note
+domain: learn
+description: 竞态演示：主循环与中断共享变量，复现读改写丢失并给出短临界区修复。
+related:
+  - /rc-embedded/lectures/03-peripherals
+  - /stm32/v1-drivers/10-interrupts-nvic-exti
+  - /knowledge/topics/interrupt-and-concurrency
+---
+
 # race_condition — 竞态现象演示
 
 > 例程目录：`tutorials/race_condition` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（补充：竞态问题，Slide 27–28）

@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: GPIO 输入例程：按键控制 LED，对照轮询读引脚与 HAL_GPIO_ReadPin。
+related:
+  - /rc-embedded/lectures/03-peripherals
+  - /stm32/v1-drivers/09-gpio
+---
+
 # input — GPIO 输入：按键控制 LED
 
 > 例程目录：`tutorials/input` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（GPIO 输入节）

@@ -4,7 +4,7 @@
   把课程资料同步进 VitePress 站点（可重复执行，以源目录为准覆盖）。
 
 .DESCRIPTION
-  1) D:\日常学习\计算导论与程序设计\*.html  → docs/public/c/         （复习笔记 / 知识点总目录 / 专题页）
+  1) D:\日常学习\计算导论与程序设计\*.html  → docs/public/c/         （只拷仍要发布的；复习笔记/知识点总目录/专题页/旧演示页见 $skipHtml）
   2) output\pta\<题集>\**\*.md               → docs/c/pta/<题集>/...    （index.md 为题集总览页；重写 file:/// 与 ~/ 图片链接；转义裸露的 `<`）
      其中指向《C语言复习笔记.html#锚点》的「复习笔记」链接改指 Markdown 版 /c/notes/<章>#锚点（锚点 id 在转换时原样保留）。
   3) output\pta\raw\images\*                 → docs/public/c/c/pta-images/ （题面图片）
@@ -71,8 +71,13 @@ foreach ($d in $ptaOut, $imgOut) { if (Test-Path $d) { Remove-Item -Recurse -For
 New-Item -ItemType Directory -Force $public, $ptaOut, $imgOut | Out-Null
 
 # 1) HTML 讲义 / 专题页
-#    下列三个速查页已转成 Markdown（docs/c/topics/），不再拷贝，避免站点里同时存在两份。
-$skipHtml = @('C-format-spec.html', 'C-math-func.html', 'C-string-func.html')
+#    下列页面不再发布：3 个速查页已转成 Markdown（docs/c/topics/）；复习笔记、知识点总目录、两个旧交互演示页
+#    属于「入口已下线」的遗留产物，原文件保留在 docs/.vitepress/archive/standalone-html/ 与笔记源目录，不再进站点。
+$skipHtml = @(
+  'C-format-spec.html', 'C-math-func.html', 'C-string-func.html',          # 已转 Markdown（docs/c/topics/）
+  'C语言复习笔记.html', '知识点总目录.html',                                # 入口已下线的遗留总目录
+  'c_bit_mask_led.html', 'c_structured_programming.html'                   # 入口已下线的旧交互演示
+)
 if (Test-Path $NotesDir) {
   Get-ChildItem $NotesDir -File -Filter *.html | Where-Object { $skipHtml -notcontains $_.Name } | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $public "c\$($_.Name)") -Force

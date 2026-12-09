@@ -1,3 +1,12 @@
+---
+type: note
+domain: learn
+description: 用 CMake、VSCode 与 arm-none-eabi-gcc 搭 STM32 工程，讲清从源码到烧录的每个工具环节。
+related:
+  - /rc-embedded/examples/cmake-template
+  - /stm32/guides/clion-cubemx
+---
+
 # 开发环境搭建
 
 > 来源：北京邮电大学机器人队 2026—2027 学年第一学期招新培训（嵌入式组）· 专题《基于 CMake+VSCode 的 STM32 开发环境构建》，2026.11.18，共 5 页幻灯片。

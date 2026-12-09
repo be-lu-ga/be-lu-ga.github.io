@@ -6,59 +6,52 @@
    2) 去掉了上游对全局品牌色 / 全局 :root 变量的覆盖（那会让整站导航换色），
       只保留正文钟意的暖纸色调，品牌色仍用本站默认。 */
 
+/* Rysta 2.0（T1）：书版变量改为引用全站 token，明暗由 tokens.css 统一驱动；
+   正文不再使用衬线字体（决策 2：标题宋体、正文无衬线），纸面暖色只留作引用块底色。 */
 .stm32 {
-  --book-ink: #26221b;
-  --book-muted: #6e6b60;
-  --book-rule: #d8d2c0;
-  --book-accent: #1f4680;
-  --book-code: #f4eee0;
-  --book-paper: #ffffff;
-  --book-quote: #faf4e4;
-  --book-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC",
-    "STSong", "SimSun", serif;
-  --book-sans: "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei",
-    "PingFang SC", system-ui, sans-serif;
-  --book-mono: "Cascadia Mono", "JetBrains Mono", "Sarasa Mono SC", Consolas,
-    "Courier New", monospace;
+  --book-ink: var(--r-text-1);
+  --book-muted: var(--r-text-2);
+  --book-rule: var(--r-border);
+  --book-accent: var(--r-accent);
+  --book-code: var(--r-code-bg);
+  --book-paper: var(--r-bg-surface);
+  --book-quote: var(--r-bg-warm);
+  --book-serif: var(--r-font-serif);
+  --book-sans: var(--r-font-sans);
+  --book-mono: var(--r-font-mono);
 }
 
-.dark .stm32 {
-  --book-ink: #e6e1d3;
-  --book-muted: #a39d8d;
-  --book-rule: #4a453a;
-  --book-accent: #8fb0e6;
-  --book-code: #2a2620;
-  --book-paper: #1b1813;
-  --book-quote: #25211a;
-}
-
-/* 阅读列宽：与印刷版量过的约 46rem 对齐 */
+/* 阅读列宽：全站统一 780px（决策 3） */
 .stm32 .VPDoc .content-container {
-  max-width: 46rem;
+  max-width: var(--r-content-width);
 }
 
 .stm32 .vp-doc {
-  font-family: var(--book-serif);
-  line-height: 1.82;
+  font-family: var(--r-font-sans);
+  line-height: var(--r-lh-body);
   color: var(--book-ink);
   text-align: justify;
   text-justify: inter-ideograph;
   overflow-wrap: break-word;
 }
 
+/* 标题走宋体（纸面气质由标题承担），表格与图注保持无衬线以便小字号可读 */
 .stm32 .vp-doc h1,
 .stm32 .vp-doc h2,
 .stm32 .vp-doc h3,
 .stm32 .vp-doc h4,
 .stm32 .vp-doc h5,
-.stm32 .vp-doc h6,
+.stm32 .vp-doc h6 {
+  font-family: var(--r-font-serif);
+}
+
 .stm32 .vp-doc table,
 .stm32 .vp-doc figcaption {
-  font-family: var(--book-sans);
+  font-family: var(--r-font-sans);
 }
 
 .stm32 .vp-doc h1 {
-  font-size: 2rem;
+  font-size: var(--r-fs-h1);
   line-height: 1.35;
   letter-spacing: 0.01em;
   text-align: left;
@@ -66,7 +59,7 @@
 }
 
 .stm32 .vp-doc h2 {
-  font-size: 1.5rem;
+  font-size: var(--r-fs-h2);
   line-height: 1.35;
   padding-bottom: 0.28em;
   border-bottom: 1px solid var(--book-rule);
@@ -75,7 +68,7 @@
 }
 
 .stm32 .vp-doc h3 {
-  font-size: 1.18rem;
+  font-size: var(--r-fs-h3);
   line-height: 1.35;
   text-align: left;
 }
@@ -84,8 +77,9 @@
   margin: 0.7em 0;
 }
 
+/* 去掉首行缩进：无衬线正文 + 网页排版里缩进会削弱段间距的可读性 */
 .stm32 .vp-doc p + p {
-  text-indent: 2em;
+  text-indent: 0;
 }
 
 .stm32 .vp-doc li > p,

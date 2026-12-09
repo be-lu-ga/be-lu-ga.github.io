@@ -1,3 +1,11 @@
+---
+type: note
+domain: learn
+description: 编程挑战参考答案：三灯同闪，对比阻塞延时与定时器中断两种实现。
+related:
+  - /rc-embedded/lectures/03-peripherals
+---
+
 # challenge — 编程挑战参考答案：三灯同闪
 
 > 例程目录：`tutorials/challenge` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（Slide 15 编程挑战）

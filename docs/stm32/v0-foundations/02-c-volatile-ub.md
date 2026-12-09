@@ -415,6 +415,11 @@ volatile 的合同与 UB 的代价，生产代码里都有官方立场和实验�
 6. `1u << 33` 在 `-O0` 与 `-O2` 下各是多少？为什么 `-fwrapv` 救不了它？写出安全的掩码写法。
 7. 用 `*(uint32_t *)&f` 读 float 的位模式错在哪？两种合法写法各依据什么？
 
+## 延伸阅读：机器人队嵌入式培训
+
+- [第 5 讲 · 嵌入式软件设计模式](/rc-embedded/lectures/05-design-patterns)：从阻塞到观察者，volatile 与短临界区在真实驱动里怎么用。
+- [perfect_serial · 实战串口驱动](/rc-embedded/examples/perfect-serial)：环形队列里的 volatile 读写与中断/主循环共享。
+
 <details>
 <summary>对照答案</summary>
 

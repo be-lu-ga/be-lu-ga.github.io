@@ -2,6 +2,8 @@
 title: "链接脚本、启动与 map 体积审计"
 platforms: [f407]
 pageClass: stm32
+related:
+  - /knowledge/topics/memory-and-address-space
 ---
 
 # 链接脚本、启动与 map 体积审计

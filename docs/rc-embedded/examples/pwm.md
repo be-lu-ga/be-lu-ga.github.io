@@ -1,3 +1,11 @@
+---
+type: note
+domain: learn
+description: PWM 呼吸灯：定时器比较通道占空比渐变，附示波器波形与参数对照。
+related:
+  - /rc-embedded/lectures/03-peripherals
+---
+
 # pwm — 呼吸灯
 
 > 例程目录：`tutorials/pwm` · 配套课件：[STM32 基础外设开发](../lectures/03-peripherals.md)（PWM 节，Slide 25–26）
