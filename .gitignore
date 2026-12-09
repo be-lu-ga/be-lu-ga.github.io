@@ -13,3 +13,5 @@ Thumbs.db
 tools/pandoc/
 # Playwright CLI 会话快照（本地预览用，不提交）
 .playwright-cli/
+# T3 阶段的临时验证产物（链接检查、URL diff、CI 模拟等）
+_tmp/
