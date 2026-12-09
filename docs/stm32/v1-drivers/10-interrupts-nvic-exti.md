@@ -2,6 +2,8 @@
 title: "中断、NVIC/EXTI、CLIC 与双核"
 platforms: [f407, f103, gd32, esp32]
 pageClass: stm32
+related:
+  - /knowledge/topics/interrupt-and-concurrency
 ---
 
 # 中断、NVIC/EXTI、CLIC 与双核

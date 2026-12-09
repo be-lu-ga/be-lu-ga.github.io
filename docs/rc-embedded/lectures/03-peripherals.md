@@ -7,6 +7,7 @@ related:
   - /stm32/v1-drivers/10-interrupts-nvic-exti
   - /rc-embedded/examples/perfect-switch
   - /rc-embedded/examples/input-capture
+  - /knowledge/topics/interrupt-and-concurrency
 ---
 
 # STM32 基础外设开发

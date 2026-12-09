@@ -5,6 +5,7 @@ description: 空闲中断变长接收：IDLE 配 DMA 收整包，讲清读 SR �
 related:
   - /rc-embedded/lectures/04-communication
   - /stm32/v1-drivers/14-dma
+  - /knowledge/topics/communication-and-buffers
 ---
 
 # serial_idle — 空闲中断可变长接收

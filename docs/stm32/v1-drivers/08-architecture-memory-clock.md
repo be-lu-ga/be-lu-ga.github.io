@@ -2,6 +2,8 @@
 title: "架构、存储器地图与时钟树"
 platforms: [f407, f103, gd32]
 pageClass: stm32
+related:
+  - /knowledge/topics/memory-and-address-space
 ---
 
 # 架构、存储器地图与时钟树

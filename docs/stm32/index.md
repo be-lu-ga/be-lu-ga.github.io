@@ -48,6 +48,14 @@ pageClass: stm32
 - [附录 E · 来源、版本与许可](/stm32/appendix/E-sources-version-license)
 - [附录 F · 开源项目与社区地图](/stm32/appendix/F-open-source-community-map)
 
+## 🔗 跨课程主题
+
+本教程按卷递进；下面三条主题线把 C、STM32 与机器人队培训中的同一批知识点横向串起来，可按主题跳读：
+
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本与 4 GB 存储器映射。
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——EXTI/NVIC、上下文切换、竞态与最坏响应时间。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——UART 帧定界、环形队列、IDLE 与 DMA。
+
 ## 📌 来源与许可
 
 本教程正文与插图**来自开源项目** [zhuguang-ZFG/STM32](https://github.com/zhuguang-ZFG/STM32)（作者 zhuguang-ZFG），

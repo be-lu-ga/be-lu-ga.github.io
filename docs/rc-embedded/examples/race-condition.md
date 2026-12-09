@@ -5,6 +5,7 @@ description: 竞态演示：主循环与中断共享变量，复现读改写丢�
 related:
   - /rc-embedded/lectures/03-peripherals
   - /stm32/v1-drivers/10-interrupts-nvic-exti
+  - /knowledge/topics/interrupt-and-concurrency
 ---
 
 # race_condition — 竞态现象演示

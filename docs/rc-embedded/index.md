@@ -41,6 +41,14 @@ related:
 
 **实战模块**：[perfect_serial](./examples/perfect-serial.md)【重点，建议精读】
 
+## 🔗 跨课程主题
+
+本区例程与 STM32 教程、C 语言笔记共享同一条知识线，按主题读能看清「为什么这样设计」：
+
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——第 3 讲的中断/消抖/竞态，接到 RTOS 的调度与临界区。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——第 4 讲的串口收发，接到环形队列与 DMA 搬运。
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——缓冲区放哪、为什么局部数组传给 DMA 会出事。
+
 ## 学习路线建议
 
 1. **先看课件再跑例程**：课件页每一节都链着对应例程，例程页回链课件；

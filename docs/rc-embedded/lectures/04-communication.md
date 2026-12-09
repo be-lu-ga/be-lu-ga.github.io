@@ -6,6 +6,7 @@ related:
   - /stm32/v1-drivers/13-uart-framed-protocol
   - /stm32/v1-drivers/14-dma
   - /rc-embedded/examples/perfect-serial
+  - /knowledge/topics/communication-and-buffers
 ---
 
 # 嵌入式设备通信

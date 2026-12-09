@@ -2,6 +2,8 @@
 title: "为什么需要 RTOS"
 platforms: [f407, f103]
 pageClass: stm32
+related:
+  - /knowledge/topics/interrupt-and-concurrency
 ---
 
 # 为什么需要 RTOS

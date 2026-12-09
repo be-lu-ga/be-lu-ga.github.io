@@ -2,6 +2,8 @@
 title: "UART 与可恢复帧协议"
 platforms: [f407, f103, esp32, gd32]
 pageClass: stm32
+related:
+  - /knowledge/topics/communication-and-buffers
 ---
 
 # UART 与可恢复帧协议

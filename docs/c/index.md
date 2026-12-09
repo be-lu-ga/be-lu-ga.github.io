@@ -53,6 +53,14 @@ description: C 语言课程总览：7 章复习笔记、343 道 PTA 题解与 3 
 | [数学函数](/c/topics/math-func) | `math.h` 常用数学函数一览与易错点 |
 | [字符串函数](/c/topics/string-func) | `string.h` 常用字符串函数一览与易错点 |
 
+## 🔗 跨课程主题
+
+同一批知识点在 C、STM32、机器人队培训里各出现一次，按主题串起来读会更顺：
+
+- [内存与地址空间](/knowledge/topics/memory-and-address-space)——变量、指针、链接脚本与 MCU 存储器映射怎么对上。
+- [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与时限。
+- [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列与 DMA 搬运。
+
 ## 🗺️ 复习路线
 
 1. **过笔记**：按第 1 → 7 章顺序读上面的复习笔记，每章读完把章末的「易错点速览」过一遍。第 1、2 章偏概念（计算机基础、C 语言概述、算法），第 3、4 章是语法主干（数据类型与运算、控制结构与数组），第 5、6 章是难点（函数与递归、指针），第 7 章是结构体与文件。

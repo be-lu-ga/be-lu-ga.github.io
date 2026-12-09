@@ -2,6 +2,9 @@
 title: "DMA"
 platforms: [f407, f103]
 pageClass: stm32
+related:
+  - /knowledge/topics/memory-and-address-space
+  - /knowledge/topics/communication-and-buffers
 ---
 
 # DMA

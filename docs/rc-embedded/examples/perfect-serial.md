@@ -7,6 +7,7 @@ related:
   - /rc-embedded/lectures/05-design-patterns
   - /stm32/v1-drivers/14-dma
   - /stm32/v1-drivers/13-uart-framed-protocol
+  - /knowledge/topics/communication-and-buffers
 ---
 
 # perfect_serial — 实战级串口驱动模块
