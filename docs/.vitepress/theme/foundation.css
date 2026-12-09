@@ -381,6 +381,25 @@ body {
   background-color: var(--r-bg-subtle);
 }
 
+/* 窄屏宽表：表格自身横向滚动，单元格保留可读宽度，避免中文逐字竖排。
+   ≤640px 才生效，桌面端布局不变；STM32 已包在 .table-scroll 里的表格不受影响
+   （stm32.css 的 display: table 优先级更高）。 */
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .vp-doc table th,
+  .vp-doc table td {
+    min-width: 7.5em;
+  }
+}
+
 /* ---------- 6. 提示框 / 折叠块 / 图片 / 图注 ---------- */
 
 .vp-doc .custom-block {
