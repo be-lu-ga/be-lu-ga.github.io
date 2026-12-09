@@ -20,7 +20,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # wrangler 4.x 要求 Node >= 22.12
+          node-version: 22
           cache: npm
 
       # sync-content.ps1 依赖本机的 D:\日常学习 与 output\pta，CI 里跑不了；
