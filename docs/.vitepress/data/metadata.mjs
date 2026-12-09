@@ -333,13 +333,14 @@ export function loadManifestEntries(root = REPO_ROOT) {
 export function listMarkdownFiles(docsRoot = DOCS_ROOT) {
   /** @type {string[]} */
   const out = []
+  const base = path.dirname(docsRoot)
   /** @param {string} dir */
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name === '.vitepress' || entry.name === 'public') continue
       const full = path.join(dir, entry.name)
       if (entry.isDirectory()) walk(full)
-      else if (entry.name.endsWith('.md')) out.push(path.relative(REPO_ROOT, full).replace(/\\/g, '/'))
+      else if (entry.name.endsWith('.md')) out.push(path.relative(base, full).replace(/\\/g, '/'))
     }
   }
   walk(docsRoot)
