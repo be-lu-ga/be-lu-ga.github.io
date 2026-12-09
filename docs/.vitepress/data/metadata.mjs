@@ -222,13 +222,37 @@ function splitInlineList(inner) {
 /**
  * `docs/.../x.md` → 站点路由（与 VitePress 文件路由一致）。
  *
+ * ADR-15：目录路由统一使用尾斜杠——`docs/c/index.md` 对应公开地址 `/c/`，
+ * 不是 `/c/index`；其它目录的 `index.md` 同理。普通文件页不带尾斜杠。
+ *
  * @param {string} relFile 仓库相对 POSIX 路径
  * @returns {string}
  */
 export function toRoute(relFile) {
   const rel = relFile.replace(/^docs\//, '').replace(/\.md$/, '')
   if (rel === 'index') return '/'
+  if (rel.endsWith('/index')) return '/' + rel.slice(0, -'/index'.length) + '/'
   return '/' + rel
+}
+
+/**
+ * 路由归一化（ADR-15）：把内部链接统一成站点实际地址。
+ * - 去掉查询串与锚点（调用方如需锚点请自行保留）；
+ * - `/x/index` → `/x/`，`/index` → `/`；
+ * - 补齐开头斜杠；其余保持不变（是否带尾斜杠由页面类型决定）。
+ *
+ * @param {string} route
+ * @returns {string}
+ */
+export function normalizeRoute(route) {
+  if (typeof route !== 'string') return ''
+  let path = route.trim()
+  if (!path) return ''
+  path = path.split('#')[0].split('?')[0]
+  if (!path.startsWith('/')) path = '/' + path
+  if (path === '/index') return '/'
+  if (path.endsWith('/index')) path = path.slice(0, -'/index'.length) + '/'
+  return path
 }
 
 /**
@@ -323,7 +347,7 @@ export function listMarkdownFiles(docsRoot = DOCS_ROOT) {
 }
 
 /**
- * 解析全部页面，返回统一记录与按 12 项检查归类的问题。
+ * 解析全部页面，返回统一记录与按 14 项检查归类的问题（ADR-15 起为 14 项）。
  *
  * @param {{ root?: string }} [options]
  * @returns {{

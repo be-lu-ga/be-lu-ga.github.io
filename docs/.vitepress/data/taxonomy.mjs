@@ -9,13 +9,13 @@
  */
 
 /** @typedef {'learn' | 'research' | 'build' | 'journal' | 'meta'} Domain */
-/** @typedef {'note' | 'quiz' | 'cheatsheet' | 'guide' | 'index' | 'paper-note' | 'research-note' | 'lab-log' | 'project' | 'journal' | 'doc'} ContentType */
+/** @typedef {'note' | 'quiz' | 'cheatsheet' | 'guide' | 'index' | 'paper-note' | 'research-note' | 'lab-log' | 'project' | 'journal' | 'doc' | 'concept' | 'topic' | 'moc'} ContentType */
 /** @typedef {'seedling' | 'growing' | 'evergreen'} Status */
 /** @typedef {'private'} Visibility */
 /** @typedef {'frontmatter' | 'pta' | 'stm32' | 'exception'} MetadataSource */
 
 /** 元数据 schema 版本：字段语义变化时递增，检查器会打印。 */
-export const SCHEMA_VERSION = 'T3.1'
+export const SCHEMA_VERSION = 'T3.2'
 
 /** @type {readonly Domain[]} */
 export const DOMAINS = Object.freeze(['learn', 'research', 'build', 'journal', 'meta'])
@@ -32,8 +32,32 @@ export const CONTENT_TYPES = Object.freeze([
   'lab-log',
   'project',
   'journal',
-  'doc'
+  'doc',
+  // ADR-15（任务书称 ADR-13）：知识架构页类型；只加语义，不改变既有类型的含义。
+  'concept',
+  'topic',
+  'moc'
 ])
+
+/**
+ * 知识架构页类型（ADR-15）：有固定目录与路由前缀，不可散落在课程目录里。
+ * 目录决策：Concept → `docs/concepts/`；Topic → `docs/knowledge/topics/`；MOC → `docs/knowledge/maps/`。
+ */
+export const KNOWLEDGE_PAGE_TYPES = Object.freeze(['concept', 'topic', 'moc'])
+
+/** @type {Readonly<Record<'concept' | 'topic' | 'moc', string>>} */
+export const KNOWLEDGE_ROUTE_PREFIX = Object.freeze({
+  concept: '/concepts/',
+  topic: '/knowledge/topics/',
+  moc: '/knowledge/maps/'
+})
+
+/** 知识架构页的目录约定（仓库相对路径，含 `docs/` 前缀）。 */
+export const KNOWLEDGE_DIRS = Object.freeze({
+  concept: 'docs/concepts/',
+  topic: 'docs/knowledge/topics/',
+  moc: 'docs/knowledge/maps/'
+})
 
 /** @type {readonly Status[]} */
 export const STATUSES = Object.freeze(['seedling', 'growing', 'evergreen'])
@@ -98,7 +122,10 @@ export const TYPE_LABELS = Object.freeze({
   'lab-log': '实验记录',
   project: '项目文档',
   journal: '复盘 / 想法',
-  doc: '设计 / 审计 / 决策文档'
+  doc: '设计 / 审计 / 决策文档',
+  concept: '概念页（定义 / 机制 / 边界）',
+  topic: '主题页（跨课程知识组织）',
+  moc: 'Map of Content（主题导航）'
 })
 
 /** @type {Readonly<Record<Status, string>>} */

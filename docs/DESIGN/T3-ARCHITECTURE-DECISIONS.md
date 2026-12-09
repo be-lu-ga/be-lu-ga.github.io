@@ -22,9 +22,9 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 - **约束**：一页只能有一个主 `domain`；跨领域内容写 `related`，不建多值 `domain`。
 - **执行**：`taxonomy.mjs` 的 `DOMAINS`；检查器第 3 项。
 
-### ADR-02 `type` 封闭枚举（11 个）
+### ADR-02 `type` 封闭枚举（14 个）
 
-- **决策**：`note / quiz / cheatsheet / guide / index / paper-note / research-note / lab-log / project / journal / doc`。
+- **决策**：`note / quiz / cheatsheet / guide / index / paper-note / research-note / lab-log / project / journal / doc`；ADR-15（B2-0）扩 `concept / topic / moc`。
 - **含义与边界**：见第 2 节表格；`type` 与 `domain` 正交，不合并。
 - **约束**：新增类型必须同时更新本文件、`taxonomy.mjs` 与检查器，禁止枚举漂移。
 
@@ -112,8 +112,11 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 | `project` | 项目文档 / 里程碑 | `build` | 暂无 |
 | `journal` | 复盘 / 阶段总结 / 想法 | `journal` | 暂无 |
 | `doc` | 设计、审计、决策文档 | `meta` | `DESIGN.md`、`REDESIGN_AUDIT.md`、`DESIGN/**` |
+| `concept` | 概念页（定义 / 机制 / 边界） | 跟随其概念 | 暂无（ADR-15 起，B2-1 建首批） |
+| `topic` | 主题页（跨课程知识组织） | 跟随其主题 | 暂无（ADR-15 起，B2-1 建首批） |
+| `moc` | Map of Content（主题导航） | 跟随其服务领域 | 暂无（ADR-15 起，B2-1 建首批） |
 
-校验：只能取上表十一值；新增须同步本表与 `taxonomy.mjs`。
+校验：只能取上表十四值；新增须同步本表与 `taxonomy.mjs`。`concept/topic/moc` 还受 ADR-15 的目录与路由约束。
 
 ### 2.3 `status`
 
@@ -133,7 +136,7 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 
 ---
 
-## 3. 校验规则（对应 `scripts/check-metadata.mjs` 的 12 项）
+## 3. 校验规则（对应 `scripts/check-metadata.mjs` 的 14 项）
 
 1. **V1 frontmatter 格式**：分隔符成对、键值语法合法、无重复键、无 tab 缩进、引号闭合。
 2. **V2 `type` 枚举**。
@@ -147,6 +150,8 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 10. **V10 统一记录结构**：`route/file/source/type/domain` 必填，字段类型合法。
 11. **V11 重复记录**：同一路由/文件只能有一条记录。
 12. **V12 未知或不支持的元数据**：未知键、`visibility`（公开仓库）、未知枚举值、非范围内页面缺元数据的显式例外清单。
+13. **V13 manifest 导入状态**（ADR-13）：53 条 `status` 必须存在且在允许集合 `planned` 内。
+14. **V14 路由归一化与 related 可解析**（ADR-15）：目录 `index.md` 路由必须带尾斜杠、普通页不带；禁止 `/index` 别名；`concept/topic/moc` 必须在约定目录；所有 `related` 必须是站内绝对路由且能解析到已存在页面（允许尾斜杠差异与锚点）。
 
 ---
 
@@ -204,3 +209,25 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 - **决策**：T3.1 的 Check 7/8/9 存在部分解析器自证，但外部构建、链接、URL 检查已提供独立验证；本阶段不重构检查器。
 - **后续要求**：PTA 数量尽可能由独立文件系统扫描核对；STM32 53 条由独立读取 manifest 的逻辑核对；解析结果与来源比较尽可能走独立计算路径；不允许同一解析结果同时作为待检查对象和唯一判定依据。
 - **适用**：纳入后续质量演进，不扩大 T3.1 范围。
+
+## 10. ADR-15：知识架构页类型、目录与路由归一化（B2-0）
+
+> 编号说明：B2-0 任务书把本决策称为「ADR-13」，但 ADR-13（manifest.status 分离）与 ADR-14（检查器独立性）已在 T3.1 占用该编号。为避免重复编号，本决策登记为 **ADR-15**，并同步修正 T3.2-B 文档中的引用。ADR-10 的「不得借整理新增枚举」由用户 B2-0 的明确授权豁免；本决策只加新类型，不改既有类型语义。
+
+- **D1 类型枚举**：`CONTENT_TYPES` 扩 `concept`（概念页）、`topic`（主题页）、`moc`（Map of Content）；`TYPE_LABELS`、检查器 V2/V12 与自测同步。既有 11 类语义不变。
+- **D2 目录（唯一，不再允许散落）**：
+  - Concept → `docs/concepts/<slug>.md`
+  - Topic → `docs/knowledge/topics/<slug>.md`
+  - MOC → `docs/knowledge/maps/<slug>.md`
+  - 模板：`docs/.vitepress/templates/{concept,topic,moc}.md`（不参与路由）。空目录用 `.gitkeep` 占位；B2-0 不建正式页。
+- **D3 路由归一化**：
+  - 目录 `index.md` 的路由**必须带尾斜杠**：`docs/c/index.md` → `/c/`，`docs/stm32/index.md` → `/stm32/`，`docs/rc-embedded/index.md` → `/rc-embedded/`；普通文件页不带尾斜杠。
+  - 内部链接（`related`、索引、未来反链）禁止 `/index` 别名；`normalizeRoute()` 负责把 `/x/index` 归一为 `/x/`，`routeKey()` 允许 `/stm32` 与 `/stm32/` 视为同一目标。
+  - 公开 URL 不变：`/c/`、`/stm32/` 一直是公开地址，`/c/index` 从未作为链接发布；本次只改解析层的内部表示。
+- **D4 模板职责**：模板只规定必需元数据、命名（英文 slug + 中文标题）、正文骨架与链接规范；不预写具体知识内容，不替代 B2-1 的选题。
+- **D5 索引边界**：B2-0 不建 Concept/Topic 索引页与总导航；MOC 只做导航、不写新知识；索引能力留到 B2-4。
+- **D6 迁移约束**：B2-0 只做「类型 + 目录 + 路由 + 模板 + 检查器」；不迁移现有 455 页、不建首批知识页、不改课程正文与 PTA。首批 Concept/Topic/MOC 由 B2-1 按选题计划创建，创建时必须通过 V14 的目录与路由校验。
+- **影响范围**：`docs/.vitepress/data/taxonomy.mjs`、`docs/.vitepress/data/metadata.mjs`（`toRoute` / `normalizeRoute`）、`scripts/check-metadata.mjs`（第 14 项）、三份模板、三个占位目录。
+- **两条「悬空 `/stm32`」的核查结论**：`docs/rc-embedded/index.md` 与 `lectures/01-intro.md` 的正文与 `related` 已是 `/stm32/`；审计脚本此前把尾斜杠剥掉后比对才报悬空。修复放在工具侧（`routeKey` 容忍尾斜杠差异），不改正确内容。
+- **回滚**：删除三个新类型与常量、清空三个占位目录即可；无数据迁移、无公开 URL 变化。
+- **未来约束**：以后新增知识类型必须同时提交「枚举 + 目录 + 路由前缀 + 模板 + 检查项 + 自测」，缺一不得合并。

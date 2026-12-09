@@ -2,9 +2,10 @@
 // @ts-check
 /**
  * T3.1 元数据检查器：13 项检查（含 ADR-13 导入状态）+ 正反自测。
+ * ADR-15 起新增第 14 项：路由归一化与 related 可解析性。
  *
  * 用法：
- *   node scripts/check-metadata.mjs            # 跑 13 项检查，失败退出 1
+ *   node scripts/check-metadata.mjs            # 跑 14 项检查，失败退出 1
  *   node scripts/check-metadata.mjs --json     # 额外输出机器可读摘要
  *   node scripts/check-metadata.mjs --self-test # 正反测试（不依赖仓库外的夹具）
  *
@@ -18,19 +19,25 @@ import {
   EXCEPTIONS,
   REPO_ROOT,
   toRoute,
+  normalizeRoute,
   inferPta,
   parseFrontmatter,
+  listMarkdownFiles,
   diffRoutes
 } from '../docs/.vitepress/data/metadata.mjs'
 import {
   DOMAINS,
   CONTENT_TYPES,
   STATUSES,
+  KNOWLEDGE_PAGE_TYPES,
+  KNOWLEDGE_DIRS,
+  TYPE_LABELS,
   isContentType,
   isDomain,
   isStatus,
   validateDescription,
-  validateMetadataFields
+  validateMetadataFields,
+  validateRecordShape
 } from '../docs/.vitepress/data/taxonomy.mjs'
 
 /** @type {Record<number, string>} */
@@ -47,7 +54,8 @@ const CHECK_NAMES = {
   10: '统一记录结构',
   11: '重复记录',
   12: '未知或不支持的元数据',
-  13: 'STM32 manifest 导入状态（ADR-13）'
+  13: 'STM32 manifest 导入状态（ADR-13）',
+  14: '路由归一化与 related 可解析（ADR-15）'
 }
 
 const EXPECTED = {
@@ -92,7 +100,7 @@ function report(result) {
       `（frontmatter ${result.stats.bySource.frontmatter} / pta ${result.stats.bySource.pta} / stm32 ${result.stats.bySource.stm32}）`
   )
   const rows = []
-  for (let check = 1; check <= 13; check++) {
+  for (let check = 1; check <= 14; check++) {
     const errors = result.issues.filter((issue) => issue.check === check)
     rows.push({ 检查: `${check}. ${CHECK_NAMES[check]}`, 问题: errors.length })
   }
@@ -100,7 +108,7 @@ function report(result) {
 
   const failures = result.issues
   if (failures.length === 0) {
-    console.log('\n全部 13 项检查通过。')
+    console.log('\n全部 14 项检查通过。')
   } else {
     console.log(`\n发现 ${failures.length} 个问题：`)
     for (const issue of failures.slice(0, 80)) {
@@ -168,6 +176,88 @@ function readManifestImportStatuses(root) {
   } catch (error) {
     return { entries, readError: `读取 ${IMPORT_STATUS.file} 失败：${error instanceof Error ? error.message : String(error)}` }
   }
+}
+
+/**
+ * ADR-15：路由比较键——忽略尾斜杠差异（`/stm32` 与 `/stm32/` 指向同一目录页）。
+ * 展示与生成仍使用带尾斜杠的规范形式。
+ *
+ * @param {string} route
+ * @returns {string}
+ */
+function routeKey(route) {
+  const normalized = normalizeRoute(String(route))
+  if (normalized === '/') return '/'
+  return normalized.replace(/\/$/, '')
+}
+
+/**
+ * ADR-15：路由归一化检查（第 14 项）。
+ * 1) 每条记录的路由必须等于 `toRoute(file)`；
+ * 2) 目录 `index.md` 的路由必须以 `/` 结尾，普通文件页不得以 `/` 结尾；
+ * 3) 不得再出现 `/index` 别名；
+ * 4) `concept / topic / moc` 必须落在 ADR-15 的目录里；
+ * 5) 所有 `related` 必须是站内绝对路由，且能解析到已存在页面（允许尾斜杠差异与锚点）。
+ *
+ * @param {any} result
+ * @param {string} root
+ * @returns {{ check: number, file: string, message: string }[]}
+ */
+function checkRouteNormalization(result, root) {
+  const issues = [
+    /** @type {{ check: number, file: string, message: string }[]} */
+  ]
+  /** @type {Set<string>} */
+  const keys = new Set(result.records.map((record) => routeKey(record.route)))
+
+  for (const record of result.records) {
+    const expected = toRoute(record.file)
+    if (record.route !== expected) {
+      issues.push({ check: 14, file: record.file, message: `路由 ${record.route} 与文件推导 ${expected} 不一致（ADR-15）` })
+    }
+    const isIndex = record.file.endsWith('/index.md')
+    if (isIndex && !record.route.endsWith('/')) {
+      issues.push({ check: 14, file: record.file, message: `目录 index 页路由必须以 / 结尾：${record.route}（ADR-15）` })
+    }
+    if (!isIndex && record.route.length > 1 && record.route.endsWith('/')) {
+      issues.push({ check: 14, file: record.file, message: `普通文件页路由不应以 / 结尾：${record.route}（ADR-15）` })
+    }
+    if (/\/index$/.test(record.route)) {
+      issues.push({ check: 14, file: record.file, message: `路由不得使用 /index 别名：${record.route}（ADR-15）` })
+    }
+    if (KNOWLEDGE_PAGE_TYPES.includes(record.type) && !record.file.startsWith(KNOWLEDGE_DIRS[record.type])) {
+      issues.push({
+        check: 14,
+        file: record.file,
+        message: `${record.type} 页面必须位于 ${KNOWLEDGE_DIRS[record.type]}（ADR-15）`
+      })
+    }
+  }
+
+  const docsRoot = path.join(root, 'docs')
+  for (const file of listMarkdownFiles(docsRoot)) {
+    const parsed = parseFrontmatter(fs.readFileSync(path.join(root, file), 'utf8'))
+    const related = parsed.data?.related
+    if (!Array.isArray(related)) continue
+    for (const link of related) {
+      if (typeof link !== 'string' || link.trim() === '') {
+        issues.push({ check: 14, file, message: 'related 里有空链接（ADR-15）' })
+        continue
+      }
+      if (!link.startsWith('/')) {
+        issues.push({ check: 14, file, message: `related 必须是站内绝对路由：${link}（ADR-15）` })
+        continue
+      }
+      if (/\/index(#|$)/.test(link)) {
+        issues.push({ check: 14, file, message: `related 不得使用 /index 别名：${link}（ADR-15）` })
+      }
+      if (!keys.has(routeKey(link))) {
+        issues.push({ check: 14, file, message: `related 指向不存在的路由：${link}（ADR-15）` })
+      }
+    }
+  }
+
+  return issues
 }
 
 /**
@@ -248,6 +338,25 @@ function selfTest() {
   // 路由
   expect('路由：首页', toRoute('docs/index.md') === '/')
   expect('路由：嵌套', toRoute('docs/c/notes/ch01.md') === '/c/notes/ch01')
+  expect('路由：目录 index 尾斜杠', toRoute('docs/c/index.md') === '/c/' && toRoute('docs/rc-embedded/index.md') === '/rc-embedded/')
+  expect('路由：/index 别名归一', normalizeRoute('/c/index') === '/c/' && normalizeRoute('/stm32/index') === '/stm32/' && normalizeRoute('/index') === '/')
+  expect('路由：去查询与锚点', normalizeRoute('/stm32/#x?y=1') === '/stm32/')
+  expect('路由：目录尾斜杠等价', routeKey('/stm32') === routeKey('/stm32/') && routeKey('/c/index') === routeKey('/c/'))
+  expect('路由：文件页保持无尾斜杠', toRoute('docs/rc-embedded/examples/perfect-serial.md') === '/rc-embedded/examples/perfect-serial')
+
+  // ADR-15：知识类型枚举与目录
+  expect('枚举：新类型合法', ['concept', 'topic', 'moc'].every((t) => isContentType(t)) && CONTENT_TYPES.length === 14)
+  expect('枚举：新类型近似串非法', !isContentType('conceptx') && !isContentType('Concept'))
+  expect('枚举：新类型进入 TYPE_LABELS', ['concept', 'topic', 'moc'].every((t) => Boolean(TYPE_LABELS[t])))
+  expect('目录：知识页目录约定', KNOWLEDGE_DIRS.concept === 'docs/concepts/' && KNOWLEDGE_DIRS.topic === 'docs/knowledge/topics/' && KNOWLEDGE_DIRS.moc === 'docs/knowledge/maps/')
+  expect(
+    '字段：新类型缺 domain 报错',
+    validateRecordShape({ route: '/concepts/x', file: 'docs/concepts/x.md', source: 'frontmatter', type: 'concept' }).some((e) => e.includes('domain'))
+  )
+  expect(
+    '字段：新类型非法 domain 报错',
+    validateMetadataFields({ type: 'topic', domain: 'Learn' }).some((e) => e.includes('domain 非法'))
+  )
 
   // URL diff
   const diff = diffRoutes(['/a', '/b'], ['/a', '/c'])
@@ -290,11 +399,11 @@ function selfTest() {
 function selfTestResult(issues) {
   printHeader('正反自测')
   if (issues.length === 0) {
-    console.log('自测通过：解析器 / 枚举 / description / PTA 推断 / 路由 / URL diff / manifest 导入状态（ADR-13）的 35+ 个断言全部成立。')
+    console.log('自测通过：解析器 / 枚举 / description / PTA 推断 / 路由归一化 / URL diff / manifest 导入状态（ADR-13）/ 知识类型目录（ADR-15）的 45+ 个断言全部成立。')
     return 0
   }
   console.log(`自测失败 ${issues.length} 项：`)
-  for (const item of issues) console.log('  - ' + item)
+  for (const item of issues) console.log('  - ' + (typeof item === 'string' ? item : item.message))
   return 2
 }
 
@@ -316,6 +425,8 @@ function run() {
     ? [{ check: 13, file: IMPORT_STATUS.file, message: importStatus.readError }]
     : validateImportStatusEntries(importStatus.entries)
   globalIssues.push(...importStatusIssues)
+  // ADR-15：路由归一化 + related 可解析（第 14 项，独立计算路径）
+  globalIssues.push(...checkRouteNormalization(result, REPO_ROOT))
   globalChecks(result, globalIssues)
   result.issues.push(...globalIssues)
 
@@ -333,7 +444,7 @@ function run() {
     const outDir = path.join(REPO_ROOT, '_tmp', 't3')
     fs.mkdirSync(outDir, { recursive: true })
     const summary = {
-      schema: 'T3.1',
+      schema: 'T3.2',
       generatedAt: new Date().toISOString(),
       stats: result.stats,
       expected: EXPECTED,
