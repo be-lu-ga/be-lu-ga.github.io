@@ -17,6 +17,11 @@ features:
     details: 47 章 + 6 附录 · 从点亮一颗灯到交付一个系统 · 四大速查表 · 手绘原理动画 · 完整 HAL 例程
     link: /stm32/
     linkText: 进入课程
+  - icon: 🤖
+    title: 机器人队嵌入式培训（2026 秋）
+    details: 队内招新培训收录 · 课件 6 讲逐字转写 · 例程 14 个源码逐字收录 · 课件↔例程双向互链 · 实战级串口/按键模块精读
+    link: /rc-embedded/
+    linkText: 进入课程
 ---
 
 ## 🔍 怎么找

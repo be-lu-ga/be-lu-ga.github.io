@@ -127,6 +127,56 @@ const TOPIC_PAGES: { text: string; link: string }[] = [
   { text: '字符串函数', link: '/c/topics/string-func' }
 ]
 
+/** 机器人队嵌入式培训：课件按讲次、例程按学习顺序分组（内容固定，手写清单） */
+const RC_LECTURES: { text: string; link: string }[] = [
+  { text: '1 · 嵌入式开发导论', link: '/rc-embedded/lectures/01-intro' },
+  { text: '2 · 开发环境搭建（专题）', link: '/rc-embedded/lectures/02-environment' },
+  { text: '3 · STM32 基础外设开发', link: '/rc-embedded/lectures/03-peripherals' },
+  { text: '4 · 嵌入式设备通信', link: '/rc-embedded/lectures/04-communication' },
+  { text: '5 · 嵌入式软件设计模式', link: '/rc-embedded/lectures/05-design-patterns' },
+  { text: '6 · 大作业：摇摇棒', link: '/rc-embedded/lectures/06-assignment' }
+]
+const RC_EXAMPLE_GROUPS: { text: string; collapsed: boolean; items: { text: string; link: string }[] }[] = [
+  {
+    text: '基础工程与 GPIO',
+    collapsed: true,
+    items: [
+      { text: 'cmake_template · 工程模板点灯', link: '/rc-embedded/examples/cmake-template' },
+      { text: 'input · 按键控制 LED', link: '/rc-embedded/examples/input' },
+      { text: 'toggle_switch · 延时消抖', link: '/rc-embedded/examples/toggle-switch' },
+      { text: 'exti · 外部中断按键（反面教材）', link: '/rc-embedded/examples/exti' },
+      { text: 'perfect_switch · 实战按键模块 ★', link: '/rc-embedded/examples/perfect-switch' },
+      { text: 'challenge · 三灯同闪挑战', link: '/rc-embedded/examples/challenge' }
+    ]
+  },
+  {
+    text: '定时器与 PWM',
+    collapsed: true,
+    items: [
+      { text: 'simple_timer · 定时器闪灯', link: '/rc-embedded/examples/simple-timer' },
+      { text: 'pwm · 呼吸灯', link: '/rc-embedded/examples/pwm' },
+      { text: 'input_capture · 超声波测距', link: '/rc-embedded/examples/input-capture' },
+      { text: 'race_condition · 竞态演示', link: '/rc-embedded/examples/race-condition' }
+    ]
+  },
+  {
+    text: '串口通信',
+    collapsed: true,
+    items: [
+      { text: 'simple_serial · 阻塞收发', link: '/rc-embedded/examples/simple-serial' },
+      { text: 'serial_it · 中断收发', link: '/rc-embedded/examples/serial-it' },
+      { text: 'serial_idle · 空闲中断变长接收', link: '/rc-embedded/examples/serial-idle' }
+    ]
+  },
+  {
+    text: '实战模块',
+    collapsed: true,
+    items: [
+      { text: 'perfect_serial · 实战串口驱动 ★', link: '/rc-embedded/examples/perfect-serial' }
+    ]
+  }
+]
+
 const byName = (a: string, b: string) => a.localeCompare(b, 'zh-Hans-CN', { numeric: true })
 
 function titleOf(file: string): string {
@@ -258,7 +308,8 @@ export default defineConfig({
     // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
     nav: [
       { text: '💻 C 语言', link: '/c/' },
-      { text: '🔧 STM32', link: '/stm32/' }
+      { text: '🔧 STM32', link: '/stm32/' },
+      { text: '🤖 机器人队培训', link: '/rc-embedded/' }
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
@@ -273,7 +324,12 @@ export default defineConfig({
           items: [...TOPIC_PAGES]
         }
       ],
-      '/stm32/': buildStm32Sidebar()
+      '/stm32/': buildStm32Sidebar(),
+      '/rc-embedded/': [
+        { text: '📖 课程总览', link: '/rc-embedded/' },
+        { text: '📚 课件（6 讲）', collapsed: false, items: RC_LECTURES },
+        { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
+      ]
     },
 
     outline: { level: [2, 3], label: '本页目录' },
