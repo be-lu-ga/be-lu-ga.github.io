@@ -460,6 +460,11 @@ ESP32 只划边界。ESP32-S3 没有 STM32 的 USART 寄存器，串口走 ESP-I
 7. 一帧为什么是 8+N 字节、74 字节上限怎么推？CRC-16/CCITT-FALSE 的四个参数与检查值是什么？
 8. 丢一个字节后解析器怎么重新对齐？第一帧为什么可能被牺牲？确认帧入队失败为什么不能执行命令？
 
+## 延伸阅读：机器人队嵌入式培训
+
+- [第 4 讲 · 嵌入式设备通信](/rc-embedded/lectures/04-communication)：串行时序 → USART → 中断收发 → 空闲中断 → DMA 的一条线。
+- [serial_idle · 空闲中断变长接收](/rc-embedded/examples/serial-idle)：IDLE 配 DMA 收整包的完整实现。
+
 <details>
 <summary>对照答案</summary>
 

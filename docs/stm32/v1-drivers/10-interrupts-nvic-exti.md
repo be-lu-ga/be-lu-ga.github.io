@@ -449,6 +449,11 @@ Cache 映射、Cache 关闭窗口与多核一致性见[第 34 章](/stm32/v4-pla
 8. ESP32-S3 的中断为什么不走固定向量？`IRAM_ATTR` 只标 ISR 本体为什么不够？双核共享计数器为什么不能用 `volatile` 代替锁？
 9. EXTI0=(抢占 2, 子 1) 正在执行，EXTI9_5=(2,0) 到来，能抢占吗？再来一个 EXTI1=(1,0)，执行次序怎样变化？为什么此时 IABR 可能不止一个活跃位？
 
+## 延伸阅读：机器人队嵌入式培训
+
+- [第 3 讲 · STM32 基础外设开发](/rc-embedded/lectures/03-peripherals)：同一套 EXTI 概念从寄存器到 HAL 重走一遍，配 9 个可烧录例程。
+- [perfect_switch · 20 ms 窗口按键确认](/rc-embedded/examples/perfect-switch)：把本章的消抖边界落成一个可复用的模块。
+
 <details>
 <summary>对照答案</summary>
 

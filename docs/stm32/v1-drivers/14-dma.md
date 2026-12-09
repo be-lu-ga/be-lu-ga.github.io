@@ -402,6 +402,11 @@ F407 本身没有 D-Cache；迁移到 F7/H7 时，缓存行对齐与维护另按
 9. 函数内的自动数组启动 DMA 后能否立即随函数返回？改成静态数组后，完成前再次填充是否安全？循环模式的一次完成回调能否作为释放整个缓冲区的依据？
 10. 4 KiB、32 位宽的数组为什么给 DMA 的 NDTR 是 1024 而不是 4096？TC 之后为什么还要比较源和目的？
 
+## 延伸阅读：机器人队嵌入式培训
+
+- [第 4 讲 · 嵌入式设备通信](/rc-embedded/lectures/04-communication)：DMA 与空闲中断在串口接收上的配合。
+- [perfect_serial · 实战串口驱动](/rc-embedded/examples/perfect-serial)：环形队列 + DMA + 观察者的工程实现。
+
 <details>
 <summary>对照答案</summary>
 
