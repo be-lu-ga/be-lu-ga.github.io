@@ -675,10 +675,28 @@ body {
   align-items: center;
   gap: 16px 24px;
 }
+.r-footer .r-lockup { display: flex; align-items: center; gap: 10px; }
 .r-footer .r-mark { width: 20px; height: 20px; }
-.r-footer .r-word { font-size: 13px; }
+.r-footer .r-word {
+  font-family: var(--r-font-serif);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--r-text-1);
+}
 .r-footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; font-size: 13px; }
 .r-copyright { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--r-text-3); }
+
+/* 带侧栏的页面：页脚在 VPContent 之外（#layout-bottom），居中后左半截会落到固定侧栏下面。
+   桌面端把页脚内容整体让到侧栏右侧，和正文左边界对齐。 */
+@media (min-width: 960px) {
+  body:has(.VPContent.has-sidebar) .r-footer-inner {
+    max-width: none;
+    margin: 0;
+    padding-left: calc(var(--vp-sidebar-width) + 48px);
+    padding-right: 48px;
+  }
+}
 
 /* 平板：四域 2×2（960–1279）；Featured 按空间从 3 列降到 2 列（768–1023） */
 @media (max-width: 1279px) {

@@ -465,3 +465,9 @@
     list-style: none;
   }
 }
+
+/* 卷册一览（概览页唯一的三列表）：章号区间让「第 43–46 章」整体单行，
+   避免末尾的「章」字被折到下一行。 */
+.stm32-overview .vp-doc table td:nth-child(3) {
+  white-space: nowrap;
+}
