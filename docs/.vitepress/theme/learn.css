@@ -69,6 +69,14 @@ body:not(:has(.VPSidebar)) .VPNavBarHamburger {
   display: none;
 }
 
+/* VitePress 的 .vp-doc li + li 默认给列表项加 8px 上边距，和首页的 grid gap 叠加后，
+   第一张卡片会比其余卡片高 8px、内容偏上。卡片间距统一交给 gap。 */
+.rysta-home .r-domains > li + li,
+.rysta-home .r-library > li + li,
+.rysta-home .r-featured > li + li {
+  margin-top: 0;
+}
+
 /* 汉堡隐藏后移动端就没有主题切换入口了：无侧栏页面把主题开关放回顶栏 */
 @media (max-width: 767px) {
   body:not(:has(.VPSidebar)) .VPNavBarAppearance {
