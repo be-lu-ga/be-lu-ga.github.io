@@ -4,6 +4,7 @@ description: 三条学习主线：C 语言与程序设计、STM32 嵌入式、�
 type: index
 domain: learn
 pageClass: learn
+aside: false
 created: 2026-12-10
 updated: 2026-12-10
 ---

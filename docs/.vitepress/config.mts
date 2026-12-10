@@ -246,6 +246,8 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Rysta · Quiet Research Workspace',
   description: '个人知识库：C 语言复习笔记、PTA 题解与 STM32 嵌入式教程',
+  // 内部设计与审计文档留在仓库里，但不进站点构建，也不进本地搜索索引
+  srcExclude: ['DESIGN/**', 'DESIGN.md', 'REDESIGN_AUDIT.md'],
   // 页面标题沿用 VitePress 默认模板（页面名 | 站点名）；首页自动只用站点名，不再叠加
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
