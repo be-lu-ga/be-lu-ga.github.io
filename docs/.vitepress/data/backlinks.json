@@ -5,6 +5,7 @@
       "docs/c/",
       "docs/concepts/",
       "docs/knowledge/",
+      "docs/projects/",
       "docs/rc-embedded/",
       "docs/stm32/"
     ],
@@ -18,10 +19,10 @@
     ]
   },
   "stats": {
-    "pages": 451,
-    "contentEdges": 1549,
-    "relatedEdges": 112,
-    "targets": 450,
+    "pages": 457,
+    "contentEdges": 1592,
+    "relatedEdges": 132,
+    "targets": 456,
     "unresolved": 0
   },
   "index": {
@@ -85,7 +86,10 @@
       ]
     },
     "/c/notes/ch01": {
-      "related": [],
+      "related": [
+        "/projects/learn-fpga",
+        "/projects/nand2tetris"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -129,6 +133,22 @@
           "texts": [
             "C 第 1 章"
           ]
+        },
+        {
+          "source": "/projects/learn-fpga",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "C 语言 ch01 计算机基础"
+          ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言 ch01 计算机基础"
+          ]
         }
       ]
     },
@@ -163,6 +183,14 @@
           ]
         },
         {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "ch02"
+          ]
+        },
+        {
           "source": "/rc-embedded/lectures/03-peripherals",
           "count": 1,
           "anchors": [],
@@ -173,7 +201,9 @@
       ]
     },
     "/c/notes/ch03": {
-      "related": [],
+      "related": [
+        "/projects/ai-from-first-principles"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -652,6 +682,15 @@
           "texts": [
             "第三章",
             "第三章 基本数据类型与运算"
+          ]
+        },
+        {
+          "source": "/projects/ai-from-first-principles",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "C 语言 ch03 数值类型",
+            "C 语言 ch03 数值类型与运算"
           ]
         }
       ]
@@ -2162,7 +2201,8 @@
     },
     "/c/notes/ch05": {
       "related": [
-        "/concepts/stack-and-heap"
+        "/concepts/stack-and-heap",
+        "/projects/micrograd"
       ],
       "content": [
         {
@@ -2682,6 +2722,14 @@
           "anchors": [],
           "texts": [
             "C 第 5 章：函数"
+          ]
+        },
+        {
+          "source": "/projects/micrograd",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "C 语言 ch05 函数"
           ]
         }
       ]
@@ -3299,11 +3347,21 @@
           "texts": [
             "C 第 6 章 指针"
           ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "ch06"
+          ]
         }
       ]
     },
     "/c/notes/ch07": {
-      "related": [],
+      "related": [
+        "/projects/uicrm-embedded"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -3525,6 +3583,15 @@
           "texts": [
             "第七章",
             "第七章 结构体、共用体、枚举与文件"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "C 语言 ch07 结构体/共用体/枚举/文件",
+            "ch07 结构体/共用体/枚举/文件"
           ]
         }
       ]
@@ -8215,6 +8282,14 @@
           "texts": [
             "寄存器映射与 MMIO"
           ]
+        },
+        {
+          "source": "/projects/learn-fpga",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "MMIO"
+          ]
         }
       ]
     },
@@ -8297,6 +8372,14 @@
           "texts": [
             "栈、堆与对象生命周期"
           ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "栈、堆与对象生命周期"
+          ]
         }
       ]
     },
@@ -8373,7 +8456,10 @@
     },
     "/knowledge/maps/computer-organization-map": {
       "related": [
-        "/knowledge/"
+        "/knowledge/",
+        "/projects/",
+        "/projects/learn-fpga",
+        "/projects/nand2tetris"
       ],
       "content": [
         {
@@ -8383,12 +8469,38 @@
           "texts": [
             "计算机组成与运行原理"
           ]
+        },
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "计算机组成 MOC"
+          ]
+        },
+        {
+          "source": "/projects/learn-fpga",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理 MOC"
+          ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理 MOC"
+          ]
         }
       ]
     },
     "/knowledge/maps/embedded-systems-map": {
       "related": [
-        "/knowledge/"
+        "/knowledge/",
+        "/projects/",
+        "/projects/uicrm-embedded"
       ],
       "content": [
         {
@@ -8406,6 +8518,22 @@
           "texts": [
             "嵌入式系统全景"
           ]
+        },
+        {
+          "source": "/projects/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统 MOC"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景 MOC"
+          ]
         }
       ]
     },
@@ -8416,6 +8544,7 @@
         "/knowledge/maps/computer-organization-map",
         "/knowledge/maps/embedded-systems-map",
         "/knowledge/topics/interrupt-and-concurrency",
+        "/projects/uicrm-embedded",
         "/rc-embedded/examples/perfect-serial",
         "/rc-embedded/examples/serial-idle",
         "/rc-embedded/lectures/04-communication",
@@ -8474,6 +8603,22 @@
         {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 2,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/projects/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
           "anchors": [],
           "texts": [
             "通信、缓冲与 DMA"
@@ -8603,6 +8748,8 @@
         "/knowledge/maps/computer-organization-map",
         "/knowledge/maps/embedded-systems-map",
         "/knowledge/topics/communication-and-buffers",
+        "/projects/learn-fpga",
+        "/projects/nand2tetris",
         "/stm32/v0-foundations/01-c-memory-model",
         "/stm32/v0-foundations/06-linker-startup-map",
         "/stm32/v1-drivers/08-architecture-memory-clock",
@@ -8674,6 +8821,46 @@
           ]
         },
         {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/projects/ai-from-first-principles",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/projects/learn-fpga",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/projects/micrograd",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -8687,6 +8874,149 @@
           "anchors": [],
           "texts": [
             "内存与地址空间"
+          ]
+        }
+      ]
+    },
+    "/projects/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "项目总览"
+          ]
+        }
+      ]
+    },
+    "/projects/ai-from-first-principles": {
+      "related": [
+        "/projects/micrograd"
+      ],
+      "content": [
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "AI from First Principles"
+          ]
+        },
+        {
+          "source": "/projects/micrograd",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "AI from First Principles"
+          ]
+        }
+      ]
+    },
+    "/projects/learn-fpga": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Learn-FPGA / FemtoRV"
+          ]
+        },
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Learn-FPGA / FemtoRV"
+          ]
+        },
+        {
+          "source": "/projects/nand2tetris",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "learn-fpga"
+          ]
+        }
+      ]
+    },
+    "/projects/micrograd": {
+      "related": [
+        "/projects/ai-from-first-principles"
+      ],
+      "content": [
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
+        },
+        {
+          "source": "/projects/ai-from-first-principles",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
+        }
+      ]
+    },
+    "/projects/nand2tetris": {
+      "related": [
+        "/knowledge/maps/computer-organization-map",
+        "/projects/learn-fpga"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        },
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        },
+        {
+          "source": "/projects/learn-fpga",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        }
+      ]
+    },
+    "/projects/uicrm-embedded": {
+      "related": [
+        "/knowledge/maps/embedded-systems-map"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "UICRM-Embedded"
+          ]
+        },
+        {
+          "source": "/projects/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "UICRM-Embedded"
           ]
         }
       ]
@@ -9646,6 +9976,14 @@
           "anchors": [],
           "texts": [
             "RC 课件 04：嵌入式设备通信"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训 · 通信"
           ]
         },
         {
@@ -11127,6 +11465,14 @@
           ]
         },
         {
+          "source": "/projects/learn-fpga",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 启动与链接脚本"
+          ]
+        },
+        {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
           "anchors": [],
@@ -11354,6 +11700,14 @@
           "anchors": [],
           "texts": [
             "架构、存储器地图与时钟树"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "架构与存储/时钟"
           ]
         },
         {
@@ -11594,6 +11948,14 @@
           ]
         },
         {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "GPIO"
+          ]
+        },
+        {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
           "anchors": [],
@@ -11804,6 +12166,14 @@
           "texts": [
             "中断、NVIC、EXTI 与双核",
             "中断章"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "中断"
           ]
         },
         {
@@ -12360,6 +12730,14 @@
           ]
         },
         {
+          "source": "/projects/uicrm-embedded",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "CAN 之外先看 UART 帧协议"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -12589,6 +12967,14 @@
         },
         {
           "source": "/knowledge/topics/memory-and-address-space",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "DMA"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -13599,7 +13985,9 @@
       ]
     },
     "/stm32/v3-rtos/22-tasks-tcb-scheduler": {
-      "related": [],
+      "related": [
+        "/projects/uicrm-embedded"
+      ],
       "content": [
         {
           "source": "/concepts/interrupt-context",
@@ -13623,6 +14011,15 @@
           "anchors": [],
           "texts": [
             "任务、TCB 与调度器"
+          ]
+        },
+        {
+          "source": "/projects/uicrm-embedded",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "任务、TCB 与调度",
+            "任务与调度"
           ]
         },
         {
@@ -14313,8 +14710,18 @@
       ]
     },
     "/stm32/v4-platforms/29-gd32-arm-riscv": {
-      "related": [],
+      "related": [
+        "/projects/learn-fpga"
+      ],
       "content": [
+        {
+          "source": "/projects/learn-fpga",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "GD32 的 ARM 与 RISC-V"
+          ]
+        },
         {
           "source": "/stm32/appendix/B-project-index",
           "count": 1,

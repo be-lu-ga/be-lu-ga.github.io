@@ -9,6 +9,7 @@ related:
   - /knowledge/topics/interrupt-and-concurrency
   - /knowledge/topics/communication-and-buffers
   - /knowledge/
+  - /projects/uicrm-embedded
 ---
 
 # 地图：嵌入式系统全景
@@ -159,7 +160,15 @@ STM32 卷 1 讲清 GPIO/定时器/串口的寄存器与中断机制；机器人�
 - **Build｜工程项目**（规划中）：完整的工程结构、构建系统、版本管理与交付流程。现有内容里最接近的是 [构建系统与遗留坑](/stm32/v0-foundations/07-build-systems-legacy) 与 [工具链与四步构建](/stm32/v0-foundations/05-toolchain-four-steps)，但它们仍是教程章节，不是项目档案。
 - **Journal｜学习复盘**（规划中）：阶段总结、踩坑记录与反思。当前没有此类页面。
 
-## 8. 延伸阅读
+## 8. 相关开源项目
+
+| 项目 | 为什么放在这张图里 |
+| --- | --- |
+| [UICRM-Embedded](/projects/uicrm-embedded) | 战队真实固件：CMake 多目标、RTOS 任务化、CAN 多板卡，是第 1–6 节「工程实现」这一格的实例。 |
+
+**阅读建议**：先用本图建立「语言 → 内存 → 外设 → 实时 → 数据链路」的骨架，再把 UICRM 当作「骨架长在真实工程里的样子」来读；读法见项目页第 4–6 节。
+
+## 9. 延伸阅读
 
 - 课程入口：[C 语言](/c/)、[STM32 教程](/stm32/)、[机器人队培训](/rc-embedded/)。
 - 速查：[HAL 速查表](/stm32/cheatsheets/HAL速查表)、[寄存器速查表](/stm32/cheatsheets/寄存器速查表)、[外设总线与引脚速查表](/stm32/cheatsheets/外设总线与引脚速查表)。

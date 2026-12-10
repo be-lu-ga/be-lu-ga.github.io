@@ -9,6 +9,7 @@ related:
   - /knowledge/topics/interrupt-and-concurrency
   - /knowledge/topics/communication-and-buffers
   - /knowledge/
+  - /projects/nand2tetris
 ---
 
 # 地图：计算机组成与运行原理
@@ -113,7 +114,16 @@ related:
 3. [UART 帧协议](/stm32/v1-drivers/13-uart-framed-protocol)、[DMA](/stm32/v1-drivers/14-dma) —— 从轮询到中断到 DMA 的演进。
 4. [上下文切换与移植](/stm32/v3-rtos/23-context-switch-porting)、[多核与 Cache](/stm32/v4-platforms/34-multicore-cache) —— 并发与一致性的边界。
 
-## 9. 延伸阅读
+## 9. 相关开源项目
+
+| 项目 | 为什么放在这张图里 |
+| --- | --- |
+| [Nand2Tetris](/projects/nand2tetris) | 全链路的**模拟器版**：从 NAND 门到 Jack 编译器与 OS，补齐第 1–7 环节的上游视角。 |
+| [Learn-FPGA / FemtoRV](/projects/learn-fpga) | 全链路的**实物版**：用 Verilog 在 FPGA 上实现 RV32I，把第 5、6 环节落到真实硬件。 |
+
+**阅读建议**：先在本图弄清「表示 → 启动 → 执行」这条链，再进项目页看它在真实代码里如何落地；不要反过来从 RTL 开始啃。
+
+## 10. 延伸阅读
 
 - [附录 A 七章易错点总表](/c/notes/appendix-a)——类型、指针、数组的高频错误。
 - [STM32 附录 C 习题与自测答案](/stm32/appendix/C-exercises-answers)、[附录 D 术语表](/stm32/appendix/D-glossary)。
