@@ -20,9 +20,9 @@
   },
   "stats": {
     "pages": 457,
-    "contentEdges": 1592,
+    "contentEdges": 1593,
     "relatedEdges": 132,
-    "targets": 456,
+    "targets": 457,
     "unresolved": 0
   },
   "index": {
@@ -10530,6 +10530,19 @@
           "anchors": [],
           "texts": [
             "HAL 速查表"
+          ]
+        }
+      ]
+    },
+    "/stm32/cheatsheets/README": {
+      "related": [],
+      "content": [
+        {
+          "source": "/stm32/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "速查表索引页"
           ]
         }
       ]

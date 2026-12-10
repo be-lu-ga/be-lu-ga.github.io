@@ -32,6 +32,8 @@ pageClass: stm32
 
 ## 📋 速查表
 
+四份速查表，打印出来对着寄存器查；需要从主题反查入口，先看 [速查表索引页](/stm32/cheatsheets/README)。
+
 | 速查表 | 解决什么 |
 | --- | --- |
 | [HAL 速查表](/stm32/cheatsheets/HAL速查表) | 各外设 HAL 函数签名、返回值、常用宏 |
