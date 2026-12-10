@@ -4,26 +4,33 @@
   display: none;
 }
 
-/* 课程总览页的资料表：首列是「第 1 章」「附录 A」这类短标签，
+/* 课程总览页的笔记表：首列是「第 1 章」「附录 A」这类短标签，
    中文可在任意字之间断行，窄列里会被拆成两三行，这里固定成单行。
    表头同理（「函数题」「多文件题」在右对齐的数字列里会被逐字折行）。 */
-.vp-doc .c-overview td:first-child,
+.vp-doc .c-notes td:first-child,
 .vp-doc .c-overview th {
   white-space: nowrap;
 }
 
 /* 题集表的数字列只放 3–4 个字。table-layout: fixed 下列宽按表头分配，
-   把余量全给「内容」列，否则它只剩 130px，一句简介要折 6 行。 */
+   首列题集名允许折行、数字列按内容收窄，把余量全给「内容」列；
+   否则 1280 宽下「内容」只剩 78px，一句简介要折 9 行。 */
 .vp-doc .c-pta table {
   table-layout: fixed;
+}
+.vp-doc .c-pta th:first-child {
+  width: 11em;
+}
+.vp-doc .c-pta td:first-child {
+  white-space: normal;
 }
 .vp-doc .c-pta th:nth-child(2),
 .vp-doc .c-pta th:nth-child(3),
 .vp-doc .c-pta th:nth-child(5) {
-  width: 5.5em;
+  width: 4.6em;
 }
 .vp-doc .c-pta th:nth-child(4) {
-  width: 6.5em;
+  width: 5.4em;
 }
 
 /* 笔记表的标题列给一个宽度下限：「专题页索引与覆盖说明」这类标题

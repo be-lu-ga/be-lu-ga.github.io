@@ -13,7 +13,6 @@ related:
 source: https://github.com/BrunoLevy/learn-fpga
 references:
   - https://github.com/BrunoLevy/learn-fpga
-  - http://www.en.learn-fpga.org/
   - https://github.com/BrunoLevy/learn-fpga/tree/master/FemtoRV
 created: 2026-12-10
 updated: 2026-12-10
@@ -29,7 +28,7 @@ updated: 2026-12-10
 | --- | --- |
 | 仓库 | [BrunoLevy/learn-fpga](https://github.com/BrunoLevy/learn-fpga) |
 | 作者 | Bruno Levy（法国 Inria 研究员） |
-| 官方站点 | [learn-fpga.org](http://www.en.learn-fpga.org/) |
+| 官方站点 | 原 learn-fpga.org 已跳转纯 HTTP，浏览器会拦截；教程与讲义见仓库 `Tutorials/` |
 | 语言 / 工具 | Verilog、C（固件）、Makefile；yosys + nextpnr 开源综合布局布线 |
 | License | BSD-3-Clause（© 2020 Bruno Levy） |
 | 规模 | 约 3.8k stars、240 MB（2026-10-30 最后推送，2026-12-10 核验） |
@@ -161,7 +160,7 @@ endmodule
 ## 9. 延伸阅读
 
 - 仓库主页：<https://github.com/BrunoLevy/learn-fpga>
-- 项目官网（教程与讲义）：<http://www.en.learn-fpga.org/>
+- 教程与讲义：仓库 `Tutorials/`（原官网 learn-fpga.org 会跳转纯 HTTP，已不再安全，故不提供链接）
 - FemtoRV 目录：<https://github.com/BrunoLevy/learn-fpga/tree/master/FemtoRV>
 - LiteX 进阶示例：<https://github.com/BrunoLevy/learn-fpga/tree/master/LiteX>
 - yosys：<https://github.com/YosysHQ/yosys>；nextpnr：<https://github.com/YosysHQ/nextpnr>

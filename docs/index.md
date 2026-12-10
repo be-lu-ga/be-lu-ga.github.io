@@ -49,7 +49,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
 
   <section class="r-sec" aria-labelledby="r-library-title">
     <p class="r-label">Learning library</p>
-    <h2 class="r-title" id="r-library-title">现在就能读的两门课</h2>
+    <h2 class="r-title" id="r-library-title">现在就能读的三门课</h2>
     <ul class="r-library">
       <li class="r-course">
         <div class="r-course-main">
@@ -71,6 +71,17 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-links">
           <a href="/stm32/onramp/00-from-box-to-blink">从开箱到点灯 <span aria-hidden="true">→</span></a>
           <a href="/stm32/">教程总览 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="r-course">
+        <div class="r-course-main">
+          <h3 class="r-course-name">机器人队嵌入式培训 <span class="r-kind">Course</span></h3>
+          <p class="r-course-desc">2026 秋招培训：从工程结构、工具链到 MCU 与电机控制，边学边烧板，课件与可运行例程双向互链。</p>
+          <p class="r-metrics">6 讲课件 · 14 个可烧录例程</p>
+        </div>
+        <div class="r-course-links">
+          <a href="/rc-embedded/lectures/01-intro">第 1 讲导论 <span aria-hidden="true">→</span></a>
+          <a href="/rc-embedded/">培训总览 <span aria-hidden="true">→</span></a>
         </div>
       </li>
     </ul>
@@ -113,6 +124,6 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <a href="https://github.com/be-lu-ga/be-lu-ga.github.io">GitHub</a>
       <a href="#top">回到顶部</a>
     </nav>
-    <p class="r-copyright">© 2026 Rysta · 内容来自本地笔记与 PTA 题解</p>
+    <p class="r-copyright">© 2026 Rysta · 内容来自本地笔记与 PTA 题解 · 基于 VitePress 构建</p>
   </footer>
 </div>

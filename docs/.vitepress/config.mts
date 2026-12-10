@@ -350,6 +350,29 @@ export default defineConfig({
         { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
       ],
+      '/knowledge/': [
+        { text: '🕸️ 知识入口', link: '/knowledge/' },
+        {
+          text: '🧭 跨课程专题',
+          collapsed: false,
+          items: [
+            { text: '内存与地址空间', link: '/knowledge/topics/memory-and-address-space' },
+            { text: '中断、并发与实时', link: '/knowledge/topics/interrupt-and-concurrency' },
+            { text: '通信、缓冲与 DMA', link: '/knowledge/topics/communication-and-buffers' }
+          ]
+        },
+        {
+          text: '🗺️ 知识地图',
+          collapsed: false,
+          items: [
+            {
+              text: '计算机组成与运行原理',
+              link: '/knowledge/maps/computer-organization-map'
+            },
+            { text: '嵌入式系统全景', link: '/knowledge/maps/embedded-systems-map' }
+          ]
+        }
+      ],
       '/projects/': [
         { text: '📦 项目总览', link: '/projects/' },
         {
@@ -399,7 +422,8 @@ export default defineConfig({
     },
 
     footer: {
-      message: '基于 VitePress 构建 · 内容来自本地笔记与 PTA 题解'
+      message: '内容来自本地笔记与 PTA 题解',
+      copyright: '© 2026 Rysta · 基于 VitePress 构建'
     }
   }
 })
