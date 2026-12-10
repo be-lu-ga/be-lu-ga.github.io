@@ -1,0 +1,36 @@
+---
+title: 选择学习路径
+description: 三条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训；从这里进入任意一个栏目。
+type: index
+domain: learn
+pageClass: learn
+created: 2026-12-10
+updated: 2026-12-10
+---
+
+# 选择一条学习路径
+
+三条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训。
+
+<div class="learn-cards">
+  <a class="learn-card" href="/c/">
+    <span class="learn-kicker">Course · 计算导论</span>
+    <h2>C 语言与程序设计</h2>
+    <p>7 章复习笔记、3 个题集共 343 道 PTA 题解、3 篇速查专题：考试与写代码的底子。</p>
+    <span class="learn-go">进入 C 语言 <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="learn-card" href="/stm32/">
+    <span class="learn-kicker">Course · 嵌入式</span>
+    <h2>STM32 嵌入式</h2>
+    <p>47 章教程 + 6 附录 + 4 份速查表：从点亮一颗灯到 RTOS、多平台与运动控制。</p>
+    <span class="learn-go">进入 STM32 <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="learn-card" href="/rc-embedded/">
+    <span class="learn-kicker">Training · 机器人队</span>
+    <h2>机器人队嵌入式培训</h2>
+    <p>2026 秋招新培训：6 讲课件 + 14 个可烧录例程，裸机入门与实战例程的逐字收录。</p>
+    <span class="learn-go">进入培训 <span aria-hidden="true">→</span></span>
+  </a>
+</div>
+
+> 三个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。

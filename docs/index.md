@@ -26,7 +26,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <span class="r-badge">Live</span>
         <h3 class="r-domain-name">Learn</h3>
         <p class="r-domain-desc">系统学习：课程笔记、教材梳理、题解与复习资料。</p>
-        <a class="r-go" href="/c/">进入 Learn <span aria-hidden="true">→</span></a>
+        <a class="r-go" href="/learn/">进入 Learn <span aria-hidden="true">→</span></a>
       </li>
       <li class="r-domain">
         <span class="r-badge">Planned</span>

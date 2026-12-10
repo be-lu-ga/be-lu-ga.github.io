@@ -5,6 +5,7 @@
       "docs/c/",
       "docs/concepts/",
       "docs/knowledge/",
+      "docs/learn/",
       "docs/projects/",
       "docs/rc-embedded/",
       "docs/stm32/"
@@ -19,10 +20,10 @@
     ]
   },
   "stats": {
-    "pages": 457,
-    "contentEdges": 1593,
+    "pages": 458,
+    "contentEdges": 1599,
     "relatedEdges": 132,
-    "targets": 457,
+    "targets": 458,
     "unresolved": 0
   },
   "index": {
@@ -52,6 +53,12 @@
           "texts": [
             "C 语言"
           ]
+        },
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
         }
       ]
     },
@@ -8878,6 +8885,35 @@
         }
       ]
     },
+    "/learn/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "学习总览"
+          ]
+        },
+        {
+          "source": "/rc-embedded/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "学习总览"
+          ]
+        },
+        {
+          "source": "/stm32/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "学习总览"
+          ]
+        }
+      ]
+    },
     "/projects/": {
       "related": [],
       "content": [
@@ -9047,6 +9083,12 @@
           "texts": [
             "机器人队培训"
           ]
+        },
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
         },
         {
           "source": "/rc-embedded/lectures/01-intro",
@@ -10167,6 +10209,12 @@
           "texts": [
             "STM32 教程"
           ]
+        },
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
         },
         {
           "source": "/rc-embedded/",

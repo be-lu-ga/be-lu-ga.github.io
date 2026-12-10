@@ -6,15 +6,16 @@ import { fileURLToPath } from 'node:url'
 import { stm32Markdown } from './plugins/stm32-markdown.mts'
 
 /**
- * 站点结构：一门课一个一级目录（docs/<课程>/），首页是入口。
+ * 站点结构：一门课一个一级目录（docs/<课程>/），首页与 /learn/ 入口页是入口。
  *   docs/index.md      首页：按课程分类的入口卡片
+ *   docs/learn/index.md 学习入口：三条主线的三选一页
  *   docs/c/index.md    C 语言课程总览
  *   docs/c/notes/      复习笔记（pandoc 转换，npm run notes）
  *   docs/c/pta/        PTA 题解（npm run sync 从 output\pta 同步，派生内容）
  *   docs/public/c/     原版 HTML / 专题页 / 题面图片：静态文件，不进路由表，访问路径 /c/<文件名>
  *   docs/stm32/        STM32 教程（从 github.com/zhuguang-ZFG/STM32 导入，CC BY 4.0，
  *                      脚本 tools/import-stm32.mjs；派生内容，勿手改，改脚本后重跑）
- * 新加一门课：建 docs/<课程>/index.md，在 nav 和 sidebar 各加一项，首页加一张卡片。
+ * 新加一门课：建 docs/<课程>/index.md，在 sidebar 加一项、首页加一张卡片，并在 /learn/ 入口页加一张卡。
  */
 const docsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const cRoot = path.join(docsRoot, 'c')
@@ -329,12 +330,7 @@ export default defineConfig({
 
     // 一级导航只留两门课：C 语言、STM32。复习笔记、PTA 题解、专题都在
     // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
-    nav: [
-      { text: 'C 语言', link: '/c/' },
-      { text: 'STM32', link: '/stm32/' },
-      { text: '机器人队培训', link: '/rc-embedded/' },
-      { text: '项目', link: '/projects/' }
-    ],
+    nav: [],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
     sidebar: {

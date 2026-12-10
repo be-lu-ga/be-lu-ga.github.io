@@ -6,6 +6,7 @@ import './tokens.css'
 import './style.css'
 import './stm32.css'
 import './foundation.css'
+import './learn.css'
 import QuizBank from './components/QuizBank.vue'
 import StickScene from './components/StickScene.vue'
 

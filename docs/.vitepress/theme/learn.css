@@ -1,0 +1,77 @@
+
+/* ---------- 学习入口页 /learn/ ---------- */
+
+.learn .learn-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+
+.learn .learn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-lg);
+  background-color: var(--r-bg-surface);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
+}
+
+.learn .learn-card:hover {
+  border-color: var(--r-border-strong);
+  transform: translateY(-2px);
+}
+
+.learn .learn-kicker {
+  font-size: var(--r-fs-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+
+.learn .learn-card h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--r-text-1);
+}
+
+.learn .learn-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--r-text-2);
+}
+
+.learn .learn-go {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--r-accent);
+}
+
+@media (max-width: 900px) {
+  .learn .learn-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 无侧栏页面（首页、/learn/、/projects/ 首页等）没有可展开的菜单：
+   隐藏移动端空汉堡；用 :has 跟随 DOM 自动切换。 */
+body:not(:has(.VPSidebar)) .VPNavBarHamburger {
+  display: none;
+}
+
+/* 汉堡隐藏后移动端就没有主题切换入口了：无侧栏页面把主题开关放回顶栏 */
+@media (max-width: 767px) {
+  body:not(:has(.VPSidebar)) .VPNavBarAppearance {
+    display: flex;
+  }
+}
