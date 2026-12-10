@@ -493,12 +493,13 @@ body {
   border-radius: var(--r-radius-md);
   background-color: var(--r-bg-surface);
   transition: border-color var(--r-dur) var(--r-ease),
-    box-shadow var(--r-dur) var(--r-ease);
+    box-shadow var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
 }
 
 .VPDocFooter .pager-link:hover {
-  border-color: var(--r-border-strong);
-  box-shadow: var(--r-shadow-sm);
+  border-color: color-mix(in srgb, var(--r-accent) 45%, var(--r-border));
+  box-shadow: var(--r-shadow-md);
+  transform: translateY(-2px);
 }
 
 .VPDocFooter .pager-link .title {
@@ -527,8 +528,16 @@ body {
   padding: 0 48px;
 }
 
-/* Hero：工程点阵背景，向四周渐隐 */
-.rysta-home .r-hero { position: relative; padding: 88px 0; }
+/* Hero：工程点阵背景 + 一层冷调环境光，向四周渐隐；右侧放技术栈铭牌 */
+.rysta-home .r-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: 56px;
+  padding: 88px 0;
+}
+.rysta-home .r-hero-main { min-width: 0; }
 .rysta-home .r-hero::before {
   content: "";
   position: absolute;
@@ -539,7 +548,83 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
 }
+.rysta-home .r-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 300px at 84% 18%, color-mix(in srgb, var(--r-accent) 13%, transparent), transparent 72%),
+    radial-gradient(380px 220px at 12% 84%, color-mix(in srgb, var(--r-accent) 6%, transparent), transparent 70%);
+}
 .rysta-home .r-hero > * { position: relative; z-index: 1; }
+
+/* 技术栈铭牌：像贴在机器面板上的规格标签，mono 字 + 细线 + 状态灯 */
+.rysta-home .r-stack {
+  padding: 18px 20px;
+  border: 1px solid var(--r-border-strong);
+  border-radius: var(--r-radius-md);
+  background-color: color-mix(in srgb, var(--r-bg-surface) 86%, transparent);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+  backdrop-filter: blur(6px);
+}
+.rysta-home .r-stack-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-family: var(--r-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+.rysta-home .r-stack-ver { letter-spacing: 0.08em; opacity: 0.72; }
+.rysta-home .r-stack-list { margin: 0; padding: 0; list-style: none; }
+.rysta-home .r-stack-list li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--r-border);
+  font-size: 12.5px;
+}
+.rysta-home .r-stack-list li:first-child { border-top: 0; }
+.rysta-home .r-stack-id {
+  font-family: var(--r-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--r-link);
+}
+.rysta-home .r-stack-name { color: var(--r-text-1); }
+.rysta-home .r-stack-meta {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--r-text-3);
+  white-space: nowrap;
+}
+.rysta-home .r-stack-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--r-border);
+  font-family: var(--r-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+.rysta-home .r-stack-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--r-live);
+  box-shadow: 0 0 0 3px var(--r-live-soft), 0 0 8px color-mix(in srgb, var(--r-live) 50%, transparent);
+}
 .rysta-home .r-brand,
 .rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
 .rysta-home .r-mark { width: 44px; height: 44px; flex: none; color: var(--r-accent); }
@@ -551,17 +636,17 @@ body {
   color: var(--r-text-1);
 }
 .rysta-home .r-slogan {
-  margin: 28px 0 0;
+  margin: 26px 0 0;
   font-family: var(--r-font-serif);
   font-size: 22px;
   font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--r-text-1);
 }
 .rysta-home .r-lead {
   max-width: 58ch;
-  margin: 14px 0 0;
+  margin: 20px 0 0;
   font-size: 17px;
   line-height: 1.8;
   color: var(--r-text-2);
@@ -619,10 +704,11 @@ body {
   background: var(--r-bg-surface);
   box-shadow: inset 0 1px 0 var(--r-edge-highlight);
   transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
-    background-color var(--r-dur) var(--r-ease);
+    background-color var(--r-dur) var(--r-ease), box-shadow var(--r-dur) var(--r-ease);
 }
 .rysta-home .r-domain:hover {
   border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-md);
   transform: translateY(-2px);
 }
 .rysta-home .r-domain.is-live { border-color: var(--r-border-strong); }
@@ -630,8 +716,30 @@ body {
 .rysta-home .r-domain.is-live:hover {
   border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
 }
-.rysta-home .r-badge { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--r-text-3); }
+/* 状态灯：LIVE 亮起来，PLANNED 只是暗着的指示灯 */
+.rysta-home .r-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+.rysta-home .r-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--r-border-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--r-border-strong) 28%, transparent);
+}
 .rysta-home .is-live .r-badge { color: var(--r-link); }
+.rysta-home .is-live .r-badge::before {
+  background-color: var(--r-live);
+  box-shadow: 0 0 0 3px var(--r-live-soft), 0 0 8px color-mix(in srgb, var(--r-live) 50%, transparent);
+}
 .rysta-home .r-domain-name {
   margin: 10px 0 0;
   font-family: var(--r-font-sans);
@@ -662,7 +770,9 @@ body {
   font-weight: 600;
   line-height: 1.4;
   color: var(--r-text-1);
+  transition: color var(--r-dur) var(--r-ease);
 }
+.rysta-home .r-course:hover .r-course-name { color: var(--r-accent-strong); }
 .rysta-home .r-kind {
   margin-left: 10px;
   font-family: var(--r-font-sans);
@@ -745,13 +855,18 @@ body {
 .r-footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; font-size: 13px; }
 .r-copyright { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--r-text-3); }
 
-/* 带侧栏的页面：页脚在 VPContent 之外（#layout-bottom），居中后左半截会落到固定侧栏下面。
-   桌面端把页脚内容整体让到侧栏右侧，和正文左边界对齐。 */
+/* 带侧栏的页面：页脚在 VPContent 之外（#layout-bottom），居中后会落到固定侧栏下面。
+   让页脚内容跟着正文列一起居中：左边让出侧栏，剩下一列按 VitePress 的 1104px 版心居中；
+   窄屏放不下时退化为「侧栏 + 32px」。用固定的「侧栏 + 48px」在 ≥1440 会一直贴着侧栏，
+   屏幕越宽偏得越多。 */
 @media (min-width: 960px) {
   body:has(.VPContent.has-sidebar) .r-footer-inner {
     max-width: none;
-    margin: 0;
-    padding-left: calc(var(--vp-sidebar-width) + 48px);
+    margin-left: calc(
+      var(--vp-sidebar-width) + max(32px, (100% - var(--vp-sidebar-width) - 1104px) / 2)
+    );
+    margin-right: 0;
+    padding-left: 32px;
     padding-right: 48px;
   }
 }
@@ -762,6 +877,8 @@ body {
 }
 @media (max-width: 1023px) {
   .rysta-home .r-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rysta-home .r-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rysta-home .r-stack { display: none; }
 }
 
 /* 移动端 */
@@ -789,6 +906,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .rysta-home .r-home a { transition: none; }
+  .rysta-home .r-course-name { transition: none; }
+  .VPDocFooter .pager-link { transition: none; }
+  .VPDocFooter .pager-link:hover { transform: none; }
 }
 
 /* ---------- 9. 页脚 ---------- */

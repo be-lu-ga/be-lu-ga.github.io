@@ -29,6 +29,10 @@
      accent 仍用于图标、边框、填充等非文字元素。 */
   --r-link: #476f9b;
 
+  /* 状态灯：LIVE 用低饱和的松绿，和石板蓝强调色同亮度，不抢正文 */
+  --r-live: #4d7a5f;
+  --r-live-soft: rgba(77, 122, 95, 0.14);
+
   --r-code-bg: #f6f8fa;
   --r-code-border: #e3e8ee;
   --r-code-text: #2b3440;
@@ -181,6 +185,9 @@
   --r-code-bg: #1a1f26;
   --r-code-border: #2b333e;
   --r-code-text: #d7dee8;
+
+  --r-live: #8fc9a8;
+  --r-live-soft: rgba(143, 201, 168, 0.16);
 
   --r-nav-bg: rgba(21, 24, 29, 0.84);
   --r-selection: rgba(131, 169, 210, 0.24);

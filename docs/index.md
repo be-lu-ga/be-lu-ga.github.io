@@ -6,16 +6,28 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
 
 <div class="r-home">
   <header class="r-hero" id="top">
-    <div class="r-brand">
-      <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
-        <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
-        <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
-      </svg>
-      <span class="r-word">RYSTA</span>
+    <div class="r-hero-main">
+      <div class="r-brand">
+        <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
+          <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
+          <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
+        </svg>
+        <span class="r-word">RYSTA</span>
+      </div>
+      <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
+      <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、3 篇专题与 5 个项目档案</p>
     </div>
-    <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
-    <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-    <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、3 篇专题与 5 个项目档案</p>
+    <aside class="r-stack" aria-label="技术栈铭牌">
+      <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
+      <ul class="r-stack-list">
+        <li><span class="r-stack-id">LANG</span><span class="r-stack-name">C 语言与计算导论</span><span class="r-stack-meta">343 题</span></li>
+        <li><span class="r-stack-id">MCU</span><span class="r-stack-name">STM32 嵌入式</span><span class="r-stack-meta">47 章</span></li>
+        <li><span class="r-stack-id">MOTION</span><span class="r-stack-name">机器人队培训</span><span class="r-stack-meta">6 讲</span></li>
+        <li><span class="r-stack-id">BUILD</span><span class="r-stack-name">开源项目档案</span><span class="r-stack-meta">5 份</span></li>
+      </ul>
+      <p class="r-stack-foot"><span class="r-stack-dot" aria-hidden="true"></span>Learning in progress</p>
+    </aside>
   </header>
 
   <section class="r-sec" aria-labelledby="r-domains-title">
