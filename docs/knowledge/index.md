@@ -37,6 +37,7 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 ## 两张知识地图
 
+- **总览**：[知识地图](/knowledge/maps/)——两张地图的导读、覆盖范围与使用顺序。
 - [嵌入式系统全景](/knowledge/maps/embedded-systems-map)——六个知识领域、三门课的衔接关系、四阶段学习路径。**适合**刚开始接触嵌入式、或想知道「C 学完该接什么」的人。
 - [计算机组成与运行原理](/knowledge/maps/computer-organization-map)——从数制、内存布局、编译链接到启动、执行与外设访问的八环链条。**适合**想搞清「一段 C 代码到底怎么变成硬件动作」的人。
 
@@ -44,6 +45,7 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 ## 三个主题
 
+- **总览**：[跨课程专题](/knowledge/topics/)——三个专题的导读、阅读顺序与适用场景。
 - [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本、MCU 存储器映射三套说法怎么对齐。
 - [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与最坏响应时间。
 - [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列、DMA 搬运与缓冲区寿命。

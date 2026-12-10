@@ -165,4 +165,4 @@ endmodule
 - LiteX 进阶示例：<https://github.com/BrunoLevy/learn-fpga/tree/master/LiteX>
 - yosys：<https://github.com/YosysHQ/yosys>；nextpnr：<https://github.com/YosysHQ/nextpnr>
 
-> **待核实**：仓库约 240 MB，含历史版本与工具链二进制，clone 较慢；只想读 RTL 可用 sparse-checkout 只取 `FemtoRV/RTL/` 与 `Tutorials/`。
+仓库约 240 MB，含历史版本与工具链二进制，clone 较慢；只想读 RTL 可用 sparse-checkout 只取 `FemtoRV/RTL/` 与 `Tutorials/`。

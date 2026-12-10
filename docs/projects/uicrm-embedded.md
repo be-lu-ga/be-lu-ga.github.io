@@ -182,4 +182,4 @@ float control::PIDController::ClipMotorRange(float output) {
 - 整机工程（以 Ares 为例）：<https://github.com/UIC-RoboMaster/UICRM-Embedded/tree/main/programs/Ares>
 - 官方 README 的构建/烧录命令：`cmake -DCMAKE_BUILD_TYPE=Release ..`；`openocd -f openocd/stm32f4/daplink.cfg`
 
-> **待核实**：README 声称 CI 会检查代码格式（`clang-format 18.1.8`）并构建；main 分支受保护、需 PR 合并。这些是贡献流程，不影响阅读学习，但如果你想提 issue/PR，先看 `.github/` 工作流再动手。
+README 说明 CI 会检查代码格式（`clang-format 18.1.8`）并构建，main 分支受保护、需 PR 合并；这些是贡献流程，不影响阅读学习。

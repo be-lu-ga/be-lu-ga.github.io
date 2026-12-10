@@ -196,4 +196,4 @@ class Main {
 - 仓库 release（每期 `YYYY-WW-N`，附件是 `projects.zip`）：<https://github.com/nand2tetris/projects/releases>
 - 配套教材第 2 版（原书官网有勘误与补充材料）
 
-> **待核实**：第 12 章 OS 的完整实现（`Math.multiply` 等）在仓库中只有骨架，完成度取决于课程版本；开始前先确认当前 release 的 `12/` 内容。
+第 12 章 OS 的完整实现（`Math.multiply` 等）在仓库中只有骨架，完成度取决于课程版本；开始前先确认当前 release 的 `12/` 内容。

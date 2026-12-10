@@ -148,4 +148,4 @@ class Value:
 - `trace_graph.ipynb`（计算图可视化）：<https://github.com/karpathy/micrograd/blob/master/trace_graph.ipynb>
 - Karpathy 的 microgpt gist（把同一思路扩到单文件 GPT-2 式训练，2026-02 博客）：<https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95>
 
-> **待核实**：README 里提到的 `microgpt` gist 与仓库本体是两份独立材料；学习时先完成标量引擎，再看 gist，否则容易被单文件里的工程细节淹没。
+README 里提到的 `microgpt` gist 与仓库本体是两份独立材料；学习时先完成标量引擎，再看 gist，否则容易被单文件里的工程细节淹没。

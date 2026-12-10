@@ -328,9 +328,13 @@ export default defineConfig({
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
 
-    // 一级导航只留两门课：C 语言、STM32。复习笔记、PTA 题解、专题都在
-    // 课程侧栏里，进课程后再切换，避免顶层堆一排同级项。
-    nav: [],
+    // 一级导航只保留三个入口：Learn（课程选择）、Build（项目档案）、知识网络。
+    // 具体笔记、PTA 题解、专题都在课程/知识侧栏里，进板块后再切换，避免顶层堆一排同级项。
+    nav: [
+      { text: 'Learn', link: '/learn/' },
+      { text: 'Build', link: '/projects/' },
+      { text: '知识网络', link: '/knowledge/' }
+    ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
     sidebar: {
@@ -356,6 +360,7 @@ export default defineConfig({
           text: '🧭 跨课程专题',
           collapsed: false,
           items: [
+            { text: '专题总览', link: '/knowledge/topics/' },
             { text: '内存与地址空间', link: '/knowledge/topics/memory-and-address-space' },
             { text: '中断、并发与实时', link: '/knowledge/topics/interrupt-and-concurrency' },
             { text: '通信、缓冲与 DMA', link: '/knowledge/topics/communication-and-buffers' }
@@ -366,8 +371,8 @@ export default defineConfig({
           collapsed: false,
           items: [
             {
-              text: '计算机组成与运行原理',
-              link: '/knowledge/maps/computer-organization-map'
+              text: '地图总览',
+              link: '/knowledge/maps/'
             },
             { text: '嵌入式系统全景', link: '/knowledge/maps/embedded-systems-map' }
           ]
@@ -419,11 +424,6 @@ export default defineConfig({
           }
         }
       }
-    },
-
-    footer: {
-      message: '内容来自本地笔记与 PTA 题解',
-      copyright: '© 2026 Rysta · 基于 VitePress 构建'
     }
   }
 })

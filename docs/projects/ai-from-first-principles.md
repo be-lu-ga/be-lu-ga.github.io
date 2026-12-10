@@ -155,4 +155,4 @@ ai-from-first-principles/
 - 配套 micrograd（标量 autograd）：<https://github.com/karpathy/micrograd>
 - Attention Is All You Need（原论文）：<https://arxiv.org/abs/1706.03762>
 
-> **待核实**：仓库较新（2026-12 仍在推送），28 课/14 项目的清单可能继续增加；开始前以 `website/docs/` 的当前目录与 `tests/` 实际覆盖为准，不要照搬网上二手总结。
+仓库仍在快速更新（2026-12 仍在推送），28 课 / 14 项目的清单可能继续增加；开始前以 `website/docs/` 的当前目录与 `tests/` 的实际覆盖为准。

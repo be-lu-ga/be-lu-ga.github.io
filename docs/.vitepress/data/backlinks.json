@@ -20,10 +20,10 @@
     ]
   },
   "stats": {
-    "pages": 458,
-    "contentEdges": 1599,
+    "pages": 460,
+    "contentEdges": 1613,
     "relatedEdges": 132,
-    "targets": 458,
+    "targets": 460,
     "unresolved": 0
   },
   "index": {
@@ -52,6 +52,14 @@
           "anchors": [],
           "texts": [
             "C 语言"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言课程"
           ]
         },
         {
@@ -8459,7 +8467,37 @@
         "/knowledge/maps/computer-organization-map",
         "/knowledge/maps/embedded-systems-map"
       ],
-      "content": []
+      "content": [
+        {
+          "source": "/knowledge/maps/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "知识入口"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "知识入口"
+          ]
+        }
+      ]
+    },
+    "/knowledge/maps/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "知识地图"
+          ]
+        }
+      ]
     },
     "/knowledge/maps/computer-organization-map": {
       "related": [
@@ -8475,6 +8513,22 @@
           "anchors": [],
           "texts": [
             "计算机组成与运行原理"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "两张知识地图"
           ]
         },
         {
@@ -8519,6 +8573,14 @@
           ]
         },
         {
+          "source": "/knowledge/maps/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
+        },
+        {
           "source": "/knowledge/maps/computer-organization-map",
           "count": 2,
           "anchors": [],
@@ -8540,6 +8602,27 @@
           "anchors": [],
           "texts": [
             "嵌入式系统全景 MOC"
+          ]
+        }
+      ]
+    },
+    "/knowledge/topics/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "跨课程专题"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "跨课程专题"
           ]
         }
       ]
@@ -8594,6 +8677,14 @@
         {
           "source": "/knowledge/maps/embedded-systems-map",
           "count": 2,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
           "anchors": [],
           "texts": [
             "通信、缓冲与 DMA"
@@ -8713,6 +8804,14 @@
           ]
         },
         {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "中断、并发与实时"
+          ]
+        },
+        {
           "source": "/knowledge/topics/communication-and-buffers",
           "count": 1,
           "anchors": [],
@@ -8805,6 +8904,14 @@
         },
         {
           "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -9078,6 +9185,14 @@
         },
         {
           "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -10204,6 +10319,14 @@
         },
         {
           "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 教程"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
           "count": 1,
           "anchors": [],
           "texts": [

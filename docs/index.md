@@ -111,19 +111,4 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       </li>
     </ul>
   </section>
-
-  <footer class="r-footer">
-    <div class="r-lockup">
-      <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
-        <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
-        <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
-      </svg>
-      <span class="r-word">RYSTA</span>
-    </div>
-    <nav class="r-footer-links" aria-label="站点链接">
-      <a href="https://github.com/be-lu-ga/be-lu-ga.github.io">GitHub</a>
-      <a href="#top">回到顶部</a>
-    </nav>
-    <p class="r-copyright">© 2026 Rysta · 内容来自本地笔记与 PTA 题解 · 基于 VitePress 构建</p>
-  </footer>
 </div>

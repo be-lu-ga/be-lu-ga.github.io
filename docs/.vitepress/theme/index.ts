@@ -7,12 +7,14 @@ import './style.css'
 import './stm32.css'
 import './foundation.css'
 import './learn.css'
+import Layout from './Layout.vue'
 import QuizBank from './components/QuizBank.vue'
 import StickScene from './components/StickScene.vue'
 
-// 只在默认主题上叠加少量样式（见 style.css）；要改布局/组件时在这里 extends
+// 在默认主题上叠加样式与全局页脚（Layout.vue）
 export default {
   extends: DefaultTheme,
+  Layout,
   enhanceApp({ app }) {
     // STM32 教程正文里的两个自定义组件（来自上游仓库，CC BY 4.0）
     app.component('QuizBank', QuizBank)

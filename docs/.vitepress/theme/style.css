@@ -4,12 +4,17 @@
   display: none;
 }
 
-/* 课程总览页的笔记表：首列是「第 1 章」「附录 A」这类短标签，
-   中文可在任意字之间断行，窄列里会被拆成两三行，这里固定成单行。
-   表头同理（「函数题」「多文件题」在右对齐的数字列里会被逐字折行）。 */
-.vp-doc .c-notes td:first-child,
-.vp-doc .c-overview th {
+/* 表格里的短表头与短标签列不做逐字折行：「页数」被拆成「页 / 数」、「卷 2 · 可靠性
+   与故障」末尾掉一个字，都是中文列宽不足时的逐字断行。VitePress 的 table 自带
+   overflow-x，个别长首列会变成表内横向滚动，不会撑破页面。
+   题集表首列例外：题集名需要折行，把宽度让给「内容」列。 */
+.vp-doc th,
+.vp-doc td:first-child {
   white-space: nowrap;
+}
+
+.vp-doc .c-pta td:first-child {
+  white-space: normal;
 }
 
 /* 题集表的数字列只放 3–4 个字。table-layout: fixed 下列宽按表头分配，
