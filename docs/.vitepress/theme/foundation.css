@@ -505,8 +505,19 @@ body {
   padding: 0 48px;
 }
 
-/* Hero */
-.rysta-home .r-hero { padding: 88px 0; }
+/* Hero：工程点阵背景，向四周渐隐 */
+.rysta-home .r-hero { position: relative; padding: 88px 0; }
+.rysta-home .r-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--r-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
+}
+.rysta-home .r-hero > * { position: relative; z-index: 1; }
 .rysta-home .r-brand,
 .rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
 .rysta-home .r-mark { width: 44px; height: 44px; flex: none; color: var(--r-accent); }
@@ -522,33 +533,36 @@ body {
   font-family: var(--r-font-serif);
   font-size: 22px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: var(--r-text-1);
 }
 .rysta-home .r-lead {
-  max-width: 640px;
+  max-width: 58ch;
   margin: 14px 0 0;
   font-size: 17px;
   line-height: 1.8;
   color: var(--r-text-2);
 }
-.rysta-home .r-hint { margin: 22px 0 0; font-size: 13px; color: var(--r-text-3); }
+.rysta-home .r-hint { margin: 22px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--r-text-3); }
 .rysta-home .r-hint kbd {
   margin-right: 4px;
   padding: 1px 6px;
-  border: 1px solid var(--r-border);
+  border: 1px solid var(--r-border-strong);
   border-radius: var(--r-radius-sm);
   background: var(--r-bg-surface);
+  box-shadow: 0 2px 0 var(--r-key-shadow), inset 0 1px 0 var(--r-edge-highlight);
   font-size: 11.5px;
 }
 
-/* 区块骨架：首屏之后才需要段间距 */
-.rysta-home .r-sec { margin-top: 96px; }
+/* 区块骨架：首屏之后才需要段间距；组内紧、组间松 */
+.rysta-home .r-sec { margin-top: 104px; }
 .rysta-home .r-hero + .r-sec { margin-top: 0; }
 .rysta-home .r-label {
   margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--r-text-3);
 }
@@ -559,8 +573,8 @@ body {
   font-family: var(--r-font-serif);
   font-size: 26px;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: var(--r-text-1);
 }
 
@@ -581,8 +595,19 @@ body {
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-md);
   background: var(--r-bg-surface);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
+  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
+    background-color var(--r-dur) var(--r-ease);
+}
+.rysta-home .r-domain:hover {
+  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
+  transform: translateY(-2px);
 }
 .rysta-home .r-domain.is-live { border-color: var(--r-border-strong); }
+.rysta-home .r-domain:hover,
+.rysta-home .r-domain.is-live:hover {
+  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
+}
 .rysta-home .r-badge { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--r-text-3); }
 .rysta-home .is-live .r-badge { color: var(--r-link); }
 .rysta-home .r-domain-name {
@@ -625,8 +650,8 @@ body {
   text-transform: uppercase;
   color: var(--r-text-3);
 }
-.rysta-home .r-course-desc { margin: 8px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--r-text-2); }
-.rysta-home .r-metrics { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--r-text-3); }
+.rysta-home .r-course-desc { max-width: 58ch; margin: 8px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--r-text-2); }
+.rysta-home .r-metrics { margin: 8px 0 0; font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--r-text-3); }
 .rysta-home .r-course-links {
   display: flex;
   flex-direction: column;
@@ -661,6 +686,17 @@ body {
 .rysta-home .r-home a:hover,
 .rysta-home .r-feature-name a:hover { color: var(--r-accent-strong); }
 .rysta-home .r-go { margin-top: 12px; font-size: 13px; }
+/* 箭头微交互：悬停时平滑右移 */
+.rysta-home .r-home a > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 180ms var(--r-ease);
+}
+.rysta-home .r-home a:hover > span[aria-hidden="true"] { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .rysta-home .r-home a > span[aria-hidden="true"] { transition: none; }
+  .rysta-home .r-domain { transition: none; }
+  .rysta-home .r-domain:hover { transform: none; }
+}
 /* 全站页脚：首页与内页共用同一套（品牌 lockup + 导航 + 版权） */
 .r-footer {
   margin-top: 96px;
@@ -715,7 +751,7 @@ body {
   .rysta-home .r-word { font-size: 34px; }
   .rysta-home .r-slogan { margin-top: 22px; font-size: 18px; }
   .rysta-home .r-lead { font-size: 15.5px; }
-  .rysta-home .r-sec { margin-top: 56px; }
+  .rysta-home .r-sec { margin-top: 64px; }
   .rysta-home .r-hero + .r-sec { margin-top: 0; }
   .rysta-home .r-title { font-size: 22px; }
   .rysta-home .r-domains { grid-template-columns: minmax(0, 1fr); gap: 12px; }

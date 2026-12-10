@@ -39,6 +39,11 @@
   --r-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
   --r-shadow-md: 0 6px 18px -6px rgba(16, 24, 40, 0.12);
 
+  /* 材质：首屏点阵、卡片顶部受光边、键帽投影 */
+  --r-dot: rgba(104, 113, 125, 0.18);
+  --r-edge-highlight: rgba(255, 255, 255, 0.8);
+  --r-key-shadow: rgba(16, 24, 40, 0.2);
+
   /* ---- 字体 ---- */
   --r-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
     "SimSun", Georgia, "Times New Roman", serif;
@@ -182,6 +187,10 @@
 
   --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
   --r-shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.56);
+
+  --r-dot: rgba(148, 163, 184, 0.16);
+  --r-edge-highlight: rgba(255, 255, 255, 0.06);
+  --r-key-shadow: rgba(0, 0, 0, 0.5);
 
   --vp-c-important-1: #a5a8d6;
   --vp-c-important-soft: #23253a;
