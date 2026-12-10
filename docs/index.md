@@ -1,7 +1,7 @@
 ---
 layout: home
 pageClass: rysta-home
-description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解与 STM32 嵌入式教程。
+description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解、STM32 嵌入式教程与五个开源项目的档案。
 ---
 
 <div class="r-home">
@@ -15,7 +15,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
     </div>
     <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
     <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-    <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程与 3 篇专题</p>
+    <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、3 篇专题与 5 个项目档案</p>
   </header>
 
   <section class="r-sec" aria-labelledby="r-domains-title">
@@ -33,10 +33,11 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <h3 class="r-domain-name">Research</h3>
         <p class="r-domain-desc">论文、技术调研与方向探索的阅读记录。</p>
       </li>
-      <li class="r-domain">
-        <span class="r-badge">Planned</span>
+      <li class="r-domain is-live">
+        <span class="r-badge">Live</span>
         <h3 class="r-domain-name">Build</h3>
-        <p class="r-domain-desc">编程项目、嵌入式实验与工程日志。</p>
+        <p class="r-domain-desc">编程项目、嵌入式实验与工程日志：五个可复用的项目档案。</p>
+        <a class="r-go" href="/projects/">进入 Build <span aria-hidden="true">→</span></a>
       </li>
       <li class="r-domain">
         <span class="r-badge">Planned</span>

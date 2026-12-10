@@ -26,7 +26,7 @@ import {
 export const SCHEMA_VERSION = 1
 
 /** 参与反链图的知识页面根（repo 相对 POSIX 前缀）。 */
-export const PAGE_ROOTS = ['docs/c/', 'docs/concepts/', 'docs/knowledge/', 'docs/rc-embedded/', 'docs/stm32/']
+export const PAGE_ROOTS = ['docs/c/', 'docs/concepts/', 'docs/knowledge/', 'docs/projects/', 'docs/rc-embedded/', 'docs/stm32/']
 
 /** 正文里出现这些扩展名视为静态资源，不是页面。 */
 const ASSET_EXT = /\.(?:png|jpe?g|gif|webp|svg|ico|pdf|zip|html?|css|js|mjs|json|txt|csv|xlsx?|docx?|pptx?)$/i

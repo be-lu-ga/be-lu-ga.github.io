@@ -14,7 +14,11 @@
     "check:metadata": "node scripts/check-metadata.mjs",
     "gen:backlinks": "node scripts/gen-backlinks.mjs",
     "check:backlinks": "node scripts/check-backlinks.mjs",
-    "test:backlinks": "node --test scripts/backlinks.test.mjs"
+    "test:backlinks": "node --test scripts/backlinks.test.mjs",
+    "intake": "node scripts/knowledge-intake.mjs",
+    "intake:audit": "node scripts/knowledge-intake.mjs --audit",
+    "intake:verify": "node scripts/intake-verify.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "markdown-it-mathjax3": "^4.3.2",

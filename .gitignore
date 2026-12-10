@@ -15,3 +15,5 @@ tools/pandoc/
 .playwright-cli/
 # T3 阶段的临时验证产物（链接检查、URL diff、CI 模拟等）
 _tmp/
+# T3.4 知识接入报告（本地留档，不随内容提交；需要审计轨迹时再改回入库）
+reports/knowledge-intake/

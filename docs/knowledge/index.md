@@ -54,6 +54,12 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 - 机器与外设：[寄存器映射与 MMIO](/concepts/mmio)。
 - 并发与数据流：[中断上下文与现场保护](/concepts/interrupt-context)、[环形缓冲区](/concepts/ring-buffer)。
 
+## 项目档案
+
+- [项目总览](/projects/)——五份开源项目学习档案（Nand2Tetris、Learn-FPGA、UICRM-Embedded、micrograd、AI from First Principles）。
+
+项目页不属于 Topic/Concept/MOC 三类知识节点，而是「知识落到真实工程」的**送检样本**：每页只负责导读、学习路径与关系标注，正文不搬运源码。两张 MOC 已各自增加「相关开源项目」小节作为入口。
+
 ## 从哪里开始
 
 | 你的处境 | 建议入口 | 读完的下一步 |
@@ -66,5 +72,6 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 ## 使用约定
 
 - 本入口与三张图都只链接**真实存在**的页面；Build（工程项目）与 Journal（复盘）目前是规划位，不建空页。
+- 项目档案入口在 [项目总览](/projects/)，关系标注（直接/前置/主题相似）写在各自项目页里，本页不重复维护。
 - 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/) 为准。
 - 新增 MOC 需要走 ADR 决策，不在本页临时挂目录；Topic 与 Concept 的增补同样以决策记录为准。

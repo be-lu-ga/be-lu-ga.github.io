@@ -332,7 +332,8 @@ export default defineConfig({
     nav: [
       { text: 'C 语言', link: '/c/' },
       { text: 'STM32', link: '/stm32/' },
-      { text: '机器人队培训', link: '/rc-embedded/' }
+      { text: '机器人队培训', link: '/rc-embedded/' },
+      { text: '项目', link: '/projects/' }
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
@@ -352,6 +353,30 @@ export default defineConfig({
         { text: '🤖 课程总览', link: '/rc-embedded/' },
         { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
+      ],
+      '/projects/': [
+        { text: '📦 项目总览', link: '/projects/' },
+        {
+          text: '🏗️ 计算机体系结构',
+          collapsed: false,
+          items: [
+            { text: 'Nand2Tetris', link: '/projects/nand2tetris' },
+            { text: 'Learn-FPGA / FemtoRV', link: '/projects/learn-fpga' }
+          ]
+        },
+        {
+          text: '🔧 嵌入式与机器人',
+          collapsed: false,
+          items: [{ text: 'UICRM-Embedded', link: '/projects/uicrm-embedded' }]
+        },
+        {
+          text: '🧠 AI 从零实现',
+          collapsed: false,
+          items: [
+            { text: 'micrograd', link: '/projects/micrograd' },
+            { text: 'AI from First Principles', link: '/projects/ai-from-first-principles' }
+          ]
+        }
       ]
     },
 
