@@ -91,6 +91,7 @@ export const RESERVED_FIELDS = Object.freeze([
   'layout',
   'hero',
   'outline',
+  'aside',
   'platforms'
 ])
 
