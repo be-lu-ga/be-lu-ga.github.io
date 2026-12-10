@@ -26,13 +26,13 @@ updated: 2026-12-10
 
 ## 2. 项目一览
 
-| 项目 | 方向 | 难度 | 一句话 | 状态 |
-| --- | --- | --- | --- | --- |
-| [Nand2Tetris](/projects/nand2tetris) | 计算机体系结构 | ★★☆ | 从 NAND 门造到操作系统 | 计划中 |
-| [Learn-FPGA / FemtoRV](/projects/learn-fpga) | FPGA / RISC-V | ★★★★ | 400 行 Verilog 在真实 FPGA 上跑 RISC-V | 计划中 |
-| [UICRM-Embedded](/projects/uicrm-embedded) | 嵌入式 / 机器人 | ★★★★ | 战队真实 STM32 固件，读工程的最佳样本 | 计划中 |
-| [micrograd](/projects/micrograd) | 自动微分 / 神经网络 | ★★☆ | 约 100 行实现「标量版 PyTorch」 | 计划中 |
-| [AI from First Principles](/projects/ai-from-first-principles) | 深度学习 / LLM | ★★★ | 28 课从零写到 tiny GPT | 计划中 |
+| 项目 | 方向 | 难度 | 一句话 |
+| --- | --- | --- | --- |
+| [Nand2Tetris](/projects/nand2tetris) | 计算机体系结构 | ★★☆ | 从 NAND 门造到操作系统 |
+| [Learn-FPGA / FemtoRV](/projects/learn-fpga) | FPGA / RISC-V | ★★★★ | 400 行 Verilog 在真实 FPGA 上跑 RISC-V |
+| [UICRM-Embedded](/projects/uicrm-embedded) | 嵌入式 / 机器人 | ★★★★ | 战队真实 STM32 固件，读工程的最佳样本 |
+| [micrograd](/projects/micrograd) | 自动微分 / 神经网络 | ★★☆ | 约 100 行实现「标量版 PyTorch」 |
+| [AI from First Principles](/projects/ai-from-first-principles) | 深度学习 / LLM | ★★★ | 28 课从零写到 tiny GPT |
 
 ## 3. 分类导航
 
