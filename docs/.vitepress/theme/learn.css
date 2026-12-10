@@ -9,6 +9,13 @@
   max-width: 1000px;
 }
 
+/* 本页没有侧栏：页脚跟着 1000px 内容列居中，别用首页 1104px 的默认列 */
+.learn .r-footer-inner {
+  max-width: 1000px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
 .learn .learn-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
