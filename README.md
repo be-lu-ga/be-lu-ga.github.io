@@ -1,25 +1,54 @@
-# 个人知识库
+# Rysta · 个人知识站
 
-按课程组织的笔记、题解与复习资料，用 [VitePress](https://vitepress.dev) 构建。
+按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、五个项目档案，以及一套 Topic / Concept / MOC 知识网络。用 [VitePress](https://vitepress.dev) 构建。
 
-## 内容结构
+- **正式站**：<https://rysta.pages.dev>
+- 早期由 GitHub Pages 发布（`be-lu-ga.github.io`），2026-12 起停用，旧入口不再维护。
+
+## 站点结构
 
 ```
 docs/
-├── index.md              # 首页：课程卡片
-├── c/                    # C 语言课程
-│   ├── index.md          # 课程总览
-│   ├── notes/            # 复习笔记 9 篇（ch01–ch07、附录 A、配套图解）
-│   ├── topics/           # 速查专题（格式符 / 数学函数 / 字符串函数）
-│   ├── pta/              # PTA 题解（派生，由 sync 从 output/pta 生成）
-│   └── public/           # 独立 HTML 专题页与题面图片（派生）
-├── stm32/                # STM32 教程（派生，见下节）
-│   ├── index.md          # 课程总览（手写）
-│   ├── onramp/ … v7-delivery/  # 47 章正文
-│   ├── appendix/         # 6 篇附录
-│   └── cheatsheets/      # 4 份速查表
-├── public/{anim,arch,figures,images,scenes}/  # STM32 正文的图与手绘动画
-└── .vitepress/           # 站点配置与主题
+├── index.md            # 首页：领域卡片、课程库、专题入口
+├── learn/              # 学习总览：C 语言 / STM32 / 机器人培训 三选一入口
+├── c/                  # C 语言：9 篇笔记、3 个速查专题、PTA 题解与独立题面页（派生）
+├── stm32/              # STM32 教程：47 章正文、6 篇附录、4 份速查表（派生）
+├── rc-embedded/        # 机器人队嵌入式培训（2026 秋）
+├── projects/           # 项目档案：Nand2Tetris、FemtoRV、UICRM、micrograd、AI 原理
+├── concepts/           # 概念卡
+├── knowledge/          # 知识网络：MOC 地图、主题页、索引
+├── public/             # 图示、题面图片、品牌资源
+├── DESIGN/             # 设计规范与工作流文档（含 T3.x 决策记录）
+└── .vitepress/         # 站点配置、主题、数据生成
+```
+
+## 知识体系
+
+- 知识页的 frontmatter 由 `docs/.vitepress/data/taxonomy.mjs` 统一定义（type / domain / status / tags / related / references 等），`scripts/check-metadata.mjs` 做 14 项校验。
+- 可发现的节点分三层：**MOC（地图）→ Topic（主题）→ Concept（概念卡）**，项目档案归入 Build 域；每个页面都通过 `related` 与正文链接互相可达。
+- 新增笔记的接入流程见 [T3.4 工作流](docs/DESIGN/T3.4-KNOWLEDGE-INTAKE-WORKFLOW.md)：
+  - `npm run intake -- <文件路径>`：只读审计，产出关联报告（Topic / Concept / 相关笔记 / MOC / 新建建议，附理由与依据）；
+  - 人工确认后 `npm run intake -- <文件路径> --apply`：写入 `related` 与「关联」小节，并保存报告；
+  - `npm run intake:audit` 全量体检，`npm run intake:verify` 校验报告与索引是否过期。
+
+## 本机开发
+
+```bash
+npm install
+npm run dev      # 先在 output/pta 同步题解，再启动 dev server（:5173）
+npm run build    # 同步 + 构建
+npm run preview  # 预览构建结果（:4173）
+```
+
+`sync-content.ps1` 依赖本机的 `D:\日常学习\计算导论与程序设计` 和 `../output/pta`，**只在 Windows 本机可用**。CI 与部署只跑 `npm run build:docs`（只构建，不同步）。
+
+## 质量检查
+
+```bash
+npm run check:metadata    # frontmatter 14 项校验
+npm run gen:backlinks     # 生成 docs/.vitepress/data/backlinks.json
+npm run check:backlinks   # 校验反向链接索引与 note 一致
+npm run check:links       # 构建产物里的内链与锚点扫描
 ```
 
 ## STM32 教程（导入内容）
@@ -39,25 +68,9 @@ node tools/import-stm32.mjs         ../output/stm32-upstream/docs
 node tools/import-stm32-assets.mjs  ../output/stm32-upstream/docs
 ```
 
-导入脚本做这些事：把相对 `.md` 链接改写成 `/stm32/…` 站内路由、把越界链接指回上游仓库、
-给每页注入 `pageClass: stm32`（好让书版排版只作用在这一区）、修掉会被 markdown-it-attrs
-吃掉的花括号标题，并按正文引用清单拷贝图片（不做整目录搬运）。
+导入脚本负责：把相对 `.md` 链接改写成 `/stm32/…` 站内路由、把越界链接指回上游仓库、给每页注入 `pageClass: stm32`、修掉会被 markdown-it-attrs 吃掉的花括号标题，并按正文引用清单拷贝图片。
 
-配套文件：`docs/.vitepress/plugins/stm32-markdown.mts`（图注 / 表格横滚 / 图片尺寸 / 手绘动画）、
-`docs/.vitepress/theme/components/{QuizBank,StickScene}.vue`、`docs/.vitepress/data/{quizzes,scenes.json,stm32-manifest.json}`。
-这些同样来自上游（CC BY 4.0），只加了作用域隔离。
-
-## 本机开发
-
-```bash
-npm install
-npm run dev      # 先在 output/pta 同步题解，再启动 dev server（:5173）
-npm run build    # 同步 + 构建
-npm run preview  # 预览构建结果（:4173）
-```
-
-`sync-content.ps1` 依赖本机的 `D:\日常学习\计算导论与程序设计` 和 `../output/pta`，
-**只在 Windows 本机可用**。CI 里跑的是 `npm run build:docs`（只构建，不同步）。
+配套文件：`docs/.vitepress/plugins/stm32-markdown.mts`（图注 / 表格横滚 / 图片尺寸 / 手绘动画）、`docs/.vitepress/theme/components/{QuizBank,StickScene}.vue`、`docs/.vitepress/data/{quizzes,scenes.json,stm32-manifest.json}`。这些同样来自上游（CC BY 4.0），只加了作用域隔离。
 
 ## 已转换的专题页
 
@@ -74,8 +87,12 @@ npm run preview  # 预览构建结果（:4173）
 
 ## 部署
 
-推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。
+- 推送到 `main` → GitHub Actions 构建 → Cloudflare Pages 项目 `rysta` → 正式站 <https://rysta.pages.dev>。
+- 推送到 `feature/**` → Cloudflare Pages 预览部署（`feature-<branch>.rysta-preview.pages.dev`），用于验收，不自动合并。
+- 站点部署在根路径，`config.mts` 的 `base` 保持默认；不要改成子路径发布，站内大量 `/c/…` 绝对链接依赖根路径。
+- 历史：2026-12 之前由 GitHub Pages 发布在 `be-lu-ga.github.io`，迁移到 Cloudflare Pages 后旧入口已停用。
 
-仓库名是 `<用户名>.github.io`，站点部署在根路径（`/`），因此 `config.mts` 的 `base` 保持默认值即可 ——
-站点里有大量 `/c/...` 绝对链接，只有根路径部署才不会失效。
-若改用 `/<repo>/` 子路径发布，需要把 `base` 设为 `/<repo>/` 并相应调整这些绝对链接。
+## 许可
+
+- STM32 教程来自 [zhuguang-ZFG/STM32](https://github.com/zhuguang-ZFG/STM32)，CC BY 4.0，署名见 `/stm32/`。
+- 其余笔记、题解、项目档案与知识页为个人整理；转载引用请注明出处。
