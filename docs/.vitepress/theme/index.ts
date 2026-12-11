@@ -46,7 +46,16 @@ export default {
         }
       })
     }
-    onMounted(enhanceStm32Tables)
+    onMounted(() => {
+      enhanceStm32Tables()
+      // 水合完成后补发一次搜索点击，接住 transformHead 里提前记下的 Ctrl+K /
+      // 搜索按钮点击；正常水合后的操作仍由 VitePress 自己的监听处理。
+      ;(window as any).__RST_SEARCH_READY__ = true
+      if ((window as any).__RST_SEARCH_PENDING__) {
+        ;(window as any).__RST_SEARCH_PENDING__ = false
+        document.querySelector<HTMLButtonElement>('#local-search button')?.click()
+      }
+    })
     watch(() => route.path, () => nextTick(enhanceStm32Tables), { flush: 'post' })
 
     // 打印时展开所有折叠块；PDF/EPUB 管线同样这么做，读者不会拿到被截断的答案。

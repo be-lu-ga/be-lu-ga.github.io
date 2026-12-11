@@ -3,6 +3,7 @@ title: 精读词汇 35 篇
 description: 四六级词汇课讲义 35 篇短文精读：25 篇 CET-4、10 篇 CET-6，共 420 个核心词、105 道判断题与 105 道选词填空。
 type: index
 domain: learn
+pageClass: reading-index
 tags:
   - 英语
   - 四六级
