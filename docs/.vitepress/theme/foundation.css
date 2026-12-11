@@ -34,6 +34,28 @@ body {
   letter-spacing: 0.01em;
 }
 
+/* 顶栏左右基准对齐：有侧栏页（/knowledge/、/projects/…）的搜索框被推到侧栏
+   右边缘，无侧栏页（首页、/learn/）的搜索框会紧贴字标。这里给无侧栏页的字标
+   预留同样的侧栏宽度（扣掉顶栏左右各 32px 内边距），两种页面共用一条中线。 */
+@media (min-width: 960px) {
+  .VPNavBar:not(.has-sidebar) .VPNavBarTitle {
+    min-width: calc(var(--vp-sidebar-width) - 32px);
+  }
+}
+
+/* ≥1440 时 VitePress 用 (100vw - 1440px)/2 定位侧栏页正文左缘；可视宽度落在
+   1440~1455 这一段时该值为负，正文会比无侧栏页左移约 7px。这里改成按内容
+   宽度计算，并用 max() 钳到侧栏宽度——可视宽度再小也只贴回侧栏线。 */
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .content {
+    padding-left: max(
+      var(--vp-sidebar-width),
+      calc((100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width))
+    ) !important;
+    padding-right: max(32px, calc((100% - var(--vp-layout-max-width)) / 2 + 32px)) !important;
+  }
+}
+
 .VPNavBarMenuLink {
   font-size: 13.5px;
   font-weight: 500;

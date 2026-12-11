@@ -214,6 +214,9 @@
 /* 中文排版：只在中文语境启用标点挤压会更稳，这里保持浏览器默认，
    仅统一字距与抗锯齿，避免 Windows 下宋体发虚。 */
 html {
+  /* 常驻滚动条槽位：无论当前页有没有滚动条，可视宽度都一致，
+     避免 /learn/ 这类短页与长页之间出现半个滚动条宽度的横向跳动。 */
+  scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--vp-nav-height) + var(--r-space-6));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
