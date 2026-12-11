@@ -1,0 +1,39 @@
+name: Publish archive redirect to GitHub Pages
+
+# 背景：这是 <用户名>.github.io 用户站仓库，GitHub 不允许直接停用 Pages
+# （DELETE /pages 返回 422）。因此把旧站替换为一个最小的归档跳转页：
+# 不再承载任何内容，只把访问者送到正式站 https://rysta.pages.dev/。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble redirect shell
+        run: |
+          mkdir -p _site
+          cp .github/pages-archive/index.html _site/index.html
+          cp .github/pages-archive/robots.txt _site/robots.txt
+
+      - uses: actions/configure-pages@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
