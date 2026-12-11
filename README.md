@@ -1,8 +1,9 @@
 # Rysta · 个人知识站
 
-按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、五个项目档案，以及一套 Topic / Concept / MOC 知识网络。用 [VitePress](https://vitepress.dev) 构建。
+按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、英语四六级复习资料、五个项目档案，以及一套 Topic / Concept / MOC 知识网络。用 [VitePress](https://vitepress.dev) 构建。
 
 - **正式站**：<https://rysta.pages.dev>
+- **英语四六级**：<https://rysta.pages.dev/learn/english/>
 - 早期由 GitHub Pages 发布（`be-lu-ga.github.io`），2026-12 起停用，旧入口不再维护。
 
 ## 站点结构
@@ -10,7 +11,8 @@
 ```
 docs/
 ├── index.md            # 首页：领域卡片、课程库、专题入口
-├── learn/              # 学习总览：C 语言 / STM32 / 机器人培训 三选一入口
+├── learn/              # 学习总览：C 语言 / STM32 / 机器人培训 / 英语 四选一入口
+│   └── english/        # 英语四六级：作文 / 单词 / 翻译（/learn/english/）
 ├── c/                  # C 语言：9 篇笔记、3 个速查专题、PTA 题解与独立题面页（派生）
 ├── stm32/              # STM32 教程：47 章正文、6 篇附录、4 份速查表（派生）
 ├── rc-embedded/        # 机器人队嵌入式培训（2026 秋）
@@ -27,9 +29,21 @@ docs/
 - 知识页的 frontmatter 由 `docs/.vitepress/data/taxonomy.mjs` 统一定义（type / domain / status / tags / related / references 等），`scripts/check-metadata.mjs` 做 14 项校验。
 - 可发现的节点分三层：**MOC（地图）→ Topic（主题）→ Concept（概念卡）**，项目档案归入 Build 域；每个页面都通过 `related` 与正文链接互相可达。
 - 新增笔记的接入流程见 [T3.4 工作流](docs/DESIGN/T3.4-KNOWLEDGE-INTAKE-WORKFLOW.md)：
-  - `npm run intake -- <文件路径>`：只读审计，产出关联报告（Topic / Concept / 相关笔记 / MOC / 新建建议，附理由与依据）；
-  - 人工确认后 `npm run intake -- <文件路径> --apply`：写入 `related` 与「关联」小节，并保存报告；
-  - `npm run intake:audit` 全量体检，`npm run intake:verify` 校验报告与索引是否过期。
+  - `npm run intake -- <文件路径>`：只读审计，产出 8 节关联报告（Topic / Concept / 相关笔记 / MOC / 新建建议，附理由与依据）；
+  - 人工确认后 `npm run intake -- <文件路径> --apply`：通过四道闸门后补 frontmatter、写入 `related`、追加「关联」小节；闸门为元数据 issue 非 0、文件未提交（`??`）、`related` 超过 5 条、正文已有 `## 关联` 但未加 `--replace-links`；
+  - `npm run intake:audit` 全量体检；`npm run intake:verify` 一条命令跑完构建 + 元数据 + 反链 + 链接锚点 + 重复 + 搜索索引 + viewport 七项验收。
+
+## 英语四六级复习资料
+
+`learn` 模块下的第四个栏目，路由 `/learn/english/`，按作文、单词、翻译三条线组织，适合考前按顺序复习。
+
+| 板块 | 内容 | 入口 |
+| --- | --- | --- |
+| 作文 | 万能模板与「五选三」素材、四级 5 篇、六级 5 篇；每篇含题目、范文、译文与结构拆解 | `/learn/english/writing/` |
+| 单词 | 12 个主题共 240 组表达、高频 50 组、同义替换 100 组、语法填空 30 题、阅读替换 60 组 | `/learn/english/vocabulary/` |
+| 翻译 | 四级 5 篇、六级 5 篇；含原文、逐句拆解、参考译文、表达积累与回译练习 | `/learn/english/translation/` |
+
+页面均带完整的 taxonomy frontmatter（`domain: learn`、`created/updated` 等），并通过 `related` 与正文链接接入站内知识网络。
 
 ## 本机开发
 
@@ -49,6 +63,8 @@ npm run check:metadata    # frontmatter 14 项校验
 npm run gen:backlinks     # 生成 docs/.vitepress/data/backlinks.json
 npm run check:backlinks   # 校验反向链接索引与 note 一致
 npm run check:links       # 构建产物里的内链与锚点扫描
+npm run test:backlinks    # 反链生成器的单元测试
+npm run intake:verify     # 一条命令跑完构建与全部验收项
 ```
 
 ## 更新做题状态
