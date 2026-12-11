@@ -20,10 +20,10 @@
     ]
   },
   "stats": {
-    "pages": 486,
-    "contentEdges": 1682,
-    "relatedEdges": 226,
-    "targets": 486,
+    "pages": 487,
+    "contentEdges": 1686,
+    "relatedEdges": 230,
+    "targets": 487,
     "unresolved": 0
   },
   "index": {
@@ -9023,6 +9023,7 @@
     },
     "/learn/english/": {
       "related": [
+        "/learn/english/exam-handbook",
         "/learn/english/translation/",
         "/learn/english/vocabulary/",
         "/learn/english/writing/"
@@ -9036,9 +9037,25 @@
         }
       ]
     },
+    "/learn/english/exam-handbook": {
+      "related": [
+        "/learn/english/"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "做题手册"
+          ]
+        }
+      ]
+    },
     "/learn/english/translation/": {
       "related": [
         "/learn/english/",
+        "/learn/english/exam-handbook",
         "/learn/english/translation/cet4",
         "/learn/english/translation/cet6",
         "/learn/english/translation/language-points-01",
@@ -9055,6 +9072,14 @@
           "texts": [
             "翻译",
             "翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/exam-handbook",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "翻译"
           ]
         },
         {
@@ -9213,7 +9238,6 @@
     },
     "/learn/english/translation/language-points-01": {
       "related": [
-        "/learn/english/",
         "/learn/english/translation/",
         "/learn/english/translation/language-points-02"
       ],
@@ -9279,6 +9303,7 @@
     "/learn/english/vocabulary/": {
       "related": [
         "/learn/english/",
+        "/learn/english/exam-handbook",
         "/learn/english/translation/cet4",
         "/learn/english/vocabulary/high-frequency",
         "/learn/english/vocabulary/quiz-30",
@@ -9304,6 +9329,14 @@
           "texts": [
             "词汇",
             "词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/exam-handbook",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "词汇"
           ]
         },
         {
@@ -9746,6 +9779,7 @@
     "/learn/english/writing/": {
       "related": [
         "/learn/english/",
+        "/learn/english/exam-handbook",
         "/learn/english/vocabulary/quiz-30",
         "/learn/english/vocabulary/themes-05-08",
         "/learn/english/vocabulary/themes-09-12",
@@ -9761,6 +9795,14 @@
           "texts": [
             "作文",
             "作文总览"
+          ]
+        },
+        {
+          "source": "/learn/english/exam-handbook",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "写作"
           ]
         }
       ]

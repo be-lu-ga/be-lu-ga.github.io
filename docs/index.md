@@ -104,11 +104,12 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">英语四六级复习资料 <span class="r-kind">Resource</span></h3>
-          <p class="r-course-desc">把词汇、精读、翻译与作文并排整理：240 组主题词、35 篇外刊精读、18 类翻译语言点、可直接背的模板与范文。</p>
-          <p class="r-metrics">240 组词汇 · 35 篇精读 · 10 篇翻译 · 18 类语言点</p>
+          <p class="r-course-desc">把词汇、精读、翻译与作文并排整理：240 组主题词、35 篇外刊精读、18 类翻译语言点、可直接背的模板与范文，另附 7 页做题手册。</p>
+          <p class="r-metrics">240 组词汇 · 35 篇精读 · 10 篇翻译 · 18 类语言点 · 7 页手册</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/english/vocabulary/">词汇总览 <span aria-hidden="true">→</span></a>
+          <a href="/learn/english/exam-handbook">做题手册 <span aria-hidden="true">→</span></a>
           <a href="/learn/english/">英语总览 <span aria-hidden="true">→</span></a>
         </div>
       </li>

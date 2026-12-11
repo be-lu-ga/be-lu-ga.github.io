@@ -391,6 +391,7 @@ export default defineConfig({
       ],
       '/learn/english/': [
         { text: '📖 英语总览', link: '/learn/english/' },
+        { text: '🧭 做题手册', link: '/learn/english/exam-handbook' },
         {
           text: '✍️ 作文',
           collapsed: false,
