@@ -44,3 +44,12 @@
   min-width: 12em;
 }
 
+/* 精读目录的编号、级别、组都是短编号，列宽一紧就会把「CET-4」拆成
+   「CET- / 4」、「4-01」拆成「4- / 01」。这里只锁这三列，标题与主题
+   仍然正常折行。 */
+.reading-index .vp-doc td:nth-child(1),
+.reading-index .vp-doc td:nth-child(2),
+.reading-index .vp-doc td:nth-child(5) {
+  white-space: nowrap;
+}
+

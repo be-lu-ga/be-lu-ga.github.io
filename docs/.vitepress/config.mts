@@ -252,6 +252,39 @@ export default defineConfig({
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
 
+  // 搜索框在 Vue 水合完成前没有点击/快捷键监听：子页面冷启动时，用户若在水合前
+  // 按 Ctrl+K 或点搜索按钮，只会看到按钮聚焦而弹不出面板。这里在 <head> 里先挂
+  // 一个捕获阶段监听，把这次意图记下来；主题 onMounted 后补发一次点击。
+  transformHead() {
+    return [
+      [
+        'script',
+        {},
+        `(function () {
+  window.__RST_SEARCH_READY__ = false;
+  window.__RST_SEARCH_PENDING__ = false;
+  function queue() {
+    if (window.__RST_SEARCH_READY__) return false;
+    window.__RST_SEARCH_PENDING__ = true;
+    var btn = document.querySelector('#local-search button');
+    if (btn) btn.focus();
+    return true;
+  }
+  window.addEventListener('keydown', function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key && event.key.toLowerCase() === 'k') {
+      if (queue()) event.preventDefault();
+    }
+  }, true);
+  window.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('#local-search button') && queue()) event.preventDefault();
+  }, true);
+})();`
+      ]
+    ]
+  },
+
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
     // SVG 优先；ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
@@ -381,8 +414,8 @@ export default defineConfig({
             { text: '语法填空 30 题', link: '/learn/english/vocabulary/quiz-30' },
             { text: '阅读替换 60 组', link: '/learn/english/vocabulary/reading-replacements' },
             { text: '精读总览（35 篇）', link: '/learn/english/vocabulary/reading/' },
-            { text: '精读 CET-4（5 篇）', link: '/learn/english/vocabulary/reading/cet4-01' },
-            { text: '精读 CET-6（2 组）', link: '/learn/english/vocabulary/reading/cet6-01' }
+            { text: '精读 CET-4 · 第 1 组（5 篇）', link: '/learn/english/vocabulary/reading/cet4-01' },
+            { text: '精读 CET-6 · 第 1 组（5 篇）', link: '/learn/english/vocabulary/reading/cet6-01' }
           ]
         },
         {
