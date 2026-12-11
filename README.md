@@ -51,6 +51,15 @@ npm run check:backlinks   # 校验反向链接索引与 note 一致
 npm run check:links       # 构建产物里的内链与锚点扫描
 ```
 
+## 更新做题状态
+
+```powershell
+pwsh -File scripts/publish-pta.ps1            # 刷新 → 同步 → 检查 → 构建 → 提交 → 推送
+pwsh -File scripts/publish-pta.ps1 -NoBuild   # 跳过构建，检查链路更快
+```
+
+脚本读取本机 `D:\日常学习\计算导论与程序设计` 的 PTA 状态，依次执行 `refresh_pta_status.ps1`、`npm run sync`、反链生成、metadata/反链/内链检查与构建，最后只提交 PTA 派生内容并推送 main；Cloudflare Pages 会自动发布到 https://rysta.pages.dev/c/pta/ 。桌面上的 `刷新PTA状态.bat` 只更新本地答案与 HTML，不会动网站。
+
 ## STM32 教程（导入内容）
 
 `docs/stm32/` 是从开源项目 [zhuguang-ZFG/STM32](https://github.com/zhuguang-ZFG/STM32)
