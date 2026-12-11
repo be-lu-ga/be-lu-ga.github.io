@@ -35,7 +35,7 @@ updated: 2026-12-10
   <a class="learn-card" href="/learn/english/">
     <span class="learn-kicker">Resource · 四六级</span>
     <h2>英语复习资料</h2>
-    <p>240 组主题词汇、10 篇翻译、作文模板与 10 篇范文：四六级考前冲刺的三条主线。</p>
+    <p>240 组主题词、35 篇精读、18 类翻译语言点、作文模板与 10 篇范文：四六级考前冲刺。</p>
     <span class="learn-go">进入英语 <span aria-hidden="true">→</span></span>
   </a>
 </div>

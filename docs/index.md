@@ -21,7 +21,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、240 组英语词汇与 5 个项目档案</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读与 5 个项目档案</p>
     </div>
     <aside class="r-stack" aria-label="技术栈铭牌">
       <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
@@ -104,8 +104,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">英语四六级复习资料 <span class="r-kind">Resource</span></h3>
-          <p class="r-course-desc">把词汇、翻译与作文三条线并排整理：240 组主题词、中英对照翻译、可直接背的模板与范文，按考前顺序使用。</p>
-          <p class="r-metrics">240 组词汇 · 10 篇翻译 · 作文模板 + 10 篇范文</p>
+          <p class="r-course-desc">把词汇、精读、翻译与作文并排整理：240 组主题词、35 篇外刊精读、18 类翻译语言点、可直接背的模板与范文。</p>
+          <p class="r-metrics">240 组词汇 · 35 篇精读 · 10 篇翻译 · 18 类语言点</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/english/vocabulary/">词汇总览 <span aria-hidden="true">→</span></a>
