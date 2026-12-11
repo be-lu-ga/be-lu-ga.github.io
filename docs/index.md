@@ -10,8 +10,10 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <div class="r-brand">
         <span class="r-seal">
           <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
-            <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
-            <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
+            <g transform="translate(-6 0)" fill="none" stroke="currentColor" stroke-width="10">
+              <path d="M30 84V14H58a20 20 0 0 1 0 40H30" />
+              <path d="M52 54l22 30" />
+            </g>
           </svg>
         </span>
         <span class="r-word">RYSTA</span>
