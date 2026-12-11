@@ -26,12 +26,57 @@ related:
 
 三者关系：
 
-```
-MOC（全景：领域与顺序）
- ├─ Topic（横向主题线）── 引用 Concept 解释术语
- ├─ Concept（纵向概念卡）── 链接回 Topic 与课程页
- └─ 课程页（C / STM32 / RC）── 原始知识与例题
-```
+<div class="k-graph" aria-label="知识网络结构关系">
+  <div class="k-tier">
+    <span class="k-tier-tag">面 · MOC 全景</span>
+    <div class="k-tier-split">
+      <a class="k-node" href="/knowledge/maps/embedded-systems-map"><strong>嵌入式系统全景</strong><span>决定领域边界与学习顺序</span></a>
+      <a class="k-node" href="/knowledge/maps/computer-organization-map"><strong>计算机组成与运行原理</strong><span>一段代码如何变成硬件动作</span></a>
+    </div>
+  </div>
+  <div class="k-connector" aria-hidden="true">↓ 串联与拆解</div>
+  <div class="k-tier k-tier-split">
+    <div class="k-col">
+      <span class="k-tier-tag">线 · Topic 横向专题</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/knowledge/topics/memory-and-address-space">内存与地址空间</a>
+        <a class="k-pill" href="/knowledge/topics/interrupt-and-concurrency">中断与并发</a>
+        <a class="k-pill" href="/knowledge/topics/communication-and-buffers">通信与 DMA</a>
+      </div>
+    </div>
+    <div class="k-col">
+      <span class="k-tier-tag">点 · Concept 概念卡</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/concepts/stack-and-heap">栈、堆与对象生命周期</a>
+        <a class="k-pill" href="/concepts/volatile-and-compiler">volatile 与编译器可见性</a>
+        <a class="k-pill" href="/concepts/mmio">寄存器映射与 MMIO</a>
+        <a class="k-pill" href="/concepts/interrupt-context">中断上下文与现场保护</a>
+        <a class="k-pill" href="/concepts/ring-buffer">环形缓冲区</a>
+      </div>
+    </div>
+  </div>
+  <div class="k-connector" aria-hidden="true">↓ 落地与验证</div>
+  <div class="k-tier k-tier-split">
+    <div class="k-col">
+      <span class="k-tier-tag">实 · Build 项目验证</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/projects/nand2tetris">Nand2Tetris</a>
+        <a class="k-pill" href="/projects/learn-fpga">FemtoRV</a>
+        <a class="k-pill" href="/projects/uicrm-embedded">UICRM</a>
+        <a class="k-pill" href="/projects/micrograd">micrograd</a>
+        <a class="k-pill" href="/projects/ai-from-first-principles">AI 原理</a>
+      </div>
+    </div>
+    <div class="k-col">
+      <span class="k-tier-tag">源 · 课程正文</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/c/">C 语言笔记 &amp; PTA</a>
+        <a class="k-pill" href="/stm32/">STM32 嵌入式（47 章）</a>
+        <a class="k-pill" href="/rc-embedded/">机器人队培训</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。
 

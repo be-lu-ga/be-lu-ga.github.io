@@ -281,9 +281,10 @@ body {
 .vp-doc blockquote {
   margin: var(--r-space-6) 0;
   padding: var(--r-space-3) var(--r-space-6);
+  border: 1px solid var(--r-border);
   border-left: 2px solid var(--r-accent);
   border-radius: 0 var(--r-radius-md) var(--r-radius-md) 0;
-  background-color: var(--r-bg-muted);
+  background-color: var(--r-bg-subtle);
   color: var(--r-text-2);
 }
 
@@ -340,7 +341,7 @@ body {
   border: 1px solid var(--r-code-border);
   border-radius: var(--r-radius-lg);
   background-color: var(--r-code-bg);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
   overflow: hidden;
 }
 
@@ -379,6 +380,19 @@ body {
   background-color: var(--r-bg-muted);
 }
 
+/* 复制按钮平时隐去、悬停/键盘聚焦时浮现；触屏没有 hover，保持常显可点 */
+@media (hover: hover) {
+  .vp-doc div[class*='language-'] > button.copy {
+    opacity: 0;
+    transition: opacity var(--r-dur) var(--r-ease);
+  }
+
+  .vp-doc div[class*='language-']:hover > button.copy,
+  .vp-doc div[class*='language-'] > button.copy:focus-visible {
+    opacity: 1;
+  }
+}
+
 .vp-doc pre::-webkit-scrollbar {
   height: 8px;
 }
@@ -412,13 +426,18 @@ body {
 }
 
 .vp-doc th {
-  background-color: var(--r-bg-muted);
-  font-size: var(--r-fs-small);
+  background-color: transparent;
+  border-top: 1px solid var(--r-border-strong);
+  border-bottom: 2px solid var(--r-border-strong);
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--r-text-2);
+  letter-spacing: 0.04em;
+  color: var(--r-text-3);
 }
 
-/* 表格只保留横线，取消主题默认的隔行底色，避免“Excel 网格”感 */
+/* 表格只保留横线：连主题默认的整行底色（--vp-c-bg）也清掉，
+   否则浅色模式下奇偶行会在白底上透出浅灰条，看着像隔行底色 */
+.vp-doc tr,
 .vp-doc tr:nth-child(2n) {
   background-color: transparent;
 }
@@ -455,7 +474,9 @@ body {
 }
 
 .vp-doc .custom-block .custom-block-title {
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .vp-doc details {
@@ -649,7 +670,38 @@ body {
 }
 .rysta-home .r-brand,
 .rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
-.rysta-home .r-mark { width: 44px; height: 44px; flex: none; color: var(--r-accent); }
+/* 字标取景框：1px 边框 + 右上角 5px 强调点，让 R 像一枚芯片/印章而不是裸图标 */
+.rysta-home .r-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border: 1px solid var(--r-border-strong);
+  border-radius: var(--r-radius-md);
+  background-color: var(--r-bg-surface);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+}
+.rysta-home .r-seal::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--r-accent);
+}
+.rysta-home .r-mark { width: 30px; height: 30px; flex: none; color: var(--r-accent); }
+.rysta-home .r-coord {
+  margin: 14px 0 0;
+  font-family: var(--r-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
 .rysta-home .r-word {
   font-family: var(--r-font-serif);
   font-size: 40px;
@@ -908,9 +960,12 @@ body {
   .rysta-home .r-home { padding: 0 20px; }
   .rysta-home .r-hero { padding: 56px 0 48px; }
   .rysta-home .r-brand { gap: 10px; }
-  .rysta-home .r-mark { width: 36px; height: 36px; }
+  .rysta-home .r-seal { width: 42px; height: 42px; }
+  .rysta-home .r-seal::after { top: 5px; right: 5px; width: 4px; height: 4px; }
+  .rysta-home .r-mark { width: 24px; height: 24px; }
+  .rysta-home .r-coord { margin-top: 12px; font-size: 9.5px; letter-spacing: 0.16em; }
   .rysta-home .r-word { font-size: 34px; }
-  .rysta-home .r-slogan { margin-top: 22px; font-size: 18px; }
+  .rysta-home .r-slogan { margin-top: 20px; font-size: 18px; }
   .rysta-home .r-lead { font-size: 15.5px; }
   .rysta-home .r-sec { margin-top: 64px; }
   .rysta-home .r-hero + .r-sec { margin-top: 0; }
@@ -931,6 +986,101 @@ body {
   .rysta-home .r-course-name { transition: none; }
   .VPDocFooter .pager-link { transition: none; }
   .VPDocFooter .pager-link:hover { transform: none; }
+}
+
+/* ---------- 8.5 知识网络拓扑图（/knowledge/ 入口） ---------- */
+
+.k-graph {
+  margin: var(--r-space-6) 0 var(--r-space-8);
+  padding: var(--r-space-5);
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-lg);
+  background-color: var(--r-bg-surface);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+}
+
+.k-tier-tag {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--r-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--r-text-3);
+}
+
+.k-graph .k-tier-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--r-space-4);
+}
+
+.k-node {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--r-space-3);
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--r-accent) 45%, var(--r-border));
+  border-radius: var(--r-radius-md);
+  background-color: var(--r-accent-subtle);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
+}
+
+.k-node:hover {
+  border-color: var(--r-accent);
+  transform: translateY(-1px);
+}
+
+.k-node strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--r-text-1);
+}
+
+.k-node span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--r-text-2);
+}
+
+.k-connector {
+  margin: 12px 0;
+  text-align: center;
+  font-family: var(--r-font-mono);
+  font-size: 11.5px;
+  color: var(--r-text-3);
+}
+
+.k-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.k-pill {
+  padding: 5px 11px;
+  border: 1px solid var(--r-border);
+  border-radius: 999px;
+  background-color: var(--r-bg-subtle);
+  font-size: 12.5px;
+  color: var(--r-link) !important;
+  text-decoration: none !important;
+  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
+}
+
+.k-pill:hover {
+  border-color: var(--r-accent);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+  .k-graph .k-tier-split { grid-template-columns: minmax(0, 1fr); }
+  .k-node { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .k-node span { text-align: left; }
 }
 
 /* ---------- 9. 页脚 ---------- */

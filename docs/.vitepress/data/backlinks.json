@@ -21,7 +21,7 @@
   },
   "stats": {
     "pages": 460,
-    "contentEdges": 1613,
+    "contentEdges": 1618,
     "relatedEdges": 132,
     "targets": 460,
     "unresolved": 0
@@ -32,7 +32,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "C 语言"
@@ -8209,7 +8209,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "中断上下文与现场保护"
@@ -8267,7 +8267,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "寄存器映射与 MMIO"
@@ -8321,7 +8321,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "环形缓冲区"
@@ -8358,7 +8358,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "栈、堆与对象生命周期"
@@ -8430,7 +8430,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "volatile 与编译器可见性"
@@ -8509,7 +8509,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "计算机组成与运行原理"
@@ -8566,7 +8566,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 3,
+          "count": 4,
           "anchors": [],
           "texts": [
             "嵌入式系统全景"
@@ -8660,7 +8660,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "通信、缓冲与 DMA"
@@ -8781,7 +8781,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "中断、并发与实时"
@@ -8888,7 +8888,7 @@
         },
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "内存与地址空间"
@@ -9040,6 +9040,12 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
           "source": "/projects/",
           "count": 2,
           "anchors": [],
@@ -9060,6 +9066,12 @@
     "/projects/learn-fpga": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
         {
           "source": "/knowledge/maps/computer-organization-map",
           "count": 1,
@@ -9092,6 +9104,12 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
           "source": "/projects/",
           "count": 2,
           "anchors": [],
@@ -9115,6 +9133,12 @@
         "/projects/learn-fpga"
       ],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
         {
           "source": "/knowledge/maps/computer-organization-map",
           "count": 1,
@@ -9147,6 +9171,12 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
           "source": "/knowledge/maps/embedded-systems-map",
           "count": 1,
           "anchors": [],
@@ -9169,7 +9199,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "机器人队培训"
@@ -10303,7 +10333,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "STM32"

@@ -8,12 +8,15 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
   <header class="r-hero" id="top">
     <div class="r-hero-main">
       <div class="r-brand">
-        <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
-          <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
-          <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
-        </svg>
+        <span class="r-seal">
+          <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
+            <path d="M30 84V14H58a20 20 0 0 1 0 40H30" fill="none" stroke="currentColor" stroke-width="10" />
+            <path d="M52 54l22 30" fill="none" stroke="currentColor" stroke-width="10" />
+          </svg>
+        </span>
         <span class="r-word">RYSTA</span>
       </div>
+      <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
       <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、3 篇专题与 5 个项目档案</p>
