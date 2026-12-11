@@ -20,10 +20,10 @@
     ]
   },
   "stats": {
-    "pages": 460,
-    "contentEdges": 1618,
-    "relatedEdges": 132,
-    "targets": 460,
+    "pages": 476,
+    "contentEdges": 1657,
+    "relatedEdges": 184,
+    "targets": 476,
     "unresolved": 0
   },
   "index": {
@@ -9017,6 +9017,524 @@
           "anchors": [],
           "texts": [
             "学习总览"
+          ]
+        }
+      ]
+    },
+    "/learn/english/": {
+      "related": [
+        "/learn/english/translation/",
+        "/learn/english/vocabulary/",
+        "/learn/english/writing/"
+      ],
+      "content": [
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        }
+      ]
+    },
+    "/learn/english/translation/": {
+      "related": [
+        "/learn/english/",
+        "/learn/english/translation/cet4",
+        "/learn/english/translation/cet6",
+        "/learn/english/vocabulary/quiz-30",
+        "/learn/english/vocabulary/themes-01-04"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "翻译",
+            "翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/quiz-30",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-01-04",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-05-08",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-09-12",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语翻译总览"
+          ]
+        }
+      ]
+    },
+    "/learn/english/translation/cet4": {
+      "related": [
+        "/learn/english/translation/",
+        "/learn/english/translation/cet6"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/translation/",
+          "count": 5,
+          "anchors": [
+            "_01-%C2%B7-%E4%B8%AD%E5%9B%BD%E7%9A%84%E5%AE%B6%E5%AE%B4",
+            "_02-%C2%B7-%E4%B8%AD%E5%9B%BD%E7%9F%AD%E5%89%A7%E4%BA%A7%E4%B8%9A",
+            "_03-%C2%B7-%E5%9B%BD%E6%BD%AE%E7%9A%84%E5%85%B4%E8%B5%B7",
+            "_04-%C2%B7-%E5%8C%97%E4%BA%AC%E4%B8%AD%E8%BD%B4%E7%BA%BF",
+            "_05-%C2%B7-%E6%95%B0%E5%AD%97%E6%8A%80%E6%9C%AF%E4%B8%8E%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7"
+          ],
+          "texts": [
+            "中国的家宴",
+            "中国短剧产业",
+            "北京中轴线",
+            "国潮的兴起",
+            "数字技术与文化遗产"
+          ]
+        }
+      ]
+    },
+    "/learn/english/translation/cet6": {
+      "related": [
+        "/learn/english/translation/",
+        "/learn/english/translation/cet4"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/translation/",
+          "count": 5,
+          "anchors": [
+            "_01-%C2%B7-%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E5%AE%B6%E8%AE%AD",
+            "_02-%C2%B7-%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA",
+            "_03-%C2%B7-%E5%8E%BF%E5%9F%8E%E7%9A%84%E4%BD%9C%E7%94%A8",
+            "_04-%C2%B7-%E9%95%BF%E5%BE%81",
+            "_05-%C2%B7-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E5%AE%9E%E4%BD%93%E7%BB%8F%E6%B5%8E"
+          ],
+          "texts": [
+            "中国传统家训",
+            "人工智能与实体经济",
+            "人形机器人",
+            "县城的作用",
+            "长征"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/": {
+      "related": [
+        "/learn/english/",
+        "/learn/english/translation/cet4",
+        "/learn/english/vocabulary/high-frequency",
+        "/learn/english/vocabulary/quiz-30",
+        "/learn/english/vocabulary/reading-replacements",
+        "/learn/english/vocabulary/synonyms-100",
+        "/learn/english/vocabulary/themes-01-04",
+        "/learn/english/vocabulary/themes-05-08",
+        "/learn/english/vocabulary/themes-09-12"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "词汇",
+            "词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/quiz-30",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading-replacements",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/synonyms-100",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-01-04",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-05-08",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-09-12",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "英语词汇总览"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/high-frequency": {
+      "related": [
+        "/learn/english/vocabulary/"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "考前 50 分速查"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "考前 50 分：50 组优先替换"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/quiz-30": {
+      "related": [
+        "/learn/english/vocabulary/",
+        "/learn/english/vocabulary/reading-replacements",
+        "/learn/english/vocabulary/themes-05-08"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "30 题词汇自测"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading-replacements",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "30 词自测"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-01-04",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "30 词自测"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-05-08",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "30 词自测"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/themes-09-12",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "30 词自测"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading-replacements": {
+      "related": [
+        "/learn/english/vocabulary/synonyms-100",
+        "/learn/english/vocabulary/themes-09-12"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "阅读替换 60 组"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/synonyms-100",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "20 组一词多义"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/synonyms-100": {
+      "related": [
+        "/learn/english/vocabulary/",
+        "/learn/english/vocabulary/high-frequency",
+        "/learn/english/vocabulary/reading-replacements",
+        "/learn/english/vocabulary/themes-01-04"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "100 组同义替换"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/high-frequency",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "100 组同义替换"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading-replacements",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "100 组同义替换"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/themes-01-04": {
+      "related": [
+        "/learn/english/vocabulary/",
+        "/learn/english/vocabulary/quiz-30"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 5,
+          "anchors": [
+            "_01-%C2%B7-%E5%9B%BD%E5%AE%B6%E5%8F%91%E5%B1%95%E4%B8%8E%E7%A4%BE%E4%BC%9A%E6%B0%91%E7%94%9F",
+            "_02-%C2%B7-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E7%8E%B0%E4%BB%A3%E7%A7%91%E6%8A%80",
+            "_03-%C2%B7-%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E6%96%87%E5%8C%96%E4%B8%8E%E6%96%87%E5%8C%96%E4%BC%A0%E6%89%BF",
+            "_04-%C2%B7-%E6%A0%A1%E5%9B%AD%E7%94%9F%E6%B4%BB%E4%B8%8E%E7%8E%B0%E4%BB%A3%E6%95%99%E8%82%B2"
+          ],
+          "texts": [
+            "主题词汇 01–04",
+            "打开"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/themes-05-08": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 5,
+          "anchors": [
+            "_05-%C2%B7-%E5%BF%83%E7%90%86%E5%81%A5%E5%BA%B7%E4%B8%8E%E4%B8%AA%E4%BA%BA%E6%88%90%E9%95%BF",
+            "_06-%C2%B7-%E7%A4%BE%E4%BC%9A%E7%94%9F%E6%B4%BB%E4%B8%8E%E8%81%8C%E5%9C%BA%E5%8F%91%E5%B1%95",
+            "_07-%C2%B7-%E7%BB%8F%E6%B5%8E%E5%8F%91%E5%B1%95%E4%B8%8E%E6%B6%88%E8%B4%B9%E8%A7%82%E5%BF%B5",
+            "_08-%C2%B7-%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E4%B8%8E%E7%BB%BF%E8%89%B2%E5%8F%91%E5%B1%95"
+          ],
+          "texts": [
+            "主题词汇 05–08",
+            "打开"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/themes-09-12": {
+      "related": [
+        "/learn/english/translation/cet6"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 5,
+          "anchors": [
+            "_09-%C2%B7-%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F%E4%B8%8E%E5%81%A5%E5%BA%B7%E7%94%9F%E6%B4%BB",
+            "_10-%C2%B7-%E4%BA%92%E8%81%94%E7%BD%91%E4%B8%8E%E6%95%B0%E5%AD%97%E7%94%9F%E6%B4%BB",
+            "_11-%C2%B7-%E7%A7%91%E7%A0%94%E5%AE%9E%E9%AA%8C%E4%B8%8E%E9%98%85%E8%AF%BB%E9%AB%98%E9%A2%91%E8%AF%8D",
+            "_12-%C2%B7-%E4%BD%9C%E6%96%87%E9%A2%98%E5%B9%B2%E4%B8%8E%E5%86%99%E4%BD%9C%E9%AB%98%E9%A2%91%E8%AF%8D"
+          ],
+          "texts": [
+            "主题词汇 09–12",
+            "打开"
+          ]
+        }
+      ]
+    },
+    "/learn/english/writing/": {
+      "related": [
+        "/learn/english/",
+        "/learn/english/vocabulary/quiz-30",
+        "/learn/english/vocabulary/themes-05-08",
+        "/learn/english/vocabulary/themes-09-12",
+        "/learn/english/writing/cet4",
+        "/learn/english/writing/cet6",
+        "/learn/english/writing/template"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "作文",
+            "作文总览"
+          ]
+        }
+      ]
+    },
+    "/learn/english/writing/cet4": {
+      "related": [
+        "/learn/english/writing/",
+        "/learn/english/writing/cet6",
+        "/learn/english/writing/template"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/writing/",
+          "count": 5,
+          "anchors": [
+            "_01-%C2%B7-%E7%AE%A1%E7%90%86%E6%83%85%E7%BB%AA%E4%B8%8E%E5%8E%8B%E5%8A%9B%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7",
+            "_02-%C2%B7-%E8%AF%BE%E5%A0%82%E6%94%B6%E6%89%8B%E6%9C%BA",
+            "_03-%C2%B7-%E7%BB%99%E5%A4%A7%E4%B8%80%E6%96%B0%E7%94%9F%E7%9A%84%E4%B8%80%E5%B0%81%E4%BF%A1",
+            "_04-%C2%B7-%E6%A0%A1%E5%9B%AD%E7%9F%AD%E9%80%94%E7%BB%BF%E8%89%B2%E5%87%BA%E8%A1%8C",
+            "_05-%C2%B7-%E7%BB%99%E5%90%8E%E5%8B%A4%E5%A4%84%E7%9A%84%E4%BF%A1"
+          ],
+          "texts": [
+            "校园短途绿色出行",
+            "管理情绪与压力",
+            "给后勤处的信：校园“最后一公里”",
+            "给大一新生的一封信",
+            "课堂收手机"
+          ]
+        }
+      ]
+    },
+    "/learn/english/writing/cet6": {
+      "related": [
+        "/learn/english/writing/",
+        "/learn/english/writing/cet4",
+        "/learn/english/writing/template"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/writing/",
+          "count": 5,
+          "anchors": [
+            "_01-%C2%B7-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E7%90%86%E6%99%BA%E4%BD%BF%E7%94%A8",
+            "_02-%C2%B7-%E6%B7%B1%E5%BA%A6%E4%B8%93%E6%B3%A8%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7",
+            "_03-%C2%B7-ai-%E6%97%B6%E4%BB%A3%E6%89%B9%E5%88%A4%E6%80%A7%E6%80%9D%E7%BB%B4%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7",
+            "_04-%C2%B7-%E6%B6%88%E8%B4%B9%E4%B9%8B%E5%89%8D%E5%A4%9A%E6%83%B3%E4%B8%80%E6%AD%A5",
+            "_05-%C2%B7-%E8%B5%B0%E5%87%BA%E8%88%92%E9%80%82%E5%8C%BA"
+          ],
+          "texts": [
+            "AI 时代批判性思维",
+            "人工智能的理智使用",
+            "消费之前多想一步",
+            "深度专注的重要性",
+            "走出舒适区"
+          ]
+        }
+      ]
+    },
+    "/learn/english/writing/template": {
+      "related": [
+        "/learn/english/vocabulary/high-frequency",
+        "/learn/english/vocabulary/synonyms-100",
+        "/learn/english/writing/",
+        "/learn/english/writing/cet4",
+        "/learn/english/writing/cet6"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "作文模板"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/high-frequency",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "作文模板"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/quiz-30",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "万能模板与五选三"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/synonyms-100",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "万能模板与五选三"
+          ]
+        },
+        {
+          "source": "/learn/english/writing/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "万能模板与五选三"
           ]
         }
       ]

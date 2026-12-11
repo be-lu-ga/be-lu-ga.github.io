@@ -356,6 +356,42 @@ export default defineConfig({
         { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
       ],
+      '/learn/english/': [
+        { text: '📖 英语总览', link: '/learn/english/' },
+        {
+          text: '✍️ 作文',
+          collapsed: false,
+          items: [
+            { text: '作文总览', link: '/learn/english/writing/' },
+            { text: '万能模板与五选三', link: '/learn/english/writing/template' },
+            { text: '四级作文预测 5 篇', link: '/learn/english/writing/cet4' },
+            { text: '六级作文预测 5 篇', link: '/learn/english/writing/cet6' }
+          ]
+        },
+        {
+          text: '📚 单词',
+          collapsed: false,
+          items: [
+            { text: '词汇总览', link: '/learn/english/vocabulary/' },
+            { text: '考前 50 分高频词', link: '/learn/english/vocabulary/high-frequency' },
+            { text: '主题词汇 01–04', link: '/learn/english/vocabulary/themes-01-04' },
+            { text: '主题词汇 05–08', link: '/learn/english/vocabulary/themes-05-08' },
+            { text: '主题词汇 09–12', link: '/learn/english/vocabulary/themes-09-12' },
+            { text: '同义替换 100 组', link: '/learn/english/vocabulary/synonyms-100' },
+            { text: '语法填空 30 题', link: '/learn/english/vocabulary/quiz-30' },
+            { text: '阅读替换 60 组', link: '/learn/english/vocabulary/reading-replacements' }
+          ]
+        },
+        {
+          text: '🔁 翻译',
+          collapsed: false,
+          items: [
+            { text: '翻译总览', link: '/learn/english/translation/' },
+            { text: '四级翻译预测 5 篇', link: '/learn/english/translation/cet4' },
+            { text: '六级翻译预测 5 篇', link: '/learn/english/translation/cet6' }
+          ]
+        }
+      ],
       '/knowledge/': [
         { text: '🕸️ 知识入口', link: '/knowledge/' },
         {

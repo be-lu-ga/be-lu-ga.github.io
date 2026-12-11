@@ -1,7 +1,7 @@
 ---
 layout: home
 pageClass: rysta-home
-description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解、STM32 嵌入式教程与五个开源项目的档案。
+description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解、STM32 嵌入式教程、英语四六级复习资料与五个开源项目的档案。
 ---
 
 <div class="r-home">
@@ -21,7 +21,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、3 篇专题与 5 个项目档案</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、240 组英语词汇与 5 个项目档案</p>
     </div>
     <aside class="r-stack" aria-label="技术栈铭牌">
       <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
@@ -66,7 +66,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
 
   <section class="r-sec" aria-labelledby="r-library-title">
     <p class="r-label">Learning library</p>
-    <h2 class="r-title" id="r-library-title">现在就能读的三门课</h2>
+    <h2 class="r-title" id="r-library-title">现在就能读的四门课</h2>
     <ul class="r-library">
       <li class="r-course">
         <div class="r-course-main">
@@ -99,6 +99,17 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-links">
           <a href="/rc-embedded/lectures/01-intro">第 1 讲导论 <span aria-hidden="true">→</span></a>
           <a href="/rc-embedded/">培训总览 <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="r-course">
+        <div class="r-course-main">
+          <h3 class="r-course-name">英语四六级复习资料 <span class="r-kind">Resource</span></h3>
+          <p class="r-course-desc">把词汇、翻译与作文三条线并排整理：240 组主题词、中英对照翻译、可直接背的模板与范文，按考前顺序使用。</p>
+          <p class="r-metrics">240 组词汇 · 10 篇翻译 · 作文模板 + 10 篇范文</p>
+        </div>
+        <div class="r-course-links">
+          <a href="/learn/english/vocabulary/">词汇总览 <span aria-hidden="true">→</span></a>
+          <a href="/learn/english/">英语总览 <span aria-hidden="true">→</span></a>
         </div>
       </li>
     </ul>

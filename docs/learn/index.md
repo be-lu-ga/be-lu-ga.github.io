@@ -1,6 +1,6 @@
 ---
 title: 选择学习路径
-description: 三条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训；从这里进入任意一个栏目。
+description: 四条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料；从这里进入任意一个栏目。
 type: index
 domain: learn
 pageClass: learn
@@ -11,7 +11,7 @@ updated: 2026-12-10
 
 # 选择一条学习路径
 
-三条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训。
+四条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，考前冲刺走英语复习资料。
 
 <div class="learn-cards">
   <a class="learn-card" href="/c/">
@@ -32,6 +32,12 @@ updated: 2026-12-10
     <p>2026 秋招新培训：6 讲课件 + 14 个可烧录例程，裸机入门与实战例程的逐字收录。</p>
     <span class="learn-go">进入培训 <span aria-hidden="true">→</span></span>
   </a>
+  <a class="learn-card" href="/learn/english/">
+    <span class="learn-kicker">Resource · 四六级</span>
+    <h2>英语复习资料</h2>
+    <p>240 组主题词汇、10 篇翻译、作文模板与 10 篇范文：四六级考前冲刺的三条主线。</p>
+    <span class="learn-go">进入英语 <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 
-> 三个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
+> 四个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
