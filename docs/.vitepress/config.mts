@@ -379,7 +379,10 @@ export default defineConfig({
             { text: '主题词汇 09–12', link: '/learn/english/vocabulary/themes-09-12' },
             { text: '同义替换 100 组', link: '/learn/english/vocabulary/synonyms-100' },
             { text: '语法填空 30 题', link: '/learn/english/vocabulary/quiz-30' },
-            { text: '阅读替换 60 组', link: '/learn/english/vocabulary/reading-replacements' }
+            { text: '阅读替换 60 组', link: '/learn/english/vocabulary/reading-replacements' },
+            { text: '精读总览（35 篇）', link: '/learn/english/vocabulary/reading/' },
+            { text: '精读 CET-4（5 篇）', link: '/learn/english/vocabulary/reading/cet4-01' },
+            { text: '精读 CET-6（2 组）', link: '/learn/english/vocabulary/reading/cet6-01' }
           ]
         },
         {
@@ -387,6 +390,8 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: '翻译总览', link: '/learn/english/translation/' },
+            { text: '必考语言点 01–09', link: '/learn/english/translation/language-points-01' },
+            { text: '必考语言点 10–18', link: '/learn/english/translation/language-points-02' },
             { text: '四级翻译预测 5 篇', link: '/learn/english/translation/cet4' },
             { text: '六级翻译预测 5 篇', link: '/learn/english/translation/cet6' }
           ]

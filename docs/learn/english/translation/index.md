@@ -1,6 +1,6 @@
 ---
 title: 英语翻译备考总览
-description: 四六级翻译三步法、四级与六级 10 篇预测目录、高频表达速查与备考提示。
+description: 四六级翻译三步法、18 类必考语言点、四级与六级 10 篇预测目录、高频表达速查与备考提示。
 type: index
 domain: learn
 tags:
@@ -10,6 +10,8 @@ tags:
 created: 2026-12-11
 updated: 2026-12-11
 related:
+  - /learn/english/translation/language-points-01
+  - /learn/english/translation/language-points-02
   - /learn/english/translation/cet4
   - /learn/english/translation/cet6
   - /learn/english/
@@ -17,7 +19,7 @@ related:
 
 # 英语翻译备考总览
 
-> 四六级翻译考的不是“逐字对应”，而是“先找主干、再补修饰、最后回读”。这一栏把 10 篇预测段落按四级、六级拆开，每篇保留中文原文、参考译文和亮点表达，练的时候先自己译，再对照。
+> 四六级翻译考的不是“逐字对应”，而是“先找主干、再补修饰、最后回读”。这一栏先用 18 类必考语言点练句型，再把 10 篇预测段落按四级、六级拆开；每篇保留中文原文、参考译文和亮点表达，练的时候先自己译，再对照。
 
 ## 四级与六级的差别
 
@@ -39,6 +41,29 @@ related:
 | 3. 检查回读 | 看主谓一致、时态、单复数、冠词，回读是否漏信息 | `the guests' tastes` 不是 `the guest's taste` |
 
 考场上建议留 2 分钟回读。常见丢分不是不会译，而是漏掉“了/已经/将/正在”背后的时态，或者把“人们”译成 `people` 后谓语用了单数。
+
+## 必考语言点 18 类
+
+| 编号 | 句型 | 例句 | 页面 |
+| --- | --- | --- | --- |
+| 01 | ……之一 | 8 | [上篇](/learn/english/translation/language-points-01) |
+| 02 | 越来越…… | 8 | [上篇](/learn/english/translation/language-points-01) |
+| 03 | 是……的重要组成部分 | 6 | [上篇](/learn/english/translation/language-points-01) |
+| 04 | 起源于 / 可以追溯到 / 始建于 | 8 | [上篇](/learn/english/translation/language-points-01) |
+| 05 | 坐落在 / 位于 / 距…… | 8 | [上篇](/learn/english/translation/language-points-01) |
+| 06 | 被誉为 / 被称为 / 以……闻名 | 7 | [上篇](/learn/english/translation/language-points-01) |
+| 07 | 近年来 / 长期以来 / 自……以来 | 8 | [上篇](/learn/english/translation/language-points-01) |
+| 08 | 无主句（被动语态） | 7 | [上篇](/learn/english/translation/language-points-01) |
+| 09 | 由于 / 因为 | 7 | [上篇](/learn/english/translation/language-points-01) |
+| 10 | 随着…… | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 11 | 高度重视 / 注重…… | 6 | [下篇](/learn/english/translation/language-points-02) |
+| 12 | 采取 / 出台一系列措施 | 7 | [下篇](/learn/english/translation/language-points-02) |
+| 13 | 发挥重要作用 / 做出贡献 | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 14 | 有助于 / 使……能够 | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 15 | 不仅……而且…… | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 16 | 通过…… / 为了…… / 从而…… | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 17 | 体现 / 象征 / 代表 / 标志着 | 8 | [下篇](/learn/english/translation/language-points-02) |
+| 18 | 有 / 数量 / 占比 / 增幅 | 8 | [下篇](/learn/english/translation/language-points-02) |
 
 ## 10 篇预测目录
 
@@ -79,12 +104,14 @@ related:
 - 题目给出的英文括注（如 `new quality productive forces`、`altars and temples`、`the World Heritage List`）必须原样用上，不要自己换说法。
 - 历史文化类固定搭配先背熟：`be inscribed on`、`first laid out in`、`date back to`、`carry hopes for`、`deep integration`。
 - 遇到“不仅……更……”用 `not only ... but also ...`；遇到“随着……”用 `With the increasing ...` 或 `As ...`。
+- 先判断句型再动笔：看到“之一”先想 `one of the + 最高级 + 复数`，看到“位于”先想 `be located in`，看到无主句先想被动语态。
 - 每篇挑 3–5 个亮点表达写进本子，写作文时可以直接调用。
 - 翻完先检查三件事：主谓一致、时态、单复数。
 
 ## 怎么练
 
-1. 遮住英文，只看中文，口头译一遍并录音。
-2. 对照参考译文，用红笔标出“主语选择不同”“句子切分不同”“搭配不会”三类问题。
-3. 把亮点表达抄进笔记，第二天先默写表达，再重译全文。
-4. 考前只重译错得最多的 3 篇，不再铺新篇。
+1. 先按 18 类语言点各练 3–5 句，把句型练成条件反射；再进入整段翻译。
+2. 遮住英文，只看中文，口头译一遍并录音。
+3. 对照参考译文，用红笔标出“主语选择不同”“句子切分不同”“搭配不会”三类问题。
+4. 把亮点表达抄进笔记，第二天先默写表达，再重译全文。
+5. 考前只重译错得最多的 3 篇，不再铺新篇。
