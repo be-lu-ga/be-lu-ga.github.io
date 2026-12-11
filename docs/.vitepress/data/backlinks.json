@@ -20,10 +20,10 @@
     ]
   },
   "stats": {
-    "pages": 476,
-    "contentEdges": 1657,
-    "relatedEdges": 184,
-    "targets": 476,
+    "pages": 486,
+    "contentEdges": 1682,
+    "relatedEdges": 226,
+    "targets": 486,
     "unresolved": 0
   },
   "index": {
@@ -9041,7 +9041,10 @@
         "/learn/english/",
         "/learn/english/translation/cet4",
         "/learn/english/translation/cet6",
+        "/learn/english/translation/language-points-01",
+        "/learn/english/translation/language-points-02",
         "/learn/english/vocabulary/quiz-30",
+        "/learn/english/vocabulary/reading/",
         "/learn/english/vocabulary/themes-01-04"
       ],
       "content": [
@@ -9051,6 +9054,22 @@
           "anchors": [],
           "texts": [
             "翻译",
+            "翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-01",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-02",
+          "count": 1,
+          "anchors": [],
+          "texts": [
             "翻译总览"
           ]
         },
@@ -9068,6 +9087,14 @@
           "anchors": [],
           "texts": [
             "英语翻译总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "翻译栏目"
           ]
         },
         {
@@ -9099,7 +9126,9 @@
     "/learn/english/translation/cet4": {
       "related": [
         "/learn/english/translation/",
-        "/learn/english/translation/cet6"
+        "/learn/english/translation/cet6",
+        "/learn/english/translation/language-points-01",
+        "/learn/english/translation/language-points-02"
       ],
       "content": [
         {
@@ -9119,13 +9148,31 @@
             "国潮的兴起",
             "数字技术与文化遗产"
           ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-01",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "四级翻译预测 5 篇"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-02",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "四级翻译预测 5 篇"
+          ]
         }
       ]
     },
     "/learn/english/translation/cet6": {
       "related": [
         "/learn/english/translation/",
-        "/learn/english/translation/cet4"
+        "/learn/english/translation/cet4",
+        "/learn/english/translation/language-points-01",
+        "/learn/english/translation/language-points-02"
       ],
       "content": [
         {
@@ -9145,6 +9192,87 @@
             "县城的作用",
             "长征"
           ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-01",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "六级翻译预测 5 篇"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-02",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "六级翻译预测 5 篇"
+          ]
+        }
+      ]
+    },
+    "/learn/english/translation/language-points-01": {
+      "related": [
+        "/learn/english/",
+        "/learn/english/translation/",
+        "/learn/english/translation/language-points-02"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "语言点 01"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/",
+          "count": 9,
+          "anchors": [],
+          "texts": [
+            "上篇"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-02",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "必考语言点（上）"
+          ]
+        }
+      ]
+    },
+    "/learn/english/translation/language-points-02": {
+      "related": [
+        "/learn/english/translation/",
+        "/learn/english/translation/language-points-01"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "语言点 02"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/",
+          "count": 9,
+          "anchors": [],
+          "texts": [
+            "下篇"
+          ]
+        },
+        {
+          "source": "/learn/english/translation/language-points-01",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "必考语言点（下）"
+          ]
         }
       ]
     },
@@ -9155,6 +9283,14 @@
         "/learn/english/vocabulary/high-frequency",
         "/learn/english/vocabulary/quiz-30",
         "/learn/english/vocabulary/reading-replacements",
+        "/learn/english/vocabulary/reading/",
+        "/learn/english/vocabulary/reading/cet4-01",
+        "/learn/english/vocabulary/reading/cet4-02",
+        "/learn/english/vocabulary/reading/cet4-03",
+        "/learn/english/vocabulary/reading/cet4-04",
+        "/learn/english/vocabulary/reading/cet4-05",
+        "/learn/english/vocabulary/reading/cet6-01",
+        "/learn/english/vocabulary/reading/cet6-02",
         "/learn/english/vocabulary/synonyms-100",
         "/learn/english/vocabulary/themes-01-04",
         "/learn/english/vocabulary/themes-05-08",
@@ -9184,6 +9320,14 @@
           "anchors": [],
           "texts": [
             "英语词汇总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "主题词汇"
           ]
         },
         {
@@ -9245,7 +9389,6 @@
     },
     "/learn/english/vocabulary/quiz-30": {
       "related": [
-        "/learn/english/vocabulary/",
         "/learn/english/vocabulary/reading-replacements",
         "/learn/english/vocabulary/themes-05-08"
       ],
@@ -9316,9 +9459,197 @@
         }
       ]
     },
-    "/learn/english/vocabulary/synonyms-100": {
+    "/learn/english/vocabulary/reading/": {
+      "related": [
+        "/learn/english/",
+        "/learn/english/vocabulary/",
+        "/learn/english/vocabulary/reading/cet4-01",
+        "/learn/english/vocabulary/reading/cet4-02",
+        "/learn/english/vocabulary/reading/cet4-03",
+        "/learn/english/vocabulary/reading/cet4-04",
+        "/learn/english/vocabulary/reading/cet4-05",
+        "/learn/english/vocabulary/reading/cet6-01",
+        "/learn/english/vocabulary/reading/cet6-02"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "精读总览"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "精读总览",
+            "精读词汇 35 篇"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet4-01": {
       "related": [
         "/learn/english/vocabulary/",
+        "/learn/english/vocabulary/reading/",
+        "/learn/english/vocabulary/reading/cet4-02"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "CET-4 精读"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "Antibiotic Resistance: When Medicines Stop Working",
+            "Designing Cities for Walking and Cycling",
+            "How Exercise Protects an Aging Brain",
+            "Wildfire Smoke Can Travel Far",
+            "Your Body Clock and the Power of Regular Sleep"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet4-02": {
+      "related": [
+        "/learn/english/vocabulary/reading/cet4-01",
+        "/learn/english/vocabulary/reading/cet4-03"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "Farming With a View From Space",
+            "Food Waste: The Meal We Never Eat",
+            "Restoring Ecosystems Without Rewinding Time",
+            "Tiny Plastics, Vast Ocean",
+            "Why Pollinators Matter"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet4-03": {
+      "related": [
+        "/learn/english/vocabulary/reading/cet4-02",
+        "/learn/english/vocabulary/reading/cet4-04"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "AI Joins the Weather Forecast Team",
+            "Early Warnings Save Lives",
+            "Storing Sunshine for the Night",
+            "The City as a Heat Island",
+            "When Corals Turn White"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet4-04": {
+      "related": [
+        "/learn/english/vocabulary/reading/cet4-03",
+        "/learn/english/vocabulary/reading/cet4-05"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "Ancient DNA: Messages From the Past",
+            "Citizen Scientists and the Night Sky",
+            "How Webb Reads an Alien Sky",
+            "Quantum Computers Are Different, Not Magical",
+            "Space Junk in a Crowded Orbit"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet4-05": {
+      "related": [
+        "/learn/english/vocabulary/reading/cet4-04",
+        "/learn/english/vocabulary/reading/cet6-01"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "Digital Money From a Central Bank",
+            "Digital Twins in the Factory",
+            "Learning in More Than One Language",
+            "Open Museums and the New Life of Old Objects",
+            "Passkeys: Logging In Without a Password"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet6-01": {
+      "related": [
+        "/learn/english/vocabulary/reading/",
+        "/learn/english/vocabulary/reading/cet4-05",
+        "/learn/english/vocabulary/reading/cet6-02"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "CET-6 精读"
+          ]
+        },
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "Lifelong Learning in a Changing Career",
+            "Living Heritage Is More Than Old Buildings",
+            "Remote Work Needs Clear Boundaries",
+            "Tea as a Language of Hospitality",
+            "Why Languages Disappear"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/reading/cet6-02": {
+      "related": [
+        "/learn/english/vocabulary/reading/cet6-01"
+      ],
+      "content": [
+        {
+          "source": "/learn/english/vocabulary/reading/",
+          "count": 5,
+          "anchors": [],
+          "texts": [
+            "How Humanitarian Supply Chains Reach the Last Mile",
+            "Katherine Johnson: Numbers That Reached Space",
+            "The Circular Economy: Designing Waste Out of the System",
+            "The Hidden Work of Standards",
+            "Why Repairing Products Is Becoming an Economic Idea"
+          ]
+        }
+      ]
+    },
+    "/learn/english/vocabulary/synonyms-100": {
+      "related": [
         "/learn/english/vocabulary/high-frequency",
         "/learn/english/vocabulary/reading-replacements",
         "/learn/english/vocabulary/themes-01-04"
