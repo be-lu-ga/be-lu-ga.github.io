@@ -1001,11 +1001,12 @@ body {
 
 .k-tier-tag {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-family: var(--r-font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-align: center;
   color: var(--r-text-3);
 }
 
@@ -1048,11 +1049,30 @@ body {
 }
 
 .k-connector {
-  margin: 12px 0;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 16px 0;
   font-family: var(--r-font-mono);
-  font-size: 11.5px;
-  color: var(--r-text-3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--r-link);
+}
+
+.k-connector::before,
+.k-connector::after {
+  content: "";
+  flex: 0 1 72px;
+  height: 1px;
+}
+
+.k-connector::before {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--r-accent) 45%, var(--r-border)));
+}
+
+.k-connector::after {
+  background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--r-accent) 45%, var(--r-border)));
 }
 
 .k-pills {
