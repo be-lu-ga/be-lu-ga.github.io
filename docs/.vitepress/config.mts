@@ -453,7 +453,8 @@ export default defineConfig({
               text: '地图总览',
               link: '/knowledge/maps/'
             },
-            { text: '嵌入式系统全景', link: '/knowledge/maps/embedded-systems-map' }
+            { text: '嵌入式系统全景', link: '/knowledge/maps/embedded-systems-map' },
+            { text: '计算机组成与运行原理', link: '/knowledge/maps/computer-organization-map' }
           ]
         }
       ],

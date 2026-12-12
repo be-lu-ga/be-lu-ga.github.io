@@ -21,6 +21,19 @@ related:
 
 > 一句话定位：TPU v1 不是“更快的 CPU”，而是一块为推理定制的矩阵机器——用巨大的 MAC 阵列提供算力，用 28 MiB 片上存储把数据留在原地，用一条 CISC 指令流把整张计算图压进硬件。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>In-Datacenter Performance Analysis of a Tensor Processing Unit</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Norman P. Jouppi、Cliff Young、Nishant Patil、David Patterson 等</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>ISCA 2017（第 44 届国际计算机体系结构年会）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2017</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://doi.org/10.1145/3079856.3080246" target="_blank" rel="noopener">10.1145/3079856.3080246</a>；<a href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener">arXiv:1704.04760</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 1（TPU 框图）、Figure 2（芯片版图）、Figure 4（脉动阵列数据流）、Figure 5（TPU roofline，脊点 1350 ops/byte）；本站数据流示意为据原文重绘。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>无官方开源硬件；代表性开源加速器复现为 <a href="https://github.com/apache/tvm-vta" target="_blank" rel="noopener">TVM VTA</a>（非论文官方实现）。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 推理负载被通用性拖累
@@ -36,10 +49,10 @@ related:
 
 即便算力足够，推理也常被内存带宽卡住。用 [Roofline](/research/architecture/roofline) 的视角：
 
-- 若峰值算力为 $92$ TOPS（int8），片外带宽约 $34$ GB/s；
-- 脊点约为 $92 \times 10^{12} / 34 \times 10^{9} \approx 2700$ ops/byte。
+- 论文的 roofline 把一次 8 位 MAC 记作一次整数运算：700 MHz、65,536 个 MAC，峰值约 $46 \times 10^{12}$ ops/s，片外带宽约 $34$ GB/s；
+- 脊点约为 $46 \times 10^{12} / 34 \times 10^{9} \approx 1350$ ops/byte（论文 Figure 5；若按一次 MAC 两次运算计，等价于约 2700 FLOP/byte）。
 
-也就是说，每从 DRAM 取 1 字节，必须做约 2700 次运算才能喂饱阵列。通用处理器的缓存层次无法稳定提供这个复用度，于是必须**把权重与中间结果留在片上**。
+也就是说，每从 DRAM 取 1 字节，必须做约 1350 次乘加才能喂饱阵列。通用处理器的缓存层次无法稳定提供这个复用度，于是必须**把权重与中间结果留在片上**。
 
 ## 关键机制与直觉推导
 
@@ -86,7 +99,7 @@ $$
 I \approx \frac{2 \times 256^3}{2 \times 256^2} = 256\ \text{ops/byte}
 $$
 
-这仍然低于脊点 2700，所以 TPU 进一步依赖**片上缓冲复用**：同一块权重服务多个 batch、同一块激活服务多个输出通道，把有效 $I$ 推到脊点以上。论文的关键结论也在这里——**加速器的收益来自“把数据搬得更少”，而不只是“算得更快”**。
+这仍然低于脊点 1350，所以 TPU 进一步依赖**片上缓冲复用**：同一块权重服务多个 batch、同一块激活服务多个输出通道，把有效 $I$ 推到脊点以上。论文的关键结论也在这里——**加速器的收益来自“把数据搬得更少”，而不只是“算得更快”**。
 
 ### 与 CPU / GPU 的对比
 

@@ -60,6 +60,8 @@ related:
 - [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——覆盖第 8 环的时序面；从 EXTI/NVIC 讲到 RTOS 的任务切换。
 - [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——覆盖第 7–8 环的数据面；地址相同但「谁在什么时候看到」不同。
 
+研究层按同一张图接入：第 6 环的架构演进读[体系结构的黄金时代](/research/architecture/golden-age-arch)；第 3、7 环的算力与带宽上界读 [Roofline 模型](/research/architecture/roofline)；第 6–7 环的专用加速器读 [TPU v1 剖析](/research/architecture/tpu-v1)。
+
 ## 5. 核心 Concept 导航
 
 按它们在运行过程中的位置排列：
@@ -80,7 +82,7 @@ related:
 2. **编译**：[工具链与四步构建](/stm32/v0-foundations/05-toolchain-four-steps) —— 源文件变成带符号的目标文件；`volatile` 在这一步生效。
 3. **链接**：[链接脚本、启动与 map 体积审计](/stm32/v0-foundations/06-linker-startup-map) —— 段合并、地址分配、符号解析；链接脚本决定 `.data`/`.bss` 落在哪。
 4. **启动**：同上，复位向量 → 启动文件 → 拷贝 `.data`、清零 `.bss` → `main`。
-5. **指令执行**：[架构、存储器地图与时钟树](/stm32/v1-drivers/08-architecture-memory-clock) —— 取指、执行，栈帧在[栈、堆与对象生命周期](/concepts/stack-and-heap)描述的位置增长。
+5. **指令执行**：[架构、存储器地图与时钟树](/stm32/v1-drivers/08-architecture-memory-clock) —— 取指、执行，栈帧在[栈、堆与对象生命周期](/concepts/stack-and-heap)描述的位置增长。这一环的性能上界与专用化趋势，见 [Roofline 模型](/research/architecture/roofline) 与[体系结构的黄金时代](/research/architecture/golden-age-arch)。
 6. **内存访问**：[嵌入式 C 的内存模型与指针](/stm32/v0-foundations/01-c-memory-model) —— 局部变量在栈、静态表在 `.data`，指针运算落到具体地址。
 7. **外设交互**：[GPIO](/stm32/v1-drivers/09-gpio) + [寄存器映射与 MMIO](/concepts/mmio) —— 写 `BSRR` 改变引脚；串口打印走 [UART 帧协议](/stm32/v1-drivers/13-uart-framed-protocol)。
 8. **中断**：[中断、NVIC/EXTI](/stm32/v1-drivers/10-interrupts-nvic-exti) —— 按键触发 EXTI，ISR 按[中断上下文与现场保护](/concepts/interrupt-context)的规则与主循环交汇。
@@ -128,6 +130,7 @@ related:
 - [附录 A 七章易错点总表](/c/notes/appendix-a)——类型、指针、数组的高频错误。
 - [STM32 附录 C 习题与自测答案](/stm32/appendix/C-exercises-answers)、[附录 D 术语表](/stm32/appendix/D-glossary)。
 - 速查：[寄存器速查表](/stm32/cheatsheets/寄存器速查表)、[HAL 速查表](/stm32/cheatsheets/HAL速查表)。
+- 研究层：[体系结构的黄金时代](/research/architecture/golden-age-arch)、[Roofline 模型](/research/architecture/roofline)、[TPU v1 剖析](/research/architecture/tpu-v1)——三条论文精读，分别对应第 6 环的架构演进与第 3、7 环的访存上限。
 - 课程入口：[C 语言](/c/)、[STM32 教程](/stm32/)、[机器人队培训](/rc-embedded/)。
 
-> 维护约定：本图只做「运行机制」这条线；项目组织与复盘见[嵌入式系统全景](/knowledge/maps/embedded-systems-map)的地图与规划位。
+> 维护约定：本图只做「运行机制」这条线；项目落点见[项目总览](/projects/)，领域与顺序见[嵌入式系统全景](/knowledge/maps/embedded-systems-map)。

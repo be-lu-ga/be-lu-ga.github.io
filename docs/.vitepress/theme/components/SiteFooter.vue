@@ -20,6 +20,7 @@ const scrollToTop = () => {
         <a href="/learn/">Learn</a>
         <a href="/projects/">Build</a>
         <a href="/knowledge/">知识网络</a>
+        <a href="/research/">Research</a>
         <a href="https://github.com/be-lu-ga/be-lu-ga.github.io" target="_blank" rel="noopener">GitHub</a>
         <a href="#" @click.prevent="scrollToTop">回到顶部</a>
       </nav>

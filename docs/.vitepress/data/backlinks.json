@@ -22,7 +22,7 @@
   },
   "stats": {
     "pages": 498,
-    "contentEdges": 1755,
+    "contentEdges": 1764,
     "relatedEdges": 272,
     "targets": 498,
     "unresolved": 0
@@ -8514,9 +8514,10 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 3,
+          "count": 5,
           "anchors": [],
           "texts": [
+            "组成图",
             "计算机组成与运行原理"
           ]
         },
@@ -8605,9 +8606,10 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 4,
+          "count": 6,
           "anchors": [],
           "texts": [
+            "嵌入式全景",
             "嵌入式系统全景"
           ]
         },
@@ -10064,7 +10066,23 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 4,
+          "anchors": [],
+          "texts": [
+            "项目总览"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "项目总览"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 3,
           "anchors": [],
           "texts": [
             "项目总览"
@@ -10355,7 +10373,7 @@
         },
         {
           "source": "/knowledge/maps/embedded-systems-map",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "UICRM-Embedded"
@@ -11554,9 +11572,11 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
-          "texts": []
+          "texts": [
+            "AI 核心线"
+          ]
         }
       ]
     },
@@ -11567,6 +11587,22 @@
         "/research/architecture/roofline"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/memory-and-address-space",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        },
         {
           "source": "/research/",
           "count": 1,
@@ -11681,9 +11717,11 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
-          "texts": []
+          "texts": [
+            "体系结构线"
+          ]
         }
       ]
     },
@@ -11693,6 +11731,14 @@
         "/research/architecture/tpu-v1"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "体系结构的黄金时代"
+          ]
+        },
         {
           "source": "/research/",
           "count": 1,
@@ -11727,6 +11773,30 @@
         "/research/architecture/tpu-v1"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/memory-and-address-space",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
         {
           "source": "/research/",
           "count": 1,
@@ -11787,6 +11857,22 @@
       ],
       "content": [
         {
+          "source": "/knowledge/maps/computer-organization-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "TPU v1 剖析"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/memory-and-address-space",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "TPU v1"
+          ]
+        },
+        {
           "source": "/research/",
           "count": 1,
           "anchors": [],
@@ -11827,9 +11913,11 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
-          "texts": []
+          "texts": [
+            "端侧线"
+          ]
         }
       ]
     },
@@ -11838,6 +11926,14 @@
         "/research/tinyml/"
       ],
       "content": [
+        {
+          "source": "/knowledge/maps/embedded-systems-map",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "MCUNet"
+          ]
+        },
         {
           "source": "/research/",
           "count": 1,
@@ -13082,14 +13178,6 @@
           ]
         },
         {
-          "source": "/knowledge/maps/embedded-systems-map",
-          "count": 1,
-          "anchors": [],
-          "texts": [
-            "工具链与四步构建"
-          ]
-        },
-        {
           "source": "/stm32/appendix/B-project-index",
           "count": 2,
           "anchors": [],
@@ -13321,14 +13409,6 @@
     "/stm32/v0-foundations/07-build-systems-legacy": {
       "related": [],
       "content": [
-        {
-          "source": "/knowledge/maps/embedded-systems-map",
-          "count": 1,
-          "anchors": [],
-          "texts": [
-            "构建系统与遗留坑"
-          ]
-        },
         {
           "source": "/stm32/appendix/B-project-index",
           "count": 1,

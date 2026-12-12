@@ -21,6 +21,19 @@ related:
 
 > 一句话定位：端侧 TinyML 的瓶颈不是参数量，而是**峰值内存**；MCUNet 让模型搜索和推理引擎共享同一个内存预算，在 320 KB SRAM、1 MB Flash 的微控制器上跑通 ImageNet 级分类。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>MCUNet: Tiny Deep Learning on IoT Devices</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Ji Lin、Wei-Ming Chen、Yujun Lin、John Cohn、Chuang Gan、Song Han</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>NeurIPS 2020（Advances in Neural Information Processing Systems 33）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2020</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://arxiv.org/abs/2007.10319" target="_blank" rel="noopener">arXiv:2007.10319</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 1（参数量下降但峰值内存不降）、Figure 2（TinyNAS 与 TinyEngine 联合设计）、Figure 4（TinyEngine 推理效率）。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>官方仓库（含 TinyNAS 与 TinyEngine）：<a href="https://github.com/mit-han-lab/mcunet" target="_blank" rel="noopener">mit-han-lab/mcunet</a>。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 微控制器的三层约束

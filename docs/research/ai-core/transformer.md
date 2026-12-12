@@ -20,6 +20,19 @@ related:
 
 > 一句话定位：把序列建模从“逐时间步递推”改成“一次性全对全加权”，换来训练并行度与常数级依赖路径，付出的是 $O(n^2)$ 的代价。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>Attention Is All You Need</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit 等</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>NeurIPS 2017（Advances in Neural Information Processing Systems 30）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2017</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv:1706.03762</a>（NeurIPS 官方未单独分配 DOI）</dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 1（编码器—解码器整体架构）、Figure 2（缩放点积注意力与多头注意力）。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>官方 Tensor2Tensor 实现：<a href="https://github.com/tensorflow/tensor2tensor" target="_blank" rel="noopener">tensorflow/tensor2tensor</a>。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 循环网络的三个硬伤

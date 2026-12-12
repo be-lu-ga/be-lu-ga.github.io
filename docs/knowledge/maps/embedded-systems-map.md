@@ -28,7 +28,7 @@ related:
 | 时序层 | 中断、并发、实时约束下如何保证正确性 | STM32 卷 3 + 机器人队培训第 3–4 讲 |
 
 **覆盖范围**：MCU 裸机开发与入门 RTOS，C 语言中与内存/硬件相关的部分，机器人队培训的 6 讲课件与 14 个例程。
-**不覆盖**：Linux 驱动、无线协议栈、控制算法、上位机与云平台；Build（工程项目）与 Journal（复盘）见第 7 节，当前只是规划位。
+**不覆盖**：Linux 驱动、无线协议栈、控制算法、上位机与云平台；工程项目见 [项目总览](/projects/)，复盘入口尚未建立。
 
 ## 2. 知识领域地图
 
@@ -48,6 +48,7 @@ related:
 - [内存管理](/stm32/v3-rtos/25-memory-management)——RTOS 下的堆与内存池。
 - [多核、Cache 与内存一致性](/stm32/v4-platforms/34-multicore-cache)——DMA/多核场景下「地址相同不等于看到同一份数据」。
 - 概念：[栈、堆与对象生命周期](/concepts/stack-and-heap)、[volatile 与编译器可见性](/concepts/volatile-and-compiler)。
+- 端侧内存预算：[MCUNet](/research/tinyml/mcunet)——权重、激活与运行时共享同一块 SRAM，峰值内存而非参数量才是约束。
 
 ### 2.3 处理器与 MCU 架构
 
@@ -55,6 +56,7 @@ related:
 - [函数指针、状态机与调用约定](/stm32/v0-foundations/04-function-pointer-state-machine)——调用约定决定了中断现场保护什么。
 - [多核、Cache 与内存一致性](/stm32/v4-platforms/34-multicore-cache)——进阶。
 - [STM32 基础外设开发](/rc-embedded/lectures/03-peripherals)——从寄存器视角看外设如何挂在总线上。
+- 性能上界：[Roofline 模型](/research/architecture/roofline)——判断端侧推理受算力还是带宽限制，再决定优化方向。
 
 ### 2.4 外设与驱动
 
@@ -153,12 +155,10 @@ STM32 卷 1 讲清 GPIO/定时器/串口的寄存器与中断机制；机器人�
    └─ 内存模型 ─┴─ 寄存器映射 ─┴─ 缓冲区寿命（DMA 前置）
 ```
 
-## 7. 未来知识扩展
+## 7. 工程与复盘入口
 
-以下是规划位，**当前没有页面**，不要按图索引：
-
-- **Build｜工程项目**（规划中）：完整的工程结构、构建系统、版本管理与交付流程。现有内容里最接近的是 [构建系统与遗留坑](/stm32/v0-foundations/07-build-systems-legacy) 与 [工具链与四步构建](/stm32/v0-foundations/05-toolchain-four-steps)，但它们仍是教程章节，不是项目档案。
-- **Journal｜学习复盘**（规划中）：阶段总结、踩坑记录与反思。当前没有此类页面。
+- **Build｜工程项目**：已上线，入口在 [项目总览](/projects/)；本图的 [UICRM-Embedded](/projects/uicrm-embedded) 就是「工程实现」这一格的实例。
+- **Journal｜学习复盘**（规划中）：阶段总结、踩坑记录与反思，当前没有页面，不按图索引。
 
 ## 8. 相关开源项目
 
@@ -173,5 +173,6 @@ STM32 卷 1 讲清 GPIO/定时器/串口的寄存器与中断机制；机器人�
 - 课程入口：[C 语言](/c/)、[STM32 教程](/stm32/)、[机器人队培训](/rc-embedded/)。
 - 速查：[HAL 速查表](/stm32/cheatsheets/HAL速查表)、[寄存器速查表](/stm32/cheatsheets/寄存器速查表)、[外设总线与引脚速查表](/stm32/cheatsheets/外设总线与引脚速查表)。
 - 复习：[附录 A 七章易错点总表](/c/notes/appendix-a)、[STM32 附录 D 术语表](/stm32/appendix/D-glossary)。
+- 研究层：[MCUNet](/research/tinyml/mcunet)（端侧内存预算）、[Roofline 模型](/research/architecture/roofline)（带宽与算力上界）、[FlashAttention](/research/ai-core/flash-attention)（IO 感知的访存优化）。
 
-> 维护约定：只链接**真实存在**的页面；Build/Journal 未落地前保持「规划中」；新增 MOC 需走 ADR，不在本页临时加目录。
+> 维护约定：只链接**真实存在**的页面；Build 已落地到 [项目总览](/projects/)，Journal 未落地前保持「规划中」；新增 MOC 需走 ADR，不在本页临时加目录。

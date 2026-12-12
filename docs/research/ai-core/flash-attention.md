@@ -20,6 +20,19 @@ related:
 
 > 一句话定位：标准注意力把 $N \times N$ 的分数矩阵写进 HBM 再读回来，真正贵的不是浮点运算而是数据搬运；FlashAttention 用分块和在线 softmax 把整个计算压在 SRAM 里完成。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Tri Dao、Daniel Y. Fu、Stefano Ermon、Atri Rudra、Christopher Ré</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>NeurIPS 2022（Advances in Neural Information Processing Systems 35）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2022</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">arXiv:2205.14135</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 1（分块计算与 HBM 访问对比）、Figure 2（前向与反向运行时间）。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>官方 CUDA 实现：<a href="https://github.com/Dao-AILab/flash-attention" target="_blank" rel="noopener">Dao-AILab/flash-attention</a>。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 注意力的真实成本

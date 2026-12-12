@@ -1,5 +1,5 @@
 ---
-title: 体系结构的黄金时代（A Golden Age for Computer Architecture）
+title: 体系结构的黄金时代（A New Golden Age for Computer Architecture）
 description: Hennessy 与 Patterson 复盘后 Dennard 时代的性能停滞，主张用领域专用架构、软硬件协同与开放 ISA 继续推进算力。
 type: paper-note
 domain: research
@@ -21,6 +21,19 @@ related:
 # 体系结构的黄金时代
 
 > 一句话定位：当工艺红利与单核频率红利同时见底，性能增长必须从“把通用核做得更快”转向“为特定领域重新设计整栈”——架构、编译、语言与算法一起动。
+
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>A New Golden Age for Computer Architecture</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>John L. Hennessy、David A. Patterson</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>Communications of the ACM, Vol. 62, No. 2, pp. 48–60（2017 图灵奖演讲整理稿）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2019</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://doi.org/10.1145/3282307" target="_blank" rel="noopener">10.1145/3282307</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>本站未复制原图；System/360 四型号对照与「52%/年 → 3.5%/年」的性能曲线由本站重绘为表格（见「两条增长曲线同时失效」一节）。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>论文无官方实现；开放指令集与敏捷芯片生态的代表入口为 <a href="https://riscv.org/" target="_blank" rel="noopener">RISC-V International</a>。</dd></div>
+</dl>
+</div>
 
 ## 核心问题与瓶颈
 

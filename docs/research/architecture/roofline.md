@@ -21,6 +21,19 @@ related:
 
 > 一句话定位：不要用一个峰值 FLOPS 数字评价程序，而要看它“每搬一个字节能做多少次运算”——Roofline 把算力上限和带宽上限画在同一张图上，直接指出瓶颈在哪里。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>Roofline: An Insightful Visual Performance Model for Multicore Architectures</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Samuel Williams、Andrew Waterman、David Patterson</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>Communications of the ACM, Vol. 52, No. 4, pp. 65–76</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2009</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://doi.org/10.1145/1498765.1498785" target="_blank" rel="noopener">10.1145/1498765.1498785</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 1a–1b（Roofline 模型示意与处理器实例）；本站的屋顶图与脊点推导据原文重绘，未复制原图。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>论文无官方代码；<a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html" target="_blank" rel="noopener">NVIDIA Nsight Compute Profiling Guide</a> 提供可操作的 Roofline 分析流程。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 峰值指标会骗人

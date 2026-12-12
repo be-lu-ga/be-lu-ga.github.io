@@ -87,15 +87,18 @@ related:
       </div>
     </div>
     <div class="k-col">
-      <span class="k-tier-tag">入口</span>
+      <span class="k-tier-tag">回流 · MOC / Topic / Build</span>
       <div class="k-pills">
         <a class="k-pill" href="/research/">Research 总览</a>
+        <a class="k-pill" href="/knowledge/maps/computer-organization-map">组成图 · 架构线</a>
+        <a class="k-pill" href="/knowledge/maps/embedded-systems-map">嵌入式全景 · 端侧线</a>
+        <a class="k-pill" href="/projects/">项目总览 · 验证</a>
       </div>
     </div>
   </div>
 </div>
 
-Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。Research 是**方法来源层**：论文页回答「这个结论凭什么成立、边界在哪」，再把结论接回课程与项目，不重复课程正文。
+Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。Research 是**方法来源层**：[体系结构线](/research/architecture/) 回链[组成图](/knowledge/maps/computer-organization-map)与 Nand2Tetris / FemtoRV，[AI 核心线](/research/ai-core/) 回链 micrograd 与 AI 原理，[端侧线](/research/tinyml/) 回链[嵌入式全景](/knowledge/maps/embedded-systems-map)与 UICRM；论文页回答「这个结论凭什么成立、边界在哪」，再把结论接回课程与项目，不重复课程正文。
 
 ## 两张知识地图
 
@@ -136,8 +139,8 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 ## 使用约定
 
-- 本入口与三张图都只链接**真实存在**的页面；Build（工程项目）与 Journal（复盘）目前是规划位，不建空页。
-- Research 是方法来源层：[Research 总览](/research/) 只做索引与收录标准，论文页统一按「一句话定位 → 核心问题 → 关键机制 → 实验结论与边界 → 知识网络连接」六段写，且每页至少回链一个课程页与一个项目页。新增论文先复制 `docs/research/_template.md`（`srcExclude`，不参与构建）。
+- 本入口与各知识页都只链接**真实存在**的页面；Build 已是 [项目总览](/projects/) 的真实档案，Journal（复盘）仍是规划位，不建空页。
+- Research 是方法来源层：[Research 总览](/research/) 只做索引与收录标准，论文页统一按「一句话定位 → 原始文献 → 核心问题 → 关键机制 → 实验结论与边界 → 知识网络连接」写，且每页至少回链一个课程页与一个项目页。标题下的「原始文献」区给出原题、作者、DOI/arXiv、图号与实现仓库，读结论前先核对版本。新增论文先复制 `docs/research/_template.md`（`srcExclude`，不参与构建）。
 - 项目档案入口在 [项目总览](/projects/)，关系标注（直接/前置/主题相似）写在各自项目页里，本页不重复维护。
 - 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/) 为准。
 - 新增 MOC 需要走 ADR 决策，不在本页临时挂目录；Topic 与 Concept 的增补同样以决策记录为准。

@@ -20,6 +20,19 @@ related:
 
 > 一句话定位：加深网络变差，不是过拟合，而是优化变难；把“学目标映射”改成“学目标与输入的差”，一条恒等短路就恢复了可训练性。
 
+<div class="paper-ref" aria-label="原始文献信息">
+<p class="paper-ref-label">原始文献</p>
+<dl class="paper-ref-list">
+<div class="paper-ref-row"><dt>Original Paper</dt><dd>Deep Residual Learning for Image Recognition</dd></div>
+<div class="paper-ref-row"><dt>Authors</dt><dd>Kaiming He、Xiangyu Zhang、Shaoqing Ren、Jian Sun</dd></div>
+<div class="paper-ref-row"><dt>Venue</dt><dd>CVPR 2016（IEEE 计算机视觉与模式识别会议）</dd></div>
+<div class="paper-ref-row"><dt>Year</dt><dd>2016</dd></div>
+<div class="paper-ref-row"><dt>DOI / arXiv</dt><dd><a href="https://doi.org/10.1109/CVPR.2016.90" target="_blank" rel="noopener">10.1109/CVPR.2016.90</a>；<a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">arXiv:1512.03385</a></dd></div>
+<div class="paper-ref-row"><dt>Figures</dt><dd>Figure 2（残差块）与 Figure 4（ImageNet 训练误差）；CVPR 正式版与 arXiv 版图号略有差异，此处按 arXiv:1512.03385 标注。</dd></div>
+<div class="paper-ref-row"><dt>Implementation</dt><dd>作者官方 Caffe 实现：<a href="https://github.com/KaimingHe/deep-residual-networks" target="_blank" rel="noopener">KaimingHe/deep-residual-networks</a>。</dd></div>
+</dl>
+</div>
+
 ## 核心问题与瓶颈
 
 ### 退化问题

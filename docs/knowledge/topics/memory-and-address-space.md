@@ -82,6 +82,7 @@ C 语言给你的是**抽象地址模型**（指针就是地址，地址就是�
 - 缓冲区寿命要覆盖三条时间轴：函数调用、DMA 使用、存储可用；局部数组在函数返回后可能被复用。
 - 带 Cache 的核（如 ESP32-S3）上，CPU 写的数据可能停在 Cache 里，DMA 读到旧值——需要 clean/invalidate 或把缓冲区放进不可 Cache 的区域（DTCM/CCM 不是一回事）。
 - 位带把「一位」映射成「一个字地址」，让读改写变成原子单字访问——这是地址映射直接影响并发语义的例子。
+- 同一问题在论文里被推到极致：[FlashAttention](/research/ai-core/flash-attention) 用分块把注意力矩阵留在 SRAM；[TPU v1](/research/architecture/tpu-v1) 用 28 MiB 片上存储把权重搬动压到最低；判断上界用 [Roofline 模型](/research/architecture/roofline)。
 
 ## 跨课程联系
 
