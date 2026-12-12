@@ -246,8 +246,9 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Rysta · Quiet Research Workspace',
   description: '个人知识库：C 语言复习笔记、PTA 题解与 STM32 嵌入式教程',
-  // 内部设计与审计文档留在仓库里，但不进站点构建，也不进本地搜索索引
-  srcExclude: ['DESIGN/**', 'DESIGN.md', 'REDESIGN_AUDIT.md'],
+  // 内部设计与审计文档留在仓库里，但不进站点构建，也不进本地搜索索引；
+  // research/_template.md 只是写作模板，同理排除（反链侧也会跳过下划线文件）。
+  srcExclude: ['DESIGN/**', 'DESIGN.md', 'REDESIGN_AUDIT.md', 'research/_template.md'],
   // 页面标题沿用 VitePress 默认模板（页面名 | 站点名）；首页自动只用站点名，不再叠加
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
@@ -363,11 +364,12 @@ export default defineConfig({
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
 
-    // 一级导航只保留三个入口：Learn（课程选择）、Build（项目档案）、知识网络。
+    // 一级导航：Learn（课程选择）、Build（项目档案）、Research（论文与调研）、知识网络。
     // 具体笔记、PTA 题解、专题都在课程/知识侧栏里，进板块后再切换，避免顶层堆一排同级项。
     nav: [
       { text: 'Learn', link: '/learn/' },
       { text: 'Build', link: '/projects/' },
+      { text: 'Research', link: '/research/' },
       { text: '知识网络', link: '/knowledge/' }
     ],
 
@@ -476,6 +478,37 @@ export default defineConfig({
           items: [
             { text: 'micrograd', link: '/projects/micrograd' },
             { text: 'AI from First Principles', link: '/projects/ai-from-first-principles' }
+          ]
+        }
+      ],
+      '/research/': [
+        { text: '🔬 Research 总览', link: '/research/' },
+        {
+          text: '🧱 芯片与体系结构',
+          collapsed: false,
+          items: [
+            { text: '方向总览', link: '/research/architecture/' },
+            { text: '体系结构的黄金时代', link: '/research/architecture/golden-age-arch' },
+            { text: 'Roofline 模型', link: '/research/architecture/roofline' },
+            { text: 'TPU v1 剖析', link: '/research/architecture/tpu-v1' }
+          ]
+        },
+        {
+          text: '🧠 AI 核心架构',
+          collapsed: false,
+          items: [
+            { text: '方向总览', link: '/research/ai-core/' },
+            { text: 'ResNet', link: '/research/ai-core/resnet' },
+            { text: 'Transformer', link: '/research/ai-core/transformer' },
+            { text: 'FlashAttention', link: '/research/ai-core/flash-attention' }
+          ]
+        },
+        {
+          text: '📟 端侧 AI / TinyML',
+          collapsed: false,
+          items: [
+            { text: '方向总览', link: '/research/tinyml/' },
+            { text: 'MCUNet', link: '/research/tinyml/mcunet' }
           ]
         }
       ]

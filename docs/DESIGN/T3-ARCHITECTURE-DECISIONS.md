@@ -231,3 +231,19 @@ description: Rysta T3 架构决策的唯一权威记录：ADR-01～14：原始�
 - **两条「悬空 `/stm32`」的核查结论**：`docs/rc-embedded/index.md` 与 `lectures/01-intro.md` 的正文与 `related` 已是 `/stm32/`；审计脚本此前把尾斜杠剥掉后比对才报悬空。修复放在工具侧（`routeKey` 容忍尾斜杠差异），不改正确内容。
 - **回滚**：删除三个新类型与常量、清空三个占位目录即可；无数据迁移、无公开 URL 变化。
 - **未来约束**：以后新增知识类型必须同时提交「枚举 + 目录 + 路由前缀 + 模板 + 检查项 + 自测」，缺一不得合并。
+
+---
+
+## 11. ADR-16：Research 论文板块与论文书目字段
+
+> 背景：Research（论文与技术调研）作为第四个一级板块上线。它既不是课程，也不是 Topic/Concept/MOC 知识节点，而是一层**方法来源**：回答"这个结论凭什么成立、边界在哪"。本决策只做最小扩展，避免把论文页硬塞进既有三层。
+
+- **D1 类型与目录**：论文页 `type` 取既有枚举 `paper-note`（语义等同任务书里的 `paper`，不新增重复枚举）；方向总览与 Research 总览用 `type: index`。目录固定为 `docs/research/{architecture,ai-core,tinyml}/<slug>.md`，总览 `docs/research/index.md`，写作模板 `docs/research/_template.md`。
+- **D2 论文书目字段**：`KNOWLEDGE_FIELDS` 增加 `authors`、`venue`、`year`。约束：`authors` 为 1–12 个非空字符串；`venue` 为单行非空字符串（会议/期刊全称，可附年份）；`year` 为四位数字字符串。三者只用于论文页，其他页面不强制。
+- **D3 模板与排除**：`_template.md` 固定六段结构（一句话定位 → 核心问题与瓶颈 → 关键机制与直觉推导 → 实验结论与边界 → 与本站知识网络的连接），并给出 frontmatter 样板。它通过 `srcExclude` 排除在构建外，反链生成器同时跳过下划线开头的 Markdown 文件，避免模板被当成真实页面。
+- **D4 反链与路由**：`scripts/backlinks.mjs` 的 `PAGE_ROOTS` 增加 `docs/research/`，否则论文页正文里指向 `/research/…` 的链接会被判为 `missing-target` 致命错误。路由沿用 ADR-15 的归一化规则：`/research/` 带尾斜杠，论文页与方向页不带。
+- **D5 导航与首页**：顶部 `nav` 顺序为 Learn → Build → Research → 知识网络；侧栏 `'/research/'` 分总览 + 三个方向组。首页 Research 域名卡从 `Planned` 升为 `is-live`，状态灯显示 Live，入口指向 `/research/`；Hero 提示条统计数字同步为"343 道题、47 章教程、35 篇英语精读、7 篇论文精读与 5 个项目档案"。
+- **D6 与知识网络的分工**：论文页不复制课程正文，只在末节回链课程页与项目页；`/knowledge/` 拓扑图新增"研 · Research 论文精读"一层，作为方法来源，不替代 MOC 的领域与顺序职责。
+- **影响范围**：`docs/.vitepress/data/taxonomy.mjs`（字段与校验）、`scripts/check-metadata.mjs`（自测断言）、`scripts/backlinks.mjs`（PAGE_ROOTS 与下划线排除）、`docs/.vitepress/config.mts`（nav / sidebar / srcExclude）、`docs/index.md`、`docs/knowledge/index.md`、`docs/research/**`、`README.md`。
+- **回滚**：删除 `docs/research/`、还原 `taxonomy.mjs` / `check-metadata.mjs` / `backlinks.mjs` / `config.mts` / 两个入口页即可；无数据迁移，无公开 URL 变化。
+- **未来约束**：新增论文必须同时更新方向总览与 `/research/` 索引表，并在 `related` 中至少回链一个课程页与一个项目页；只写摘要、不给机制与边界的页面不得合并。

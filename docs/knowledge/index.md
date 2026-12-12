@@ -76,9 +76,26 @@ related:
       </div>
     </div>
   </div>
+  <div class="k-connector" aria-hidden="true">↑ 回溯与方法来源</div>
+  <div class="k-tier k-tier-split">
+    <div class="k-col">
+      <span class="k-tier-tag">研 · Research 论文精读</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/research/architecture/">芯片与体系结构</a>
+        <a class="k-pill" href="/research/ai-core/">AI 核心架构</a>
+        <a class="k-pill" href="/research/tinyml/">端侧 AI / TinyML</a>
+      </div>
+    </div>
+    <div class="k-col">
+      <span class="k-tier-tag">入口</span>
+      <div class="k-pills">
+        <a class="k-pill" href="/research/">Research 总览</a>
+      </div>
+    </div>
+  </div>
 </div>
 
-Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。
+Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们的正文，只负责摆放位置与顺序。Research 是**方法来源层**：论文页回答「这个结论凭什么成立、边界在哪」，再把结论接回课程与项目，不重复课程正文。
 
 ## 两张知识地图
 
@@ -115,10 +132,12 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 | 正在学 STM32，能点灯但说不清原理 | [寄存器映射与 MMIO](/concepts/mmio) → [计算机组成与运行原理](/knowledge/maps/computer-organization-map) | 读「程序运行路径」一节 |
 | 写串口/中断遇到偶发 bug | [中断上下文与现场保护](/concepts/interrupt-context)、[中断、并发与实时](/knowledge/topics/interrupt-and-concurrency) | 看 [race_condition](/rc-embedded/examples/race-condition) 例程 |
 | 要做机器人队项目 | [嵌入式系统全景](/knowledge/maps/embedded-systems-map) 的阶段 2–3 | [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers) |
+| 想确认某个结论的出处与边界 | [Research 总览](/research/) | 按方向读论文精读页 |
 
 ## 使用约定
 
 - 本入口与三张图都只链接**真实存在**的页面；Build（工程项目）与 Journal（复盘）目前是规划位，不建空页。
+- Research 是方法来源层：[Research 总览](/research/) 只做索引与收录标准，论文页统一按「一句话定位 → 核心问题 → 关键机制 → 实验结论与边界 → 知识网络连接」六段写，且每页至少回链一个课程页与一个项目页。新增论文先复制 `docs/research/_template.md`（`srcExclude`，不参与构建）。
 - 项目档案入口在 [项目总览](/projects/)，关系标注（直接/前置/主题相似）写在各自项目页里，本页不重复维护。
 - 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/) 为准。
 - 新增 MOC 需要走 ADR 决策，不在本页临时挂目录；Topic 与 Concept 的增补同样以决策记录为准。

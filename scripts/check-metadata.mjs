@@ -325,6 +325,12 @@ function selfTest() {
   expect('字段：visibility 拦截', validateMetadataFields({ visibility: 'private' }).some((e) => e.includes('visibility')))
   expect('字段：坏枚举', validateMetadataFields({ type: 'notes', domain: 'learn' }).some((e) => e.includes('type 非法')))
   expect('字段：坏日期', validateMetadataFields({ type: 'note', domain: 'learn', created: '2026/01/01' }).some((e) => e.includes('YYYY-MM-DD')))
+  expect(
+    '字段：论文书目字段合法',
+    validateMetadataFields({ type: 'paper-note', domain: 'research', authors: ['He K.'], venue: 'CVPR', year: '2016' }).length === 0
+  )
+  expect('字段：year 非法', validateMetadataFields({ type: 'paper-note', domain: 'research', year: '16' }).some((e) => e.includes('year')))
+  expect('字段：authors 非数组', validateMetadataFields({ type: 'paper-note', domain: 'research', authors: 'He K.' }).some((e) => e.includes('authors')))
   expect('description：过短', !validateDescription('短').ok)
   expect('description：过长', !validateDescription('长'.repeat(121)).ok)
   expect('description：含标签', !validateDescription('含 <b> 标签的摘要').ok)
