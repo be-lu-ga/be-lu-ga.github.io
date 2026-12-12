@@ -8,6 +8,7 @@
       "docs/learn/",
       "docs/projects/",
       "docs/rc-embedded/",
+      "docs/research/",
       "docs/stm32/"
     ],
     "excluded": [
@@ -20,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 487,
-    "contentEdges": 1686,
-    "relatedEdges": 230,
-    "targets": 487,
+    "pages": 498,
+    "contentEdges": 1755,
+    "relatedEdges": 272,
+    "targets": 498,
     "unresolved": 0
   },
   "index": {
@@ -8504,7 +8505,11 @@
         "/knowledge/",
         "/projects/",
         "/projects/learn-fpga",
-        "/projects/nand2tetris"
+        "/projects/nand2tetris",
+        "/research/",
+        "/research/architecture/",
+        "/research/architecture/golden-age-arch",
+        "/research/architecture/tpu-v1"
       ],
       "content": [
         {
@@ -8554,6 +8559,38 @@
           "texts": [
             "计算机组成与运行原理 MOC"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理"
+          ]
+        },
+        {
+          "source": "/research/architecture/golden-age-arch",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理"
+          ]
+        },
+        {
+          "source": "/research/architecture/tpu-v1",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "计算机组成与运行原理"
+          ]
         }
       ]
     },
@@ -8561,7 +8598,9 @@
       "related": [
         "/knowledge/",
         "/projects/",
-        "/projects/uicrm-embedded"
+        "/projects/uicrm-embedded",
+        "/research/tinyml/",
+        "/research/tinyml/mcunet"
       ],
       "content": [
         {
@@ -8603,6 +8642,30 @@
           "texts": [
             "嵌入式系统全景 MOC"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
+        },
+        {
+          "source": "/research/tinyml/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
+        },
+        {
+          "source": "/research/tinyml/mcunet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "嵌入式系统全景"
+          ]
         }
       ]
     },
@@ -8638,6 +8701,7 @@
         "/rc-embedded/examples/perfect-serial",
         "/rc-embedded/examples/serial-idle",
         "/rc-embedded/lectures/04-communication",
+        "/research/architecture/roofline",
         "/stm32/v1-drivers/13-uart-framed-protocol",
         "/stm32/v1-drivers/14-dma"
       ],
@@ -8728,6 +8792,30 @@
           "anchors": [],
           "texts": [
             "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "通信与 DMA"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/research/architecture/roofline",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "通信与缓冲区"
           ]
         },
         {
@@ -8836,6 +8924,14 @@
           ]
         },
         {
+          "source": "/research/tinyml/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "中断、并发与实时"
+          ]
+        },
+        {
           "source": "/stm32/",
           "count": 1,
           "anchors": [],
@@ -8856,6 +8952,9 @@
         "/knowledge/topics/communication-and-buffers",
         "/projects/learn-fpga",
         "/projects/nand2tetris",
+        "/research/ai-core/flash-attention",
+        "/research/architecture/roofline",
+        "/research/tinyml/mcunet",
         "/stm32/v0-foundations/01-c-memory-model",
         "/stm32/v0-foundations/06-linker-startup-map",
         "/stm32/v1-drivers/08-architecture-memory-clock",
@@ -8976,6 +9075,54 @@
         },
         {
           "source": "/rc-embedded/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/ai-core/flash-attention",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/architecture/roofline",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/research/tinyml/mcunet",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -9927,7 +10074,9 @@
     },
     "/projects/ai-from-first-principles": {
       "related": [
-        "/projects/micrograd"
+        "/projects/micrograd",
+        "/research/ai-core/",
+        "/research/ai-core/resnet"
       ],
       "content": [
         {
@@ -9951,11 +10100,45 @@
           "texts": [
             "AI from First Principles"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "AI 原理"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "AI from First Principles"
+          ]
+        },
+        {
+          "source": "/research/ai-core/resnet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "AI from First Principles"
+          ]
+        },
+        {
+          "source": "/research/ai-core/transformer",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "AI from First Principles"
+          ]
         }
       ]
     },
     "/projects/learn-fpga": {
-      "related": [],
+      "related": [
+        "/research/architecture/golden-age-arch"
+      ],
       "content": [
         {
           "source": "/knowledge/",
@@ -9986,12 +10169,47 @@
           "texts": [
             "learn-fpga"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "FemtoRV"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Learn-FPGA / FemtoRV"
+          ]
+        },
+        {
+          "source": "/research/architecture/golden-age-arch",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Learn-FPGA / FemtoRV"
+          ]
+        },
+        {
+          "source": "/research/architecture/tpu-v1",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Learn-FPGA"
+          ]
         }
       ]
     },
     "/projects/micrograd": {
       "related": [
-        "/projects/ai-from-first-principles"
+        "/projects/ai-from-first-principles",
+        "/research/",
+        "/research/ai-core/resnet",
+        "/research/ai-core/transformer"
       ],
       "content": [
         {
@@ -10015,13 +10233,47 @@
           "texts": [
             "micrograd"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
+        },
+        {
+          "source": "/research/ai-core/resnet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
+        },
+        {
+          "source": "/research/ai-core/transformer",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "micrograd"
+          ]
         }
       ]
     },
     "/projects/nand2tetris": {
       "related": [
         "/knowledge/maps/computer-organization-map",
-        "/projects/learn-fpga"
+        "/projects/learn-fpga",
+        "/research/architecture/golden-age-arch",
+        "/research/architecture/tpu-v1"
       ],
       "content": [
         {
@@ -10053,12 +10305,46 @@
           "texts": [
             "Nand2Tetris"
           ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        },
+        {
+          "source": "/research/architecture/golden-age-arch",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
+        },
+        {
+          "source": "/research/architecture/tpu-v1",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Nand2Tetris"
+          ]
         }
       ]
     },
     "/projects/uicrm-embedded": {
       "related": [
-        "/knowledge/maps/embedded-systems-map"
+        "/knowledge/maps/embedded-systems-map",
+        "/research/tinyml/",
+        "/research/tinyml/mcunet"
       ],
       "content": [
         {
@@ -10078,6 +10364,30 @@
         {
           "source": "/projects/",
           "count": 2,
+          "anchors": [],
+          "texts": [
+            "UICRM-Embedded"
+          ]
+        },
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "UICRM"
+          ]
+        },
+        {
+          "source": "/research/tinyml/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "UICRM-Embedded"
+          ]
+        },
+        {
+          "source": "/research/tinyml/mcunet",
+          "count": 1,
           "anchors": [],
           "texts": [
             "UICRM-Embedded"
@@ -10134,6 +10444,14 @@
           ],
           "texts": [
             "例程总览"
+          ]
+        },
+        {
+          "source": "/research/tinyml/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "机器人队培训"
           ]
         }
       ]
@@ -11216,10 +11534,333 @@
         }
       ]
     },
+    "/research/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "Research 总览"
+          ]
+        }
+      ]
+    },
+    "/research/ai-core/": {
+      "related": [
+        "/research/"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        }
+      ]
+    },
+    "/research/ai-core/flash-attention": {
+      "related": [
+        "/research/ai-core/",
+        "/research/ai-core/transformer",
+        "/research/architecture/roofline"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        },
+        {
+          "source": "/research/ai-core/transformer",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        },
+        {
+          "source": "/research/architecture/roofline",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "FlashAttention"
+          ]
+        }
+      ]
+    },
+    "/research/ai-core/resnet": {
+      "related": [
+        "/research/ai-core/",
+        "/research/ai-core/transformer"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "ResNet"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "ResNet"
+          ]
+        },
+        {
+          "source": "/research/ai-core/transformer",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "ResNet"
+          ]
+        }
+      ]
+    },
+    "/research/ai-core/transformer": {
+      "related": [
+        "/research/ai-core/",
+        "/research/ai-core/flash-attention",
+        "/research/ai-core/resnet"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Transformer"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Transformer"
+          ]
+        },
+        {
+          "source": "/research/ai-core/flash-attention",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Transformer"
+          ]
+        },
+        {
+          "source": "/research/ai-core/resnet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Transformer"
+          ]
+        }
+      ]
+    },
+    "/research/architecture/": {
+      "related": [
+        "/research/"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        }
+      ]
+    },
+    "/research/architecture/golden-age-arch": {
+      "related": [
+        "/research/architecture/",
+        "/research/architecture/tpu-v1"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "体系结构的黄金时代"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "体系结构的黄金时代"
+          ]
+        },
+        {
+          "source": "/research/architecture/tpu-v1",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "体系结构的黄金时代"
+          ]
+        }
+      ]
+    },
+    "/research/architecture/roofline": {
+      "related": [
+        "/research/ai-core/flash-attention",
+        "/research/architecture/",
+        "/research/architecture/golden-age-arch",
+        "/research/architecture/tpu-v1"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/research/ai-core/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/research/ai-core/flash-attention",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Roofline",
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/research/architecture/golden-age-arch",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Roofline 模型"
+          ]
+        },
+        {
+          "source": "/research/architecture/tpu-v1",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "Roofline",
+            "Roofline 模型"
+          ]
+        }
+      ]
+    },
+    "/research/architecture/tpu-v1": {
+      "related": [
+        "/research/architecture/",
+        "/research/architecture/golden-age-arch",
+        "/research/architecture/roofline"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "TPU v1 剖析"
+          ]
+        },
+        {
+          "source": "/research/architecture/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "TPU v1 剖析"
+          ]
+        },
+        {
+          "source": "/research/architecture/golden-age-arch",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "TPU v1"
+          ]
+        },
+        {
+          "source": "/research/architecture/roofline",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "TPU v1"
+          ]
+        }
+      ]
+    },
+    "/research/tinyml/": {
+      "related": [
+        "/research/"
+      ],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        }
+      ]
+    },
+    "/research/tinyml/mcunet": {
+      "related": [
+        "/research/tinyml/"
+      ],
+      "content": [
+        {
+          "source": "/research/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "MCUNet"
+          ]
+        },
+        {
+          "source": "/research/tinyml/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "MCUNet"
+          ]
+        }
+      ]
+    },
     "/stm32/": {
       "related": [
         "/rc-embedded/",
-        "/rc-embedded/lectures/01-intro"
+        "/rc-embedded/lectures/01-intro",
+        "/research/tinyml/mcunet"
       ],
       "content": [
         {
@@ -11274,6 +11915,22 @@
           "anchors": [],
           "texts": [
             "STM32 系统教程"
+          ]
+        },
+        {
+          "source": "/research/tinyml/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 嵌入式"
+          ]
+        },
+        {
+          "source": "/research/tinyml/mcunet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 嵌入式"
           ]
         },
         {

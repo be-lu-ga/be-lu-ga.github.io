@@ -81,7 +81,11 @@ export const KNOWLEDGE_FIELDS = Object.freeze([
   'aliases',
   'related',
   'references',
-  'source'
+  'source',
+  // ADR-16：论文页的书目字段。只对 `paper-note` 有意义，其他类型留空即可。
+  'authors',
+  'venue',
+  'year'
 ])
 
 /** VitePress / 现有主题保留键：不属于知识元数据，不改语义。 */
@@ -247,7 +251,7 @@ export function validateMetadataFields(data) {
       errors.push(`\`${key}\` 必须是 YYYY-MM-DD`)
     }
   }
-  for (const key of ['tags', 'aliases', 'related', 'references']) {
+  for (const key of ['tags', 'aliases', 'related', 'references', 'authors']) {
     if (key in data) {
       const value = data[key]
       if (!Array.isArray(value) || value.some((item) => typeof item !== 'string' || !item.trim())) {
@@ -259,6 +263,16 @@ export function validateMetadataFields(data) {
   if (Array.isArray(data.aliases) && data.aliases.length > 3) errors.push('`aliases` 最多 3 个')
   if (Array.isArray(data.related) && data.related.length > 5) errors.push('`related` 最多 5 条')
   if (Array.isArray(data.references) && data.references.length > 8) errors.push('`references` 最多 8 条')
+  if (Array.isArray(data.authors) && data.authors.length > 12) errors.push('`authors` 最多 12 位')
+
+  // ADR-16：论文书目字段。解析器把所有标量保留为字符串，因此 year 按 4 位数字校验。
+  if ('venue' in data) {
+    if (typeof data.venue !== 'string' || !data.venue.trim()) errors.push('`venue` 必须是非空字符串')
+    else if (/[\r\n]/.test(data.venue)) errors.push('`venue` 必须是单行')
+  }
+  if ('year' in data) {
+    if (!/^\d{4}$/.test(String(data.year))) errors.push('`year` 必须是四位年份（如 2017）')
+  }
 
   return errors
 }

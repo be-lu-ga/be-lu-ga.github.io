@@ -21,7 +21,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读与 5 个项目档案</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读、7 篇论文精读与 5 个项目档案</p>
     </div>
     <aside class="r-stack" aria-label="技术栈铭牌">
       <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
@@ -45,10 +45,11 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <p class="r-domain-desc">系统学习：课程笔记、教材梳理、题解与复习资料。</p>
         <a class="r-go" href="/learn/">进入 Learn <span aria-hidden="true">→</span></a>
       </li>
-      <li class="r-domain">
-        <span class="r-badge">Planned</span>
+      <li class="r-domain is-live">
+        <span class="r-badge">Live</span>
         <h3 class="r-domain-name">Research</h3>
-        <p class="r-domain-desc">论文、技术调研与方向探索的阅读记录。</p>
+        <p class="r-domain-desc">论文与技术调研：芯片体系结构、AI 核心架构、端侧 TinyML 三条线的精读记录。</p>
+        <a class="r-go" href="/research/">进入 Research <span aria-hidden="true">→</span></a>
       </li>
       <li class="r-domain is-live">
         <span class="r-badge">Live</span>

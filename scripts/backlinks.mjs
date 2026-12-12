@@ -26,7 +26,10 @@ import {
 export const SCHEMA_VERSION = 1
 
 /** 参与反链图的知识页面根（repo 相对 POSIX 前缀）。 */
-export const PAGE_ROOTS = ['docs/c/', 'docs/concepts/', 'docs/knowledge/', 'docs/learn/', 'docs/projects/', 'docs/rc-embedded/', 'docs/stm32/']
+export const PAGE_ROOTS = ['docs/c/', 'docs/concepts/', 'docs/knowledge/', 'docs/learn/', 'docs/projects/', 'docs/rc-embedded/', 'docs/research/', 'docs/stm32/']
+
+/** 以下划线开头的文件是写作模板/草稿，不对外展示，也不参与页面图与反链。 */
+const PRIVATE_FILE = /(^|\/)_[^/]*\.md$/
 
 /** 正文里出现这些扩展名视为静态资源，不是页面。 */
 const ASSET_EXT = /\.(?:png|jpe?g|gif|webp|svg|ico|pdf|zip|html?|css|js|mjs|json|txt|csv|xlsx?|docx?|pptx?)$/i
@@ -51,6 +54,7 @@ const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i
 export function loadPages(root = REPO_ROOT) {
   const docs = path.join(root, 'docs')
   return listMarkdownFiles(docs)
+    .filter((file) => !PRIVATE_FILE.test(file))
     .filter((file) => PAGE_ROOTS.some((prefix) => file.startsWith(prefix)))
     .map((file) => ({ file, route: toRoute(file) }))
     .sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0))

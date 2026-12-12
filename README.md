@@ -1,6 +1,6 @@
 # Rysta · 个人知识站
 
-按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、英语四六级复习资料、五个项目档案，以及一套 Topic / Concept / MOC 知识网络。用 [VitePress](https://vitepress.dev) 构建。
+按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、英语四六级复习资料、五个项目档案、一套 Topic / Concept / MOC 知识网络，以及按方向组织的 Research 论文精读。用 [VitePress](https://vitepress.dev) 构建。
 
 - **正式站**：<https://rysta.pages.dev>
 - **英语四六级**：<https://rysta.pages.dev/learn/english/>
@@ -19,6 +19,7 @@ docs/
 ├── projects/           # 项目档案：Nand2Tetris、FemtoRV、UICRM、micrograd、AI 原理
 ├── concepts/           # 概念卡
 ├── knowledge/          # 知识网络：MOC 地图、主题页、索引
+├── research/           # 论文精读：architecture / ai-core / tinyml 三方向（_template.md 仅供本地写作，已 srcExclude）
 ├── public/             # 图示、题面图片、品牌资源
 ├── DESIGN/             # 设计规范与工作流文档（含 T3.x 决策记录）
 └── .vitepress/         # 站点配置、主题、数据生成
@@ -32,6 +33,25 @@ docs/
   - `npm run intake -- <文件路径>`：只读审计，产出 8 节关联报告（Topic / Concept / 相关笔记 / MOC / 新建建议，附理由与依据）；
   - 人工确认后 `npm run intake -- <文件路径> --apply`：通过四道闸门后补 frontmatter、写入 `related`、追加「关联」小节；闸门为元数据 issue 非 0、文件未提交（`??`）、`related` 超过 5 条、正文已有 `## 关联` 但未加 `--replace-links`；
   - `npm run intake:audit` 全量体检；`npm run intake:verify` 一条命令跑完构建 + 元数据 + 反链 + 链接锚点 + 重复 + 搜索索引 + viewport 七项验收。
+
+## Research 论文精读
+
+`research` 模块路由 `/research/`，按「芯片与体系结构」「AI 核心架构」「端侧 AI / TinyML」三个方向收录论文精读，每篇都要求回到原始论文、写清机制推导与结论边界，而不是转述二手解读。
+
+| 方向 | 收录范围 | 首批论文 |
+| --- | --- | --- |
+| 芯片与体系结构 | 体系结构、加速器、性能模型 | 体系结构的黄金时代、Roofline、TPU v1 |
+| AI 核心架构 | 网络结构、注意力、训练系统 | ResNet、Transformer、FlashAttention |
+| 端侧 AI / TinyML | 微控制器部署、模型搜索、推理引擎 | MCUNet |
+
+收录标准与阅读方法见 [Research 总览](docs/research/index.md)。新增一篇论文的流程：
+
+1. 复制 `docs/research/_template.md`（`srcExclude`，只在本地写作，不会被构建或搜到）；
+2. 按六段结构填写：一句话定位 → 核心问题与瓶颈 → 关键机制与直觉推导 → 实验结论与边界 → 与本站知识网络的连接；
+3. 在对应方向总览与 `/research/` 索引表登记，`related` 至少指向一个课程页与一个项目页；
+4. 跑 `npm run check:metadata && npm run gen:backlinks && npm run check:backlinks && npm run build && npm run check:links`。
+
+论文书目字段（`authors` / `venue` / `year`）与下划线文件排除规则见 [ADR-16](docs/DESIGN/T3-ARCHITECTURE-DECISIONS.md)。
 
 ## 英语四六级复习资料
 
