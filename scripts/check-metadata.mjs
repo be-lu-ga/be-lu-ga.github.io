@@ -62,8 +62,8 @@ const EXPECTED = {
   manifestEntries: 53,
   manifestChapters: 47,
   manifestAppendices: 6,
-  ptaIndex: 3,
-  ptaQuiz: 343,
+  ptaIndex: 4,
+  ptaQuiz: 348,
   exceptions: 11,
   importStatusCount: 53,
   importStatuses: ['planned']
