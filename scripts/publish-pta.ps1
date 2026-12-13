@@ -144,4 +144,5 @@ if (-not $SkipPush) {
 
 Write-Host ''
 Write-Host '✔ 完成。Cloudflare Pages 正在自动构建，约 1–2 分钟后生效：' -ForegroundColor Green
-Write-Host '  https://rysta.pages.dev/c/pta/' -ForegroundColor Green
+Write-Host '  https://rysta.pages.dev/c/pta/计算导论与程序设计2026习题集/' -ForegroundColor Green
+Write-Host '  （PTA 下没有总览页，/c/pta/ 本身是 404；三个题集各有自己的入口页）' -ForegroundColor DarkGray
