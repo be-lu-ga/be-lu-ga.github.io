@@ -61,6 +61,20 @@ if (-not $SkipRefresh -and -not (Test-Path $RefreshScript)) { Die "找不到刷�
 Ok "repo = $Repo"
 Ok "branch = $branch"
 
+# ── 0.5 依赖自愈 ──────────────────────────────────────────────
+# node_modules 丢失时（清盘/换机/被删）会以 ERR_MODULE_NOT_FOUND 的形式
+# 砸在 sync 的 vue-check 上，这里先补齐依赖再继续。
+if (-not (Test-Path (Join-Path $Repo 'node_modules/vitepress'))) {
+  Step '缺少依赖，正在安装（npm install）'
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try { & npm install --no-audit --no-fund 2>&1 | Out-String | Write-Host -ForegroundColor DarkGray; $code = $LASTEXITCODE }
+  finally { $ErrorActionPreference = $prev }
+  if ($code -ne 0) { Die "npm install 失败（退出码 $code）" }
+  if (-not (Test-Path (Join-Path $Repo 'node_modules/vitepress'))) { Die 'npm install 后仍找不到 vitepress' }
+  Ok '依赖已安装'
+}
+
 # ── 1. 刷新 PTA 状态 ───────────────────────────────────────────
 if (-not $SkipRefresh) {
   Step '刷新 PTA 做题状态（Edge / bsk）'
