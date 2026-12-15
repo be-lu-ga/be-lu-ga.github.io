@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 517,
-    "contentEdges": 1828,
+    "pages": 518,
+    "contentEdges": 1829,
     "relatedEdges": 279,
-    "targets": 516,
+    "targets": 517,
     "unresolved": 0
   },
   "index": {
@@ -10679,6 +10679,17 @@
           "texts": [
             "专题四：等价、相似与合同"
           ]
+        }
+      ]
+    },
+    "/learn/mathematical-analysis/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
         }
       ]
     },

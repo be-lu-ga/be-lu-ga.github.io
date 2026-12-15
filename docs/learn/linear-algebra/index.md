@@ -1,6 +1,6 @@
 ---
 title: 线性代数复习
-description: 线性代数期末复习总览：系统梳理行列式、矩阵、向量组、线性方程组、特征值、二次型与空间解析几何，配四个综合专题、10 页纸速查和原版 PDF。
+description: 线性代数期末复习总览：系统梳理行列式、矩阵、向量组、线性方程组、特征值、二次型与空间解析几何，配四个综合专题、10 页纸速查、考点讲义与分类题集原版 PDF。
 type: index
 domain: learn
 tags:
@@ -43,6 +43,19 @@ related:
 ::: tip 怎么用真题
 《考点汇总》中的历年真题已统一整理成 **题干 + 年份卷别标签 + 折叠解答**。先读完题干，在草稿纸上独立写出依据或答案，再点开「查看解答」对照步骤；能说出每一步用了哪条定理，比只对最终答案更重要。
 :::
+
+## 拓展资料 · 大邮分类集
+
+除了上面两份复习讲义，还可以用下面的分类题集按章刷题。它与本站整理的内容互为补充，正文完整保留在原版 PDF 中。
+
+<div class="pdf-cards">
+  <a class="pdf-card" href="/learn/linear-algebra/linear-algebra-demo-1.3.0-electronic.pdf" target="_blank" rel="noopener noreferrer">
+    <span class="pdf-card-badge">264 页 · Demo 1.3.0</span>
+    <strong class="pdf-card-title">大邮分类集 · 线性代数</strong>
+    <span class="pdf-card-desc">按教材章节重排的线性代数分类习题与解析，覆盖行列式、矩阵、向量组与线性方程组、特征值、二次型、空间解析几何及线性空间。</span>
+    <span class="pdf-card-keywords">关键词：线性代数，大邮分类集，行列式，矩阵，向量组，线性方程组，特征值，特征向量，二次型，空间解析几何，线性空间，线性变换，考研数学，期末复习</span>
+  </a>
+</div>
 
 ## 三轮复习路线
 

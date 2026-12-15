@@ -338,7 +338,8 @@ export default defineConfig({
         ?? ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
       md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
-        if (STATIC_FILE.test(token.attrGet('href') ?? '')) token.attrSet('target', '_self')
+        // 尊重作者显式写出的 target（例如 PDF 卡片要求 _blank 新标签打开）。
+        if (STATIC_FILE.test(token.attrGet('href') ?? '') && token.attrGet('target') == null) token.attrSet('target', '_self')
         return defaultLink(tokens, idx, options, env, self)
       }
 
@@ -389,6 +390,9 @@ export default defineConfig({
         { text: '🤖 课程总览', link: '/rc-embedded/' },
         { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
+      ],
+      '/learn/mathematical-analysis/': [
+        { text: '📖 数学分析总览', link: '/learn/mathematical-analysis/' }
       ],
       '/learn/linear-algebra/': [
         { text: '📖 线性代数总览', link: '/learn/linear-algebra/' },

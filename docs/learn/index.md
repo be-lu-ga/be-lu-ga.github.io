@@ -1,17 +1,17 @@
 ---
 title: 选择学习路径
-description: 五条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料与线性代数复习；从这里进入任意一个栏目。
+description: 六条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料、数学分析资料与线性代数复习；从这里进入任意一个栏目。
 type: index
 domain: learn
 pageClass: learn
 aside: false
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # 选择一条学习路径
 
-五条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，语言考试看英语复习资料，数学梳理与冲刺走线性代数复习。
+六条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，语言考试看英语复习资料；数学资料分为数学分析原版阅读与线性代数系统复习。
 
 <div class="learn-cards">
   <a class="learn-card" href="/c/">
@@ -38,6 +38,12 @@ updated: 2026-12-10
     <p>240 组主题词、35 篇精读、18 类翻译语言点、作文模板与 10 篇范文：四六级考前冲刺。</p>
     <span class="learn-go">进入英语 <span aria-hidden="true">→</span></span>
   </a>
+  <a class="learn-card" href="/learn/mathematical-analysis/">
+    <span class="learn-kicker">Resource · 数学基础</span>
+    <h2>数学分析</h2>
+    <p>4 份原版 PDF：工科数学分析分类题解、积分精选、积分表与公式推导、高等数学拾遗。</p>
+    <span class="learn-go">进入数学分析 <span aria-hidden="true">→</span></span>
+  </a>
   <a class="learn-card" href="/learn/linear-algebra/">
     <span class="learn-kicker">Course · 数学基础</span>
     <h2>线性代数</h2>
@@ -46,4 +52,4 @@ updated: 2026-12-10
   </a>
 </div>
 
-> 五个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
+> 六个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。

@@ -1,7 +1,7 @@
 
 /* ---------- 学习入口页 /learn/ ---------- */
 
-/* 概览页不挂右侧目录（aside: false），容器收窄居中，宽屏下五张卡排成 3+2、末行居中。
+/* 概览页不挂右侧目录（aside: false），容器收窄居中，宽屏下六张卡排成 3+3。
    用 #app 前缀压过主题自带的 .VPDoc:not(.has-sidebar) .container[data-v] 宽度。 */
 #app .learn .VPDoc .container,
 #app .learn .VPDoc .content,
@@ -213,6 +213,92 @@
   color: var(--r-link);
 }
 
+/* ---------- 数学栏目 · 原版 PDF 资料卡（纯 CSS，跟随 VitePress 明暗主题） ---------- */
+
+.vp-doc .pdf-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+
+/* 数学分析的四张资料卡固定为 2×2；窄屏在下方媒体查询中回到单列。 */
+.vp-doc .pdf-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vp-doc .pdf-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--r-radius-lg, 10px);
+  background-color: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-1) !important;
+  text-decoration: none !important;
+  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
+    box-shadow var(--r-dur) var(--r-ease);
+}
+
+.vp-doc .pdf-card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
+  transform: translateY(-2px);
+}
+
+.vp-doc .pdf-card:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.pdf-card-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 24%, var(--vp-c-divider));
+  border-radius: 999px;
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc .pdf-card-title {
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color var(--r-dur) var(--r-ease);
+}
+
+.vp-doc .pdf-card:hover .pdf-card-title {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .pdf-card-desc {
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.vp-doc .pdf-card-keywords {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .learn .learn-cards {
     flex-direction: column;
@@ -229,19 +315,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .vp-doc .pdf-cards--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .vp-doc .la-knowledge {
     padding: 18px 16px;
+  }
+
+  .vp-doc .pdf-card {
+    padding: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .learn .learn-card,
   .learn .learn-go > span[aria-hidden="true"],
-  .vp-doc .la-download {
+  .vp-doc .la-download,
+  .vp-doc .pdf-card,
+  .vp-doc .pdf-card-title {
     transition: none;
   }
   .learn .learn-card:hover,
-  .vp-doc .la-download:hover {
+  .vp-doc .la-download:hover,
+  .vp-doc .pdf-card:hover {
     transform: none;
   }
 }

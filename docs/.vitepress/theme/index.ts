@@ -24,10 +24,11 @@ export default {
     // docs/public 里的静态页（原版 HTML、专题页、PDF）不在 SPA 路由表里，但侧栏 / 导航 / 正文里都有它们的链接。
     // VitePress 路由会拦截站内 <a> 做软跳转，结果落到 404；它的 click 处理器会放过带 target 属性的链接
     // （vitepress/dist/client/app/router.js: link.hasAttribute('target')）。
-    // 这里在捕获阶段先给这类链接打上 target="_self"，交给浏览器整页跳转。
+    // 这里在捕获阶段先给没有显式 target 的这类链接打上 target="_self"，交给浏览器整页跳转；
+    // 已声明 target（如 PDF 资料卡的 _blank）的链接保持作者意图，由浏览器在新标签页打开。
     window.addEventListener('click', (e) => {
       const a = e.target instanceof Element ? e.target.closest('a') : null
-      if (a && /^\/.*\.(html|pdf)(#|$)/.test(a.getAttribute('href') ?? '')) a.setAttribute('target', '_self')
+      if (a && !a.hasAttribute('target') && /^\/.*\.(html|pdf)(#|$)/.test(a.getAttribute('href') ?? '')) a.setAttribute('target', '_self')
     }, true)
   },
   setup() {

@@ -1,7 +1,7 @@
 ---
 layout: home
 pageClass: rysta-home
-description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解、STM32 嵌入式教程、英语四六级与线性代数复习资料，以及五个开源项目的档案。
+description: Rysta 是一个持续学习、研究与实验的个人知识空间：C 语言复习笔记、PTA 题解、STM32 嵌入式教程、英语四六级、数学分析与线性代数资料，以及五个开源项目的档案。
 ---
 
 <div class="r-home">
@@ -16,7 +16,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读、7 篇论文精读、5 个项目档案，以及线代 7 章、4 个专题与 25 节速查</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读、7 篇论文精读、5 个项目档案、4 份数学分析 PDF，以及线代 7 章、4 个专题与 25 节速查</p>
     </div>
     <aside class="r-stack" aria-label="技术栈铭牌">
       <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
@@ -62,7 +62,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
 
   <section class="r-sec" aria-labelledby="r-library-title">
     <p class="r-label">Learning library</p>
-    <h2 class="r-title" id="r-library-title">现在就能读的五门课</h2>
+    <h2 class="r-title" id="r-library-title">现在就能读的六门课</h2>
     <ul class="r-library">
       <li class="r-course">
         <div class="r-course-main">
@@ -111,9 +111,20 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       </li>
       <li class="r-course">
         <div class="r-course-main">
+          <h3 class="r-course-name">数学分析资料 <span class="r-kind">Resource</span></h3>
+          <p class="r-course-desc">把分类题解、积分专题、积分表与高等数学拾遗放在一处：从系统刷题到思路拓展，四份原版 PDF 按需要直接打开。</p>
+          <p class="r-metrics">4 份原版 PDF · 合计 1040 页 · 785 + 208 + 43 + 4 页</p>
+        </div>
+        <div class="r-course-links">
+          <a href="/learn/mathematical-analysis/">资料总览 <span aria-hidden="true">→</span></a>
+          <a href="/learn/mathematical-analysis/analysis-demo-1.3.0-electronic.pdf" target="_blank" rel="noopener noreferrer">工科数分 PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="r-course">
+        <div class="r-course-main">
           <h3 class="r-course-name">线性代数复习 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">先用 7 章分章梳理和 4 个综合专题建立体系，再用 9 页 25 节公式速查默写判定条件与易错边界；历年真题的解答统一折叠，先自测再对照。</p>
-          <p class="r-metrics">7 章梳理 · 4 个综合专题 · 25 节速查 · 8 处校注 · 2 份原版 PDF</p>
+          <p class="r-course-desc">先用 7 章分章梳理和 4 个综合专题建立体系，再用 9 页 25 节公式速查默写判定条件与易错边界；另配 264 页分类题集，历年真题解答统一折叠。</p>
+          <p class="r-metrics">7 章梳理 · 4 个综合专题 · 25 节速查 · 8 处校注 · 3 份原版 PDF</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/linear-algebra/">复习总览 <span aria-hidden="true">→</span></a>
