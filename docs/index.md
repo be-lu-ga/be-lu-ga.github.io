@@ -9,12 +9,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
     <div class="r-hero-main">
       <div class="r-brand">
         <span class="r-seal">
-          <svg class="r-mark" viewBox="0 0 96 96" role="img" aria-label="Rysta">
-            <g transform="translate(-6 0)" fill="none" stroke="currentColor" stroke-width="10">
-              <path d="M30 84V14H58a20 20 0 0 1 0 40H30" />
-              <path d="M52 54l22 30" />
-            </g>
-          </svg>
+          <img class="r-logo" src="/brand/rysta-logo.png" width="52" height="52" alt="" aria-hidden="true" />
         </span>
         <span class="r-word">RYSTA</span>
       </div>

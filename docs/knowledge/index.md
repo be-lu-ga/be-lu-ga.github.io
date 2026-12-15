@@ -14,7 +14,7 @@ related:
 
 # 知识入口
 
-> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程总览仍然在 [C 语言](/c/) 与 [STM32](/stm32/) 里。
+> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程总览仍然在 [C 语言](/c/)、[STM32](/stm32/) 与 [线性代数复习](/learn/linear-algebra/) 里。
 
 ## 三类资源
 
@@ -73,6 +73,7 @@ related:
         <a class="k-pill" href="/c/">C 语言笔记 &amp; PTA</a>
         <a class="k-pill" href="/stm32/">STM32 嵌入式（47 章）</a>
         <a class="k-pill" href="/rc-embedded/">机器人队培训</a>
+        <a class="k-pill" href="/learn/linear-algebra/">线性代数</a>
       </div>
     </div>
   </div>
@@ -142,5 +143,5 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 - 本入口与各知识页都只链接**真实存在**的页面；Build 已是 [项目总览](/projects/) 的真实档案，Journal（复盘）仍是规划位，不建空页。
 - Research 是方法来源层：[Research 总览](/research/) 只做索引与收录标准，论文页统一按「一句话定位 → 原始文献 → 核心问题 → 关键机制 → 实验结论与边界 → 知识网络连接」写，且每页至少回链一个课程页与一个项目页。标题下的「原始文献」区给出原题、作者、DOI/arXiv、图号与实现仓库，读结论前先核对版本。新增论文先复制 `docs/research/_template.md`（`srcExclude`，不参与构建）。
 - 项目档案入口在 [项目总览](/projects/)，关系标注（直接/前置/主题相似）写在各自项目页里，本页不重复维护。
-- 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/) 为准。
+- 入口不替代课程总览，也不新增侧栏层级；课程目录仍以 [C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/)、[线性代数复习](/learn/linear-algebra/) 为准。
 - 新增 MOC 需要走 ADR 决策，不在本页临时挂目录；Topic 与 Concept 的增补同样以决策记录为准。

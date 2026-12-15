@@ -7,12 +7,13 @@ tags: [开源项目, 自动微分, 神经网络, Python, 从零实现]
 related:
   - /c/notes/ch05
   - /projects/ai-from-first-principles
+  - /learn/linear-algebra/
 source: https://github.com/karpathy/micrograd
 references:
   - https://github.com/karpathy/micrograd
   - https://github.com/karpathy/micrograd/blob/master/demo.ipynb
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # 项目：micrograd
@@ -140,6 +141,7 @@ class Value:
 | 前置 | [C 语言 ch05 函数](/c/notes/ch05) | `_backward` 闭包捕获输入节点、`backward()` 递归遍历，都需要「函数是一等对象、可持有环境」的直觉；C 的函数指针/栈帧是很好的对照。 |
 | 项目关联 | [AI from First Principles](/projects/ai-from-first-principles) | 本仓库是「标量 autograd」；aifp 把它推进到张量、注意力与 tiny GPT，是同一条从零实现路线的上一站与下一站。 |
 | 主题相似 | [内存与地址空间](/knowledge/topics/memory-and-address-space) | 计算图节点是「堆上对象互相引用」的典型例子；对照 C 的指针/栈堆模型，能看清 Python 对象图的底层成本。 |
+| 数学基础 | [线性代数复习](/learn/linear-algebra/) | 先用标量计算图跑通反向传播，再把链式法则扩展到矩阵乘法与线性层；复习矩阵运算、秩与线性变换，为读懂张量网络打底。 |
 
 ## 9. 延伸阅读
 

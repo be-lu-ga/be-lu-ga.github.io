@@ -34,6 +34,13 @@ body {
   letter-spacing: 0.01em;
 }
 
+/* 新 R 徽标同时用于明暗主题，在导航里略放大并保留圆角轮廓 */
+.VPNavBarTitle .logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 20%;
+}
+
 /* 顶栏左右基准对齐：有侧栏页（/knowledge/、/projects/…）的搜索框被推到侧栏
    右边缘，无侧栏页（首页、/learn/）的搜索框会紧贴字标。这里给无侧栏页的字标
    预留同样的侧栏宽度（扣掉顶栏左右各 32px 内边距），两种页面共用一条中线。 */
@@ -843,30 +850,23 @@ body {
 }
 .rysta-home .r-brand,
 .rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
-/* 字标取景框：1px 边框 + 右上角 5px 强调点，让 R 像一枚芯片/印章而不是裸图标 */
+/* 首页 R 徽标：图片自带深色圆角底、浅色 R 与蓝色折角，不再叠加旧取景框与强调点 */
 .rysta-home .r-seal {
-  position: relative;
   display: grid;
   place-items: center;
   width: 52px;
   height: 52px;
   flex: none;
-  border: 1px solid var(--r-border-strong);
-  border-radius: var(--r-radius-md);
-  background-color: var(--r-bg-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+  border-radius: 20%;
+  box-shadow: var(--r-shadow-sm);
 }
-.rysta-home .r-seal::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background-color: var(--r-accent);
+.rysta-home .r-seal .r-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
 }
-.rysta-home .r-mark { width: 30px; height: 30px; flex: none; color: var(--r-accent); }
 .rysta-home .r-coord {
   margin: 14px 0 0;
   font-family: var(--r-font-mono);
@@ -1091,7 +1091,7 @@ body {
   gap: 16px 24px;
 }
 .r-footer .r-lockup { display: flex; align-items: center; gap: 10px; }
-.r-footer .r-mark { width: 20px; height: 20px; }
+.r-footer .r-logo { display: block; width: 24px; height: 24px; flex: none; border-radius: 20%; }
 .r-footer .r-word {
   font-family: var(--r-font-serif);
   font-size: 13px;
@@ -1134,8 +1134,6 @@ body {
   .rysta-home .r-hero { padding: 56px 0 48px; }
   .rysta-home .r-brand { gap: 10px; }
   .rysta-home .r-seal { width: 42px; height: 42px; }
-  .rysta-home .r-seal::after { top: 5px; right: 5px; width: 4px; height: 4px; }
-  .rysta-home .r-mark { width: 24px; height: 24px; }
   .rysta-home .r-coord { margin-top: 12px; font-size: 9.5px; letter-spacing: 0.16em; }
   .rysta-home .r-word { font-size: 34px; }
   .rysta-home .r-slogan { margin-top: 20px; font-size: 18px; }

@@ -9,11 +9,12 @@ year: '2017'
 tags: [注意力, 序列建模, 并行]
 status: growing
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-15
 related:
   - /research/ai-core/resnet
   - /research/ai-core/flash-attention
   - /projects/micrograd
+  - /learn/linear-algebra/
 ---
 
 # Transformer
@@ -131,3 +132,4 @@ $$
 - 从零实现：[AI from First Principles](/projects/ai-from-first-principles)——用张量搭一个最小注意力块。
 - 结构对照：[ResNet](/research/ai-core/resnet)——残差短路在 Transformer 中同样是训练深层堆叠的关键。
 - 性能瓶颈：[FlashAttention](/research/ai-core/flash-attention)——把 $O(n^2)$ 的显存访问从 HBM 拉回片上。
+- 数学基础：[线性代数复习](/learn/linear-algebra/)——$QK^\top$ 打分、按权重汇总 $V$ 与多头投影，都是矩阵乘法、分块运算与线性变换的连续应用。

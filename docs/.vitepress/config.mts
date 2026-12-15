@@ -287,8 +287,10 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' }],
-    // SVG 优先；ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/brand/favicon-32x32.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/brand/favicon-16x16.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
+    // 多尺寸 ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
     ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
     ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#15181d', media: '(prefers-color-scheme: dark)' }]
@@ -355,13 +357,10 @@ export default defineConfig({
   },
 
   themeConfig: {
-    // 导航字标：图形标 + Rysta；明暗各一份，避免深色下用错色。
-    // 导航字标与首页 Hero / 页脚共用同一字形（RYSTA），站点 <title> 仍用自然大小写
+    // 导航字标：R 徽标 + RYSTA；与首页 Hero / 页脚共用同一份新徽标，明暗主题均适用。
+    // 站点 <title> 仍用自然大小写
     siteTitle: 'RYSTA',
-    logo: {
-      light: '/brand/rysta-mark.svg',
-      dark: '/brand/rysta-mark-dark.svg'
-    },
+    logo: '/brand/rysta-logo.png',
     socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
 
     // 一级导航：Learn（课程选择）、Build（项目档案）、Research（论文与调研）、知识网络。

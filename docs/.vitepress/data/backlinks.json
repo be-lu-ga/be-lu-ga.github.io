@@ -22,8 +22,8 @@
   },
   "stats": {
     "pages": 517,
-    "contentEdges": 1825,
-    "relatedEdges": 277,
+    "contentEdges": 1828,
+    "relatedEdges": 279,
     "targets": 516,
     "unresolved": 0
   },
@@ -10250,9 +10250,19 @@
     },
     "/learn/linear-algebra/": {
       "related": [
-        "/learn/linear-algebra/cheatsheet"
+        "/learn/linear-algebra/cheatsheet",
+        "/projects/micrograd",
+        "/research/ai-core/transformer"
       ],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "线性代数复习"
+          ]
+        },
         {
           "source": "/learn/",
           "count": 1,
@@ -10353,6 +10363,22 @@
           "anchors": [],
           "texts": [
             "线性代数总览"
+          ]
+        },
+        {
+          "source": "/projects/micrograd",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数复习"
+          ]
+        },
+        {
+          "source": "/research/ai-core/transformer",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数复习"
           ]
         }
       ]
