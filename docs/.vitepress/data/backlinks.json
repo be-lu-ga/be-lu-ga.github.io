@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 504,
-    "contentEdges": 1780,
-    "relatedEdges": 272,
-    "targets": 503,
+    "pages": 517,
+    "contentEdges": 1825,
+    "relatedEdges": 277,
+    "targets": 516,
     "unresolved": 0
   },
   "index": {
@@ -10248,6 +10248,414 @@
         }
       ]
     },
+    "/learn/linear-algebra/": {
+      "related": [
+        "/learn/linear-algebra/cheatsheet"
+      ],
+      "content": [
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/01-determinants",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/02-matrices",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/03-vector-systems",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/04-linear-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/05-eigenvalues",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/07-analytic-geometry",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/cheatsheet",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "返回线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/01-matrix-operations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/02-rank",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/03-vector-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/04-equivalence-similarity-congruence",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/01-determinants": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "01 行列式"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/02-matrices": {
+      "related": [
+        "/learn/linear-algebra/cheatsheet"
+      ],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "02 矩阵"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/01-matrix-operations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "矩阵运算与伴随矩阵"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/02-rank",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "矩阵及其运算"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/04-equivalence-similarity-congruence",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "矩阵"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/03-vector-systems": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "03 向量组"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/04-linear-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "上一章：03 向量组"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/03-vector-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "向量组"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/04-linear-equations": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "04 线性方程组"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/03-vector-systems",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "下一章：04 线性方程组"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/02-rank",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性方程组"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/03-vector-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性方程组"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/05-eigenvalues": {
+      "related": [
+        "/learn/linear-algebra/cheatsheet"
+      ],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "05 特征值与特征向量"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "05 特征值与特征向量"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/01-matrix-operations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "特征值与相似对角化"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/04-equivalence-similarity-congruence",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "特征值与特征向量"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/06-quadratic-forms": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "06 二次型"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/07-analytic-geometry",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "06 二次型"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/04-equivalence-similarity-congruence",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "二次型"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/chapters/07-analytic-geometry": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "07 空间解析几何"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "07 空间解析几何"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/cheatsheet": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "10 页纸速查",
+            "完整速查",
+            "打开完整速查手册（01–25 节）"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/topics/01-matrix-operations": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题一：矩阵运算、抽象行列式与高次幂"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/05-eigenvalues",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题一：矩阵运算、抽象行列式与高次幂"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/topics/02-rank": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "专题二 · 秩的综合应用",
+            "专题二：秩的综合应用"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/topics/03-vector-equations": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题三：向量组、线性方程组与矩阵方程"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/topics/04-equivalence-similarity-congruence": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题四：等价、相似与合同辨析"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "专题四：等价、相似与合同"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/07-analytic-geometry",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题四：等价、相似与合同"
+          ]
+        }
+      ]
+    },
     "/projects/": {
       "related": [],
       "content": [
@@ -10411,6 +10819,7 @@
     },
     "/projects/micrograd": {
       "related": [
+        "/learn/linear-algebra/",
         "/projects/ai-from-first-principles",
         "/research/",
         "/research/ai-core/resnet",
@@ -10419,6 +10828,12 @@
       "content": [
         {
           "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
+          "source": "/learn/linear-algebra/",
           "count": 1,
           "anchors": [],
           "texts": []
@@ -11858,11 +12273,26 @@
     },
     "/research/ai-core/transformer": {
       "related": [
+        "/learn/linear-algebra/",
         "/research/ai-core/",
         "/research/ai-core/flash-attention",
         "/research/ai-core/resnet"
       ],
       "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/05-eigenvalues",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "Transformer 论文精读"
+          ]
+        },
         {
           "source": "/research/",
           "count": 1,

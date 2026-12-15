@@ -503,6 +503,102 @@ body {
   padding-bottom: var(--r-space-2);
 }
 
+/* 长公式、宽矩阵：只让公式自身横向滚动，不能把正文或页面撑宽。
+   本站启用的是 markdown-it-mathjax3（输出 mjx-container），同时保留
+   .katex-display 规则，若未来切换为 KaTeX 或混排旧稿也能生效。 */
+.vp-doc mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  margin: 1em 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  text-align: center;
+}
+
+.vp-doc mjx-container[display="true"] > svg {
+  max-width: none;
+}
+
+/* 桌面端正文栏较窄：略宽于正文栏的块级公式等比缩到栏宽，避免静止时
+   右侧项被裁切。窄屏仍保留公式自然尺寸，交给外层容器横向滚动。 */
+@media (min-width: 1024px) {
+  .vp-doc mjx-container[display="true"] > svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.vp-doc .katex-display {
+  max-width: 100%;
+  margin: 1em 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.vp-doc .katex-display > .katex {
+  max-width: none;
+}
+
+.vp-doc mjx-container[display="true"]::-webkit-scrollbar,
+.vp-doc .katex-display::-webkit-scrollbar {
+  height: 6px;
+}
+
+.vp-doc mjx-container[display="true"]::-webkit-scrollbar-thumb,
+.vp-doc .katex-display::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: var(--r-border-strong);
+}
+
+/* 行内公式也可能很长（链式秩不等式、整段特征多项式等）。MathJax 默认把
+   行内容器设为 inline，此时 max-width / overflow 不生效，会把整页撑宽；
+   改成可限宽的 inline-block，让公式自己在 390px 屏内横向滚动。
+   表格单元格例外：仍由外层表格负责横向滚动，避免单元格内出现小滚动条。 */
+.vp-doc mjx-container:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  overflow-wrap: normal;
+}
+
+/* MathJax 的辅助 MathML 绝对定位且保留了公式宽度；父级开启 overflow 后，
+   这块仅供屏幕阅读器的内容会产生空的横向滚动范围。收紧布局盒但保留节点，
+   避免手机上出现只能滚过一片空白的假滚动条。 */
+.vp-doc mjx-container mjx-assistive-mml {
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+}
+
+.vp-doc td > mjx-container:not([display="true"]),
+.vp-doc th > mjx-container:not([display="true"]) {
+  max-width: none;
+  overflow: visible;
+}
+
+.vp-doc .katex {
+  overflow-wrap: normal;
+}
+
 .vp-doc figure {
   margin: var(--r-space-8) 0;
 }

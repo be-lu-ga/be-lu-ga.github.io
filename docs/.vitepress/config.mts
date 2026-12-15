@@ -391,6 +391,33 @@ export default defineConfig({
         { text: '📚 课件（6 讲）', collapsed: false, items: [...RC_LECTURES] },
         { text: '💻 例程（14 个）', collapsed: false, items: RC_EXAMPLE_GROUPS }
       ],
+      '/learn/linear-algebra/': [
+        { text: '📖 线性代数总览', link: '/learn/linear-algebra/' },
+        {
+          text: '📚 上篇 · 分章梳理',
+          collapsed: false,
+          items: [
+            { text: '01 行列式', link: '/learn/linear-algebra/chapters/01-determinants' },
+            { text: '02 矩阵', link: '/learn/linear-algebra/chapters/02-matrices' },
+            { text: '03 向量组', link: '/learn/linear-algebra/chapters/03-vector-systems' },
+            { text: '04 线性方程组', link: '/learn/linear-algebra/chapters/04-linear-equations' },
+            { text: '05 特征值与特征向量', link: '/learn/linear-algebra/chapters/05-eigenvalues' },
+            { text: '06 二次型', link: '/learn/linear-algebra/chapters/06-quadratic-forms' },
+            { text: '07 空间解析几何', link: '/learn/linear-algebra/chapters/07-analytic-geometry' }
+          ]
+        },
+        {
+          text: '🧩 下篇 · 综合专题',
+          collapsed: false,
+          items: [
+            { text: '专题一 · 矩阵运算、抽象行列式与高次幂', link: '/learn/linear-algebra/topics/01-matrix-operations' },
+            { text: '专题二 · 秩的综合应用', link: '/learn/linear-algebra/topics/02-rank' },
+            { text: '专题三 · 向量组、线性方程组与矩阵方程', link: '/learn/linear-algebra/topics/03-vector-equations' },
+            { text: '专题四 · 等价、相似与合同辨析', link: '/learn/linear-algebra/topics/04-equivalence-similarity-congruence' }
+          ]
+        },
+        { text: '⚡ 速查 · 线代 10 页纸', link: '/learn/linear-algebra/cheatsheet' }
+      ],
       '/learn/english/': [
         { text: '📖 英语总览', link: '/learn/english/' },
         { text: '🧭 做题手册', link: '/learn/english/exam-handbook' },

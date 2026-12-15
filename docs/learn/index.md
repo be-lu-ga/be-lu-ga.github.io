@@ -1,6 +1,6 @@
 ---
 title: 选择学习路径
-description: 四条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料；从这里进入任意一个栏目。
+description: 五条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料与线性代数复习；从这里进入任意一个栏目。
 type: index
 domain: learn
 pageClass: learn
@@ -11,7 +11,7 @@ updated: 2026-12-10
 
 # 选择一条学习路径
 
-四条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，考前冲刺走英语复习资料。
+五条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，语言考试看英语复习资料，数学梳理与冲刺走线性代数复习。
 
 <div class="learn-cards">
   <a class="learn-card" href="/c/">
@@ -38,6 +38,12 @@ updated: 2026-12-10
     <p>240 组主题词、35 篇精读、18 类翻译语言点、作文模板与 10 篇范文：四六级考前冲刺。</p>
     <span class="learn-go">进入英语 <span aria-hidden="true">→</span></span>
   </a>
+  <a class="learn-card" href="/learn/linear-algebra/">
+    <span class="learn-kicker">Course · 数学基础</span>
+    <h2>线性代数</h2>
+    <p>7 章系统梳理、4 个综合专题与 25 节公式速查：从行列式到二次型，带真题折叠解答和考前校注。</p>
+    <span class="learn-go">进入线性代数 <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 
-> 四个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
+> 五个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
