@@ -10403,10 +10403,11 @@
       "content": [
         {
           "source": "/learn/linear-algebra/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
-            "02 矩阵"
+            "02 矩阵",
+            "02 矩阵：因式分解法"
           ]
         },
         {
@@ -10440,10 +10441,11 @@
       "content": [
         {
           "source": "/learn/linear-algebra/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
-            "03 向量组"
+            "03 向量组",
+            "03 向量组：2025–2026 B 卷 · 一（2）"
           ]
         },
         {
@@ -10469,10 +10471,11 @@
       "content": [
         {
           "source": "/learn/linear-algebra/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
-            "04 线性方程组"
+            "04 线性方程组",
+            "04 线性方程组：正规方程与最小二乘"
           ]
         },
         {
@@ -10545,10 +10548,11 @@
       "content": [
         {
           "source": "/learn/linear-algebra/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
-            "06 二次型"
+            "06 二次型",
+            "06 二次型：含参二次型与圆柱面判定"
           ]
         },
         {
@@ -10658,9 +10662,10 @@
       "content": [
         {
           "source": "/learn/linear-algebra/",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
+            "专题四：2025–2026 B 卷真题与自测",
             "专题四：等价、相似与合同辨析"
           ]
         },

@@ -1,6 +1,6 @@
 ---
 title: "04 线性方程组"
-description: "梳理齐次与非齐次线性方程组的解的判定、基础解系与通解结构，含参数方程组的分类讨论及全部真题。"
+description: "梳理齐次与非齐次线性方程组的判定、基础解系与通解，含参数讨论、正规方程与最小二乘及历年真题。"
 type: note
 domain: learn
 tags:
@@ -430,6 +430,125 @@ $$
 
 </details>
 
+## 正规方程与最小二乘（真题补充）
+
+以下内容对应 2025–2026 A 卷第五题，不在原稿第 37–40 页范围内。它回答的是“$Ax=\beta$ 无解时怎么办”：不再要求残差为零，而是让残差向量的长度最小。
+
+对任意实矩阵 $A\in\mathbb R^{m\times n}$、$\beta\in\mathbb R^m$，称
+
+$$
+A^{\mathrm T}Ax=A^{\mathrm T}\beta
+$$
+
+为**正规方程组**，它的解称为**最小二乘解**。
+
+**为什么恒有解？** 对实矩阵有 $r(A^{\mathrm T}A)=r(A)=r(A^{\mathrm T})$，且 $\operatorname{Col}(A^{\mathrm T}A)=\operatorname{Col}(A^{\mathrm T})$。因此 $A^{\mathrm T}\beta$ 一定落在 $A^{\mathrm T}A$ 的列空间中，即无论 $Ax=\beta$ 是否相容，正规方程组总有解。这个结论不要求 $A$ 可逆。
+
+**为什么是最小范数残差？** 若 $x_0$ 满足正规方程，则 $A^{\mathrm T}(\beta-Ax_0)=0$，即残差 $\beta-Ax_0$ 与 $A$ 的每一列都正交，从而与 $A$ 的整个列空间正交。对任意 $x$，分解
+
+$$
+\beta-Ax=(\beta-Ax_0)+A(x_0-x),
+$$
+
+右端两项互相正交，故由勾股定理
+
+$$
+\|Ax-\beta\|_2^2
+=\|\beta-Ax_0\|_2^2+\|A(x_0-x)\|_2^2
+\ge \|\beta-Ax_0\|_2^2.
+$$
+
+所以正规方程的每个解都使残差平方和 $\|Ax-\beta\|_2^2$ 最小。
+
+**解的结构与唯一性。** $A^{\mathrm T}A$ 是 $n$ 阶实对称半正定矩阵，且 $r(A^{\mathrm T}A)=r(A)$。
+
+- 若 $r(A)=n$（$A$ 列满秩），则 $A^{\mathrm T}A$ 可逆，最小二乘解唯一：
+  $$
+  x=(A^{\mathrm T}A)^{-1}A^{\mathrm T}\beta.
+  $$
+- 若 $r(A)<n$，则 $A^{\mathrm T}A$ 不可逆，但正规方程组仍有无穷多解；应写出增广矩阵 $(A^{\mathrm T}A\mid A^{\mathrm T}\beta)$ 求特解与基础解系，不能直接对 $A^{\mathrm T}A$ 求逆。
+- $Ax=\beta$ 相容时，它的每个解都满足正规方程；反过来，正规方程的解只有在残差为零时才满足 $Ax=\beta$。**原方程无解，不代表正规方程无解。**
+
+### 2025–2026 A 卷 · 第五题
+
+**题干：** 已知矩阵
+
+$$
+A=\begin{pmatrix}1&1&1-a\\1&0&a\\a+1&1&a+1\end{pmatrix},\qquad
+\beta=\begin{pmatrix}0\\1\\2a-2\end{pmatrix},
+$$
+
+且方程组 $Ax=\beta$ 无解。
+
+（1）求 $a$ 的值；
+
+（2）求方程组 $A^{\mathrm T}Ax=A^{\mathrm T}\beta$ 的通解。
+
+**年份卷别标签：** 2025–2026 A 卷 · 第五题（14 分）
+
+<details>
+<summary>查看解答</summary>
+
+**（1）求参数。**
+
+先算系数矩阵的行列式：
+
+$$
+|A|=\begin{vmatrix}1&1&1-a\\1&0&a\\a+1&1&a+1\end{vmatrix}=a(a-2).
+$$
+
+若 $a\ne0$ 且 $a\ne2$，则 $|A|\ne0$，方程组有唯一解，与题设“无解”矛盾。因此只需检查 $a=0$ 与 $a=2$。
+
+- 当 $a=0$ 时，$A=\begin{pmatrix}1&1&1\\1&0&0\\1&1&1\end{pmatrix}$，$\beta=\begin{pmatrix}0\\1\\-2\end{pmatrix}$。增广矩阵的第一、三行系数部分相同而右端常数 $0\ne-2$，故 $Ax=\beta$ 无解。
+- 当 $a=2$ 时，$A=\begin{pmatrix}1&1&-1\\1&0&2\\3&1&3\end{pmatrix}$，$\beta=\begin{pmatrix}0\\1\\2\end{pmatrix}$。例如 $x=(1,-1,0)^{\mathrm T}$ 满足 $Ax=\beta$，方程组有解，舍去。
+
+所以 $a=0$。
+
+**（2）求正规方程组的通解。**
+
+将 $a=0$ 代入，得
+
+$$
+A=\begin{pmatrix}1&1&1\\1&0&0\\1&1&1\end{pmatrix},\qquad
+\beta=\begin{pmatrix}0\\1\\-2\end{pmatrix}.
+$$
+
+于是
+
+$$
+A^{\mathrm T}A=\begin{pmatrix}3&2&2\\2&2&2\\2&2&2\end{pmatrix},\qquad
+A^{\mathrm T}\beta=\begin{pmatrix}-1\\-2\\-2\end{pmatrix}.
+$$
+
+写出正规方程组的增广矩阵：
+
+$$
+\left(\begin{array}{ccc|c}3&2&2&-1\\2&2&2&-2\\2&2&2&-2\end{array}\right)
+\xrightarrow{r_1-r_2}
+\left(\begin{array}{ccc|c}1&0&0&1\\2&2&2&-2\\2&2&2&-2\end{array}\right).
+$$
+
+继续作初等行变换化为行最简形：
+
+$$
+\left(\begin{array}{ccc|c}1&0&0&1\\0&1&1&-2\\0&0&0&0\end{array}\right).
+$$
+
+因此 $x_1=1$，$x_2+x_3=-2$。令 $x_3=-k$（$k\in\mathbb R$），则 $x_2=-2+k$，故通解为
+
+$$
+x=\begin{pmatrix}1\\-2\\0\end{pmatrix}
++k\begin{pmatrix}0\\1\\-1\end{pmatrix},\qquad k\in\mathbb R.
+$$
+
+注意：此时 $A^{\mathrm T}A$ 的秩为 $2$，不可逆；$Ax=\beta$ 虽无解，正规方程组仍有无穷多解。
+
+</details>
+
+::: warning 易错：原方程与正规方程不要混为一谈
+$Ax=\beta$ 可能无解，但 $A^{\mathrm T}Ax=A^{\mathrm T}\beta$ 对任意实 $\beta$ 恒有解。只有当 $A$ 列满秩、$A^{\mathrm T}A$ 可逆时，才能直接写出 $(A^{\mathrm T}A)^{-1}A^{\mathrm T}\beta$；本题中 $A$ 为奇异方阵，必须解正规方程组的增广矩阵。
+:::
+
 ## 易错与检查
 
 1. **零解与非零解**：齐次方程组只有零解当且仅当 $r(A)=n$；$m\ge n$ 只是方程个数的比较，不能代替秩的比较。$m<n$ 时必有非零解，基础解系含 $n-r(A)$ 个向量，不一定是 $n-m$ 个。
@@ -437,6 +556,7 @@ $$
 3. **非齐次相容与通解**：先比较 $r(A)$ 与 $r(A,b)$ 判断相容性，再比较公共秩与 $n$；通解为一个特解加导出组的基础解系，特解与基础解系都不能漏。
 4. **解的组合与差值**：两个非齐次解之差是齐次解；非齐次解 $\eta_i$ 的组合 $\sum k_i\eta_i$ 中，系数和为 $1$ 时仍为非齐次解，系数和为 $0$ 时为齐次解。
 5. **参数讨论**：消元时尽量用常数首元作主元、避免用含参数表达式作分母；由 $|A|=0$ 得到临界值后必须逐一代回增广矩阵比较两秩，尤其注意常数列底部出现非零常数会导致无解。
+6. **正规方程先验列满秩**：$A^{\mathrm T}Ax=A^{\mathrm T}\beta$ 恒有解，但 $A^{\mathrm T}A$ 可逆当且仅当 $r(A)=n$（$A$ 列满秩）。列满秩时唯一最小二乘解为 $(A^{\mathrm T}A)^{-1}A^{\mathrm T}\beta$；不满列秩时只能按增广矩阵求通解。$Ax=\beta$ 无解并不妨碍正规方程有解。
 
 ::: warning 易错
 含参数的增广矩阵必须按题目实际的方程个数与未知数个数写成对应列数的增广矩阵；消元后若系数部分的某行全为零，而常数列对应元素不为零，则该参数情形无解。

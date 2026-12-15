@@ -1,6 +1,6 @@
 ---
 title: 线性代数复习
-description: 线性代数期末复习总览：系统梳理行列式、矩阵、向量组、线性方程组、特征值、二次型与空间解析几何，配四个综合专题、10 页纸速查、考点讲义与分类题集原版 PDF。
+description: 线性代数期末复习总览：系统梳理行列式、矩阵、向量组、线性方程组、特征值、二次型与空间解析几何，配四个综合专题、10 页纸速查及 2025–2026 A/B 卷查漏补强。
 type: index
 domain: learn
 tags:
@@ -91,11 +91,11 @@ related:
 | 章节 | 主要内容 | 复习抓手 |
 | --- | --- | --- |
 | [01 行列式](/learn/linear-algebra/chapters/01-determinants) | 定义与性质、展开定理、余子式与代数余子式、特殊行列式、克拉默法则 | 先化零再展开；区分「行列式性质」与「矩阵初等变换」 |
-| [02 矩阵](/learn/linear-algebra/chapters/02-matrices) | 矩阵运算、逆与伴随、初等变换与初等矩阵、分块矩阵、矩阵的秩 | 乘法无交换律/消去律；秩是贯穿全书的枢纽 |
-| [03 向量组](/learn/linear-algebra/chapters/03-vector-systems) | 内积与正交、线性表示、线性相关与无关、极大无关组、秩与施密特正交化 | 把向量组排成矩阵，用秩翻译相关性 |
-| [04 线性方程组](/learn/linear-algebra/chapters/04-linear-equations) | 齐次方程组解空间与基础解系、非齐次通解结构、含参讨论 | 行最简形读通解；比较 $r(A)$ 与 $r(A,b)$、$n$ |
+| [02 矩阵](/learn/linear-algebra/chapters/02-matrices) | 矩阵运算、逆与伴随、初等变换与初等矩阵、分块矩阵、矩阵的秩；补录凑因式解矩阵方程 | 乘法无交换律/消去律；秩是贯穿全书的枢纽 |
+| [03 向量组](/learn/linear-algebra/chapters/03-vector-systems) | 内积与正交、线性表示、线性相关与无关、极大无关组、秩与施密特正交化；补录生成空间维数 | 把向量组排成矩阵，用秩翻译相关性 |
+| [04 线性方程组](/learn/linear-algebra/chapters/04-linear-equations) | 齐次方程组解空间与基础解系、非齐次通解结构、含参讨论；补录正规方程与最小二乘 | 行最简形读通解；比较 $r(A)$ 与 $r(A,b)$、$n$ |
 | [05 特征值与特征向量](/learn/linear-algebra/chapters/05-eigenvalues) | 特征方程、特征向量、相似对角化、实对称矩阵的正交对角化 | 先解特征值再求特征向量；重根要查几何重数 |
-| [06 二次型](/learn/linear-algebra/chapters/06-quadratic-forms) | 实对称表示、配方法、正交变换化标准形、惯性指数、正定判定 | 交叉项系数取半填矩阵；正定判定多路互证 |
+| [06 二次型](/learn/linear-algebra/chapters/06-quadratic-forms) | 实对称表示、配方法、正交变换化标准形、惯性指数、正定判定；补录含参规范形与圆柱面判定 | 交叉项系数取半填矩阵；正定判定多路互证 |
 | [07 空间解析几何](/learn/linear-algebra/chapters/07-analytic-geometry) | 向量点积与叉积、平面与直线方程、位置关系与距离 | 方向向量与法向量；用行列式判断共面与共线 |
 
 ## 下篇 · 综合专题
@@ -105,7 +105,7 @@ related:
 | [专题一：矩阵运算、抽象行列式与高次幂](/learn/linear-algebra/topics/01-matrix-operations) | 伴随/逆/转置换序分组、抽象行列式化简、矩阵高次幂与矩阵方程 | 01 行列式 · 02 矩阵 · 05 特征值 |
 | [专题二：秩的综合应用](/learn/linear-algebra/topics/02-rank) | 秩的等价命题链、秩不等式与放缩路径、满秩/降秩综合判定 | 02 矩阵 · 03 向量组 · 04 方程组 |
 | [专题三：向量组、线性方程组与矩阵方程](/learn/linear-algebra/topics/03-vector-equations) | 线性表示、方程组解与矩阵方程之间的互译，含参问题与公共解 | 03 向量组 · 04 线性方程组 |
-| [专题四：等价、相似与合同辨析](/learn/linear-algebra/topics/04-equivalence-similarity-congruence) | 等价 $PAQ$、相似 $P^{-1}AP$、合同 $C^{\mathsf T}AC$ 的前提、不变量与互推 | 02 矩阵 · 05 特征值 · 06 二次型 |
+| [专题四：等价、相似与合同辨析](/learn/linear-algebra/topics/04-equivalence-similarity-congruence) | 等价 $PAQ$、相似 $P^{-1}AP$、合同 $C^{\mathsf T}AC$ 的前提、不变量与互推；附 2025–2026 B 卷真题自测 | 02 矩阵 · 05 特征值 · 06 二次型 |
 
 ## 速查手册 · 线代 10 页纸
 
@@ -129,6 +129,22 @@ related:
 
 ::: info 原稿中的「校注」
 速查稿保留了整理者标出的 8 处校注，并对个别易误记处补充了边界提醒。阅读时请特别区分：**某条件是必要还是充要、结论在实数域还是复数域成立、两个矩阵是否同型或同阶**。
+:::
+
+## 2025–2026 真题查漏补齐
+
+对照 2025–2026 学年第一学期线性代数期末 A、B 卷后，在不改动原 PDF 原有题号与分章范围的前提下，于对应章节补入以下 5 道题。每道题均采用「题干 + 年份卷别标签 + 折叠解答」，先自测再展开。
+
+| 卷别与题号 | 补强考点 | 所在页面 |
+| --- | --- | --- |
+| 2025–2026 A 卷 · 第五题 | 含参方程组无解求参数；$Ax=\beta$ 无解时改解正规方程组 $A^{\mathrm T}Ax=A^{\mathrm T}\beta$，理解最小二乘解的存在性与通解 | [04 线性方程组：正规方程与最小二乘](/learn/linear-algebra/chapters/04-linear-equations) |
+| 2025–2026 B 卷 · 第二题 | 由 $A+B=AB$ 补单位矩阵分解为 $(A-E)(B-E)=E$，证明可逆并求矩阵 $A$ | [02 矩阵：因式分解法](/learn/linear-algebra/chapters/02-matrices) |
+| 2025–2026 B 卷 · 一（2） | 向量生成空间的维数等于向量组的秩，用初等行变换求秩 | [03 向量组：2025–2026 B 卷 · 一（2）](/learn/linear-algebra/chapters/03-vector-systems) |
+| 2025–2026 B 卷 · 一（6） | 含参实二次型的特征值、规范形、惯性指数与圆柱面判定 | [06 二次型：含参二次型与圆柱面判定](/learn/linear-algebra/chapters/06-quadratic-forms) |
+| 2025–2026 B 卷 · 第七题 | 等价、相似与合同的定义、联系与边界；基变换下 $B=P^{-1}AP$ | [专题四：2025–2026 B 卷真题与自测](/learn/linear-algebra/topics/04-equivalence-similarity-congruence) |
+
+::: tip 怎么用这组补强题
+第一遍按卷别限时独立完成；第二遍只回看折叠解答中的“识别信号”和“边界提醒”，例如“看到 $Ax=\beta$ 无解却要求 $A^{\mathrm T}Ax=A^{\mathrm T}\beta$，要把问题切换到正规方程”；第三遍回到对应的分章梳理和 10 页纸对应条目，把新题挂到原有知识框架上。
 :::
 
 ## 版权与来源说明
