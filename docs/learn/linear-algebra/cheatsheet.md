@@ -1,11 +1,11 @@
 ---
 title: 线代 10 页纸速查手册
-description: 按原整理稿顺序保留 01–25 节公式、判定表、分块求逆与校注，供线代期末考前速查。
+description: 按原整理稿顺序保留 01–25 节公式、判定表、分块求逆与校注，并附新增的结构化补充速查，供线代期末考前速查。
 type: cheatsheet
 domain: learn
 tags: [线性代数, 速查, 公式, 期末复习, 校注]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - /learn/linear-algebra/
   - /learn/linear-algebra/chapters/02-matrices
@@ -560,6 +560,51 @@ $$
 | 等价 | $PAQ=B$ | $A,B$ 同型，$P,Q$ 可逆；也等价于可经有限次初等行、列变换互化，或二者同秩 |
 
 相似、合同均推出等价；一般情形下相似与合同互不推出。实对称矩阵若相似，则也合同（可用正交矩阵实现）。
+
+## 补充速查（不在原稿 25 节内）
+
+> 以下内容由本站根据《线性代数考点汇总》的相关章节补充整理，不属于《线代 10 页纸重排》原稿。详推导、例题与边界说明见各章正文和专题页。
+
+### A. 结构化行列式与递推
+
+- **全排列定义：** $n$ 阶行列式 $D=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}\cdots a_{n\sigma(n)}$，每行每列各取一个元素，符号由列标排列的逆序数奇偶决定；对换两行（列）变号。
+- **等行和（或等列和）行列式：** 每行加到第一行，得 $(a+(n-1)b)(a-b)^{n-1}$（主对角元 $a$、其余元 $b$）。
+- **三对角行列式：** 主对角为 $d$、上下次对角分别为 $b,c$ 时，$D_n=dD_{n-1}-bcD_{n-2}$，初值 $D_0=1,D_1=d$（按第一行展开即得）。
+- **一阶线性递推：** $x_{n+1}=ax_n+b$，则 $a\ne1$ 时 $x_n=a^{n-1}x_1+b\dfrac{1-a^{n-1}}{1-a}$；$a=1$ 时 $x_n=x_1+(n-1)b$。
+- **爪形与分块：** 爪形先用主对角主元消去第一列（或第一行）；含 $A$ 的低阶行列式先看能否用上述“认形”递推，递推求出的通项要回验初值。
+
+### B. 分块消元（Schur 补）
+
+- $A$ 可逆时：$\begin{pmatrix}A&B\\C&D\end{pmatrix}\sim\begin{pmatrix}A&B\\O&D-CA^{-1}B\end{pmatrix}$，故 $|M|=|A|\,|D-CA^{-1}B|$。
+- $D$ 可逆时：$|M|=|D|\,|A-BD^{-1}C|$。
+- 先检查所要求逆的子块可逆；分块行变换与列变换会涉及换行换列的符号 $(-1)^{mn}$，不要随手交换块的位置。
+
+### C. 矩阵高次幂的降幂
+
+- 若 $g(A)=O$（零化多项式），用 $x^k=q(x)g(x)+r(x)$ 作带余除法，则 $A^k=r(A)$，其中 $\deg r<\deg g$；不要丢掉常数项所乘的 $E$。
+- Cayley–Hamilton：$\varphi_A(\lambda)=\det(\lambda E-A)$ 满足 $\varphi_A(A)=O$，故任何 $n$ 阶方阵都可用特征多项式把 $A^k$ 降为次数小于 $n$ 的矩阵多项式。
+- 已知 $A=P\Lambda P^{-1}$ 时 $A^k=P\Lambda^kP^{-1}$；只求迹时 $\operatorname{tr}(A^k)=\sum_i\lambda_i^k$（按代数重数）。
+
+### D. 公共解与同解
+
+- 公共解：齐次 $Ax=0$ 与 $Bx=0$ 联立为 $\begin{pmatrix}A\\B\end{pmatrix}x=0$，公共解空间维数 $=n-r\begin{pmatrix}A\\B\end{pmatrix}$；非齐次则把右端一并堆叠。已知一组通解时，也可把它代入另一组方程约束自由参数。
+- 同解（齐次）：$N(A)=N(B)\iff \operatorname{Row}(A)=\operatorname{Row}(B)\iff r(A)=r(B)=r\begin{pmatrix}A\\B\end{pmatrix}$；只比较 $r(A)=r(B)$ 不够。
+- 同解（非齐次）：先确认两组都有解，再比较增广矩阵 $(A\mid b)$ 与 $(B\mid d)$ 的行空间（行等价）；或验证两组通解完全一致。若 $b\ne0$，非齐次组与对应齐次组不可能同解（零向量不在非齐次解集中）。
+
+### E. 二次曲面与定性判定
+
+- 一般二次曲面 $x^{\mathrm T}Ax+2b^{\mathrm T}x+d=0$：先用正交变换消交叉项；$A$ 可逆时中心为 $x_0=-A^{-1}b$，令 $x=y+x_0$ 后化为 $y^{\mathrm T}Ay+k=0$，$k=d-b^{\mathrm T}A^{-1}b$，再按惯性与 $k$ 符号判椭球/双曲面。$A$ 奇异时先看一次项在零特征值方向是否存在：存在为抛物面型，不存在为柱面或平行平面型。
+- 正定：特征值全 $>0$，等价于顺序主子式全 $>0$；负定：特征值全 $<0$，等价于 $(-1)^k\Delta_k>0$（$k=1,\ldots,n$，符号交替）。
+- 半正定：特征值全 $\ge0$，等价于**所有**主子式全 $\ge0$（只查顺序主子式不够）；半负定：所有特征值 $\le0$，等价于所有 $k$ 阶主子式乘 $(-1)^k$ 后 $\ge0$；不定：特征值有正有负，即同时存在取正、取负的值。
+
+### F. 选学：线性空间、线性变换与欧氏空间
+
+- 子空间：非空且对任意线性组合封闭；$\dim\operatorname{span}(\alpha_1,\ldots,\alpha_m)=r(\alpha_1,\ldots,\alpha_m)$。
+- 换基（$P$ 的列为新基在旧基下的坐标）：$(\varepsilon')=\varepsilon P$，$x=Px'$，$x'=P^{-1}x$，同一线性变换的矩阵 $B=P^{-1}AP$。
+- 秩–零度：$\dim V=n$ 时 $\dim\ker T+\dim\operatorname{Im}T=n$；对 $T(x)=Ax$ 即 $\dim N(A)=n-r(A)$、$\dim\operatorname{Im}T=r(A)$。
+- 欧氏空间：$\langle\alpha,\beta\rangle$ 实对称、线性、正定；标准正交基下 $\alpha=\sum_i\langle\alpha,e_i\rangle e_i$；$W\oplus W^\perp=V$。
+- 基本子空间：$N(A)=\operatorname{Row}(A)^\perp$，$N(A^{\mathrm T})=\operatorname{Col}(A)^\perp$，因此 $\mathbb{R}^n=\operatorname{Row}(A)\oplus N(A)$、$\mathbb{R}^m=\operatorname{Col}(A)\oplus N(A^{\mathrm T})$。
+- 投影与最小二乘：$W=\operatorname{Col}(A)$、$A$ 列满秩时，投影矩阵 $P_W=A(A^{\mathrm T}A)^{-1}A^{\mathrm T}$；最小二乘的正规方程为 $A^{\mathrm T}Ax=A^{\mathrm T}b$。
 
 ---
 

@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 518,
-    "contentEdges": 1829,
-    "relatedEdges": 279,
-    "targets": 517,
+    "pages": 519,
+    "contentEdges": 1843,
+    "relatedEdges": 284,
+    "targets": 518,
     "unresolved": 0
   },
   "index": {
@@ -10251,6 +10251,7 @@
     "/learn/linear-algebra/": {
       "related": [
         "/learn/linear-algebra/cheatsheet",
+        "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
         "/projects/micrograd",
         "/research/ai-core/transformer"
       ],
@@ -10366,6 +10367,14 @@
           ]
         },
         {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数总览"
+          ]
+        },
+        {
           "source": "/projects/micrograd",
           "count": 1,
           "anchors": [],
@@ -10437,7 +10446,9 @@
       ]
     },
     "/learn/linear-algebra/chapters/03-vector-systems": {
-      "related": [],
+      "related": [
+        "/learn/linear-algebra/topics/05-linear-spaces-and-transformations"
+      ],
       "content": [
         {
           "source": "/learn/linear-algebra/",
@@ -10463,11 +10474,21 @@
           "texts": [
             "向量组"
           ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "向量组的线性相关与秩"
+          ]
         }
       ]
     },
     "/learn/linear-algebra/chapters/04-linear-equations": {
-      "related": [],
+      "related": [
+        "/learn/linear-algebra/topics/05-linear-spaces-and-transformations"
+      ],
       "content": [
         {
           "source": "/learn/linear-algebra/",
@@ -10501,12 +10522,21 @@
           "texts": [
             "线性方程组"
           ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性方程组"
+          ]
         }
       ]
     },
     "/learn/linear-algebra/chapters/05-eigenvalues": {
       "related": [
-        "/learn/linear-algebra/cheatsheet"
+        "/learn/linear-algebra/cheatsheet",
+        "/learn/linear-algebra/topics/05-linear-spaces-and-transformations"
       ],
       "content": [
         {
@@ -10540,6 +10570,14 @@
           "texts": [
             "特征值与特征向量"
           ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "特征值、相似矩阵与实对称矩阵"
+          ]
         }
       ]
     },
@@ -10557,7 +10595,7 @@
         },
         {
           "source": "/learn/linear-algebra/chapters/07-analytic-geometry",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
             "06 二次型"
@@ -10605,6 +10643,22 @@
             "10 页纸速查",
             "完整速查",
             "打开完整速查手册（01–25 节）"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数速查表"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/07-analytic-geometry",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数速查表"
           ]
         }
       ]
@@ -10654,11 +10708,21 @@
           "texts": [
             "专题三：向量组、线性方程组与矩阵方程"
           ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题三：向量组、线性方程组与矩阵方程"
+          ]
         }
       ]
     },
     "/learn/linear-algebra/topics/04-equivalence-similarity-congruence": {
-      "related": [],
+      "related": [
+        "/learn/linear-algebra/topics/05-linear-spaces-and-transformations"
+      ],
       "content": [
         {
           "source": "/learn/linear-algebra/",
@@ -10683,6 +10747,69 @@
           "anchors": [],
           "texts": [
             "专题四：等价、相似与合同"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题四：等价、相似与合同"
+          ]
+        }
+      ]
+    },
+    "/learn/linear-algebra/topics/05-linear-spaces-and-transformations": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/linear-algebra/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）",
+            "专题五（选学）：线性空间、线性变换与欧氏空间"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/03-vector-systems",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）：线性空间、线性变换与欧氏空间"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/04-linear-equations",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）：线性空间、线性变换与欧氏空间"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/05-eigenvalues",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）：线性空间、线性变换与欧氏空间"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/chapters/06-quadratic-forms",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）：线性空间、线性变换与欧氏空间"
+          ]
+        },
+        {
+          "source": "/learn/linear-algebra/topics/04-equivalence-similarity-congruence",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "专题五（选学）：线性空间、线性变换与欧氏空间",
+            "线性空间、线性变换与欧氏空间（选学）"
           ]
         }
       ]

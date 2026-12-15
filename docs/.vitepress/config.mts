@@ -416,7 +416,8 @@ export default defineConfig({
             { text: '专题一 · 矩阵运算、抽象行列式与高次幂', link: '/learn/linear-algebra/topics/01-matrix-operations' },
             { text: '专题二 · 秩的综合应用', link: '/learn/linear-algebra/topics/02-rank' },
             { text: '专题三 · 向量组、线性方程组与矩阵方程', link: '/learn/linear-algebra/topics/03-vector-equations' },
-            { text: '专题四 · 等价、相似与合同辨析', link: '/learn/linear-algebra/topics/04-equivalence-similarity-congruence' }
+            { text: '专题四 · 等价、相似与合同辨析', link: '/learn/linear-algebra/topics/04-equivalence-similarity-congruence' },
+            { text: '专题五 · 线性空间、线性变换与欧氏空间（选学）', link: '/learn/linear-algebra/topics/05-linear-spaces-and-transformations' }
           ]
         },
         { text: '⚡ 速查 · 线代 10 页纸', link: '/learn/linear-algebra/cheatsheet' }

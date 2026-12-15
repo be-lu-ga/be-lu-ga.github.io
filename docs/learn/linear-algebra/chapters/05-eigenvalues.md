@@ -5,7 +5,7 @@ type: note
 domain: learn
 tags: [线性代数, 特征值, 特征向量, 相似对角化, 实对称矩阵]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 05 特征值与特征向量
@@ -596,6 +596,7 @@ $$
 
 - [线性代数总览](../index.md)
 - [专题一：矩阵运算、抽象行列式与高次幂](../topics/01-matrix-operations.md)
+- [专题五（选学）：线性空间、线性变换与欧氏空间](../topics/05-linear-spaces-and-transformations.md)：换基下的矩阵、正交补与实对称矩阵的正交特征基。
 - [Transformer 论文精读](../../../research/ai-core/transformer.md)
 
 实对称矩阵的正交对角化（谱定理）是主成分分析等方法的基础：协方差矩阵是实对称半正定矩阵，可以正交对角化，特征向量给出主方向。Transformer 中的注意力权重矩阵一般不是对称矩阵，不能直接把它当作协方差矩阵作正交对角化；两者的联系应落实在对矩阵分解的理解上，而不是形式类比。
