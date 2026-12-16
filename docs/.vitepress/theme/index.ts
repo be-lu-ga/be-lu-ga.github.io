@@ -126,13 +126,35 @@ export default {
       tick()
     }
 
+    // 「上次停在第几节」：取视口上方 120px 处最近的一级小标题（h2/h3），
+    // 序号按该页标题的先后顺序数，正文没有小标题时就不写这个字段。
+    const readSection = (): { index: number; title: string } | undefined => {
+      const nodes = Array.from(
+        document.querySelectorAll<HTMLElement>('.vp-doc h2, .vp-doc h3')
+      )
+      if (nodes.length === 0) return undefined
+      const line = window.scrollY + 120
+      let index = -1
+      for (let i = 0; i < nodes.length; i += 1) {
+        const top = nodes[i].getBoundingClientRect().top + window.scrollY
+        if (top <= line) index = i
+      }
+      if (index < 0) return undefined
+      const title = (nodes[index].textContent || '')
+        .replace(/[\u200b-\u200d\ufeff]/g, '')
+        .replace(/#$/, '')
+        .trim()
+      if (!title) return undefined
+      return { index: index + 1, title }
+    }
+
     const saveCurrentScroll = () => {
       if (restoring) return
       const path = route.path
       if (!isResumeCandidate(path)) return
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
       const y = window.scrollY
-      saveScroll(path, max > 0 ? Math.min(1, y / max) : 0, y)
+      saveScroll(path, max > 0 ? Math.min(1, y / max) : 0, y, readSection())
     }
     let scrollTimer: number | undefined
     window.addEventListener(

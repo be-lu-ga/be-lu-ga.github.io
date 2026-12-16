@@ -56,12 +56,16 @@ function onOpen(entry: ResumeEntry): void {
         <a
           class="r-resume-link"
           :href="entry.path"
-          :aria-label="`${entry.title}，${percentText(entry.percent)}，${when(entry.updatedAt)}`"
+          :aria-label="`${entry.title}${entry.section ? `，第 ${entry.section.index} 节 ${entry.section.title}` : ''}，${percentText(entry.percent)}，${when(entry.updatedAt)}`"
           @click="onOpen(entry)"
         >
           <span class="r-resume-main">
             <span class="r-resume-where">{{ entry.label || resumeLabel(entry.path) }}</span>
             <span class="r-resume-name">{{ entry.title }}</span>
+            <span v-if="entry.section" class="r-resume-section">
+              <span class="r-resume-section-no">第 {{ entry.section.index }} 节</span>
+              <span class="r-resume-section-title">{{ entry.section.title }}</span>
+            </span>
             <span class="r-resume-meta">{{ when(entry.updatedAt) }}读到这里</span>
             <span class="r-resume-path">{{ entry.path }}</span>
           </span>

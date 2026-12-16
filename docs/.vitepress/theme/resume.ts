@@ -15,6 +15,8 @@ export type ResumeEntry = {
   /** 0-1，滚到自己能滚的哪一截 */
   percent: number
   scrollY: number
+  /** 上次停在正文的哪一节（旧记录里没有这个字段） */
+  section?: { index: number; title: string }
   updatedAt: number
 }
 
@@ -55,6 +57,7 @@ function isEntry(value: unknown): value is ResumeEntry {
     typeof entry.label === 'string' &&
     typeof entry.percent === 'number' &&
     typeof entry.scrollY === 'number' &&
+    (entry.section === undefined || typeof entry.section === 'object') &&
     typeof entry.updatedAt === 'number'
   )
 }
@@ -93,18 +96,25 @@ export function rememberPage(path: string, title: string, label: string): void {
     label,
     percent: existing?.percent ?? 0,
     scrollY: existing?.scrollY ?? 0,
+    ...(existing?.section ? { section: existing.section } : {}),
     updatedAt: Date.now()
   }
   write([next, ...list.filter((entry) => entry.path !== path)])
 }
 
 /** 滚动时更新进度；找不到记录就跳过（例如用户直接刷新到一个未登记的页） */
-export function saveScroll(path: string, percent: number, scrollY: number): void {
+export function saveScroll(
+  path: string,
+  percent: number,
+  scrollY: number,
+  section?: ResumeEntry['section']
+): void {
   const list = readResume()
   const target = list.find((entry) => entry.path === path)
   if (!target) return
   target.percent = Math.min(1, Math.max(0, percent))
   target.scrollY = Math.max(0, Math.round(scrollY))
+  if (section) target.section = section
   target.updatedAt = Date.now()
   write(list)
 }
