@@ -53,10 +53,25 @@ function onOpen(entry: ResumeEntry): void {
         class="r-resume-item"
         :class="{ 'is-current': index === 0 }"
       >
-        <a class="r-resume-link" :href="entry.path" @click="onOpen(entry)">
-          <span class="r-resume-where">{{ entry.label || resumeLabel(entry.path) }}</span>
-          <span class="r-resume-name">{{ entry.title }}</span>
-          <span class="r-resume-meta">{{ percentText(entry.percent) }} · {{ when(entry.updatedAt) }}</span>
+        <a
+          class="r-resume-link"
+          :href="entry.path"
+          :aria-label="`${entry.title}，${percentText(entry.percent)}，${when(entry.updatedAt)}`"
+          @click="onOpen(entry)"
+        >
+          <span class="r-resume-main">
+            <span class="r-resume-where">{{ entry.label || resumeLabel(entry.path) }}</span>
+            <span class="r-resume-name">{{ entry.title }}</span>
+            <span class="r-resume-meta">{{ when(entry.updatedAt) }}读到这里</span>
+            <span class="r-resume-path">{{ entry.path }}</span>
+          </span>
+          <span class="r-resume-side">
+            <span class="r-resume-pct">
+              <span class="r-resume-pct-num">{{ Math.round(entry.percent * 100) }}</span
+              ><span class="r-resume-pct-unit" aria-hidden="true">%</span>
+            </span>
+            <span class="r-resume-cue">继续阅读 <span aria-hidden="true">→</span></span>
+          </span>
           <span class="r-resume-bar" aria-hidden="true">
             <span :style="{ width: barWidth(entry.percent) }"></span>
           </span>
