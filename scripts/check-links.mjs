@@ -60,9 +60,16 @@ function candidateFiles(urlPath) {
   if (decoded === '' || decoded.endsWith('/')) return [join(DIST, decoded, 'index.html')]
   const candidates = [join(DIST, decoded)]
   const last = decoded.slice(decoded.lastIndexOf('/') + 1)
-  if (!last.includes('.')) {
-    // VitePress 客户端路由也接受无扩展名的页面路径（/c/notes/ch01），
-    // 构建产物是 ch01.html，这里顺带兼容，避免把 SPA 路由误判为断链。
+  // 判断「是不是页面路由」不能只看文件名里有没有点：题集文件名形如
+  // 2025-4.3 三角形类型判断，那个点属于题目编号，不是扩展名。改成按真实
+  // 静态资源扩展名白名单判断，其余一律按 SPA 路由兼容 .html / index.html，
+  // 免得把这类有效链接误报成断链。
+  const ASSET_EXT = [
+    '.html', '.htm', '.md', '.pdf', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.avif', '.ico',
+    '.css', '.js', '.mjs', '.json', '.csv', '.txt', '.zip', '.tar', '.gz', '.mp4', '.webm', '.mp3',
+    '.wav', '.woff', '.woff2', '.ttf', '.otf'
+  ]
+  if (!ASSET_EXT.some((ext) => last.toLowerCase().endsWith(ext))) {
     candidates.push(join(DIST, `${decoded}.html`), join(DIST, decoded, 'index.html'))
   }
   return candidates
