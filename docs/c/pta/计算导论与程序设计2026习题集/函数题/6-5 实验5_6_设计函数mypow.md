@@ -101,3 +101,29 @@ int mypow(int x, int n)
 > ✅ 参考代码已用 1 个样例本地验证通过（gcc -std=c99）。
 
 <!-- KP-APPEND END -->
+
+## 进阶解法（可选）
+
+> 和上面的写法结果一致，只是把复杂度或写法往前推一步；判题不要求，考试用上面那一版就够。
+
+### 快速幂 O(log n)（上面是 O(n)）
+
+只替换函数体，`裁判测试程序`不用动。
+
+```c
+int mypow(int x, int n)
+{
+    long long base = x, r = 1;  /* 结果与底数都用 long long 承接中间平方 */
+
+    while (n > 0) {
+        if (n & 1)
+            r *= base;
+        base *= base;
+        n >>= 1;
+    }
+    return (int)r;
+}
+```
+
+- **为什么更快**：循环次数从 n 次降到约 log₂n 次。
+- **代价**：`base`、`r` 用 `long long`，返回前再转 `int`；这样 `base * base` 的中间结果不会先溢出。
