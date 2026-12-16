@@ -17,7 +17,7 @@ updated: 2026-12-15
   <a class="learn-card" href="/c/">
     <span class="learn-kicker">Course · 计算导论</span>
     <h2>C 语言与程序设计</h2>
-    <p>7 章复习笔记、3 个题集共 343 道 PTA 题解、3 篇速查专题：考试与写代码的底子。</p>
+    <p>11 章复习笔记、3 个正式题集共 343 道 PTA 题解（另有补充题集 5 题单独统计）、3 篇速查专题：考试与写代码的底子。</p>
     <span class="learn-go">进入 C 语言 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/stm32/">

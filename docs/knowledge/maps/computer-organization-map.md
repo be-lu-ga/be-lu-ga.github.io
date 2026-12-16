@@ -127,7 +127,7 @@ related:
 
 ## 10. 延伸阅读
 
-- [附录 A 七章易错点总表](/c/notes/appendix-a)——类型、指针、数组的高频错误。
+- [附录 A 十一章易错点总表](/c/notes/appendix-a)——类型、指针、数组的高频错误。
 - [STM32 附录 C 习题与自测答案](/stm32/appendix/C-exercises-answers)、[附录 D 术语表](/stm32/appendix/D-glossary)。
 - 速查：[寄存器速查表](/stm32/cheatsheets/寄存器速查表)、[HAL 速查表](/stm32/cheatsheets/HAL速查表)。
 - 研究层：[体系结构的黄金时代](/research/architecture/golden-age-arch)、[Roofline 模型](/research/architecture/roofline)、[TPU v1 剖析](/research/architecture/tpu-v1)——三条论文精读，分别对应第 6 环的架构演进与第 3、7 环的访存上限。

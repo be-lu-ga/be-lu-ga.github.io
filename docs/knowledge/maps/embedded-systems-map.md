@@ -172,7 +172,7 @@ STM32 卷 1 讲清 GPIO/定时器/串口的寄存器与中断机制；机器人�
 
 - 课程入口：[C 语言](/c/)、[STM32 教程](/stm32/)、[机器人队培训](/rc-embedded/)。
 - 速查：[HAL 速查表](/stm32/cheatsheets/HAL速查表)、[寄存器速查表](/stm32/cheatsheets/寄存器速查表)、[外设总线与引脚速查表](/stm32/cheatsheets/外设总线与引脚速查表)。
-- 复习：[附录 A 七章易错点总表](/c/notes/appendix-a)、[STM32 附录 D 术语表](/stm32/appendix/D-glossary)。
+- 复习：[附录 A 十一章易错点总表](/c/notes/appendix-a)、[STM32 附录 D 术语表](/stm32/appendix/D-glossary)。
 - 研究层：[MCUNet](/research/tinyml/mcunet)（端侧内存预算）、[Roofline 模型](/research/architecture/roofline)（带宽与算力上界）、[FlashAttention](/research/ai-core/flash-attention)（IO 感知的访存优化）。
 
 > 维护约定：只链接**真实存在**的页面；Build 已落地到 [项目总览](/projects/)，Journal 未落地前保持「规划中」；新增 MOC 需走 ADR，不在本页临时加目录。

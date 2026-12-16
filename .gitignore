@@ -17,3 +17,9 @@ tools/pandoc/
 _tmp/
 # T3.4 知识接入报告（本地留档，不随内容提交；需要审计轨迹时再改回入库）
 reports/knowledge-intake/
+# 本轮内容审计的本地工作产物（脚本、章节/题解审计报告、清单与编译回归 CSV）
+# 只作审计轨迹保留在本机，不随站点内容提交；需要公开证据时再改回入库
+audit/
+.tmp-audit/
+# 根目录下 vitepress 在仓库根跑命令时生成的缓存
+/.vitepress/

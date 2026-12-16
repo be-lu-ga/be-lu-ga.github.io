@@ -22,9 +22,9 @@
   },
   "stats": {
     "pages": 523,
-    "contentEdges": 1848,
+    "contentEdges": 1849,
     "relatedEdges": 284,
-    "targets": 522,
+    "targets": 523,
     "unresolved": 0
   },
   "index": {
@@ -88,7 +88,7 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "附录 A 七章易错点总表"
+            "附录 A 十一章易错点总表"
           ]
         },
         {
@@ -96,7 +96,7 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "附录 A 七章易错点总表"
+            "附录 A 十一章易错点总表"
           ]
         }
       ]
@@ -3853,6 +3853,19 @@
           "anchors": [],
           "texts": [
             "配套速查页的覆盖说明"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第二次机考/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "2026-t2 第二次机考（补充题集）"
           ]
         }
       ]

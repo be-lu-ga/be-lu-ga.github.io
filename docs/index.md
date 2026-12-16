@@ -67,8 +67,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">计算导论与程序设计 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">从计算机基础、数据类型与运算一路到指针与文件，一门课把复习笔记、PTA 题解和速查专题串起来。</p>
-          <p class="r-metrics">7 章笔记 · 易错点总表 · 3 个题集 343 题 · 3 篇专题</p>
+          <p class="r-course-desc">从计算机基础、C 语言语法一路到指针、文件，再到操作系统、网络、数据库与信息安全，一门课把复习笔记、PTA 题解和速查专题串起来。</p>
+          <p class="r-metrics">11 章笔记 · 易错点总表 · 3 个正式题集 343 题 + 补充题集 5 题 · 3 篇专题</p>
         </div>
         <div class="r-course-links">
           <a href="/c/notes/ch01">第 1 章 <span aria-hidden="true">→</span></a>
@@ -141,8 +141,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
     <ul class="r-featured">
       <li class="r-feature">
         <span class="r-kicker">复习 · C</span>
-        <h3 class="r-feature-name"><a href="/c/notes/appendix-a">七章易错点总表</a></h3>
-        <p class="r-feature-why">考前最后一遍：把 7 章的高频错误按章排开，查漏比刷题快。</p>
+        <h3 class="r-feature-name"><a href="/c/notes/appendix-a">十一章易错点总表</a></h3>
+        <p class="r-feature-why">考前最后一遍：把 11 章的高频错误按章排开，查漏比刷题快。</p>
         <a class="r-go" href="/c/notes/appendix-a">打开 <span aria-hidden="true">→</span></a>
       </li>
       <li class="r-feature">
