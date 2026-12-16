@@ -8,8 +8,10 @@
  *   4. 链接与锚点                node scripts/check-links.mjs
  *   5. 重复 Topic/Concept        knowledge-intake 的 audit（--audit 同源逻辑）
  *   6. 本地搜索索引              dist 里的 localSearchIndex 完整性
- *   7. 移动端（可选）            --mobile 且装了 playwright 时用 390×844 实测横向溢出
- *   8. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
+ *   7. 代码围栏语言标记          与 kb-codelang.mjs 同源判定，还有待改的围栏就失败
+ *   8. 移动端 viewport 标记      build 出的 html 都要带 viewport meta
+ *   9. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
+ *   10. 移动端实测（可选）       --mobile 且装了 playwright 时用 390×844 实测横向溢出
  *
  * 用法：
  *   node scripts/intake-verify.mjs            # 全量（含构建，约 1 分钟）
@@ -22,11 +24,38 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContext, scanDuplicates } from './knowledge-intake.mjs'
+import { checkCodeFences } from './kb-codelang.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const DIST = join(ROOT, 'docs/.vitepress/dist')
 const args = new Set(process.argv.slice(2))
 const results = []
+
+/** 代码围栏语言标记：与 kb-codelang.mjs 同一套判定，只读比对，不写盘 */
+function checkCodeFencesGate() {
+  const startedAt = Date.now()
+  const { totals, changed, pending } = checkCodeFences()
+  const ok = pending === 0
+  results.push({
+    label: '代码围栏语言标记',
+    ok,
+    ms: Date.now() - startedAt,
+    output: ok
+      ? ''
+      : `${changed
+          .map((item) => `${item.file}：补 c=${item.c} text=${item.text} 间距=${item.spacing}`)
+          .join('\n')}\n请运行 node scripts/kb-codelang.mjs --write 修正`
+  })
+  if (ok) {
+    console.log(`✅ 代码围栏语言标记（${totals.kept} 个围栏已有语言，0 待修）`)
+  } else {
+    console.log(`❌ 代码围栏语言标记（${pending} 处待修）`)
+    for (const item of changed) {
+      console.log(`   ${item.file}：补 c=${item.c} text=${item.text} 间距=${item.spacing}`)
+    }
+  }
+  return ok
+}
 
 function run(label, command, commandArgs) {
   const startedAt = Date.now()
@@ -208,6 +237,7 @@ async function main() {
   ok = run('链接与锚点', process.execPath, ['scripts/check-links.mjs']) && ok
   ok = (await checkDuplicates()) && ok
   ok = checkSearchIndex() && ok
+  ok = checkCodeFencesGate() && ok
   ok = checkViewportMeta() && ok
   ok = checkRepoHygiene() && ok
   ok = (await checkMobile()) && ok

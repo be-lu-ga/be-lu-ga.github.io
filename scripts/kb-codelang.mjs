@@ -15,15 +15,16 @@
  *
  * 用法：node scripts/kb-codelang.mjs [--write]
  *   不带 --write 只报告，不改文件。
+ *   同一套判定也被 scripts/intake-verify.mjs 引成「代码围栏语言标记」一项，
+ *   因此两个部署工作流自动继承这道门禁，CI 不必再单独跑一遍。
  */
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const notesDir = join(root, 'docs', 'c', 'notes')
-const write = process.argv.includes('--write')
 
 const STRONG_SIGNS = [
   /#\s*include\s*[<"]/,
@@ -98,32 +99,47 @@ function scan(file) {
   return { path, stats, next: out.join('\n') }
 }
 
-const files = readdirSync(notesDir)
-  .filter((file) => file.endsWith('.md'))
-  .sort()
+/** 扫一遍 docs/c/notes/*.md：返回统计、改动清单与待修处数（write=true 时顺手写盘） */
+export function checkCodeFences({ write = false } = {}) {
+  const files = readdirSync(notesDir)
+    .filter((file) => file.endsWith('.md'))
+    .sort()
 
-const totals = { c: 0, text: 0, kept: 0, spacing: 0 }
-let changedFiles = 0
+  const totals = { c: 0, text: 0, kept: 0, spacing: 0 }
+  const changed = []
 
-for (const file of files) {
-  const result = scan(file)
-  for (const key of Object.keys(totals)) totals[key] += result.stats[key]
-  const changed = result.stats.c + result.stats.text + result.stats.spacing > 0
-  if (!changed) continue
-  changedFiles++
-  console.log(
-    `${file.padEnd(16)} 补 c=${result.stats.c} text=${result.stats.text} 原语言=${result.stats.kept} 间距规范化=${result.stats.spacing}`
-  )
-  if (write) writeFileSync(result.path, result.next, 'utf8')
+  for (const file of files) {
+    const result = scan(file)
+    for (const key of Object.keys(totals)) totals[key] += result.stats[key]
+    if (result.stats.c + result.stats.text + result.stats.spacing === 0) continue
+    changed.push({ file, ...result.stats })
+    if (write) writeFileSync(result.path, result.next, 'utf8')
+  }
+
+  return { totals, changed, pending: totals.c + totals.text + totals.spacing }
 }
 
-console.log(
-  `\n合计：补 c ${totals.c} 个、补 text ${totals.text} 个；原有语言 ${totals.kept} 个（其中间距规范化 ${totals.spacing} 个）；涉及 ${changedFiles} 个文件` +
-    (write ? '（已写入）' : '（只报告，加 --write 才改）')
-)
+// 只有直接 `node scripts/kb-codelang.mjs` 才走 CLI；被 intake-verify 引用时只导出函数
+const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))
 
-// 不带 --write 时当门禁用：还有待改的围栏就让 CI 红，避免规范被新内容重新破坏
-if (!write && totals.c + totals.text + totals.spacing > 0) {
-  console.error('发现不合规的代码围栏，请运行 node scripts/kb-codelang.mjs --write 修正')
-  process.exitCode = 1
+if (isMain) {
+  const write = process.argv.includes('--write')
+  const { totals, changed, pending } = checkCodeFences({ write })
+
+  for (const item of changed) {
+    console.log(
+      `${item.file.padEnd(16)} 补 c=${item.c} text=${item.text} 原语言=${item.kept} 间距规范化=${item.spacing}`
+    )
+  }
+
+  console.log(
+    `\n合计：补 c ${totals.c} 个、补 text ${totals.text} 个；原有语言 ${totals.kept} 个（其中间距规范化 ${totals.spacing} 个）；涉及 ${changed.length} 个文件` +
+      (write ? '（已写入）' : '（只报告，加 --write 才改）')
+  )
+
+  // 不带 --write 时当门禁用：还有待改的围栏就让调用方红，避免规范被新内容重新破坏
+  if (!write && pending > 0) {
+    console.error('发现不合规的代码围栏，请运行 node scripts/kb-codelang.mjs --write 修正')
+    process.exitCode = 1
+  }
 }

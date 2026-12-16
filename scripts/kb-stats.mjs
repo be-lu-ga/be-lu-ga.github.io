@@ -277,15 +277,32 @@ const serialized = `${JSON.stringify(stats, null, 2)}\n`
 const tokenProblems = auditTokens(stats)
 const checkOnly = process.argv.includes('--check')
 
+/** 结构相等：按解析后的对象比，不按字节比 —— Windows 检出会把文件换成 CRLF，字节比较会误报 */
+function sameJson(a, b) {
+  if (a === b) return true
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false
+  if (Array.isArray(a) !== Array.isArray(b)) return false
+  const keys = Object.keys(a)
+  if (keys.length !== Object.keys(b).length) return false
+  return keys.every((key) => sameJson(a[key], b[key]))
+}
+
 if (checkOnly) {
-  const current = existsSync(DATA) ? readFileSync(DATA, 'utf8') : ''
-  if (current !== serialized || tokenProblems.length) {
-    if (current !== serialized) {
+  const raw = existsSync(DATA) ? readFileSync(DATA, 'utf8') : ''
+  let current = null
+  try {
+    current = raw.trim() ? JSON.parse(raw) : null
+  } catch {
+    current = null
+  }
+  const consistent = sameJson(current, stats)
+  if (!consistent || tokenProblems.length) {
+    if (!consistent) {
       console.log('[kb-stats] docs/.vitepress/data/site-stats.json 与正文派生结果不一致，请运行 npm run gen:stats')
-      const before = current ? JSON.parse(current) : {}
+      const before = flatten(current ?? {})
       for (const [key, value] of Object.entries(flatten(stats))) {
-        const oldValue = flatten(before)[key]
-        if (oldValue !== value) console.log(`   ${key}: ${oldValue} → ${value}`)
+        const oldValue = before[key]
+        if (!sameJson(oldValue, value)) console.log(`   ${key}: ${oldValue} → ${value}`)
       }
     }
     for (const problem of tokenProblems) console.log(`[kb-stats] ${problem}`)

@@ -32,7 +32,7 @@ docs/
 - 新增笔记的接入流程见 [T3.4 工作流](docs/DESIGN/T3.4-KNOWLEDGE-INTAKE-WORKFLOW.md)：
   - `npm run intake -- <文件路径>`：只读审计，产出 8 节关联报告（Topic / Concept / 相关笔记 / MOC / 新建建议，附理由与依据）；
   - 人工确认后 `npm run intake -- <文件路径> --apply`：通过四道闸门后补 frontmatter、写入 `related`、追加「关联」小节；闸门为元数据 issue 非 0、文件未提交（`??`）、`related` 超过 5 条、正文已有 `## 关联` 但未加 `--replace-links`；
-  - `npm run intake:audit` 全量体检；`npm run intake:verify` 一条命令跑完构建 + 元数据 + 反链 + 链接锚点 + 重复 + 搜索索引 + viewport 七项验收。
+  - `npm run intake:audit` 全量体检；`npm run intake:verify` 一条命令跑完构建 + 元数据 + 反链 + 链接锚点 + 重复 + 搜索索引 + 代码围栏 + viewport + 仓库卫生九项验收。
 
 ## Research 论文精读
 
@@ -97,7 +97,7 @@ npm run test:backlinks    # 反链生成器的单元测试
 npm run intake:verify     # 一条命令跑完构建与全部验收项
 ```
 
-`intake:verify` 的验收项里包含「站点数据生成 / 站点数据一致」（统计数字从正文派生，不手写）、「仓库卫生」（单文件 > 10 MB 警告、> 90 MB 直接失败）。
+`intake:verify` 的验收项里包含「站点数据生成 / 站点数据一致」（统计数字从正文派生，不手写）、「代码围栏语言标记」（由 `scripts/kb-codelang.mjs` 判定，两个部署工作流自动继承，见 §五）、「仓库卫生」（单文件 > 10 MB 警告、> 90 MB 直接失败）。
 
 ## 更新做题状态
 
