@@ -23,3 +23,5 @@ audit/
 .tmp-audit/
 # 根目录下 vitepress 在仓库根跑命令时生成的缓存
 /.vitepress/
+# 题解「进阶解法」补丁脚本的本地工作区（一次性脚本，不入库）
+.pta-check/

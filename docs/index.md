@@ -16,15 +16,15 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <p class="r-coord">Silicon · Embedded · Systems · AI</p>
       <h1 class="r-slogan">Learning is a journey.<br />Knowledge is its trace.</h1>
       <p class="r-lead">一个持续学习、研究与实验的个人知识空间：把课程笔记、题解与工程实验，整理成可以检索、可以回看、可以连接的体系。</p>
-      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 343 道题、47 章教程、35 篇英语精读、7 篇论文精读、5 个项目档案、4 份数学分析 PDF，以及线代 7 章、4 个专题与 25 节速查</p>
+      <p class="r-hint"><kbd>Ctrl</kbd><kbd>K</kbd> 搜索 __KBSTAT:pta.total__ 道题、__KBSTAT:stm32.chapters__ 章教程、__KBSTAT:english.articles__ 篇英语资料、__KBSTAT:research.notes__ 篇论文精读、__KBSTAT:projects.archives__ 个项目档案、__KBSTAT:math.pdfs__ 份数学分析 PDF，以及线代 __KBSTAT:linearAlgebra.chapters__ 章、__KBSTAT:linearAlgebra.topics__ 个专题与 __KBSTAT:linearAlgebra.cheatsheetSections__ 节速查</p>
     </div>
     <aside class="r-stack" aria-label="技术栈铭牌">
       <p class="r-stack-head"><span>System stack</span><span class="r-stack-ver">RYSTA · 2.0</span></p>
       <ul class="r-stack-list">
-        <li><span class="r-stack-id">LANG</span><span class="r-stack-name">C 语言与计算导论</span><span class="r-stack-meta">343 题</span></li>
-        <li><span class="r-stack-id">MCU</span><span class="r-stack-name">STM32 嵌入式</span><span class="r-stack-meta">47 章</span></li>
-        <li><span class="r-stack-id">MOTION</span><span class="r-stack-name">机器人队培训</span><span class="r-stack-meta">6 讲</span></li>
-        <li><span class="r-stack-id">BUILD</span><span class="r-stack-name">开源项目档案</span><span class="r-stack-meta">5 份</span></li>
+        <li><span class="r-stack-id">LANG</span><span class="r-stack-name">C 语言与计算导论</span><span class="r-stack-meta">__KBSTAT:pta.total__ 题</span></li>
+        <li><span class="r-stack-id">MCU</span><span class="r-stack-name">STM32 嵌入式</span><span class="r-stack-meta">__KBSTAT:stm32.chapters__ 章</span></li>
+        <li><span class="r-stack-id">MOTION</span><span class="r-stack-name">机器人队培训</span><span class="r-stack-meta">__KBSTAT:rc.lectures__ 讲</span></li>
+        <li><span class="r-stack-id">BUILD</span><span class="r-stack-name">开源项目档案</span><span class="r-stack-meta">__KBSTAT:projects.archives__ 份</span></li>
       </ul>
       <p class="r-stack-foot"><span class="r-stack-dot" aria-hidden="true"></span>Learning in progress</p>
     </aside>
@@ -68,7 +68,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-main">
           <h3 class="r-course-name">计算导论与程序设计 <span class="r-kind">Course</span></h3>
           <p class="r-course-desc">从计算机基础、C 语言语法一路到指针、文件，再到操作系统、网络、数据库与信息安全，一门课把复习笔记、PTA 题解和速查专题串起来。</p>
-          <p class="r-metrics">11 章笔记 · 易错点总表 · 3 个正式题集 343 题 + 补充题集 5 题 · 3 篇专题</p>
+          <p class="r-metrics">__KBSTAT:notes.chapters__ 章笔记 · 易错点总表 · 4 个题集共 __KBSTAT:pta.total__ 题（已通过 __KBSTAT:pta.ac__）· __KBSTAT:c.topics__ 篇专题</p>
         </div>
         <div class="r-course-links">
           <a href="/c/notes/ch01">第 1 章 <span aria-hidden="true">→</span></a>
@@ -79,7 +79,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-main">
           <h3 class="r-course-name">STM32 嵌入式 <span class="r-kind">Course</span></h3>
           <p class="r-course-desc">从点亮一颗灯到交付一个系统，覆盖裸机驱动、可靠性与 RTOS、多平台连接、运动控制和项目实战。</p>
-          <p class="r-metrics">47 章（9 个部分）+ 6 附录 · 57 张原理图 · 15 个动画 · 13 套测验</p>
+          <p class="r-metrics">__KBSTAT:stm32.chapters__ 章（__KBSTAT:stm32.parts__ 个部分）+ __KBSTAT:stm32.appendices__ 附录 · __KBSTAT:stm32.figures__ 张原理图 · __KBSTAT:stm32.animations__ 个动画 · __KBSTAT:stm32.quizzes__ 套测验</p>
         </div>
         <div class="r-course-links">
           <a href="/stm32/onramp/00-from-box-to-blink">从开箱到点灯 <span aria-hidden="true">→</span></a>
@@ -90,7 +90,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-main">
           <h3 class="r-course-name">机器人队嵌入式培训 <span class="r-kind">Course</span></h3>
           <p class="r-course-desc">2026 秋招培训：从工程结构、工具链到 MCU 与电机控制，边学边烧板，课件与可运行例程双向互链。</p>
-          <p class="r-metrics">6 讲课件 · 14 个可烧录例程</p>
+          <p class="r-metrics">__KBSTAT:rc.lectures__ 讲课件 · __KBSTAT:rc.examples__ 个可烧录例程</p>
         </div>
         <div class="r-course-links">
           <a href="/rc-embedded/lectures/01-intro">第 1 讲导论 <span aria-hidden="true">→</span></a>
@@ -100,8 +100,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">英语四六级复习资料 <span class="r-kind">Resource</span></h3>
-          <p class="r-course-desc">把词汇、精读、翻译与作文并排整理：240 组主题词、35 篇外刊精读、18 类翻译语言点、可直接背的模板与范文，另附 7 页做题手册。</p>
-          <p class="r-metrics">240 组词汇 · 35 篇精读 · 10 篇翻译 · 18 类语言点 · 7 页手册</p>
+          <p class="r-course-desc">把词汇、精读、翻译与作文并排整理：240 组主题词、__KBSTAT:english.readings__ 篇外刊精读、18 类翻译语言点、可直接背的模板与范文，另附 7 页做题手册。</p>
+          <p class="r-metrics">240 组词汇 · __KBSTAT:english.readings__ 篇精读 · 10 篇翻译 · 18 类语言点 · 7 页手册</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/english/vocabulary/">词汇总览 <span aria-hidden="true">→</span></a>
@@ -113,7 +113,7 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-main">
           <h3 class="r-course-name">数学分析资料 <span class="r-kind">Resource</span></h3>
           <p class="r-course-desc">把分类题解、积分专题、积分表与高等数学拾遗放在一处：从系统刷题到思路拓展，四份原版 PDF 按需要直接打开。</p>
-          <p class="r-metrics">4 份原版 PDF · 合计 1254 页 · 999 + 208 + 43 + 4 页</p>
+          <p class="r-metrics">__KBSTAT:math.pdfs__ 份原版 PDF · 合计 1254 页 · 999 + 208 + 43 + 4 页</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/mathematical-analysis/">资料总览 <span aria-hidden="true">→</span></a>
@@ -123,8 +123,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">线性代数复习 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">先用 7 章分章梳理和 4 个综合专题建立体系，再用 9 页 25 节公式速查默写判定条件与易错边界；另配 278 页分类题集，历年真题解答统一折叠。</p>
-          <p class="r-metrics">7 章梳理 · 4 个综合专题 · 25 节速查 · 8 处校注 · 3 份原版 PDF</p>
+          <p class="r-course-desc">先用 __KBSTAT:linearAlgebra.chapters__ 章分章梳理和 __KBSTAT:linearAlgebra.topics__ 个综合专题建立体系，再用 9 页 __KBSTAT:linearAlgebra.cheatsheetSections__ 节公式速查默写判定条件与易错边界；另配 278 页分类题集，历年真题解答统一折叠。</p>
+          <p class="r-metrics">__KBSTAT:linearAlgebra.chapters__ 章梳理 · __KBSTAT:linearAlgebra.topics__ 个综合专题 · __KBSTAT:linearAlgebra.cheatsheetSections__ 节速查 · 8 处校注 · __KBSTAT:linearAlgebra.pdfs__ 份原版 PDF</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/linear-algebra/">复习总览 <span aria-hidden="true">→</span></a>

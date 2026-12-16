@@ -1,7 +1,7 @@
 ---
 type: index
 domain: learn
-description: C 语言课程总览：11 章复习笔记、343 道 PTA 题解与 3 篇速查专题。
+description: C 语言课程总览：11 章复习笔记、PTA 题解与 3 篇速查专题。
 ---
 
 # 💻 计算导论与程序设计（C 语言）

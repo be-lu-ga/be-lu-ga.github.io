@@ -35,6 +35,10 @@ jobs:
       - name: Build site
         run: npm run build:docs
 
+      # 预览同样过门禁：坏页面在 PR 阶段就拦住，别等合并。
+      - name: Verify content gates
+        run: node scripts/intake-verify.mjs --no-build
+
       - name: Deploy preview to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -17,37 +17,37 @@ updated: 2026-12-15
   <a class="learn-card" href="/c/">
     <span class="learn-kicker">Course · 计算导论</span>
     <h2>C 语言与程序设计</h2>
-    <p>11 章复习笔记、3 个正式题集共 343 道 PTA 题解（另有补充题集 5 题单独统计）、3 篇速查专题：考试与写代码的底子。</p>
+    <p>11 章复习笔记、4 个题集共 __KBSTAT:pta.total__ 道 PTA 题解（已通过 __KBSTAT:pta.ac__）、3 篇速查专题：考试与写代码的底子。</p>
     <span class="learn-go">进入 C 语言 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/stm32/">
     <span class="learn-kicker">Course · 嵌入式</span>
     <h2>STM32 嵌入式</h2>
-    <p>47 章教程 + 6 附录 + 4 份速查表：从点亮一颗灯到 RTOS、多平台与运动控制。</p>
+    <p>__KBSTAT:stm32.chapters__ 章教程 + __KBSTAT:stm32.appendices__ 附录 + __KBSTAT:stm32.cheatsheets__ 份速查表：从点亮一颗灯到 RTOS、多平台与运动控制。</p>
     <span class="learn-go">进入 STM32 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/rc-embedded/">
     <span class="learn-kicker">Training · 机器人队</span>
     <h2>机器人队嵌入式培训</h2>
-    <p>2026 秋招新培训：6 讲课件 + 14 个可烧录例程，裸机入门与实战例程的逐字收录。</p>
+    <p>2026 秋招新培训：__KBSTAT:rc.lectures__ 讲课件 + __KBSTAT:rc.examples__ 个可烧录例程，裸机入门与实战例程的逐字收录。</p>
     <span class="learn-go">进入培训 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/learn/english/">
     <span class="learn-kicker">Resource · 四六级</span>
     <h2>英语复习资料</h2>
-    <p>240 组主题词、35 篇精读、18 类翻译语言点、作文模板与 10 篇范文：四六级考前冲刺。</p>
+    <p>240 组主题词、__KBSTAT:english.readings__ 篇精读、18 类翻译语言点、作文模板与 10 篇范文：四六级考前冲刺。</p>
     <span class="learn-go">进入英语 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/learn/mathematical-analysis/">
     <span class="learn-kicker">Resource · 数学基础</span>
     <h2>数学分析</h2>
-    <p>4 份原版 PDF：工科数学分析分类题解、积分精选、积分表与公式推导、高等数学拾遗。</p>
+    <p>__KBSTAT:math.pdfs__ 份原版 PDF：工科数学分析分类题解、积分精选、积分表与公式推导、高等数学拾遗。</p>
     <span class="learn-go">进入数学分析 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/learn/linear-algebra/">
     <span class="learn-kicker">Course · 数学基础</span>
     <h2>线性代数</h2>
-    <p>7 章系统梳理、4 个综合专题与 25 节公式速查：从行列式到二次型，带真题折叠解答和考前校注。</p>
+    <p>__KBSTAT:linearAlgebra.chapters__ 章系统梳理、__KBSTAT:linearAlgebra.topics__ 个综合专题与 __KBSTAT:linearAlgebra.cheatsheetSections__ 节公式速查：从行列式到二次型，带真题折叠解答和考前校注。</p>
     <span class="learn-go">进入线性代数 <span aria-hidden="true">→</span></span>
   </a>
 </div>
