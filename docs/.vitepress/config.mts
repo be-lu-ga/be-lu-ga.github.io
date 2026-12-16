@@ -362,6 +362,17 @@ export default defineConfig({
       }
     },
     config(md) {
+      // transformHtml 只替换构建出来的 HTML，SPA 切页用的是 markdown 编译出来的 chunk，
+      // 那里面还是 __KBSTAT:<key>__ 原文 —— 从章节页返回首页时就会露出占位符，
+      // 长串把首页的表格挤成一行一个字。所以解析前先把占位符换掉，两条路径都干净。
+      md.core.ruler.before('normalize', 'kbstat-tokens', (state) => {
+        if (!state.src.includes('__KBSTAT:')) return
+        state.src = state.src.replace(
+          /__KBSTAT:([A-Za-z0-9_.]+)__/g,
+          (whole: string, key: string) => STAT_TOKENS[key] ?? whole
+        )
+      })
+
       // 正文里指向 docs/public 静态页（.html / .pdf）的链接同样要整页跳转（侧栏 / 导航里的在 theme/index.ts 里处理）
       const defaultLink = md.renderer.rules.link_open
         ?? ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
