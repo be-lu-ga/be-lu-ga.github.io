@@ -1,6 +1,6 @@
 ---
 title: 数学分析资料
-description: 数学分析原版 PDF 资料入口：工科数学分析分类习题、积分精选题集与讲义、积分表与公式推导、高等数学拾遗，四份资料直接在线阅读。
+description: 数学分析原版 PDF 资料入口：工科数学分析分类习题（Demo 1.4.2）、积分精选题集与讲义、积分表与公式推导、高等数学拾遗，四份资料直接在线阅读。
 type: index
 domain: learn
 tags:
@@ -8,7 +8,7 @@ tags:
   - 高等数学
   - 原版资料
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 aside: false
 ---
 
@@ -16,12 +16,14 @@ aside: false
 
 > 四份原版 PDF，对应四种学习场景：系统刷题、专题突破、公式查阅与思路拓展。正文、例题和公式推导全部保留在原书里，这里只做资料入口。
 
+> 2026-12-16 更新：分类题集已换到 Demo 1.4.2（999 页，7 章 57 节），新增考点索引与公式附录，题号沿用 Demo 1.4.1。
+
 <div class="pdf-cards pdf-cards--two">
-  <a class="pdf-card" href="/learn/mathematical-analysis/analysis-demo-1.3.0-electronic.pdf" target="_blank" rel="noopener noreferrer">
-    <span class="pdf-card-badge">785 页 · Demo 1.3.0</span>
+  <a class="pdf-card" href="/learn/mathematical-analysis/analysis-demo-1.4.2-electronic.pdf" target="_blank" rel="noopener noreferrer">
+    <span class="pdf-card-badge">999 页 · Demo 1.4.2</span>
     <strong class="pdf-card-title">大邮分类集 · 工科数学分析</strong>
-    <span class="pdf-card-desc">按教材章节重排的工科数学分析分类习题与解析，覆盖极限、连续、一元与多元微积分、常微分方程、无穷级数，分习题篇与解答篇。</span>
-    <span class="pdf-card-keywords">关键词：工科数学分析，大邮分类集，高等数学，考研数学，期末复习，极限，微积分，无穷级数，常微分方程</span>
+    <span class="pdf-card-desc">按《工科数学分析基础》第四版章节重排的工科数学分析分类习题：7 章 57 节，覆盖极限、连续、一元与多元微积分、常微分方程、无穷级数；每章按考点统计考频，配答案速查、详解、考点索引与公式附录。</span>
+    <span class="pdf-card-keywords">关键词：工科数学分析，大邮分类集，高等数学，考研数学，期末复习，极限，微积分，无穷级数，常微分方程，考点索引，公式附录</span>
   </a>
   <a class="pdf-card" href="/learn/mathematical-analysis/integral-selection-v0.2.3.pdf" target="_blank" rel="noopener noreferrer">
     <span class="pdf-card-badge">208 页 · v0.2.3</span>

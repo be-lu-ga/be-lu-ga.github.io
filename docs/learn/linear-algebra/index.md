@@ -50,12 +50,14 @@ related:
 
 除了上面两份复习讲义，还可以用下面的分类题集按章刷题。它与本站整理的内容互为补充，正文完整保留在原版 PDF 中。
 
+> 2026-12-16 更新：分类题集已换到 Demo 1.4.2（278 页，9 章 37 节），补全多解题的次考点，新增考点索引与公式附录，题号沿用 Demo 1.4.1。
+
 <div class="pdf-cards">
-  <a class="pdf-card" href="/learn/linear-algebra/linear-algebra-demo-1.3.0-electronic.pdf" target="_blank" rel="noopener noreferrer">
-    <span class="pdf-card-badge">264 页 · Demo 1.3.0</span>
+  <a class="pdf-card" href="/learn/linear-algebra/linear-algebra-demo-1.4.2-electronic.pdf" target="_blank" rel="noopener noreferrer">
+    <span class="pdf-card-badge">278 页 · Demo 1.4.2</span>
     <strong class="pdf-card-title">大邮分类集 · 线性代数</strong>
-    <span class="pdf-card-desc">按教材章节重排的线性代数分类习题与解析，覆盖行列式、矩阵、向量组与线性方程组、特征值、二次型、空间解析几何及线性空间。</span>
-    <span class="pdf-card-keywords">关键词：线性代数，大邮分类集，行列式，矩阵，向量组，线性方程组，特征值，特征向量，二次型，空间解析几何，线性空间，线性变换，考研数学，期末复习</span>
+    <span class="pdf-card-desc">按《线性代数与几何》第二版章节重排的线性代数分类习题与解析：9 章 37 节，覆盖行列式、矩阵、向量代数与空间解析几何、向量组的线性相关性与线性方程组、特征值、二次型、空间曲面与曲线、线性空间与线性变换；每章按考点统计考频，配答案速查、详解、考点索引与公式附录。</span>
+    <span class="pdf-card-keywords">关键词：线性代数，大邮分类集，行列式，矩阵，向量组，线性方程组，特征值，特征向量，二次型，空间解析几何，线性空间，线性变换，考点索引，公式附录，考研数学，期末复习</span>
   </a>
 </div>
 

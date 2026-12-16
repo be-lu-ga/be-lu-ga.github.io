@@ -113,17 +113,17 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
         <div class="r-course-main">
           <h3 class="r-course-name">数学分析资料 <span class="r-kind">Resource</span></h3>
           <p class="r-course-desc">把分类题解、积分专题、积分表与高等数学拾遗放在一处：从系统刷题到思路拓展，四份原版 PDF 按需要直接打开。</p>
-          <p class="r-metrics">4 份原版 PDF · 合计 1040 页 · 785 + 208 + 43 + 4 页</p>
+          <p class="r-metrics">4 份原版 PDF · 合计 1254 页 · 999 + 208 + 43 + 4 页</p>
         </div>
         <div class="r-course-links">
           <a href="/learn/mathematical-analysis/">资料总览 <span aria-hidden="true">→</span></a>
-          <a href="/learn/mathematical-analysis/analysis-demo-1.3.0-electronic.pdf" target="_blank" rel="noopener noreferrer">工科数分 PDF <span aria-hidden="true">↗</span></a>
+          <a href="/learn/mathematical-analysis/analysis-demo-1.4.2-electronic.pdf" target="_blank" rel="noopener noreferrer">工科数分 PDF <span aria-hidden="true">↗</span></a>
         </div>
       </li>
       <li class="r-course">
         <div class="r-course-main">
           <h3 class="r-course-name">线性代数复习 <span class="r-kind">Course</span></h3>
-          <p class="r-course-desc">先用 7 章分章梳理和 4 个综合专题建立体系，再用 9 页 25 节公式速查默写判定条件与易错边界；另配 264 页分类题集，历年真题解答统一折叠。</p>
+          <p class="r-course-desc">先用 7 章分章梳理和 4 个综合专题建立体系，再用 9 页 25 节公式速查默写判定条件与易错边界；另配 278 页分类题集，历年真题解答统一折叠。</p>
           <p class="r-metrics">7 章梳理 · 4 个综合专题 · 25 节速查 · 8 处校注 · 3 份原版 PDF</p>
         </div>
         <div class="r-course-links">
