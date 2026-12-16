@@ -5,16 +5,21 @@
 
 .DESCRIPTION
   1) D:\日常学习\计算导论与程序设计\*.html  → docs/public/c/         （只拷仍要发布的；复习笔记/知识点总目录/专题页/旧演示页见 $skipHtml）
-  2) output\pta\<题集>\**\*.md               → docs/c/pta/<题集>/...    （index.md 为题集总览页；重写 file:/// 与 ~/ 图片链接；转义裸露的 `<`）
+  2) content\pta\<题集>\**\*.md              → docs/c/pta/<题集>/...    （index.md 为题集总览页；重写 file:/// 与 ~/ 图片链接；转义裸露的 `<`）
      其中指向《C语言复习笔记.html#锚点》的「复习笔记」链接改指 Markdown 版 /c/notes/<章>#锚点（锚点 id 在转换时原样保留）。
-  3) output\pta\raw\images\*                 → docs/public/c/c/pta-images/ （题面图片）
+  3) content\pta\raw\images\*                → docs/public/c/c/pta-images/ （题面图片）
   4) 用 VitePress 的渲染器 + Vue 编译器把 docs/c/pta 全部编译一遍，有页面失败就中止（否则 vitepress build 会报难懂的错误）。
   docs/c/pta 与 docs/public/c/pta-images 完全是派生内容，每次同步前先清空；docs/public 里的其它文件只覆盖不删除。
+
+  为什么源头在 content/pta 而不是工作区的 output/pta：
+  output/pta 是抓取流水线的工作目录（含 anno/solutions/tools 等中间产物，且不在任何 git 仓库里），
+  直接同步等于把站点内容建在一个没有历史的地方。content/pta 入库，改题先改这里，才有 diff 与回滚。
+  流水线产出新题后，把对应题集目录从 output/pta 提升到 content/pta，再跑 npm run sync。
 #>
 [CmdletBinding()]
 param(
   [string]$NotesDir = 'D:\日常学习\计算导论与程序设计',
-  [string]$PtaDir   = (Join-Path $PSScriptRoot '..\output\pta'),
+  [string]$PtaDir   = (Join-Path $PSScriptRoot 'content\pta'),
   [string]$Docs     = (Join-Path $PSScriptRoot 'docs'),
   [switch]$SkipVueCheck                                   # 跳过第 4 步（快，但构建时才可能发现坏页面）
 )

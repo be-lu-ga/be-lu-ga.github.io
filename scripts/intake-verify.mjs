@@ -9,6 +9,7 @@
  *   5. 重复 Topic/Concept        knowledge-intake 的 audit（--audit 同源逻辑）
  *   6. 本地搜索索引              dist 里的 localSearchIndex 完整性
  *   7. 移动端（可选）            --mobile 且装了 playwright 时用 390×844 实测横向溢出
+ *   8. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
  *
  * 用法：
  *   node scripts/intake-verify.mjs            # 全量（含构建，约 1 分钟）
@@ -17,7 +18,7 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContext, scanDuplicates } from './knowledge-intake.mjs'
@@ -140,17 +141,75 @@ function checkViewportMeta() {
   return missing.length === 0
 }
 
+/**
+ * 仓库卫生：题解内容源头 + 单个文件体积。
+ * content/pta 是 docs/c/pta 的内容源头，丢了它等于站点内容的唯一正本丢了（派生目录随时可重建）。
+ * 体积两道线：> 10 MB 提示（GitHub 建议单文件别太大），> 90 MB 直接失败（GitHub 硬上限 100 MB，留余量）。
+ */
+function checkRepoHygiene() {
+  const problems = []
+  const notes = []
+  const ptaRoot = join(ROOT, 'content/pta')
+  let ptaMd = 0
+  if (!existsSync(ptaRoot)) {
+    problems.push('content/pta 不存在（题解内容源头缺失）')
+  } else {
+    const walk = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name)
+        if (entry.isDirectory()) walk(full)
+        else if (entry.name.endsWith('.md')) ptaMd += 1
+      }
+    }
+    walk(ptaRoot)
+    if (ptaMd < 100) problems.push(`content/pta 只有 ${ptaMd} 篇 md，明显少于应有的 352 篇`)
+  }
+
+  const SKIP = new Set(['.git', 'node_modules', 'dist', 'cache', '.playwright-cli'])
+  const heavy = []
+  const walkSize = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (SKIP.has(entry.name)) continue
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) walkSize(full)
+      else if (entry.isFile()) {
+        const mb = statSync(full).size / 1024 / 1024
+        if (mb > 10) heavy.push({ file: full.slice(ROOT.length).replace(/\\/g, '/'), mb: Math.round(mb * 100) / 100 })
+      }
+    }
+  }
+  walkSize(ROOT)
+  heavy.sort((a, b) => b.mb - a.mb)
+  for (const item of heavy) {
+    if (item.mb > 90) problems.push(`${item.file} 有 ${item.mb} MB，超过 GitHub 单文件上限`)
+    else notes.push(`${item.file} ${item.mb} MB`)
+  }
+
+  const ok = problems.length === 0
+  const output = problems.length
+    ? problems.join('；')
+    : `${ptaMd} 篇题解源头就位${notes.length ? `；大文件 ${notes.length} 个（提示，不阻断）：${notes.join('、')}` : ''}`
+  results.push({ label: '仓库卫生', ok, output })
+  console.log(`${ok ? '✅' : '❌'} 仓库卫生 — ${output}`)
+  return ok
+}
+
 async function main() {
   console.log(`[verify] 验收开始 · ${new Date().toLocaleString('zh-CN', { hour12: false })}`)
   const skipBuild = args.has('--no-build')
   let ok = true
-  if (!skipBuild) ok = run('VitePress 构建', process.execPath, ['node_modules/vitepress/bin/vitepress.js', 'build', 'docs']) && ok
+  if (!skipBuild) {
+    ok = run('站点数据生成', process.execPath, ['scripts/kb-stats.mjs']) && ok
+    ok = run('VitePress 构建', process.execPath, ['node_modules/vitepress/bin/vitepress.js', 'build', 'docs']) && ok
+  }
+  ok = run('站点数据一致', process.execPath, ['scripts/kb-stats.mjs', '--check']) && ok
   ok = run('元数据', process.execPath, ['scripts/check-metadata.mjs']) && ok
   ok = run('反向链接数据', process.execPath, ['scripts/check-backlinks.mjs']) && ok
   ok = run('链接与锚点', process.execPath, ['scripts/check-links.mjs']) && ok
   ok = (await checkDuplicates()) && ok
   ok = checkSearchIndex() && ok
   ok = checkViewportMeta() && ok
+  ok = checkRepoHygiene() && ok
   ok = (await checkMobile()) && ok
 
   const report = { ok, checkedAt: new Date().toISOString(), results }

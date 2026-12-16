@@ -32,6 +32,11 @@ jobs:
       - name: Build site
         run: npm run build:docs
 
+      # 部署前复检：复用刚构建的 dist，不再重建。
+      # 任何一项不过就中止，线上保持上一版，而不是把坏内容推上去。
+      - name: Verify content gates
+        run: node scripts/intake-verify.mjs --no-build
+
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

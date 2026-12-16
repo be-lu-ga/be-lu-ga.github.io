@@ -1,0 +1,201 @@
+{
+  "pta": {
+    "total": 348,
+    "ac": 53,
+    "unsubmitted": 295,
+    "unknown": 0,
+    "snapshot": "2026-12-16",
+    "sets": [
+      {
+        "name": "数据结构实验指导C语言版",
+        "total": 225,
+        "ac": 0,
+        "unsubmitted": 225,
+        "unknown": 0
+      },
+      {
+        "name": "计算导论与程序设计2026习题集",
+        "total": 103,
+        "ac": 35,
+        "unsubmitted": 68,
+        "unknown": 0
+      },
+      {
+        "name": "2026新增作业集",
+        "total": 15,
+        "ac": 13,
+        "unsubmitted": 2,
+        "unknown": 0
+      },
+      {
+        "name": "2026-t2-第二次机考",
+        "total": 5,
+        "ac": 5,
+        "unsubmitted": 0,
+        "unknown": 0
+      }
+    ]
+  },
+  "notes": {
+    "chapters": 11
+  },
+  "stm32": {
+    "chapters": 47,
+    "parts": 9,
+    "appendices": 6,
+    "cheatsheets": 4,
+    "figures": 57,
+    "animations": 14,
+    "quizzes": 13
+  },
+  "english": {
+    "articles": 22,
+    "readings": 7
+  },
+  "research": {
+    "notes": 7
+  },
+  "projects": {
+    "archives": 5
+  },
+  "math": {
+    "pdfs": 4
+  },
+  "linearAlgebra": {
+    "chapters": 7,
+    "topics": 5,
+    "cheatsheetSections": 25,
+    "pdfs": 3
+  },
+  "c": {
+    "topics": 3
+  },
+  "rc": {
+    "lectures": 6,
+    "examples": 14
+  },
+  "knowledge": {
+    "topics": 3,
+    "maps": 2,
+    "concepts": 5
+  },
+  "maturity": {
+    "pages": 551,
+    "withStatus": 32,
+    "seedling": 20,
+    "growing": 12,
+    "evergreen": 0,
+    "missing": 519,
+    "derived": {
+      "seedling": 21,
+      "growing": 463,
+      "evergreen": 35
+    },
+    "queue": [
+      {
+        "page": "/c/notes/ch04",
+        "inbound": 191,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/10-interrupts-nvic-exti",
+        "inbound": 89,
+        "derived": "growing"
+      },
+      {
+        "page": "/c/notes/ch06",
+        "inbound": 86,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/08-architecture-memory-clock",
+        "inbound": 86,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/09-gpio",
+        "inbound": 76,
+        "derived": "growing"
+      },
+      {
+        "page": "/c/notes/ch03",
+        "inbound": 75,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/13-uart-framed-protocol",
+        "inbound": 75,
+        "derived": "growing"
+      },
+      {
+        "page": "/c/notes/ch05",
+        "inbound": 70,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/14-dma",
+        "inbound": 68,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/12-timers-pwm",
+        "inbound": 55,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v2-reliability/19-watchdog-reset-hardfault",
+        "inbound": 53,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v4-platforms/28-chip-migration-differences",
+        "inbound": 47,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v3-rtos/22-tasks-tcb-scheduler",
+        "inbound": 44,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v4-platforms/34-multicore-cache",
+        "inbound": 44,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/17-flash-iap-ota",
+        "inbound": 41,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v6-labs-projects/40-lab-method-instruments",
+        "inbound": 41,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v0-foundations/06-linker-startup-map",
+        "inbound": 40,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v2-reliability/18-low-power",
+        "inbound": 40,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v1-drivers/16-i2c-spi",
+        "inbound": 39,
+        "derived": "growing"
+      },
+      {
+        "page": "/stm32/v3-rtos/24-queue-semaphore-notification",
+        "inbound": 38,
+        "derived": "growing"
+      }
+    ]
+  },
+  "site": {
+    "pages": 551,
+    "publicPages": 0
+  }
+}

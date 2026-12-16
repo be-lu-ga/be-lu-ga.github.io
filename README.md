@@ -70,12 +70,21 @@ docs/
 
 ```bash
 npm install
-npm run dev      # 先在 output/pta 同步题解，再启动 dev server（:5173）
+npm run dev      # 先在 content/pta 同步题解，再启动 dev server（:5173）
 npm run build    # 同步 + 构建
 npm run preview  # 预览构建结果（:4173）
 ```
 
-`sync-content.ps1` 依赖本机的 `D:\日常学习\计算导论与程序设计` 和 `../output/pta`，**只在 Windows 本机可用**。CI 与部署只跑 `npm run build:docs`（只构建，不同步）。
+`sync-content.ps1` 依赖本机的 `D:\日常学习\计算导论与程序设计` 和仓库内的 `content/pta`，**只在 Windows 本机可用**。CI 与部署只跑 `npm run build:docs`（只构建，不同步）。
+
+### 题解内容源头在 `content/pta/`
+
+`docs/c/pta/**` 是**派生目录**：每次 `npm run dev` / `npm run build` 都会先整目录删掉再从 `content/pta/` 重新生成。所以：
+
+- 改题解、加「进阶解法」「考点提示」这类手工增补，**改 `content/pta/` 里对应的 `.md`**，不要改 `docs/c/pta/`——后者下次同步就没了。
+- 抓取流水线（`output/pta/`，不在任何 git 仓库里）产出新题后，把对应题集目录从 `output/pta/<题集>` 提升到 `content/pta/<题集>`，再跑 `npm run sync`。
+- `content/pta/` 的文件**末尾不要留空行**：同步脚本按行补 `\n`，源文件尾部多一个空行会在派生页末尾多出一行。
+- 图片源头是 `content/pta/raw/images/`，同步到 `docs/public/c/pta-images/`（扩展名会被规范化成小写 `.jpg`）。
 
 ## 质量检查
 
@@ -87,6 +96,8 @@ npm run check:links       # 构建产物里的内链与锚点扫描
 npm run test:backlinks    # 反链生成器的单元测试
 npm run intake:verify     # 一条命令跑完构建与全部验收项
 ```
+
+`intake:verify` 的验收项里包含「站点数据生成 / 站点数据一致」（统计数字从正文派生，不手写）、「仓库卫生」（单文件 > 10 MB 警告、> 90 MB 直接失败）。
 
 ## 更新做题状态
 

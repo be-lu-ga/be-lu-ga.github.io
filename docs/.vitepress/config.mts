@@ -46,6 +46,28 @@ const stm32Scenes = JSON.parse(
   fs.readFileSync(path.join(docsRoot, '.vitepress', 'data', 'scenes.json'), 'utf8')
 ) as Record<string, { label: string; caption: string; fallback: string }>
 
+/**
+ * 站点数据：scripts/kb-stats.mjs 每次 build 前派生（npm run gen:stats），
+ * 正文用 __KBSTAT:<key>__ 占位，构建时替换成真数字。
+ * 这样「343 道题」「35 篇精读」这类常量不再手写，题解或资料增减后首页自己跟上。
+ */
+const siteStats = JSON.parse(
+  fs.readFileSync(path.join(docsRoot, '.vitepress', 'data', 'site-stats.json'), 'utf8')
+) as Record<string, unknown>
+
+/** 摊平成 "pta.total" → "348"；数组和对象不参与替换 */
+function flattenStats(node: unknown, prefix = '', out: Record<string, string> = {}): Record<string, string> {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return out
+  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+    const name = prefix ? `${prefix}.${key}` : key
+    if (value && typeof value === 'object') flattenStats(value, name, out)
+    else if (value !== null && value !== undefined) out[name] = String(value)
+  }
+  return out
+}
+
+const STAT_TOKENS = flattenStats(siteStats)
+
 /** STM32 教程侧栏：本站指南 → 卷 → 章 + 速查表 + 附录 */
 function buildStm32Sidebar(): DefaultTheme.SidebarItem[] {
   const groups: DefaultTheme.SidebarItem[] = [
@@ -252,6 +274,13 @@ export default defineConfig({
   // 页面标题沿用 VitePress 默认模板（页面名 | 站点名）；首页自动只用站点名，不再叠加
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
+
+  // 正文里的 __KBSTAT:<key>__ 换成 scripts/kb-stats.mjs 派生的真数字；
+  // 页面里没有令牌时直接返回原串，零开销。
+  transformHtml(code) {
+    if (!code.includes('__KBSTAT:')) return code
+    return code.replace(/__KBSTAT:([A-Za-z0-9_.]+)__/g, (whole, key: string) => STAT_TOKENS[key] ?? whole)
+  },
 
   // 搜索框在 Vue 水合完成前没有点击/快捷键监听：子页面冷启动时，用户若在水合前
   // 按 Ctrl+K 或点搜索按钮，只会看到按钮聚焦而弹不出面板。这里在 <head> 里先挂
