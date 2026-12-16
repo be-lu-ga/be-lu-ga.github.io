@@ -30,6 +30,8 @@ description: Rysta 是一个持续学习、研究与实验的个人知识空间�
     </aside>
   </header>
 
+  <ResumeCard />
+
   <section class="r-sec" aria-labelledby="r-domains-title">
     <p class="r-label">Knowledge domains</p>
     <h2 class="r-title" id="r-domains-title">四种并行的知识活动</h2>
