@@ -545,7 +545,9 @@ export default defineConfig({
             { text: '专题总览', link: '/knowledge/topics/' },
             { text: '内存与地址空间', link: '/knowledge/topics/memory-and-address-space' },
             { text: '中断、并发与实时', link: '/knowledge/topics/interrupt-and-concurrency' },
-            { text: '通信、缓冲与 DMA', link: '/knowledge/topics/communication-and-buffers' }
+            { text: '通信、缓冲与 DMA', link: '/knowledge/topics/communication-and-buffers' },
+{ text: 'C 语言：从语法到指针', link: '/knowledge/topics/c-syntax-to-pointers' },
+{ text: '信号、阻抗与采样', link: '/knowledge/topics/signal-impedance-sampling' }
           ]
         },
         {

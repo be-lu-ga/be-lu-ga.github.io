@@ -112,12 +112,14 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 两张图的分工：全景图管**领域与顺序**，组成图管**运行机制与因果**。先读哪张取决于你的问题，不存在必须的先后。
 
-## 三个主题
+## 五个主题
 
-- **总览**：[跨课程专题](/knowledge/topics/)——三个专题的导读、阅读顺序与适用场景。
+- **总览**：[跨课程专题](/knowledge/topics/)——五个专题的导读、阅读顺序与适用场景。
 - [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本、MCU 存储器映射三套说法怎么对齐。
 - [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与最坏响应时间。
 - [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列、DMA 搬运与缓冲区寿命。
+- [C 语言：从语法到指针](/knowledge/topics/c-syntax-to-pointers)——声明读法、数组退化、指针算术、结构体对齐，并落到 MCU 的寄存器与链接脚本。
+- [信号、阻抗与采样](/knowledge/topics/signal-impedance-sampling)——相量与阻抗、一阶滤波、谐振与 Q，接 ADC 采样、抗混叠与 DMA。
 
 ## 五个概念
 
@@ -131,7 +133,7 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 - **英语四六级**是资料型栏目（真题、精读、范文、模板），讲的是题面技巧，不与工程概念共用术语，所以不进 Topic / Concept。
 - **数学分析资料**是四份原版 PDF 的入口，正文在书里，这里只有阅读指引，同样不进知识层；它和电路第 6 章（非正弦周期电路）共用的傅里叶级数工具，目前仍是两处各自表述。
-- **电路基础程序设计**是正文型课程（9 章 / 49 图），已经被知识层链接到，但还没有专题页。如果要补第一张，应当是「从电路到嵌入式：信号、阻抗与采样」——把正弦稳态、谐振、二端口与 STM32 的 ADC / 滤波接起来。
+- **电路基础程序设计**是正文型课程（9 章 / 49 图），已接上专题 [信号、阻抗与采样](/knowledge/topics/signal-impedance-sampling)：正弦稳态与谐振在第 3、4 章，采样与抗混叠落到 STM32 的 ADC 与定时器。
 
 ## 项目档案
 
