@@ -202,6 +202,12 @@ function build() {
   counts.queue.sort((a, b) => b.inbound - a.inbound)
   counts.queue = counts.queue.slice(0, 20)
 
+  const publicImages = (dir) => {
+    const abs = join(DOCS, 'public', dir)
+    if (!existsSync(abs)) return 0
+    const exts = ['.png', '.jpg', '.jpeg', '.webp', '.svg']
+    return readdirSync(abs).filter((name) => exts.some((ext) => name.toLowerCase().endsWith(ext))).length
+  }
   const publicPdf = (dir) => {
     const abs = join(DOCS, 'public', dir)
     if (!existsSync(abs)) return 0
@@ -236,6 +242,11 @@ function build() {
       topics: countMd(join(DOCS, 'learn/linear-algebra/topics')),
       cheatsheetSections: countSections(join(DOCS, 'learn/linear-algebra/cheatsheet.md')),
       pdfs: publicPdf('learn/linear-algebra')
+    },
+    circuit: {
+      chapters: countMd(join(DOCS, 'learn/circuit-programming/chapters')),
+      figures: publicImages('learn/circuit-programming/figures'),
+      sourcePages: 113
     },
     c: { topics: countMd(join(DOCS, 'c/topics')) },
     rc: { lectures: countMd(join(DOCS, 'rc-embedded/lectures')), examples: countMd(join(DOCS, 'rc-embedded/examples')) },

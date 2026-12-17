@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 533,
-    "contentEdges": 1868,
-    "relatedEdges": 286,
-    "targets": 533,
+    "pages": 535,
+    "contentEdges": 1886,
+    "relatedEdges": 296,
+    "targets": 535,
     "unresolved": 0
   },
   "index": {
@@ -61,6 +61,14 @@
           "anchors": [],
           "texts": [
             "C 语言课程"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/c-syntax-to-pointers",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言笔记总览"
           ]
         },
         {
@@ -103,6 +111,7 @@
     },
     "/c/notes/ch01": {
       "related": [
+        "/knowledge/topics/c-syntax-to-pointers",
         "/projects/learn-fpga",
         "/projects/nand2tetris"
       ],
@@ -2840,6 +2849,7 @@
     },
     "/c/notes/ch06": {
       "related": [
+        "/knowledge/topics/c-syntax-to-pointers",
         "/knowledge/topics/memory-and-address-space"
       ],
       "content": [
@@ -3469,6 +3479,14 @@
           ]
         },
         {
+          "source": "/knowledge/topics/c-syntax-to-pointers",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 6 章 · 指针"
+          ]
+        },
+        {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 1,
           "anchors": [],
@@ -3488,6 +3506,7 @@
     },
     "/c/notes/ch07": {
       "related": [
+        "/knowledge/topics/c-syntax-to-pointers",
         "/projects/uicrm-embedded"
       ],
       "content": [
@@ -9002,6 +9021,27 @@
         }
       ]
     },
+    "/knowledge/topics/c-syntax-to-pointers": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言：从语法到指针"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言：从语法到指针"
+          ]
+        }
+      ]
+    },
     "/knowledge/topics/communication-and-buffers": {
       "related": [
         "/concepts/ring-buffer",
@@ -9077,6 +9117,14 @@
         {
           "source": "/knowledge/topics/memory-and-address-space",
           "count": 2,
+          "anchors": [],
+          "texts": [
+            "通信、缓冲与 DMA"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/signal-impedance-sampling",
+          "count": 1,
           "anchors": [],
           "texts": [
             "通信、缓冲与 DMA"
@@ -9261,6 +9309,7 @@
         "/knowledge/",
         "/knowledge/maps/computer-organization-map",
         "/knowledge/maps/embedded-systems-map",
+        "/knowledge/topics/c-syntax-to-pointers",
         "/knowledge/topics/communication-and-buffers",
         "/projects/learn-fpga",
         "/projects/nand2tetris",
@@ -9323,6 +9372,14 @@
         },
         {
           "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "内存与地址空间"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/c-syntax-to-pointers",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -9451,6 +9508,27 @@
         }
       ]
     },
+    "/knowledge/topics/signal-impedance-sampling": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "信号、阻抗与采样"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "信号、阻抗与采样"
+          ]
+        }
+      ]
+    },
     "/learn/": {
       "related": [],
       "content": [
@@ -9483,6 +9561,30 @@
     "/learn/circuit-programming/": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/signal-impedance-sampling",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计"
+          ]
+        },
         {
           "source": "/learn/",
           "count": 1,
@@ -9590,7 +9692,9 @@
       ]
     },
     "/learn/circuit-programming/chapters/03-sinusoidal-steady-state": {
-      "related": [],
+      "related": [
+        "/knowledge/topics/signal-impedance-sampling"
+      ],
       "content": [
         {
           "source": "/learn/circuit-programming/",
@@ -9603,7 +9707,9 @@
       ]
     },
     "/learn/circuit-programming/chapters/04-resonance-and-mutual": {
-      "related": [],
+      "related": [
+        "/knowledge/topics/signal-impedance-sampling"
+      ],
       "content": [
         {
           "source": "/learn/circuit-programming/",
@@ -9688,6 +9794,14 @@
         "/learn/english/writing/"
       ],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "英语四六级"
+          ]
+        },
         {
           "source": "/learn/",
           "count": 1,
@@ -11144,10 +11258,42 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/signal-impedance-sampling",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
+        },
+        {
           "source": "/learn/",
           "count": 1,
           "anchors": [],
           "texts": []
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/06-nonsinusoidal",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
         }
       ]
     },
@@ -11515,7 +11661,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "机器人队培训"
@@ -13720,6 +13866,7 @@
     "/stm32/v0-foundations/01-c-memory-model": {
       "related": [
         "/concepts/stack-and-heap",
+        "/knowledge/topics/c-syntax-to-pointers",
         "/knowledge/topics/memory-and-address-space",
         "/rc-embedded/lectures/01-intro"
       ],
@@ -13748,6 +13895,14 @@
           "texts": [
             "嵌入式 C 内存模型",
             "嵌入式 C 的内存模型与指针"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/c-syntax-to-pointers",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 · C 内存模型"
           ]
         },
         {
@@ -15473,7 +15628,9 @@
       ]
     },
     "/stm32/v1-drivers/12-timers-pwm": {
-      "related": [],
+      "related": [
+        "/knowledge/topics/signal-impedance-sampling"
+      ],
       "content": [
         {
           "source": "/knowledge/maps/embedded-systems-map",
@@ -15881,6 +16038,7 @@
     "/stm32/v1-drivers/14-dma": {
       "related": [
         "/knowledge/topics/communication-and-buffers",
+        "/knowledge/topics/signal-impedance-sampling",
         "/rc-embedded/",
         "/rc-embedded/examples/perfect-serial",
         "/rc-embedded/examples/serial-idle",
@@ -16116,7 +16274,9 @@
       ]
     },
     "/stm32/v1-drivers/15-adc-dac-sampling": {
-      "related": [],
+      "related": [
+        "/knowledge/topics/signal-impedance-sampling"
+      ],
       "content": [
         {
           "source": "/knowledge/maps/embedded-systems-map",
@@ -16124,6 +16284,14 @@
           "anchors": [],
           "texts": [
             "ADC/DAC 与采样"
+          ]
+        },
+        {
+          "source": "/knowledge/topics/signal-impedance-sampling",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "STM32 第 15 章 · ADC/DAC 与采样"
           ]
         },
         {

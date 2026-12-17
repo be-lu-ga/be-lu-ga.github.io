@@ -88,11 +88,49 @@
 .r-display {
   margin: 0;
   font-family: var(--r-font-serif);
-  font-size: clamp(36px, 4.4vw, 54px);
+  font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.14;
   letter-spacing: var(--r-tracking-display);
   color: var(--r-text-1);
+}
+
+/* 第一行正体站住，第二行缩进、斜体、降一档字号并加一条短横线：
+   读起来像论文标题的两段式，而不是一句被硬拆成两行的大字。 */
+.r-display-l1,
+.r-display-l2 {
+  display: block;
+}
+
+.r-display-l2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: 0.16em;
+  margin-left: 1.6em;
+  font-size: 0.76em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--r-text-2);
+}
+
+.r-display-rule {
+  flex: none;
+  width: 2.2em;
+  height: 1px;
+  background: var(--r-border-strong);
+}
+
+@media (max-width: 640px) {
+  .r-display-l2 {
+    margin-left: 0.9em;
+    font-size: 0.82em;
+  }
+
+  .r-display-rule {
+    width: 1.4em;
+  }
 }
 
 .r-lead {

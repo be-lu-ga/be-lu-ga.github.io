@@ -67,6 +67,11 @@
     "cheatsheetSections": 25,
     "pdfs": 3
   },
+  "circuit": {
+    "chapters": 9,
+    "figures": 49,
+    "sourcePages": 113
+  },
   "c": {
     "topics": 3
   },
@@ -75,21 +80,21 @@
     "examples": 14
   },
   "knowledge": {
-    "topics": 3,
+    "topics": 5,
     "maps": 2,
     "concepts": 5
   },
   "maturity": {
-    "pages": 561,
-    "withStatus": 32,
+    "pages": 563,
+    "withStatus": 34,
     "seedling": 20,
-    "growing": 12,
+    "growing": 14,
     "evergreen": 0,
     "missing": 529,
     "derived": {
       "seedling": 21,
-      "growing": 472,
-      "evergreen": 36
+      "growing": 470,
+      "evergreen": 38
     },
     "queue": [
       {
@@ -104,7 +109,7 @@
       },
       {
         "page": "/c/notes/ch06",
-        "inbound": 86,
+        "inbound": 87,
         "derived": "growing"
       },
       {
@@ -195,7 +200,7 @@
     ]
   },
   "site": {
-    "pages": 561,
+    "pages": 563,
     "publicPages": 0
   }
 }

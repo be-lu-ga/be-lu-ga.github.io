@@ -41,7 +41,10 @@ function openSearch() {
           <span class="r-masthead-rule" aria-hidden="true"></span>
           <span class="r-tagline">Personal knowledge · Research · Engineering</span>
         </p>
-        <h1 class="r-display">Think clearly.<br />Build deeply.</h1>
+        <h1 class="r-display" aria-label="Think clearly. Build deeply.">
+          <span class="r-display-l1">Think clearly.</span>
+          <span class="r-display-l2"><span class="r-display-rule" aria-hidden="true"></span>Build deeply.</span>
+        </h1>
         <p class="r-lead">
           一个人从课程、论文到工程的完整学习痕迹：C 语言与计算导论、数学分析与线性代数、STM32 嵌入式、英语四六级资料，以及芯片体系结构、AI 核心架构、端侧 TinyML 三条研究线。所有内容以 Markdown 维护，写着写着就成了体系。
         </p>
@@ -235,7 +238,7 @@ function openSearch() {
             <p class="r-course-desc">
               Multisim 仿真讲义的 9 章重排：参考方向、KCL/KVL、网络定理一路做到三相电、动态电路与二端口网络；每个定律都配有可复现的仿真步骤与示波器读数。
             </p>
-            <p class="r-metrics">9 章 · 49 张配图（重绘图 + 实测波形）· 113 页原文 · 七种 Multisim 分析法</p>
+            <p class="r-metrics">{{ stat('circuit.chapters') }} 章 · {{ stat('circuit.figures') }} 张配图（重绘图 + 实测波形）· {{ stat('circuit.sourcePages') }} 页原文 · 七种 Multisim 分析法</p>
           </div>
           <div class="r-course-links">
             <a href="/learn/circuit-programming/chapters/01-basic-concepts">第 1 章 <span aria-hidden="true">→</span></a>

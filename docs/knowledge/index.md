@@ -14,7 +14,7 @@ related:
 
 # 知识入口
 
-> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程总览仍然在 [C 语言](/c/)、[STM32](/stm32/) 与 [线性代数复习](/learn/linear-algebra/) 里。
+> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程正文在七个栏目里：[C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/)、[英语四六级](/learn/english/)、[线性代数复习](/learn/linear-algebra/)、[数学分析资料](/learn/mathematical-analysis/)、[电路基础程序设计](/learn/circuit-programming/)。
 
 ## 三类资源
 
@@ -74,6 +74,9 @@ related:
         <a class="k-pill" href="/stm32/">STM32 嵌入式（47 章）</a>
         <a class="k-pill" href="/rc-embedded/">机器人队培训</a>
         <a class="k-pill" href="/learn/linear-algebra/">线性代数</a>
+        <a class="k-pill" href="/learn/circuit-programming/">电路基础程序设计</a>
+        <a class="k-pill" href="/learn/english/">英语四六级</a>
+        <a class="k-pill" href="/learn/mathematical-analysis/">数学分析资料</a>
       </div>
     </div>
   </div>
@@ -109,18 +112,28 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 
 两张图的分工：全景图管**领域与顺序**，组成图管**运行机制与因果**。先读哪张取决于你的问题，不存在必须的先后。
 
-## 三个主题
+## 五个主题
 
-- **总览**：[跨课程专题](/knowledge/topics/)——三个专题的导读、阅读顺序与适用场景。
+- **总览**：[跨课程专题](/knowledge/topics/)——五个专题的导读、阅读顺序与适用场景。
 - [内存与地址空间](/knowledge/topics/memory-and-address-space)——C 的地址模型、链接脚本、MCU 存储器映射三套说法怎么对齐。
 - [中断、并发与实时](/knowledge/topics/interrupt-and-concurrency)——从 EXTI/NVIC 到 RTOS 的竞态、临界区与最坏响应时间。
 - [通信、缓冲与 DMA](/knowledge/topics/communication-and-buffers)——字节流定界、环形队列、DMA 搬运与缓冲区寿命。
+- [C 语言：从语法到指针](/knowledge/topics/c-syntax-to-pointers)——声明读法、数组退化、指针算术、结构体对齐，并落到 MCU 的寄存器与链接脚本。
+- [信号、阻抗与采样](/knowledge/topics/signal-impedance-sampling)——相量与阻抗、一阶滤波、谐振与 Q，接 ADC 采样、抗混叠与 DMA。
 
 ## 五个概念
 
 - 内存与地址：[栈、堆与对象生命周期](/concepts/stack-and-heap)、[volatile 与编译器可见性](/concepts/volatile-and-compiler)。
 - 机器与外设：[寄存器映射与 MMIO](/concepts/mmio)。
 - 并发与数据流：[中断上下文与现场保护](/concepts/interrupt-context)、[环形缓冲区](/concepts/ring-buffer)。
+
+## 覆盖边界
+
+知识层现在覆盖 C 语言、STM32、机器人队培训、线性代数、[电路基础程序设计](/learn/circuit-programming/)，以及 Research 与 Projects。判断标准只有一条：**这些内容之间是否真的互相引用得起来**——同一个术语在不同课里说法不同、或一个结论要落回工程里验证，才值得拆成 Topic / Concept。
+
+- **英语四六级**是资料型栏目（真题、精读、范文、模板），讲的是题面技巧，不与工程概念共用术语，所以不进 Topic / Concept。
+- **数学分析资料**是四份原版 PDF 的入口，正文在书里，这里只有阅读指引，同样不进知识层；它和电路第 6 章（非正弦周期电路）共用的傅里叶级数工具，目前仍是两处各自表述。
+- **电路基础程序设计**是正文型课程（9 章 / 49 图），已接上专题 [信号、阻抗与采样](/knowledge/topics/signal-impedance-sampling)：正弦稳态与谐振在第 3、4 章，采样与抗混叠落到 STM32 的 ADC 与定时器。
 
 ## 项目档案
 
