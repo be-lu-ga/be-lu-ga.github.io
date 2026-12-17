@@ -448,6 +448,24 @@ export default defineConfig({
       '/learn/mathematical-analysis/': [
         { text: '📖 数学分析总览', link: '/learn/mathematical-analysis/' }
       ],
+      '/learn/circuit-programming/': [
+        { text: '📖 电路基础总览', link: '/learn/circuit-programming/' },
+        {
+          text: '⚡ 九章 · 仿真讲义重排',
+          collapsed: false,
+          items: [
+            { text: '01 基本概念与基本定律', link: '/learn/circuit-programming/chapters/01-basic-concepts' },
+            { text: '02 电阻电路的分析方法与定理', link: '/learn/circuit-programming/chapters/02-resistive-theorems' },
+            { text: '03 正弦交流电路的稳态分析', link: '/learn/circuit-programming/chapters/03-sinusoidal-steady-state' },
+            { text: '04 谐振电路与互感', link: '/learn/circuit-programming/chapters/04-resonance-and-mutual' },
+            { text: '05 三相交流电路的仿真实验', link: '/learn/circuit-programming/chapters/05-three-phase' },
+            { text: '06 非正弦周期电路的仿真分析', link: '/learn/circuit-programming/chapters/06-nonsinusoidal' },
+            { text: '07 线性动态电路的时域分析', link: '/learn/circuit-programming/chapters/07-dynamic-circuits' },
+            { text: '08 二端口网络参数的测量', link: '/learn/circuit-programming/chapters/08-two-port' },
+            { text: '09 NI Multisim 11 基本操作', link: '/learn/circuit-programming/chapters/09-multisim-basics' }
+          ]
+        }
+      ],
       '/learn/linear-algebra/': [
         { text: '📖 线性代数总览', link: '/learn/linear-algebra/' },
         {

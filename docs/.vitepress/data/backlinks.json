@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 523,
-    "contentEdges": 1849,
-    "relatedEdges": 284,
-    "targets": 523,
+    "pages": 533,
+    "contentEdges": 1868,
+    "relatedEdges": 286,
+    "targets": 533,
     "unresolved": 0
   },
   "index": {
@@ -9480,6 +9480,206 @@
         }
       ]
     },
+    "/learn/circuit-programming/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/01-basic-concepts",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/02-resistive-theorems",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/03-sinusoidal-steady-state",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/04-resonance-and-mutual",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/05-three-phase",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/06-nonsinusoidal",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/07-dynamic-circuits",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/08-two-port",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/09-multisim-basics",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计总览"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/01-basic-concepts": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 1 章 电路的基本概念与基本定律"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/02-resistive-theorems": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 2 章 电阻电路的分析方法与定理"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/03-sinusoidal-steady-state": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 3 章 正弦交流电路的稳态分析"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/04-resonance-and-mutual": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 4 章 谐振电路与互感"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/05-three-phase": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 5 章 三相交流电路的仿真实验"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/06-nonsinusoidal": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 6 章 非正弦周期电路的仿真分析"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/07-dynamic-circuits": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 7 章 线性动态电路的时域分析"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/08-two-port": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 8 章 二端口网络参数的测量"
+          ]
+        }
+      ]
+    },
+    "/learn/circuit-programming/chapters/09-multisim-basics": {
+      "related": [],
+      "content": [
+        {
+          "source": "/learn/circuit-programming/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "第 9 章 NI Multisim 11 基本操作"
+          ]
+        }
+      ]
+    },
     "/learn/english/": {
       "related": [
         "/learn/english/exam-handbook",
@@ -10373,6 +10573,7 @@
     },
     "/learn/linear-algebra/": {
       "related": [
+        "/learn/circuit-programming/",
         "/learn/linear-algebra/cheatsheet",
         "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
         "/projects/micrograd",
@@ -10938,7 +11139,9 @@
       ]
     },
     "/learn/mathematical-analysis/": {
-      "related": [],
+      "related": [
+        "/learn/circuit-programming/"
+      ],
       "content": [
         {
           "source": "/learn/",

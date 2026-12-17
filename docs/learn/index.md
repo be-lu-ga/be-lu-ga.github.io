@@ -1,17 +1,17 @@
 ---
 title: 选择学习路径
-description: 六条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料、数学分析资料与线性代数复习；从这里进入任意一个栏目。
+description: 七条学习主线：C 语言与程序设计、STM32 嵌入式、机器人队嵌入式培训、英语复习资料、数学分析资料、线性代数复习与电路基础程序设计；从这里进入任意一个栏目。
 type: index
 domain: learn
 pageClass: learn
 aside: false
 created: 2026-12-10
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 选择一条学习路径
 
-六条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，语言考试看英语复习资料；数学资料分为数学分析原版阅读与线性代数系统复习。
+七条主线互相独立，也可以交叉查阅：入门打基础走 C 语言，往下做工程走 STM32，队内实战与例程走机器人队培训，语言考试看英语复习资料；数学资料分为数学分析原版阅读与线性代数系统复习，电类基础走电路基础程序设计的仿真讲义。
 
 <div class="learn-cards">
   <a class="learn-card" href="/c/">
@@ -50,6 +50,12 @@ updated: 2026-12-15
     <p>__KBSTAT:linearAlgebra.chapters__ 章系统梳理、__KBSTAT:linearAlgebra.topics__ 个综合专题与 __KBSTAT:linearAlgebra.cheatsheetSections__ 节公式速查：从行列式到二次型，带真题折叠解答和考前校注。</p>
     <span class="learn-go">进入线性代数 <span aria-hidden="true">→</span></span>
   </a>
+  <a class="learn-card" href="/learn/circuit-programming/">
+    <span class="learn-kicker">Course · 电类基础</span>
+    <h2>电路基础程序设计</h2>
+    <p>113 页 Multisim 仿真讲义重排为 9 章：参考方向与基尔霍夫定律、等效变换与网络定理、正弦稳态、谐振与互感、三相电路、非正弦周期、动态电路、二端口网络与 Multisim 操作，配 49 张重绘图与实测波形。</p>
+    <span class="learn-go">进入电路基础 <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 
-> 六个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
+> 七个栏目里的每一页都能通过左侧栏在栏目内跳转；想换主线时回到本页即可。
