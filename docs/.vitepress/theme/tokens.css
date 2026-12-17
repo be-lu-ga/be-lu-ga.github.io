@@ -1,31 +1,41 @@
-/* Rysta 2.0 · 设计 Token（T1）
+/* Rysta 2.0 · 设计 Token（T1 建立 · T4 补齐语义层）
    ------------------------------------------------
    这里是全站唯一的颜色 / 字体 / 间距 / 版式来源。
    业务样式一律引用 --r-*；需要覆盖 VitePress 默认主题时，
    在下方「映射层」把 --vp-* 指向 --r-*，不要在组件里硬编码色值。
 
-   明暗两套只改 :root 与 .dark 里的 --r-*，映射层写一次即可。 */
+   三层结构（T4 起）：
+     1) 色板层  --r-bg-* / --r-text-* / --r-accent-* …：明暗各一套原始色值；
+     2) 语义层  --r-background / --r-surface / --r-text-primary / --r-brand …
+        一律指向色板层，业务代码优先写语义名（换色只改一处）；
+     3) 映射层  --vp-* = 语义名，接管 VitePress 默认主题。
+
+   明暗两套只改 :root 与 .dark 里的色板值，语义层与映射层写一次即可。 */
 
 :root {
-  /* ---- 色板 · 浅色（低饱和，偏冷的中性底 + 单一石板蓝强调色） ---- */
-  --r-bg-page: #f7f8fa;
-  --r-bg-surface: #ffffff;
-  --r-bg-muted: #f1f3f6;
-  --r-bg-subtle: #fafbfc;
-  --r-bg-warm: #faf8f3; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
+  /* ---- 色板 · 浅色（学术纸面感：暖白灰底、深石墨字、单一石板蓝强调） ---- */
+  --r-bg-page: #f7f7f4; /* 暖白灰，不用纯白 */
+  --r-bg-surface: #fdfdfc; /* 卡片面，比页面亮一档，也不是纯白 */
+  --r-bg-muted: #f0f0ec;
+  --r-bg-subtle: #faf9f6;
+  --r-bg-warm: #f8f4ea; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
+  --r-quote-bg: #f6f5ef;
 
-  --r-text-1: #232a33;
-  --r-text-2: #5c6673;
-  --r-text-3: #68717d;
+  --r-text-1: #1f242b;
+  --r-text-2: #565f6b;
+  --r-text-3: #606a76;
 
-  --r-border: #e4e7ec;
-  --r-border-strong: #d0d6df;
+  --r-border: #e4e4de;
+  --r-border-strong: #c3c6bd;
+  /* 控件边框（输入框、搜索框、可聚焦区域）：WCAG 1.4.11 要求 ≥3:1，
+     所以单独一档；--r-border-strong 只用于表格头线、键帽这类装饰性细线。 */
+  --r-control-border: #888d81;
 
   --r-accent: #527daa;
   --r-accent-strong: #3f688f;
   --r-accent-subtle: #edf2f7;
   /* 正文链接 / 激活项专用：accent 在白底只有 4.06:1，达不到 AA 正文要求，
-     所以文字类强调单独用这一档（4.92:1，soft 底 4.64:1）。
+     所以文字类强调单独用这一档。
      accent 仍用于图标、边框、填充等非文字元素。 */
   --r-link: #476f9b;
 
@@ -33,22 +43,36 @@
   --r-live: #4d7a5f;
   --r-live-soft: rgba(77, 122, 95, 0.14);
 
-  --r-code-bg: #f6f8fa;
-  --r-code-border: #e3e8ee;
-  --r-code-text: #2b3440;
+  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和 */
+  --r-success: #3f7357;
+  --r-success-soft: #eef4f0;
+  --r-warning: #8a5e22;
+  --r-warning-soft: #f9f3e6;
+  --r-danger: #93423f;
+  --r-danger-soft: #f9efee;
+  --r-note: #5a5e8c;
+  --r-note-soft: #f1f0f8;
 
-  --r-nav-bg: rgba(247, 248, 250, 0.86);
+  --r-code-bg: #f5f6f2;
+  --r-code-border: #e2e4de;
+  --r-code-text: #26313d;
+
+  --r-nav-bg: rgba(247, 247, 244, 0.86);
   --r-selection: rgba(82, 125, 170, 0.18);
 
-  --r-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --r-shadow-md: 0 6px 18px -6px rgba(16, 24, 40, 0.12);
+  --r-shadow-sm: 0 1px 2px rgba(24, 28, 20, 0.05);
+  --r-shadow-md: 0 6px 18px -6px rgba(24, 28, 20, 0.13);
+  --r-shadow-lift: 0 10px 28px -14px rgba(24, 28, 20, 0.2);
 
   /* 材质：首屏点阵、卡片顶部受光边、键帽投影 */
-  --r-dot: rgba(104, 113, 125, 0.18);
+  --r-dot: rgba(106, 115, 127, 0.2);
   --r-edge-highlight: rgba(255, 255, 255, 0.8);
-  --r-key-shadow: rgba(16, 24, 40, 0.2);
+  --r-key-shadow: rgba(24, 28, 20, 0.2);
 
-  /* ---- 字体 ---- */
+  /* 焦点环：键盘导航统一用它，别让浏览器默认的蓝框混进来 */
+  --r-focus-ring: color-mix(in srgb, var(--r-accent) 72%, transparent);
+
+  /* ---- 字体（三层：display 衬线 / sans 正文 / mono 技术信息） ---- */
   --r-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
     "SimSun", Georgia, "Times New Roman", serif;
   --r-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -58,18 +82,25 @@
     "SFMono-Regular", "Menlo", monospace;
 
   /* ---- 字号 / 行高（依据已确认的决策 3 与任务书 3.4） ---- */
+  --r-fs-display: clamp(34px, 4.2vw, 50px); /* 只给首页品牌主标与栏目大标题 */
   --r-fs-body: 16.5px;
+  --r-fs-lead: 17.5px;
   --r-fs-small: 14px;
   --r-fs-caption: 13px;
-  --r-fs-h1: 40px;
-  --r-fs-h2: 28px;
-  --r-fs-h3: 21px;
-  --r-fs-h4: 17.5px;
+  --r-fs-micro: 11.5px;
+  --r-fs-h1: 38px;
+  --r-fs-h2: 27px;
+  --r-fs-h3: 19.5px;
+  --r-fs-h4: 17px;
   --r-fs-code: 13.5px;
 
   --r-lh-body: 1.8;
   --r-lh-tight: 1.35;
   --r-lh-heading: 1.25;
+
+  /* 字距：字标与标签拉开、大标题收紧 */
+  --r-tracking-display: -0.02em;
+  --r-tracking-label: 0.12em;
 
   /* ---- 间距：4px 基准 ---- */
   --r-space-1: 4px;
@@ -82,11 +113,11 @@
   --r-space-16: 64px;
   --r-space-24: 96px;
 
-  /* ---- 圆角 / 描边 / 动效 ---- */
-  --r-radius-sm: 4px;
-  --r-radius-md: 6px;
-  --r-radius-lg: 8px;
-  --r-radius-xl: 12px;
+  /* ---- 圆角 / 描边 / 动效（学术向：小圆角、细描边、克制动效） ---- */
+  --r-radius-sm: 3px;
+  --r-radius-md: 5px;
+  --r-radius-lg: 7px;
+  --r-radius-xl: 10px;
 
   --r-border-width: 1px;
   --r-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -97,6 +128,41 @@
   --r-home-width: 1200px;
   --r-sidebar-width: 256px;
   --r-aside-width: 208px;
+  --r-nav-height: 60px;
+  --r-layout-max-width: 1440px;
+
+  /* 断点基准（记录用：媒体查询里必须写字面值，CSS 变量不能进 @media） */
+  --r-bp-xs: 360px;
+  --r-bp-sm: 640px;
+  --r-bp-md: 768px;
+  --r-bp-lg: 1024px;
+  --r-bp-xl: 1280px;
+  --r-bp-2xl: 1440px;
+
+  /* ---- 栏目色（T4：同一套明度，只错开色相，用来越过栏目边界时指路） ---- */
+  --r-sec-accent: var(--r-accent);
+  --r-sec-link: var(--r-link);
+  --r-sec-soft: var(--r-accent-subtle);
+  --r-sec-label: var(--r-text-3);
+
+  /* ---- 语义层 · 颜色（业务代码优先用这一组） ---- */
+  --r-background: var(--r-bg-page);
+  --r-surface: var(--r-bg-surface);
+  --r-surface-secondary: var(--r-bg-muted);
+  --r-surface-subtle: var(--r-bg-subtle);
+  --r-surface-warm: var(--r-bg-warm);
+  --r-quote-background: var(--r-quote-bg);
+
+  --r-text-primary: var(--r-text-1);
+  --r-text-secondary: var(--r-text-2);
+  --r-text-muted: var(--r-text-3);
+
+  --r-brand: var(--r-accent);
+  --r-brand-hover: var(--r-accent-strong);
+  --r-brand-soft: var(--r-accent-subtle);
+
+  --r-code-background: var(--r-code-bg);
+  --r-code-rule: var(--r-code-border);
 
   /* ---- VitePress 映射层 · 颜色 ---- */
   --vp-c-bg: var(--r-bg-page);
@@ -110,7 +176,7 @@
   --vp-c-text-3: var(--r-text-3);
 
   --vp-c-divider: var(--r-border);
-  --vp-c-border: var(--r-border-strong);
+  --vp-c-border: var(--r-control-border);
   --vp-c-gutter: var(--r-border);
 
   --vp-c-brand-1: var(--r-link);
@@ -123,14 +189,14 @@
 
   --vp-c-tip-1: var(--r-link);
   --vp-c-tip-soft: var(--r-accent-subtle);
-  --vp-c-note-1: var(--r-link);
-  --vp-c-note-soft: var(--r-accent-subtle);
-  --vp-c-important-1: #5a5e8c;
-  --vp-c-important-soft: #f1f0f8;
-  --vp-c-warning-1: #8a5e22;
-  --vp-c-warning-soft: #faf4e6;
-  --vp-c-danger-1: #93423f;
-  --vp-c-danger-soft: #faf0ef;
+  --vp-c-note-1: var(--r-note);
+  --vp-c-note-soft: var(--r-note-soft);
+  --vp-c-important-1: var(--r-note);
+  --vp-c-important-soft: var(--r-note-soft);
+  --vp-c-warning-1: var(--r-warning);
+  --vp-c-warning-soft: var(--r-warning-soft);
+  --vp-c-danger-1: var(--r-danger);
+  --vp-c-danger-soft: var(--r-danger-soft);
 
   /* 代码 */
   --vp-code-block-bg: var(--r-code-bg);
@@ -158,53 +224,58 @@
   --vp-home-hero-image-filter: none;
 
   /* 外壳尺寸 */
-  --vp-nav-height: 60px;
+  --vp-nav-height: var(--r-nav-height);
   --vp-sidebar-width: var(--r-sidebar-width);
-  --vp-layout-max-width: 1440px;
+  --vp-layout-max-width: var(--r-layout-max-width);
 }
 
 .dark {
-  --r-bg-page: #15181d;
-  --r-bg-surface: #1c2128;
-  --r-bg-muted: #232a33;
-  --r-bg-subtle: #1a1f26;
-  --r-bg-warm: #211f1a;
+  --r-bg-page: #14171b; /* 深石墨，不用纯黑 */
+  --r-bg-surface: #1b1f25;
+  --r-bg-muted: #232830;
+  --r-bg-subtle: #191d22;
+  --r-bg-warm: #221f19;
+  --r-quote-bg: #1c2027;
 
-  --r-text-1: #e4e8ee;
-  --r-text-2: #a3adba;
-  --r-text-3: #7a8493;
+  --r-text-1: #e6e9ee;
+  --r-text-2: #a7b0bc;
+  --r-text-3: #8b94a1;
 
-  --r-border: #2d3540;
-  --r-border-strong: #3c4652;
+  --r-border: #2b3138;
+  --r-border-strong: #414a55;
+  --r-control-border: #666e7b;
 
   --r-accent: #83a9d2;
   --r-accent-strong: #a3c2e2;
   --r-accent-subtle: #1f2c3a;
   --r-link: #9cbbda;
 
-  --r-code-bg: #1a1f26;
-  --r-code-border: #2b333e;
-  --r-code-text: #d7dee8;
+  --r-code-bg: #191d22;
+  --r-code-border: #29303a;
+  --r-code-text: #d8e0ea;
 
   --r-live: #8fc9a8;
   --r-live-soft: rgba(143, 201, 168, 0.16);
 
-  --r-nav-bg: rgba(21, 24, 29, 0.84);
+  --r-success: #7fb894;
+  --r-success-soft: #1b2a22;
+  --r-warning: #d3a763;
+  --r-warning-soft: #2b2618;
+  --r-danger: #d99a97;
+  --r-danger-soft: #2e2120;
+  --r-note: #a5a8d6;
+  --r-note-soft: #23253a;
+
+  --r-nav-bg: rgba(20, 23, 27, 0.84);
   --r-selection: rgba(131, 169, 210, 0.24);
 
   --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
   --r-shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.56);
+  --r-shadow-lift: 0 12px 30px -14px rgba(0, 0, 0, 0.68);
 
   --r-dot: rgba(148, 163, 184, 0.16);
   --r-edge-highlight: rgba(255, 255, 255, 0.06);
   --r-key-shadow: rgba(0, 0, 0, 0.5);
-
-  --vp-c-important-1: #a5a8d6;
-  --vp-c-important-soft: #23253a;
-  --vp-c-warning-1: #d3a763;
-  --vp-c-warning-soft: #2b2618;
-  --vp-c-danger-1: #d99a97;
-  --vp-c-danger-soft: #2e2120;
 
   --vp-code-line-highlight-color: rgba(131, 169, 210, 0.12);
   --vp-button-brand-text: #10161d;
@@ -224,4 +295,51 @@ html {
 
 ::selection {
   background: var(--r-selection);
+}
+
+/* ---------- 栏目色：Layout.vue 在根节点挂 sec-* 类 ----------
+   四个栏目共用同一套明度与饱和度，只错开色相。区分作用仅限
+   「栏目标签、H1 上的短横线、当前目录项、卡片悬停边」等指路元素，
+   正文、代码、公式一律不跟着变色。 */
+
+.sec-learn {
+  --r-sec-accent: var(--r-accent);
+  --r-sec-link: var(--r-link);
+  --r-sec-soft: var(--r-accent-subtle);
+}
+
+.sec-research {
+  --r-sec-accent: #4a5f86;
+  --r-sec-link: #405073;
+  --r-sec-soft: #eef0f6;
+}
+
+.sec-build {
+  --r-sec-accent: #7a6543;
+  --r-sec-link: #6b5735;
+  --r-sec-soft: #f5f1e8;
+}
+
+.sec-knowledge {
+  --r-sec-accent: #48685f;
+  --r-sec-link: #3e5b53;
+  --r-sec-soft: #edf2ef;
+}
+
+.dark .sec-research {
+  --r-sec-accent: #9fb0cf;
+  --r-sec-link: #b0c0dc;
+  --r-sec-soft: #1e2431;
+}
+
+.dark .sec-build {
+  --r-sec-accent: #c9b181;
+  --r-sec-link: #d6c299;
+  --r-sec-soft: #26231a;
+}
+
+.dark .sec-knowledge {
+  --r-sec-accent: #9cc0b2;
+  --r-sec-link: #aecdbc;
+  --r-sec-soft: #1b2523;
 }

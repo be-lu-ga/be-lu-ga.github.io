@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stm32Markdown } from './plugins/stm32-markdown.mts'
+import { injectPageContext } from './page-context.mts'
 
 /**
  * 站点结构：一门课一个一级目录（docs/<课程>/），首页与 /learn/ 入口页是入口。
@@ -275,6 +276,12 @@ export default defineConfig({
   // 复习笔记 / 专题页是独立 HTML，题解里可能残留外链，不做死链校验
   ignoreDeadLinks: true,
 
+  // T4：栏目类、眉标数据、每页反向链接都在构建期注入（见 page-context.mts）。
+  // 反向链接不再整张索引下发浏览器，单页只带自己那一小份。
+  transformPageData(pageData) {
+    injectPageContext(pageData as unknown as Parameters<typeof injectPageContext>[0], STAT_TOKENS)
+  },
+
   // 正文里的 __KBSTAT:<key>__ 换成 scripts/kb-stats.mjs 派生的真数字；
   // 页面里没有令牌时直接返回原串，零开销。
   transformHtml(code) {
@@ -327,6 +334,13 @@ export default defineConfig({
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
   vite: {
+    server: {
+      watch: {
+        // 编辑器/工具的原子写在目录里留 `.name.<pid>.<uuid>.tmpdir` 临时夹，
+        // Windows 上 Vite 去 watch 这个文件会 EBUSY 直接把 dev server 打崩。
+        ignored: ['**/*.tmpdir/**', '**/*.tmp']
+      }
+    },
     build: {
       target: 'esnext',
       // 不走 esbuild 压缩：Vite 的 vite:esbuild-transpile 会把每个产物 chunk（本地搜索索引约 3.7 MB）

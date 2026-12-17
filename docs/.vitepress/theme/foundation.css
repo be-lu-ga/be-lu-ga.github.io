@@ -202,12 +202,18 @@ body {
 }
 
 .vp-doc h1,
-.vp-doc h2,
-.vp-doc h3,
-.vp-doc h4 {
+.vp-doc h2 {
   font-family: var(--r-font-serif);
   font-weight: 600;
   letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--r-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.002em;
   text-wrap: balance;
 }
 
@@ -221,7 +227,7 @@ body {
   margin: 0 0 var(--r-space-4);
   font-size: var(--r-fs-h1);
   line-height: var(--r-lh-heading);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--r-tracking-display);
 }
 
 .vp-doc h2 {
@@ -711,615 +717,45 @@ body {
   border-top: 1px solid var(--r-border);
 }
 
+/* 上一篇 / 下一篇：两条文字栏，不做圆角卡片 —— 阅读流的收尾应当像书页角标，
+   而不是又一组按钮。悬停只改文字色与分隔线，不位移。 */
+.VPDocFooter .pager {
+  display: flex;
+  gap: var(--r-space-8);
+  margin-top: var(--r-space-6);
+}
+
 .VPDocFooter .pager-link {
-  border: 1px solid var(--r-border);
-  border-radius: var(--r-radius-md);
-  background-color: var(--r-bg-surface);
-  transition: border-color var(--r-dur) var(--r-ease),
-    box-shadow var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-.VPDocFooter .pager-link:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 45%, var(--r-border));
-  box-shadow: var(--r-shadow-md);
-  transform: translateY(-2px);
-}
-
-.VPDocFooter .pager-link .title {
-  font-size: 14px;
-  color: var(--r-text-1);
+.VPDocFooter .pager-link.next {
+  text-align: right;
 }
 
 .VPDocFooter .pager-link .desc {
-  font-size: 12.5px;
-  color: var(--r-text-3);
-}
-
-/* ---------- 8. 首页：Quiet Research Workspace（T2） ---------- */
-/* 结构在 docs/index.md（layout: home + 手写 HTML），这里只做版式。
-   所有选择器都挂在 .rysta-home（frontmatter.pageClass）下，不碰课程页。 */
-
-.rysta-home .VPHome,
-.rysta-home .VPHomeContent { padding: 0; }
-.rysta-home .VPHome .vp-doc { max-width: none; padding: 0; }
-/* 首页有自己的品牌页脚，隐藏默认主题的文本页脚，避免两条页脚 */
-.rysta-home .VPFooter { display: none; }
-
-.rysta-home .r-home {
-  max-width: var(--r-home-width);
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-/* Hero：工程点阵背景 + 一层冷调环境光，向四周渐隐；右侧放技术栈铭牌 */
-.rysta-home .r-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
-  align-items: center;
-  gap: 56px;
-  padding: 88px 0;
-}
-.rysta-home .r-hero-main { min-width: 0; }
-.rysta-home .r-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(var(--r-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 35%, transparent 100%);
-}
-.rysta-home .r-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(560px 300px at 84% 18%, color-mix(in srgb, var(--r-accent) 13%, transparent), transparent 72%),
-    radial-gradient(380px 220px at 12% 84%, color-mix(in srgb, var(--r-accent) 6%, transparent), transparent 70%);
-}
-.rysta-home .r-hero > * { position: relative; z-index: 1; }
-
-/* 技术栈铭牌：像贴在机器面板上的规格标签，mono 字 + 细线 + 状态灯 */
-.rysta-home .r-stack {
-  padding: 18px 20px;
-  border: 1px solid var(--r-border-strong);
-  border-radius: var(--r-radius-md);
-  background-color: color-mix(in srgb, var(--r-bg-surface) 86%, transparent);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
-  backdrop-filter: blur(6px);
-}
-.rysta-home .r-stack-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 8px;
-  font-family: var(--r-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-stack-ver { letter-spacing: 0.08em; opacity: 0.72; }
-.rysta-home .r-stack-list { margin: 0; padding: 0; list-style: none; }
-.rysta-home .r-stack-list li {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 12px;
-  padding: 9px 0;
-  border-top: 1px solid var(--r-border);
-  font-size: 12.5px;
-}
-.rysta-home .r-stack-list li:first-child { border-top: 0; }
-.rysta-home .r-stack-id {
-  font-family: var(--r-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--r-link);
-}
-.rysta-home .r-stack-name { color: var(--r-text-1); }
-.rysta-home .r-stack-meta {
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--r-text-3);
-  white-space: nowrap;
-}
-.rysta-home .r-stack-foot {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 10px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--r-border);
-  font-family: var(--r-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-stack-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--r-live);
-  box-shadow: 0 0 0 3px var(--r-live-soft), 0 0 8px color-mix(in srgb, var(--r-live) 50%, transparent);
-}
-.rysta-home .r-brand,
-.rysta-home .r-lockup { display: flex; align-items: center; gap: 14px; }
-/* 首页 R 徽标：图片自带深色圆角底、浅色 R 与蓝色折角，不再叠加旧取景框与强调点 */
-.rysta-home .r-seal {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  flex: none;
-  border-radius: 20%;
-  box-shadow: var(--r-shadow-sm);
-}
-.rysta-home .r-seal .r-logo {
   display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: contain;
-}
-.rysta-home .r-coord {
-  margin: 14px 0 0;
+  margin-bottom: 2px;
   font-family: var(--r-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-word {
-  font-family: var(--r-font-serif);
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  color: var(--r-text-1);
-}
-.rysta-home .r-slogan {
-  margin: 26px 0 0;
-  font-family: var(--r-font-serif);
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--r-text-1);
-}
-.rysta-home .r-lead {
-  max-width: 58ch;
-  margin: 20px 0 0;
-  font-size: 17px;
-  line-height: 1.8;
-  color: var(--r-text-2);
-}
-.rysta-home .r-hint { margin: 22px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--r-text-3); }
-.rysta-home .r-hint kbd {
-  margin-right: 4px;
-  padding: 1px 6px;
-  border: 1px solid var(--r-border-strong);
-  border-radius: var(--r-radius-sm);
-  background: var(--r-bg-surface);
-  box-shadow: 0 2px 0 var(--r-key-shadow), inset 0 1px 0 var(--r-edge-highlight);
-  font-size: 11.5px;
+  font-size: var(--r-fs-micro);
+  letter-spacing: 0.1em;
+  color: var(--r-text-muted);
 }
 
-/* 区块骨架：首屏之后才需要段间距；组内紧、组间松 */
-.rysta-home .r-sec { margin-top: 104px; }
-.rysta-home .r-hero + .r-sec { margin-top: 0; }
-.rysta-home .r-label {
-  margin: 0;
-  font-size: 11px;
+.VPDocFooter .pager-link .title {
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-title {
-  margin: 8px 0 0;
-  padding: 0;
-  border-top: 0;
-  font-family: var(--r-font-serif);
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: var(--r-text-1);
-}
-
-/* 四域 */
-.rysta-home .r-domains {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.rysta-home .r-domain {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 140px;
-  padding: 18px;
-  border: 1px solid var(--r-border);
-  border-radius: var(--r-radius-md);
-  background: var(--r-bg-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
-    background-color var(--r-dur) var(--r-ease), box-shadow var(--r-dur) var(--r-ease);
-}
-.rysta-home .r-domain:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-md);
-  transform: translateY(-2px);
-}
-.rysta-home .r-domain.is-live { border-color: var(--r-border-strong); }
-.rysta-home .r-domain:hover,
-.rysta-home .r-domain.is-live:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
-}
-/* 状态灯：LIVE 亮起来，PLANNED 只是暗着的指示灯 */
-.rysta-home .r-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background-color: var(--r-border-strong);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--r-border-strong) 28%, transparent);
-}
-.rysta-home .is-live .r-badge { color: var(--r-link); }
-.rysta-home .is-live .r-badge::before {
-  background-color: var(--r-live);
-  box-shadow: 0 0 0 3px var(--r-live-soft), 0 0 8px color-mix(in srgb, var(--r-live) 50%, transparent);
-}
-.rysta-home .r-domain-name {
-  margin: 10px 0 0;
-  font-family: var(--r-font-sans);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--r-text-1);
-}
-.rysta-home .r-domain-desc { margin: 6px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--r-text-2); }
-
-/* 学习库 */
-.rysta-home .r-library {
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--r-border);
-}
-.rysta-home .r-course {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
-  gap: 24px;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--r-border);
-}
-.rysta-home .r-course-name {
-  margin: 0;
-  font-family: var(--r-font-sans);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
   color: var(--r-text-1);
   transition: color var(--r-dur) var(--r-ease);
 }
-.rysta-home .r-course:hover .r-course-name { color: var(--r-accent-strong); }
-.rysta-home .r-kind {
-  margin-left: 10px;
-  font-family: var(--r-font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--r-text-3);
-}
-.rysta-home .r-course-desc { max-width: 58ch; margin: 8px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--r-text-2); }
-.rysta-home .r-metrics { margin: 8px 0 0; font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--r-text-3); }
-.rysta-home .r-course-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 8px;
-  font-size: 13.5px;
-}
 
-/* Featured */
-.rysta-home .r-featured {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.rysta-home .r-kicker { font-size: 11.5px; letter-spacing: 0.06em; color: var(--r-text-3); }
-.rysta-home .r-feature-name {
-  margin: 10px 0 0;
-  font-family: var(--r-font-sans);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.rysta-home .r-feature-why { margin: 8px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--r-text-2); }
-
-/* 链接与页脚 */
-.rysta-home .r-home a { color: var(--r-link); text-decoration: none; transition: color var(--r-dur) var(--r-ease); }
-.rysta-home .r-feature-name a { color: var(--r-text-1); }
-.rysta-home .r-home a:hover,
-.rysta-home .r-feature-name a:hover { color: var(--r-accent-strong); }
-.rysta-home .r-go { margin-top: 12px; font-size: 13px; }
-
-/* 整张卡片可点：把「进入 X →」的伪元素铺满卡片，
-   徽标/标题/描述任意位置点击都跳转；文字链接本身仍是可聚焦的真链接 */
-.rysta-home .r-domain:has(.r-go) { cursor: pointer; }
-.rysta-home .r-domain .r-go::after,
-.rysta-home .r-feature .r-go::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-.rysta-home .r-domain:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--r-accent) 70%, transparent);
-  outline-offset: 2px;
-}
-/* 「值得先看的三页」同理：整卡可点，标题链接抬到覆盖层之上 */
-.rysta-home .r-feature {
-  position: relative;
-  cursor: pointer;
-}
-.rysta-home .r-feature-name a {
-  position: relative;
-  z-index: 2;
-}
-.rysta-home .r-feature:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--r-accent) 70%, transparent);
-  outline-offset: 2px;
-}
-/* 课程卡同理：第一条链接铺满整张卡，其余链接抬到覆盖层之上仍可点 */
-.rysta-home .r-course {
-  position: relative;
-  cursor: pointer;
-}
-.rysta-home .r-course-links a:first-of-type::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-.rysta-home .r-course-links a + a {
-  position: relative;
-  z-index: 2;
-}
-.rysta-home .r-course:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--r-accent) 70%, transparent);
-  outline-offset: 2px;
-}
-/* 箭头微交互：悬停时平滑右移 */
-.rysta-home .r-home a > span[aria-hidden="true"] {
-  display: inline-block;
-  transition: transform 180ms var(--r-ease);
-}
-.rysta-home .r-home a:hover > span[aria-hidden="true"] { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) {
-  .rysta-home .r-home a > span[aria-hidden="true"] { transition: none; }
-  .rysta-home .r-domain { transition: none; }
-  .rysta-home .r-domain:hover { transform: none; }
-}
-/* 全站页脚：首页与内页共用同一套（品牌 lockup + 导航 + 版权） */
-.r-footer {
-  margin-top: 96px;
-  border-top: 1px solid var(--r-border);
-}
-.r-footer-inner {
-  max-width: var(--r-home-width);
-  margin: 0 auto;
-  padding: 28px 48px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-}
-.r-footer .r-lockup { display: flex; align-items: center; gap: 10px; }
-.r-footer .r-logo { display: block; width: 24px; height: 24px; flex: none; border-radius: 20%; }
-.r-footer .r-word {
-  font-family: var(--r-font-serif);
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  color: var(--r-text-1);
-}
-.r-footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; font-size: 13px; }
-.r-copyright { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--r-text-3); }
-
-/* 带侧栏的页面：页脚在 VPContent 之外（#layout-bottom），居中后会落到固定侧栏下面。
-   让页脚内容跟着正文列一起居中：左边让出侧栏，剩下一列按 VitePress 的 1104px 版心居中；
-   窄屏放不下时退化为「侧栏 + 32px」。用固定的「侧栏 + 48px」在 ≥1440 会一直贴着侧栏，
-   屏幕越宽偏得越多。 */
-@media (min-width: 960px) {
-  body:has(.VPContent.has-sidebar) .r-footer-inner {
-    max-width: none;
-    margin-left: calc(
-      var(--vp-sidebar-width) + max(32px, (100% - var(--vp-sidebar-width) - 1104px) / 2)
-    );
-    margin-right: 0;
-    padding-left: 32px;
-    padding-right: 48px;
-  }
-}
-
-/* 平板：四域 2×2（960–1279）；Featured 按空间从 3 列降到 2 列（768–1023） */
-@media (max-width: 1279px) {
-  .rysta-home .r-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 1023px) {
-  .rysta-home .r-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rysta-home .r-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .rysta-home .r-stack { display: none; }
-}
-
-/* 移动端 */
-@media (max-width: 767px) {
-  .rysta-home .r-home { padding: 0 20px; }
-  .rysta-home .r-hero { padding: 56px 0 48px; }
-  .rysta-home .r-brand { gap: 10px; }
-  .rysta-home .r-seal { width: 42px; height: 42px; }
-  .rysta-home .r-coord { margin-top: 12px; font-size: 9.5px; letter-spacing: 0.16em; }
-  .rysta-home .r-word { font-size: 34px; }
-  .rysta-home .r-slogan { margin-top: 20px; font-size: 18px; }
-  .rysta-home .r-lead { font-size: 15.5px; }
-  .rysta-home .r-sec { margin-top: 64px; }
-  .rysta-home .r-hero + .r-sec { margin-top: 0; }
-  .rysta-home .r-title { font-size: 22px; }
-  .rysta-home .r-domains { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .rysta-home .r-domain { min-height: 0; }
-  .rysta-home .r-course { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .rysta-home .r-course-links { flex-direction: row; justify-content: flex-start; gap: 20px; }
-  .rysta-home .r-featured { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .r-footer { margin-top: 56px; }
-  .r-footer-inner { padding: 24px 20px 32px; gap: 12px 20px; }
-  .r-footer-links { margin-left: 0; gap: 14px; }
-  .r-copyright { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--r-text-3); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rysta-home .r-home a { transition: none; }
-  .rysta-home .r-course-name { transition: none; }
-  .VPDocFooter .pager-link { transition: none; }
-  .VPDocFooter .pager-link:hover { transform: none; }
-}
-
-/* ---------- 8.5 知识网络拓扑图（/knowledge/ 入口） ---------- */
-
-.k-graph {
-  margin: var(--r-space-6) 0 var(--r-space-8);
-  padding: var(--r-space-5);
-  border: 1px solid var(--r-border);
-  border-radius: var(--r-radius-lg);
-  background-color: var(--r-bg-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
-}
-
-.k-tier-tag {
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--r-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--r-text-3);
-}
-
-.k-graph .k-tier-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--r-space-4);
-}
-
-.k-node {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--r-space-3);
-  padding: 12px 16px;
-  border: 1px solid color-mix(in srgb, var(--r-accent) 45%, var(--r-border));
-  border-radius: var(--r-radius-md);
-  background-color: var(--r-accent-subtle);
-  text-decoration: none !important;
-  color: inherit !important;
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
-}
-
-.k-node:hover {
-  border-color: var(--r-accent);
-  transform: translateY(-1px);
-}
-
-.k-node strong {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--r-text-1);
-}
-
-.k-node span {
-  font-size: 12.5px;
-  line-height: 1.5;
-  text-align: right;
-  color: var(--r-text-2);
-}
-
-.k-connector {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin: 16px 0;
-  font-family: var(--r-font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+.VPDocFooter .pager-link:hover .title {
   color: var(--r-link);
-}
-
-.k-connector::before,
-.k-connector::after {
-  content: "";
-  flex: 0 1 72px;
-  height: 1px;
-}
-
-.k-connector::before {
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--r-accent) 45%, var(--r-border)));
-}
-
-.k-connector::after {
-  background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--r-accent) 45%, var(--r-border)));
-}
-
-.k-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.k-pill {
-  padding: 5px 11px;
-  border: 1px solid var(--r-border);
-  border-radius: 999px;
-  background-color: var(--r-bg-subtle);
-  font-size: 12.5px;
-  color: var(--r-link) !important;
-  text-decoration: none !important;
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease);
-}
-
-.k-pill:hover {
-  border-color: var(--r-accent);
-  transform: translateY(-1px);
-}
-
-@media (max-width: 700px) {
-  .k-graph .k-tier-split { grid-template-columns: minmax(0, 1fr); }
-  .k-node { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .k-node span { text-align: left; }
 }
 
 /* ---------- 9. 页脚 ---------- */
