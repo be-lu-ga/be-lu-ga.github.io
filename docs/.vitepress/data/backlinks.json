@@ -22,7 +22,7 @@
   },
   "stats": {
     "pages": 533,
-    "contentEdges": 1868,
+    "contentEdges": 1872,
     "relatedEdges": 286,
     "targets": 533,
     "unresolved": 0
@@ -9484,6 +9484,14 @@
       "related": [],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 3,
+          "anchors": [],
+          "texts": [
+            "电路基础程序设计"
+          ]
+        },
+        {
           "source": "/learn/",
           "count": 1,
           "anchors": [],
@@ -9688,6 +9696,14 @@
         "/learn/english/writing/"
       ],
       "content": [
+        {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "英语四六级"
+          ]
+        },
         {
           "source": "/learn/",
           "count": 1,
@@ -11144,10 +11160,26 @@
       ],
       "content": [
         {
+          "source": "/knowledge/",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
+        },
+        {
           "source": "/learn/",
           "count": 1,
           "anchors": [],
           "texts": []
+        },
+        {
+          "source": "/learn/circuit-programming/chapters/06-nonsinusoidal",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
         }
       ]
     },
@@ -11515,7 +11547,7 @@
       "content": [
         {
           "source": "/knowledge/",
-          "count": 2,
+          "count": 3,
           "anchors": [],
           "texts": [
             "机器人队培训"

@@ -67,6 +67,11 @@
     "cheatsheetSections": 25,
     "pdfs": 3
   },
+  "circuit": {
+    "chapters": 9,
+    "figures": 49,
+    "sourcePages": 113
+  },
   "c": {
     "topics": 3
   },
@@ -88,8 +93,8 @@
     "missing": 529,
     "derived": {
       "seedling": 21,
-      "growing": 472,
-      "evergreen": 36
+      "growing": 470,
+      "evergreen": 38
     },
     "queue": [
       {

@@ -14,7 +14,7 @@ related:
 
 # 知识入口
 
-> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程总览仍然在 [C 语言](/c/)、[STM32](/stm32/) 与 [线性代数复习](/learn/linear-algebra/) 里。
+> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程正文在七个栏目里：[C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/)、[英语四六级](/learn/english/)、[线性代数复习](/learn/linear-algebra/)、[数学分析资料](/learn/mathematical-analysis/)、[电路基础程序设计](/learn/circuit-programming/)。
 
 ## 三类资源
 
@@ -74,6 +74,9 @@ related:
         <a class="k-pill" href="/stm32/">STM32 嵌入式（47 章）</a>
         <a class="k-pill" href="/rc-embedded/">机器人队培训</a>
         <a class="k-pill" href="/learn/linear-algebra/">线性代数</a>
+        <a class="k-pill" href="/learn/circuit-programming/">电路基础程序设计</a>
+        <a class="k-pill" href="/learn/english/">英语四六级</a>
+        <a class="k-pill" href="/learn/mathematical-analysis/">数学分析资料</a>
       </div>
     </div>
   </div>
@@ -121,6 +124,14 @@ Topic 与 Concept 都是「点/线」，MOC 是「面」；MOC 不重复它们�
 - 内存与地址：[栈、堆与对象生命周期](/concepts/stack-and-heap)、[volatile 与编译器可见性](/concepts/volatile-and-compiler)。
 - 机器与外设：[寄存器映射与 MMIO](/concepts/mmio)。
 - 并发与数据流：[中断上下文与现场保护](/concepts/interrupt-context)、[环形缓冲区](/concepts/ring-buffer)。
+
+## 覆盖边界
+
+知识层现在覆盖 C 语言、STM32、机器人队培训、线性代数、[电路基础程序设计](/learn/circuit-programming/)，以及 Research 与 Projects。判断标准只有一条：**这些内容之间是否真的互相引用得起来**——同一个术语在不同课里说法不同、或一个结论要落回工程里验证，才值得拆成 Topic / Concept。
+
+- **英语四六级**是资料型栏目（真题、精读、范文、模板），讲的是题面技巧，不与工程概念共用术语，所以不进 Topic / Concept。
+- **数学分析资料**是四份原版 PDF 的入口，正文在书里，这里只有阅读指引，同样不进知识层；它和电路第 6 章（非正弦周期电路）共用的傅里叶级数工具，目前仍是两处各自表述。
+- **电路基础程序设计**是正文型课程（9 章 / 49 图），已经被知识层链接到，但还没有专题页。如果要补第一张，应当是「从电路到嵌入式：信号、阻抗与采样」——把正弦稳态、谐振、二端口与 STM32 的 ADC / 滤波接起来。
 
 ## 项目档案
 
