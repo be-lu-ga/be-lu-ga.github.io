@@ -13,6 +13,9 @@
  *   9. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
  *   10. 移动端实测（可选）       --mobile 且装了 playwright 时用 390×844 实测横向溢出
  *
+ * 移动端实测走临时 HTTP 静态服务器（见 serveDist 的注释）：file:// 下 VitePress
+ * 的绝对资源路径全部失效，样式表一张都加载不上，量出的是假溢出。
+ *
  * 用法：
  *   node scripts/intake-verify.mjs            # 全量（含构建，约 1 分钟）
  *   node scripts/intake-verify.mjs --no-build # 复用最近一次 dist
@@ -131,27 +134,103 @@ async function checkDuplicates() {
   return ok
 }
 
+/**
+ * 起一个临时静态服务器托管 dist，用 http:// 访问页面。
+ *
+ * 为什么不能用 file://：VitePress 构建出的 html 里资源路径是绝对路径
+ * （`<link href="/assets/style.xxx.css">`）。file:// 下 `/assets/...` 会被解析成
+ * `C:\assets\...`，找不到文件，于是样式表一张都加载不上 —— 页面以「完全无样式」
+ * 的裸 HTML 渲染，表格、代码块、公式全都撑破视口，量出几百 px 的假溢出。
+ * 2026-12-17 的 305px 假故障就是这么来的。
+ */
+async function serveDist() {
+  const http = await import('node:http')
+  const fs = await import('node:fs')
+  const path = await import('node:path')
+
+  const types = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
+    '.woff2': 'font/woff2',
+    '.woff': 'font/woff',
+    '.ttf': 'font/ttf',
+    '.ico': 'image/x-icon',
+    '.pdf': 'application/pdf',
+    '.txt': 'text/plain; charset=utf-8'
+  }
+
+  const server = http.createServer((req, res) => {
+    let urlPath = decodeURIComponent((req.url ?? '/').split('?')[0])
+    if (urlPath.endsWith('/')) urlPath += 'index.html'
+    const file = path.join(DIST, urlPath)
+    if (!file.startsWith(DIST)) {
+      res.writeHead(403).end('forbidden')
+      return
+    }
+    fs.readFile(file, (err, buf) => {
+      if (err) {
+        res.writeHead(404, { 'content-type': 'text/plain' }).end('not found: ' + urlPath)
+        return
+      }
+      res
+        .writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' })
+        .end(buf)
+    })
+  })
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const { port } = server.address()
+  return { server, origin: `http://127.0.0.1:${port}` }
+}
+
 async function checkMobile() {
   let playwright
   try {
     playwright = await import('playwright')
-  } catch {
-    results.push({ label: '移动端页面', ok: true, skipped: true, output: '未安装 playwright，跳过动态实测（静态 viewport 已检查）' })
-    console.log('⏭️  移动端页面（未安装 playwright，跳过动态实测）')
+  } catch (err) {
+    // 区分「真的没装」和「装了但解析不到」。全局包在 %APPDATA%\npm\node_modules，
+    // Node 默认不搜全局根，靠 C:\Users\Rysta\node_modules\playwright 联接兜住；
+    // 联接一旦丢失，报错是 ERR_MODULE_NOT_FOUND，但 playwright 其实装着。
+    const isResolveFail = err?.code === 'ERR_MODULE_NOT_FOUND'
+    const reason = isResolveFail
+      ? 'playwright 已安装但模块解析失败（ERR_MODULE_NOT_FOUND）—— 检查 C:\\Users\\Rysta\\node_modules\\playwright 联接是否还在'
+      : `playwright 加载失败: ${err?.message ?? err}`
+    results.push({ label: '移动端页面', ok: true, skipped: true, output: `${reason}，跳过动态实测（静态 viewport 已检查）` })
+    console.log(`⏭️  移动端页面（${reason}，跳过动态实测）`)
     return true
   }
   const chrome = await playwright.chromium.launch()
   const routes = ['/', '/knowledge/', '/c/notes/ch01.html', '/concepts/ring-buffer.html']
   const problems = []
+  const { server, origin } = await serveDist()
   try {
     const page = await chrome.newPage({ viewport: { width: 390, height: 844 } })
     for (const route of routes) {
-      await page.goto(`file://${join(DIST, route.endsWith('.html') ? route : `${route.replace(/^\//, '')}index.html`)}`)
+      const url = origin + (route.endsWith('/') ? route : route)
+      await page.goto(url, { waitUntil: 'load' })
+      // 等样式表真正生效：VitePress 首屏 hydration 后表格的 display:block 才落定
+      await page.waitForTimeout(150)
+      // 样式表一张都没加载 = 页面以无样式裸 HTML 渲染，量出来的是假溢出。
+      // 直接判失败，别让「测的是没上装的页面」混进验收结论。
+      const sheetCount = await page.evaluate(() => document.styleSheets.length)
+      if (sheetCount === 0) {
+        problems.push(`${route} 样式表未加载（0 个），页面渲染状态不可信`)
+        continue
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       if (overflow > 1) problems.push(`${route} 横向溢出 ${overflow}px`)
     }
   } finally {
     await chrome.close()
+    await new Promise((resolve) => server.close(resolve))
   }
   const ok = problems.length === 0
   results.push({ label: '移动端页面', ok, output: problems.join('；') || '390×844 无横向溢出' })
