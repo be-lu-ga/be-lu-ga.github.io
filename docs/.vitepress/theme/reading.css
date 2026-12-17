@@ -455,6 +455,19 @@
   }
 }
 
+/* ---------- 白底插图（电路讲义等 matplotlib 重绘）：暗色下垫一层纸面 ---------- */
+
+/* 纯白底 PNG 在深石墨背景上会炸眼。给一层浅纸色衬底 + 细描边，
+   图形本身配色不动，视觉上变成"插图版面上的一页纸"。 */
+.dark .vp-doc img[src*="/learn/circuit-programming/figures/"] {
+  background: #fdfdfc;
+  border: 1px solid var(--r-border);
+  border-radius: 4px;
+  padding: 6px;
+  /* 再压一档亮度：白底在暗色里不至于刺眼，颜色关系不变 */
+  filter: brightness(0.9);
+}
+
 /* ---------- 窄屏收口 ---------- */
 
 @media (max-width: 767px) {

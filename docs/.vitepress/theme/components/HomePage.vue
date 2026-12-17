@@ -133,7 +133,7 @@ function openSearch() {
     <section class="r-sec sec-learn" aria-labelledby="r-library-title">
       <div class="r-sec-head">
         <p class="r-label">Library</p>
-        <h2 class="r-title" id="r-library-title">现在就能读的六门课</h2>
+        <h2 class="r-title" id="r-library-title">现在就能读的七门课</h2>
         <p class="r-sec-note">按投入产出排序，先给能直接用的：题解、速查、原版资料。</p>
       </div>
 
@@ -226,6 +226,20 @@ function openSearch() {
           <div class="r-course-links">
             <a href="/learn/linear-algebra/">复习总览 <span aria-hidden="true">→</span></a>
             <a href="/learn/linear-algebra/cheatsheet">速查页 <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="r-course">
+          <p class="r-course-no">07</p>
+          <div class="r-course-main">
+            <h3 class="r-course-name">电路基础程序设计 <span class="r-kind">Course</span></h3>
+            <p class="r-course-desc">
+              Multisim 仿真讲义的 9 章重排：参考方向、KCL/KVL、网络定理一路做到三相电、动态电路与二端口网络；每个定律都配有可复现的仿真步骤与示波器读数。
+            </p>
+            <p class="r-metrics">9 章 · 49 张配图（重绘图 + 实测波形）· 113 页原文 · 七种 Multisim 分析法</p>
+          </div>
+          <div class="r-course-links">
+            <a href="/learn/circuit-programming/chapters/01-basic-concepts">第 1 章 <span aria-hidden="true">→</span></a>
+            <a href="/learn/circuit-programming/">课件总览 <span aria-hidden="true">→</span></a>
           </div>
         </li>
       </ul>
