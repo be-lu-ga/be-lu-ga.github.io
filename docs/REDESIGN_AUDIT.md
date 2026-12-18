@@ -689,13 +689,26 @@ def fold_inline_math(md):
 | 移动端 390（C 文章） | `t1-c-mobile.png` | — |
 | Logo 三方向 | `t1-logo-1600.png`、`t1-logo-430.png` | 页内可切暗色 |
 
-### 8.5 未完成 / 留给后续阶段
+### 8.5 遗留项收口（2026-12-18 复验）
 
-- 首页仍是默认 hero 结构（只收敛了视觉），结构改造在 T2。
-- 桌面端仍无「回到顶部」按钮（决策 10：T4 再定）。
-- 移动端 C 课程的两列表格仍会被挤成逐字竖排；STM32 有插件插入的 `.table-scroll`，C 课程没有，T3 一并处理。
-- Logo 只有 3 个方向草图，未出正式版（等用户选定）。
-- 构建后必须重启 `vitepress preview`（sirv 启动时索引 dist），已写入 `DESIGN.md` §9。
+T1 挂出的 5 条遗留逐条实测复核，证据全部取自生产构建产物（`http://localhost:4173` 读 `dist`）。
+
+| 遗留项 | T1 时的状态 | 复验结果 | 证据 |
+|---|---|---|---|
+| 首页默认 hero 结构 | 只收敛了视觉 | ✅ 已重写（T2） | 构建产物 `/index.html` 只有 `r-home`、无 `VPHero`；`Layout.vue:31` 渲染自 `HomePage.vue` |
+| 桌面端无「回到顶部」 | 决策 10 待定 | ✅ 已实现（T4） | `components/BackToTop.vue` 挂 `Layout.vue:44`：滚过 0.9 屏显形，点击后 `scrollY 51308→0`，可键盘聚焦，尊重 `prefers-reduced-motion` |
+| C 课程移动端表格逐字竖排 | STM32 有 `.table-scroll`，C 课程没有 | ✅ 已修复（T3） | `foundation.css` 在 ≤640px 给 `.vp-doc table` `display:block; overflow-x:auto`、单元格 `min-width:7.5em`；390 实测 ch01/ch04/附录A/C 首页 100+ 表：`scrollWidth 327–1762 > clientWidth 327`，页面横向溢出 0 |
+| Logo 仅 3 个方向草图 | 等用户选定 | ✅ 已出正式版并接入 | `config.mts:418` → `/brand/rysta-logo.png`；`public/brand/` 含 mark（16/24/32/lg/dark/mono/reverse）、wordmark、lockup（+reverse）、favicon 16/32/apple-touch，实测均 200 |
+| 构建后必须重启 `preview` | sirv 启动时索引 dist | 仍成立 | 本轮两次 `build:docs` 后都要重启 `npm run preview` 才拿到新 CSS |
+
+复验另外发现并修掉两处桌面端重叠（均在 `theme/reading.css`，2026-12-18）：
+
+- **页脚索引列压在「本页目录」下面**：页脚容器 `max-width:1200px; margin:0 auto`，右缘在 1280/1366/1440 分别到 1233/1276/1313，正好伸进目录列（左缘 1025/1111/1185），索引那一列（知识地图 / 跨课程专题 / C 语言 / STM32）与目录条目逐行压字，单处相交最大 65×16 px。修法：`@media (min-width:1280px) body:has(.VPContent.has-sidebar):has(.VPDocAside) .r-sitemap-inner { padding-right: calc(208px + var(--r-space-12)) }`。选择器两条 `:has` 都要写，是为了和 960 那条规则特指度对齐（body + 3 类），否则 `padding-right` 会被它盖掉——这是本轮踩到的坑。
+- **回到顶部按钮压目录**：按钮 34px、`right: 24px`，右缘在 47px 留白内侧却向左探 26px，压住目录最后两条。修法：`@media (min-width:1280px) .r-to-top { right: 8px }`。
+
+修后实测（1280/1366/1440/1600/1920）：页脚最后一条链接右缘 977/1020/1057/1137/1297，目录列左缘 1025/1111/1185/1265/1425，间隔 48–128px；页脚↔目录文字相交 0 处；按钮↔目录**文字**相交 0 处，仅与目录列的空白内边距重叠 10px；1024（无目录列）与 390 移动端布局不变，未出现横向滚动。
+
+两类问题都属「定宽算术 + 只在某些断点出现」，人工点一遍覆盖不全，已固化为回归脚本 `scripts/check-layout.mjs`（`npm run check:layout`，需本机 playwright + 已起的 preview）：7 档宽度 × 4 个代表性页面共 28 组合，当前全过；`--break` 注入修复前样式后会在 1280/1366/1440/1600/1920 报回 17/10/11/11/11 处页脚压字与按钮压目录，证明脚本不是「永远绿」。
 
 ---
 
@@ -725,4 +738,4 @@ def fold_inline_math(md):
 | 「Recently Updated 必须有可靠来源」 | 无 | 不做（或先加 `updated:` 字段从下一版开始积累） |
 | 「不虚构数据」 | 首页「专题 5 篇」不实 | ✅ T0.5 已改 3 篇 |
 | 「公式不能被截断」 | 61 页泄漏 | ✅ T0.5 已归零（§7.2），T1 新增复现脚本（`tools/pta/`） |
-| 「回到顶部」 | 桌面无按钮 | T4 决策 10：允许 CREATE ~30 行，需先确认内置不可行 |
+| 「回到顶部」 | ✅ 桌面已有按钮（T4）；2026-12-18 复验修掉它压右侧目录的重叠 | — |

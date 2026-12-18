@@ -306,6 +306,18 @@
   }
 }
 
+/* 有「本页目录」列的页面（≥1280 才出现目录列）：页脚整个收进正文宽度里。
+   目录列宽 208px、固定在页面右侧 47px 宽的留白内侧，页脚若还是居中 1200px，
+   索引那一列（知识地图 / 跨课程专题 / C 语言 / STM32）就正好落在目录列下面，
+   两段文字逐行压在一起。
+   选择器把两条 :has 都写上，是为了和上面那条同样命中页脚的规则对齐特指度
+   （body + 3 个类），否则 padding-right 会被上一条 960 的规则盖掉。 */
+@media (min-width: 1280px) {
+  body:has(.VPContent.has-sidebar):has(.VPDocAside) .r-sitemap-inner {
+    padding-right: calc(208px + var(--r-space-12));
+  }
+}
+
 /* ---------- 回到顶部 ---------- */
 
 .r-to-top {
@@ -331,6 +343,14 @@
 .r-to-top:hover {
   border-color: var(--r-accent);
   color: var(--r-link);
+}
+
+/* 桌面端右侧有目录列时，34px 的按钮放在页面右侧那 47px 留白里；
+   默认的 right:--r-space-6 会让按钮左探 26px，正好压住目录最后两条。 */
+@media (min-width: 1280px) {
+  .r-to-top {
+    right: 8px;
+  }
 }
 
 /* ---------- 代码：任何宽度都能横向滚动，不被裁切 ---------- */

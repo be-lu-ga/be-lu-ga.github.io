@@ -93,11 +93,24 @@ npm run check:metadata    # frontmatter 14 项校验
 npm run gen:backlinks     # 生成 docs/.vitepress/data/backlinks.json
 npm run check:backlinks   # 校验反向链接索引与 note 一致
 npm run check:links       # 构建产物里的内链与锚点扫描
+npm run check:layout      # 版式重叠回归（页脚/回到顶部/目录列/移动端表格，需先起 preview）
 npm run test:backlinks    # 反链生成器的单元测试
 npm run intake:verify     # 一条命令跑完构建与全部验收项
 ```
 
 `intake:verify` 的验收项里包含「站点数据生成 / 站点数据一致」（统计数字从正文派生，不手写）、「代码围栏语言标记」（由 `scripts/kb-codelang.mjs` 判定，两个部署工作流自动继承，见 §五）、「仓库卫生」（单文件 > 10 MB 警告、> 90 MB 直接失败）。
+
+### 版式重叠回归（`check:layout`）
+
+定宽算术类的版式问题只在某些断点出现，人工点一遍覆盖不全，所以固化成脚本（`scripts/check-layout.mjs`，2026-12-18 新增）。它量的是**矩形相交**：页脚文字 × 目录文字、回到顶部按钮 × 目录文字、页脚右缘与目录列的间距、页面横向溢出、≤640px 表格单元格宽度。
+
+```bash
+npm run preview                 # 另开一个终端：脚本读的是 dist（:4173）
+npm run check:layout            # 7 档宽度 × 4 个代表性页面，全过 exit 0
+node scripts/check-layout.mjs --break   # 注入修复前样式，确认脚本真能抓到问题
+```
+
+它依赖本机有 `playwright`（**不在** devDependencies 里，CI 不跑），页面地址用 `--base` 换，宽度用 `--widths 390,1024,1280,1440` 传。
 
 ## 更新做题状态
 
