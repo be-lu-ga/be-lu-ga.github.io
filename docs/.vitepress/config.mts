@@ -448,6 +448,9 @@ export default defineConfig({
       '/learn/mathematical-analysis/': [
         { text: '📖 数学分析总览', link: '/learn/mathematical-analysis/' }
       ],
+      '/learn/ai-book/': [
+        { text: '📕 自学教材总览', link: '/learn/ai-book/' }
+      ],
       '/learn/circuit-programming/': [
         { text: '📖 电路基础总览', link: '/learn/circuit-programming/' },
         {

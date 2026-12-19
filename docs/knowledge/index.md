@@ -14,7 +14,7 @@ related:
 
 # 知识入口
 
-> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程正文在七个栏目里：[C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/)、[英语四六级](/learn/english/)、[线性代数复习](/learn/linear-algebra/)、[数学分析资料](/learn/mathematical-analysis/)、[电路基础程序设计](/learn/circuit-programming/)。
+> 这里不是第三套课程目录，而是课程之上的三种看法：**主题线**（Topic）、**概念卡**（Concept）、**全景图**（MOC）。课程正文在八个栏目里：[C 语言](/c/)、[STM32](/stm32/)、[机器人队培训](/rc-embedded/)、[英语四六级](/learn/english/)、[线性代数复习](/learn/linear-algebra/)、[数学分析资料](/learn/mathematical-analysis/)、[自学教材](/learn/ai-book/)、[电路基础程序设计](/learn/circuit-programming/)。
 
 ## 三类资源
 
