@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 535,
-    "contentEdges": 1886,
-    "relatedEdges": 296,
-    "targets": 535,
+    "pages": 536,
+    "contentEdges": 1890,
+    "relatedEdges": 298,
+    "targets": 536,
     "unresolved": 0
   },
   "index": {
@@ -9558,6 +9558,25 @@
         }
       ]
     },
+    "/learn/ai-book/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/knowledge/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "自学教材"
+          ]
+        },
+        {
+          "source": "/learn/",
+          "count": 1,
+          "anchors": [],
+          "texts": []
+        }
+      ]
+    },
     "/learn/circuit-programming/": {
       "related": [],
       "content": [
@@ -10687,6 +10706,7 @@
     },
     "/learn/linear-algebra/": {
       "related": [
+        "/learn/ai-book/",
         "/learn/circuit-programming/",
         "/learn/linear-algebra/cheatsheet",
         "/learn/linear-algebra/topics/05-linear-spaces-and-transformations",
@@ -10707,6 +10727,14 @@
           "count": 1,
           "anchors": [],
           "texts": []
+        },
+        {
+          "source": "/learn/ai-book/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "线性代数复习"
+          ]
         },
         {
           "source": "/learn/linear-algebra/chapters/01-determinants",
@@ -11254,6 +11282,7 @@
     },
     "/learn/mathematical-analysis/": {
       "related": [
+        "/learn/ai-book/",
         "/learn/circuit-programming/"
       ],
       "content": [
@@ -11286,6 +11315,14 @@
           "count": 1,
           "anchors": [],
           "texts": []
+        },
+        {
+          "source": "/learn/ai-book/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学分析资料"
+          ]
         },
         {
           "source": "/learn/circuit-programming/chapters/06-nonsinusoidal",
