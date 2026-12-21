@@ -491,7 +491,8 @@ export default defineConfig({
       { text: 'Learn', link: '/learn/' },
       { text: 'Build', link: '/projects/' },
       { text: 'Research', link: '/research/' },
-      { text: '知识网络', link: '/knowledge/' }
+      { text: '知识网络', link: '/knowledge/' },
+      { text: '书签', link: '/bookmarks/' }
     ],
 
     // 每门课一个前缀项；首页（/）不显示侧栏
