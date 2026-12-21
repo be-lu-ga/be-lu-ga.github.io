@@ -9,6 +9,8 @@ import './foundation.css'
 import './learn.css'
 import './reading.css'
 import './home.css'
+// 皮肤层：必须在所有基础样式之后引入，才压得住 VitePress 自带的 --vp-c-* 色阶
+import './custom.css'
 import Layout from './Layout.vue'
 import QuizBank from './components/QuizBank.vue'
 import StickScene from './components/StickScene.vue'
@@ -33,6 +35,26 @@ export default {
     app.component('ResumeCard', ResumeCard)
 
     if (typeof window === 'undefined') return
+
+    // 主题切换过渡：只切主题的那一小段时间给 html 挂 .is-theme-switching，
+    // 让颜色变化平滑过渡（custom.css 第 7 节）。平时不常驻全局 transition，
+    // 免得覆盖组件自己的 hover/展开动画、也省掉持续的合成开销。
+    let themeTimer: number | undefined
+    let lastDark = document.documentElement.classList.contains('dark')
+    const themeObserver = new MutationObserver(() => {
+      const dark = document.documentElement.classList.contains('dark')
+      if (dark === lastDark) return
+      lastDark = dark
+      document.documentElement.classList.add('is-theme-switching')
+      if (themeTimer !== undefined) window.clearTimeout(themeTimer)
+      themeTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove('is-theme-switching')
+      }, 320)
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    })
     // docs/public 里的静态页（原版 HTML、专题页、PDF）不在 SPA 路由表里，但侧栏 / 导航 / 正文里都有它们的链接。
     // VitePress 路由会拦截站内 <a> 做软跳转，结果落到 404；它的 click 处理器会放过带 target 属性的链接
     // （vitepress/dist/client/app/router.js: link.hasAttribute('target')）。

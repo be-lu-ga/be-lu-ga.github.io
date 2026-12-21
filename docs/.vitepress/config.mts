@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stm32Markdown } from './plugins/stm32-markdown.mts'
 import { injectPageContext } from './page-context.mts'
+import { warmDark, warmLight } from './shiki-warm.mts'
 
 /**
  * 站点结构：一门课一个一级目录（docs/<课程>/），首页与 /learn/ 入口页是入口。
@@ -23,6 +24,67 @@ const cRoot = path.join(docsRoot, 'c')
 const notesRoot = path.join(cRoot, 'notes')
 const ptaRoot = path.join(cRoot, 'pta')
 const stm32Root = path.join(docsRoot, 'stm32')
+
+// ── 构建期预建输出目录（绕开 vitepress 并发 mkdir 的偶发 ENOENT）────────────────
+// vitepress 逐页渲染时用 buildConcurrency（默认 64）并发写 HTML，每页先 ensureDir(dirname)。
+// 2026-12-21 复现：某次构建在写 dist/c/pta/数据结构实验指导C语言版/编程题 时 ensureDir 抛
+// ENOENT，整次构建直接失败（Node 24 + Defender 实时扫描下的偶发空目录，串行 mkdir 压力测试不复现）。
+// dist 在客户端 bundle 阶段会被整体清空，所以只能等 bundle 结束、逐页渲染开始前，把页面目录
+// 一次性串行建好；之后 ensureDir 只剩 stat，不再 mkdir，这个偶发点就从链路里消失了。
+// srcExclude 里的文件不是页面，别为它们建空目录。
+const PAGE_DIR_EXCLUDE = [
+  /^DESIGN[\\/]/,
+  /^DESIGN\.md$/,
+  /^REDESIGN_AUDIT\.md$/,
+  /^research[\\/]_template\.md$/
+]
+
+function precreatePageDirs(): number {
+  const distRoot = path.join(docsRoot, '.vitepress', 'dist')
+  let made = 0
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      // node_modules 不是内容；public 是静态资源目录，不进路由表
+      if (entry.name === 'node_modules' || entry.name === 'public') continue
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        // .vitepress / .git 之类隐藏目录都不是页面来源
+        if (!entry.name.startsWith('.')) walk(full)
+      } else if (entry.name.endsWith('.md')) {
+        const rel = path.relative(docsRoot, full)
+        if (PAGE_DIR_EXCLUDE.some((re) => re.test(rel))) continue
+        const target = path.dirname(path.join(distRoot, rel))
+        if (!fs.existsSync(target)) {
+          fs.mkdirSync(target, { recursive: true })
+          made += 1
+        }
+      }
+    }
+  }
+  walk(docsRoot)
+  return made
+}
+
+/**
+ * 只在写站点的那次 vite build（outDir = .vitepress/dist）的 closeBundle 里预建目录：
+ * SSR 那次 build 的 outDir 是临时目录，提前建了也会被客户端 build 的 emptyOutDir 清掉。
+ */
+function precreatePageDirsPlugin() {
+  let currentOutDir = ''
+  return {
+    name: 'rst-precreate-page-dirs',
+    apply: 'build' as const,
+    configResolved(config: { build: { outDir: string } }) {
+      currentOutDir = path.resolve(config.build.outDir)
+    },
+    closeBundle() {
+      const distRoot = path.resolve(path.join(docsRoot, '.vitepress', 'dist'))
+      if (currentOutDir.toLowerCase() !== distRoot.toLowerCase()) return
+      const made = precreatePageDirs()
+      console.log(`[precreate-dirs] 预建页面目录 ${made} 个（dist 已就绪，渲染阶段只做写文件）`)
+    }
+  }
+}
 
 /** STM32 教程的卷册结构（来自导入时带过来的 manifest，不手写章节清单） */
 const stm32Manifest = JSON.parse(
@@ -328,12 +390,14 @@ export default defineConfig({
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
     // 多尺寸 ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
     ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
-    ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
-    ['meta', { name: 'theme-color', content: '#15181d', media: '(prefers-color-scheme: dark)' }]
+        ['meta', { name: 'theme-color', content: '#f4efe6', media: '(prefers-color-scheme: light)' }],
+        ['meta', { name: 'theme-color', content: '#1f1e1b', media: '(prefers-color-scheme: dark)' }]
   ],
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
   vite: {
+    // 逐页渲染开始前把 dist 里的页面目录串行建好，见文件顶部 precreatePageDirs 注释
+    plugins: [precreatePageDirsPlugin()],
     server: {
       watch: {
         // 编辑器/工具的原子写在目录里留 `.name.<pid>.<uuid>.tmpdir` 临时夹，
@@ -353,6 +417,9 @@ export default defineConfig({
   markdown: {
     // 《C语言复习笔记.html》MathML 经 pandoc 变成 $$…$$，交给 markdown-it-mathjax3 渲染
     math: true,
+    // 代码高亮：shiki 颜色是行内样式，CSS 改不动，所以换一套自声明的暖色主题
+    // （见 shiki-warm.mts；默认的 github-light/dark 关键字是蓝、字符串是藏青）。
+    theme: { light: warmLight, dark: warmDark },
     // 标题写成 `## 1.1 节名 {#11-节名}` 保留原 HTML 的锚点 id（PTA 题解里的知识点链接都指向它们）。
     // VitePress 自带的 anchor 插件会把 `{#id}` 也写进 aria-label，这里换成同款实现但标题去掉 {#id}。
     anchor: {

@@ -171,22 +171,17 @@
 
 .r-btn-primary {
   border-color: transparent;
-  background: var(--r-accent-strong);
-  color: #ffffff;
+  background: var(--r-accent);
+  color: var(--r-on-accent);
 }
 
 .r-btn-primary:hover {
-  background: color-mix(in srgb, var(--r-accent-strong) 86%, #000000);
-  color: #ffffff;
+  background: var(--r-accent-strong);
+  color: var(--r-on-accent);
 }
 
-.dark .r-btn-primary {
-  color: #10161d;
-}
-
-.dark .r-btn-primary:hover {
-  color: #10161d;
-}
+/* 暗色模式的字色由 tokens.css 的 --r-on-accent 统一给（暖炭 #1b1916），
+   这里不再单独写死，避免再出现一处冷色。 */
 
 /* Hero 搜索入口：一条带快捷键的安静按钮，点开默认主题的搜索面板 */
 .r-hint {
