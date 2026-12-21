@@ -390,8 +390,20 @@ export default defineConfig({
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
     // 多尺寸 ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
     ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
-        ['meta', { name: 'theme-color', content: '#f4efe6', media: '(prefers-color-scheme: light)' }],
-        ['meta', { name: 'theme-color', content: '#1f1e1b', media: '(prefers-color-scheme: dark)' }]
+        // 窗色只给浅色一种：页面默认浅色，若按 (prefers-color-scheme: dark) 再挂一个
+        // 深色窗色，安卓系统深色模式下地址栏会发黑，和浅色页面割裂。用户切到暗色后
+        // 地址栏保持暖白，但页面本身是暗的，不影响可读性。
+        ['meta', { name: 'theme-color', content: '#f4efe6' }],
+        // 默认浅色，不跟随系统暗色：安卓系统深色模式会把首次访问的浅色直接带进暗色。
+        // VitePress 的开关实际只写 light / auto 两种值（auto = 跟随系统），所以不能靠
+        // "值是不是 dark" 判断用户选没选过暗色；用一次性标记 rysta-theme-default
+        // 保证只给改造前的老访客（light/dark 之外的值）翻成浅色一次，
+        // 之后用户在开关里自己选的 light / auto 原样保留，选暗色在刷新后会一直生效。
+        [
+          'script',
+          {},
+          "try{var k='vitepress-theme-appearance',m='rysta-theme-default',v=localStorage.getItem(k);if(!localStorage.getItem(m)){if(v!=='dark'&&v!=='light')localStorage.setItem(k,'light');localStorage.setItem(m,'1')}}catch(e){}"
+        ]
   ],
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
