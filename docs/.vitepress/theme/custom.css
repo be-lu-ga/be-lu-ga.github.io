@@ -1,0 +1,567 @@
+/* ==========================================================================
+   custom.css · 双模式皮肤层（浅色暖象牙纸 / 暗色 Claude 炭灰陶土）
+
+   这一层只做四件事，色值一律引用 tokens.css 的 --r-* 变量：
+     1. 接管 VitePress 自带的 --vp-c-* 色阶（indigo / purple / 冷灰），
+        让默认主题的导航、按钮、侧栏、搜索框、提示框不再冒出石板蓝；
+     2. 收敛组件形态：卡片靠细边不用厚阴影，账目式统计栏换成短竖条 + 细线，
+        圆胶囊降回小圆角；
+     3. 质感与排版：浅色纸纤维 / 点阵 / 极淡噪点，中文衬线、英文 UI 无衬线；
+     4. 主题切换过渡：由 index.ts 在 html 上挂 .is-theme-switching 窗口类，
+        只在这 320ms 内开颜色过渡，平时不常驻全局 transition。
+
+   引入方式（.vitepress/theme/index.ts，必须排在其余样式之后，保证覆盖）：
+     import './custom.css'
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VitePress 色阶接管
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* 冷灰阶 → 暖纸/暖炭：gray-1 最深，gray-8 最浅 */
+  --vp-c-white: #ffffff;
+  --vp-c-black: #14120f;
+  --vp-c-gray-1: var(--r-text-1);
+  --vp-c-gray-2: var(--r-text-2);
+  --vp-c-gray-3: var(--r-text-3);
+  --vp-c-gray-soft: var(--r-border);
+  --vp-c-gray-2-soft: var(--r-accent-subtle);
+
+  /* indigo / purple / green / yellow / red 色阶：全部换成暖侧等价物。
+     默认主题的搜索框、切换开关、提示框图标会读这几档。 */
+  --vp-c-indigo-1: var(--r-link);
+  --vp-c-indigo-2: var(--r-accent);
+  --vp-c-indigo-3: var(--r-accent-strong);
+  --vp-c-indigo-soft: var(--r-accent-subtle);
+
+  --vp-c-purple-1: #7b4a52;
+  --vp-c-purple-2: #8d5a62;
+  --vp-c-purple-3: #6e3f47;
+  --vp-c-purple-soft: #f6ebec;
+
+  --vp-c-green-1: var(--r-success);
+  --vp-c-green-2: var(--r-live);
+  --vp-c-green-3: var(--r-success);
+  --vp-c-green-soft: var(--r-success-soft);
+
+  --vp-c-yellow-1: var(--r-warning);
+  --vp-c-yellow-2: var(--r-warning);
+  --vp-c-yellow-3: var(--r-warning);
+  --vp-c-yellow-soft: var(--r-warning-soft);
+
+  --vp-c-red-1: var(--r-danger);
+  --vp-c-red-2: var(--r-danger);
+  --vp-c-red-3: var(--r-danger);
+  --vp-c-red-soft: var(--r-danger-soft);
+
+  /* 语义色阶：tip = 朱砂、note = 暖褐、important = 酒红、warning = 赭黄、danger = 陶红 */
+  --vp-c-tip-1: var(--r-accent);
+  --vp-c-tip-2: var(--r-accent);
+  --vp-c-tip-3: var(--r-accent-subtle);
+  --vp-c-tip-soft: var(--r-accent-subtle);
+
+  --vp-c-note-1: var(--r-note);
+  --vp-c-note-2: var(--r-note);
+  --vp-c-note-3: var(--r-note-soft);
+  --vp-c-note-soft: var(--r-note-soft);
+
+  --vp-c-important-1: #7b4a52;
+  --vp-c-important-2: #8d5a62;
+  --vp-c-important-3: #f6ebec;
+  --vp-c-important-soft: #f6ebec;
+
+  --vp-c-warning-1: var(--r-warning);
+  --vp-c-warning-2: var(--r-warning);
+  --vp-c-warning-3: var(--r-warning-soft);
+  --vp-c-warning-soft: var(--r-warning-soft);
+
+  --vp-c-danger-1: var(--r-danger);
+  --vp-c-danger-2: var(--r-danger);
+  --vp-c-danger-3: var(--r-danger-soft);
+  --vp-c-danger-soft: var(--r-danger-soft);
+
+  /* 代码块 */
+  --vp-code-block-bg: var(--r-code-bg);
+  --vp-code-block-divider-color: var(--r-code-border);
+  --vp-code-color: var(--r-code-text);
+  --vp-code-bg: var(--r-code-bg);
+  --vp-code-line-highlight-color: var(--r-accent-subtle);
+  --vp-code-line-number-color: var(--r-text-3);
+  --vp-code-copy-code-bg: var(--r-bg-muted);
+  --vp-code-copy-code-hover-bg: var(--r-bg-surface);
+  --vp-code-copy-code-active-text: var(--r-accent);
+  --vp-code-tab-bg: var(--r-bg-muted);
+  --vp-code-tab-active-bar-color: var(--r-accent);
+
+  /* 外壳底色 */
+  --vp-nav-bg-color: var(--r-nav-bg);
+  --vp-sidebar-bg-color: var(--r-bg-page);
+  --vp-local-nav-bg-color: var(--r-bg-page);
+  --vp-backdrop-bg-color: rgba(36, 31, 26, 0.42);
+
+  /* 实心主按钮：朱砂底 + 白字 */
+  --vp-button-brand-bg: var(--r-accent);
+  --vp-button-brand-border: var(--r-accent);
+  --vp-button-brand-text: var(--r-on-accent);
+  --vp-button-brand-hover-bg: var(--r-accent-strong);
+  --vp-button-brand-hover-border: var(--r-accent-strong);
+  --vp-button-brand-hover-text: var(--r-on-accent);
+  --vp-button-brand-active-bg: #6b2418;
+  --vp-button-brand-active-border: #6b2418;
+
+  /* 次按钮：纸面描边 */
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-border: var(--r-border-strong);
+  --vp-button-alt-text: var(--r-text-1);
+  --vp-button-alt-hover-bg: var(--r-accent-subtle);
+  --vp-button-alt-hover-border: var(--r-accent);
+  --vp-button-alt-hover-text: var(--r-link);
+}
+
+.dark {
+  /* 暗色下 brand 改成陶土橙实心 + 暖炭字 */
+  --vp-button-brand-bg: var(--r-accent-strong);
+  --vp-button-brand-border: var(--r-accent-strong);
+  --vp-button-brand-hover-bg: #e08a68;
+  --vp-button-brand-hover-border: #e08a68;
+  --vp-button-brand-active-bg: #cf6b4c;
+  --vp-button-brand-active-border: #cf6b4c;
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-border: var(--r-border-strong);
+  --vp-button-alt-text: var(--r-text-1);
+  --vp-button-alt-hover-bg: var(--r-accent-subtle);
+  --vp-button-alt-hover-border: var(--r-accent);
+  --vp-button-alt-hover-text: var(--r-link);
+
+  --vp-c-purple-1: #c99fa4;
+  --vp-c-purple-2: #d3b0b4;
+  --vp-c-purple-3: #2a2325;
+  --vp-c-purple-soft: #2a2325;
+  --vp-c-important-1: #c99fa4;
+  --vp-c-important-2: #d3b0b4;
+  --vp-c-important-3: #2a2325;
+  --vp-c-important-soft: #2a2325;
+
+  --vp-backdrop-bg-color: rgba(10, 9, 8, 0.6);
+  --vp-button-brand-active-bg: #cf6b4c;
+  --vp-button-alt-hover-bg: rgba(217, 119, 87, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. 导航栏 / 侧栏 / 目录
+   -------------------------------------------------------------------------- */
+
+.VPNavBar {
+  background-color: var(--r-nav-bg);
+  border-bottom: 1px solid var(--r-border);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+}
+
+.VPNavBar .divider {
+  background-color: var(--r-border);
+}
+
+.VPNavBarTitle .title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--r-text-1);
+}
+
+.VPNavBarMenuLink {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--r-text-2);
+}
+
+.VPNavBarMenuLink:hover {
+  color: var(--r-link);
+}
+
+/* 当前栏目：朱砂短横线（短竖条的另一半语义，只做指路不做装饰） */
+.VPNavBarMenuLink.active {
+  position: relative;
+  color: var(--r-text-1);
+  font-weight: 600;
+}
+
+.VPNavBarMenuLink.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--r-accent);
+  opacity: 0.85;
+}
+
+/* 搜索框：纸面凹槽，不用透明胶囊 */
+.VPNavBarSearch .DocSearch-Button {
+  background-color: var(--r-bg-muted);
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  color: var(--r-text-2);
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  background-color: var(--r-bg-surface);
+  border-color: var(--r-border-strong);
+  color: var(--r-text-1);
+}
+
+.VPNavBarSearch .DocSearch-Button-Keys,
+.VPNavBarSearch .DocSearch-Button-Key {
+  border-color: var(--r-border);
+  color: var(--r-text-3);
+}
+
+/* 主题切换开关 */
+.VPSwitch {
+  border-color: var(--r-border-strong);
+  background-color: var(--r-bg-muted);
+}
+
+.VPSwitch:hover {
+  background-color: var(--r-bg-surface);
+}
+
+.VPSidebar {
+  background-color: var(--r-bg-page);
+  border-right: 1px solid var(--r-border);
+}
+
+.VPSidebarItem .text {
+  font-family: var(--r-font-sans);
+}
+
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--r-link);
+}
+
+.VPLocalNav {
+  background-color: var(--r-bg-page);
+  border-bottom: 1px solid var(--r-border);
+}
+
+.VPDocAsideOutline .outline-marker {
+  background-color: var(--r-accent);
+}
+
+.VPDocAsideOutline .outline-link {
+  font-family: var(--r-font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   3. 卡片与账目式统计栏
+   -------------------------------------------------------------------------- */
+
+/* 卡片统一：细边 + 纸面底，不用厚阴影；暗色更低对比，靠明度差分层 */
+.r-entry,
+.r-course,
+.r-pick,
+.learn-card,
+.pdf-card,
+.la-download {
+  background-color: var(--r-surface);
+  border: 1px solid var(--r-border);
+  box-shadow: none;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.r-entry:hover,
+.r-course:hover,
+.r-pick:hover,
+.learn-card:hover,
+.pdf-card:hover {
+  border-color: var(--r-border-strong);
+  box-shadow: none;
+}
+
+/* 暗色模式：连 1px 的投影也去掉，只留边框 */
+.dark .r-entry,
+.dark .r-course,
+.dark .r-pick,
+.dark .learn-card,
+.dark .pdf-card,
+.dark .la-download,
+.dark .r-ledger {
+  box-shadow: none;
+}
+
+.vp-doc .custom-block {
+  border: 1px solid var(--r-border);
+  border-left: 2px solid var(--r-accent);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-bg-subtle);
+}
+
+.vp-doc .custom-block.tip {
+  border-left-color: var(--r-accent);
+}
+
+.vp-doc .custom-block.note {
+  border-left-color: var(--r-note);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--r-warning);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--r-danger);
+}
+
+/* 账目式统计栏：去掉胶囊，换成左侧短竖条 + 行间细线 */
+.r-ledger {
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-surface);
+  box-shadow: none;
+}
+
+.r-ledger-head {
+  border-bottom: 1px solid var(--r-border);
+}
+
+.r-ledger-list > div {
+  border-bottom: 1px solid color-mix(in srgb, var(--r-border) 55%, transparent);
+}
+
+.r-ledger-list > div:last-child {
+  border-bottom: 0;
+}
+
+.r-ledger-list dt {
+  position: relative;
+  padding-left: 11px;
+  font-family: var(--r-font-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--r-text-3);
+}
+
+/* 短竖条：2px × 10px，弱于文字，作为账目行的领标 */
+.r-ledger-list dt::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background-color: var(--r-accent);
+  opacity: 0.55;
+}
+
+.r-ledger-list dd {
+  font-family: var(--r-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* 文档元信息行：把中点「·」换成 1px 细竖线，弱化胶囊感 */
+.r-doc-facts {
+  font-family: var(--r-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--r-text-3);
+}
+
+.r-doc-facts > span + span::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  margin-right: var(--r-space-3);
+  vertical-align: -1px;
+  background-color: var(--r-border-strong);
+}
+
+/* 课程卡里的指标行同理：无衬线 + 等宽数字 */
+.r-metrics {
+  font-family: var(--r-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--r-text-2);
+}
+
+/* 胶囊降圆角（PDF 徽标、知识点标签） */
+.pdf-card-badge,
+.k-pill {
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 代码块
+   -------------------------------------------------------------------------- */
+
+.vp-doc div[class*='language-'] {
+  background-color: var(--r-code-bg);
+  border: 1px solid var(--r-code-border);
+  border-radius: var(--r-radius-sm);
+}
+
+.vp-doc div[class*='language-'] > span.lang {
+  font-family: var(--r-font-sans);
+  color: var(--r-text-3);
+  opacity: 1;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  border-radius: var(--r-radius-xs, 3px);
+}
+
+.vp-doc :not(pre) > code {
+  background-color: var(--r-bg-muted);
+  color: var(--r-code-text);
+  border-radius: 2px;
+}
+
+.vp-doc :not(pre) > code:hover {
+  color: var(--r-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. 纸纹质感（只在浅色；暗色由 tokens.css 把变量清零，这里直接关层）
+   -------------------------------------------------------------------------- */
+
+body {
+  background-color: var(--r-bg-page);
+  /* 两层：稀疏点阵（纸纤维方向）+ 极淡斜向纤维纹 */
+  background-image:
+    radial-gradient(var(--r-paper-dot) 0.6px, transparent 0.9px),
+    repeating-linear-gradient(
+      115deg,
+      var(--r-paper-fiber) 0 1px,
+      transparent 1px 7px
+    );
+  background-size: var(--r-paper-dot-size) var(--r-paper-dot-size), auto;
+  background-attachment: fixed, fixed;
+}
+
+/* 噪点遮罩：固定铺满视口，multiply 混色，不吃指针事件。
+   opacity 由 --r-paper-grain-opacity 控制（浅色 0.035，暗色 0）。 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: var(--r-paper-grain-opacity);
+  mix-blend-mode: multiply;
+  transition: opacity 260ms ease;
+}
+
+.dark body::after {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. 排版分派：中文衬线，英文 UI / 数字 / 路径 / 代码无衬线或等宽
+   -------------------------------------------------------------------------- */
+
+/* 中文正文与标题走衬线 */
+.vp-doc,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6,
+.vp-doc blockquote,
+.r-lead,
+.r-sec-note,
+.r-entry-desc,
+.r-pick-why,
+.r-footer-desc {
+  font-family: var(--r-font-serif);
+}
+
+/* 英文 UI 标签、编号、路径：无衬线，字距收紧 */
+.r-label,
+.r-entry-en,
+.r-doc-en,
+.r-doc-path,
+.r-entry-idx,
+.r-course-no,
+.r-ledger-head,
+.r-metrics,
+.r-btn,
+.VPNavBarMenuLink,
+.r-hint,
+.r-masthead {
+  font-family: var(--r-font-sans);
+}
+
+/* 数字一律等宽对齐 */
+.r-ledger-list dd,
+.r-metrics,
+.r-doc-facts,
+.r-spec td,
+.r-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 路径与版本号保持等宽 */
+.r-doc-path,
+.r-ledger-ver,
+code,
+kbd {
+  font-family: var(--r-font-mono);
+}
+
+/* STM32 教程原本按技术手册用无衬线正文，新主题把正文统一到衬线；
+   只有表格和图注保持无衬线——寄存器名、位号、数值要一眼看清。 */
+.stm32 .vp-doc {
+  font-family: var(--r-font-serif);
+}
+
+.stm32 .vp-doc table,
+.stm32 .vp-doc figcaption {
+  font-family: var(--r-font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   7. 主题切换过渡（只有 .is-theme-switching 窗口内才生效）
+   -------------------------------------------------------------------------- */
+
+html.is-theme-switching,
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition: background-color 260ms ease, color 260ms ease,
+    border-color 260ms ease, box-shadow 260ms ease, fill 260ms ease,
+    stroke 260ms ease !important;
+}
+
+/* 尊重系统「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  html.is-theme-switching,
+  html.is-theme-switching *,
+  html.is-theme-switching *::before,
+  html.is-theme-switching *::after {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 浏览器原生件也一起暖化（滚动条、选区、原生控件）
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+  scrollbar-color: var(--r-border-strong) transparent;
+}
+
+.dark {
+  color-scheme: dark;
+  scrollbar-color: var(--r-border-strong) transparent;
+}
+
+::selection {
+  background-color: var(--r-selection);
+}

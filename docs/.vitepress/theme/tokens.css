@@ -13,67 +13,81 @@
    明暗两套只改 :root 与 .dark 里的色板值，语义层与映射层写一次即可。 */
 
 :root {
-  /* ---- 色板 · 浅色（学术纸面感：暖白灰底、深石墨字、单一石板蓝强调） ---- */
-  --r-bg-page: #f7f7f4; /* 暖白灰，不用纯白 */
-  --r-bg-surface: #fdfdfc; /* 卡片面，比页面亮一档，也不是纯白 */
-  --r-bg-muted: #f0f0ec;
-  --r-bg-subtle: #faf9f6;
-  --r-bg-warm: #f8f4ea; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
-  --r-quote-bg: #f6f5ef;
+  /* ---- 色板 · 浅色（暖白象牙纸：微暖纸底、深墨字、朱砂点缀） ---- */
+  --r-bg-page: #f4efe6; /* 微暖象牙纸，页面底色 */
+  --r-bg-surface: #fbf8f2; /* 卡片 / 表面，比纸底亮一档 */
+  --r-bg-muted: #ece5d8; /* 次级抬升：代码底、输入框、表头 */
+  --r-bg-subtle: #f8f4ec;
+  --r-bg-warm: #efe7d8; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
+  --r-quote-bg: #f7f2e8;
 
-  --r-text-1: #1f242b;
-  --r-text-2: #565f6b;
-  --r-text-3: #606a76;
+  --r-text-1: #241f1a;
+  --r-text-2: #5c5247;
+  --r-text-3: #877b6d;
 
-  --r-border: #e4e4de;
-  --r-border-strong: #c3c6bd;
+  --r-border: rgba(36, 31, 26, 0.14);
+  --r-border-strong: rgba(36, 31, 26, 0.26);
   /* 控件边框（输入框、搜索框、可聚焦区域）：WCAG 1.4.11 要求 ≥3:1，
      所以单独一档；--r-border-strong 只用于表格头线、键帽这类装饰性细线。 */
-  --r-control-border: #888d81;
+  --r-control-border: #7a6e60;
 
-  --r-accent: #527daa;
-  --r-accent-strong: #3f688f;
-  --r-accent-subtle: #edf2f7;
-  /* 正文链接 / 激活项专用：accent 在白底只有 4.06:1，达不到 AA 正文要求，
-     所以文字类强调单独用这一档。
+  --r-accent: #9e3b2b;
+  --r-accent-strong: #7f2e20;
+  --r-accent-subtle: #f7eae1;
+  /* 正文链接 / 激活项专用：朱砂在纸底上 5.7:1，正文 AA 够用；
      accent 仍用于图标、边框、填充等非文字元素。 */
-  --r-link: #476f9b;
+  --r-link: #9e3b2b;
+  --r-link-hover: #7f2e20;
+  /* 实心强调按钮上的字色：浅色模式用白（#9e3b2b 上 6.7:1），
+     暗色模式换成暖炭（#d97757 上 5.1:1），不用刺眼纯白。 */
+  --r-on-accent: #ffffff;
 
-  /* 状态灯：LIVE 用低饱和的松绿，和石板蓝强调色同亮度，不抢正文 */
-  --r-live: #4d7a5f;
-  --r-live-soft: rgba(77, 122, 95, 0.14);
+  /* 状态灯：LIVE 用低饱和苔绿，和朱砂同亮度，不抢正文 */
+  --r-live: #55704f;
+  --r-live-soft: rgba(85, 112, 79, 0.14);
 
-  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和 */
-  --r-success: #3f7357;
-  --r-success-soft: #eef4f0;
-  --r-warning: #8a5e22;
-  --r-warning-soft: #f9f3e6;
+  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和、无冷色 */
+  --r-success: #3f6b4a;
+  --r-success-soft: #eef2e8;
+  --r-warning: #8a5a1e;
+  --r-warning-soft: #f8efdf;
   --r-danger: #93423f;
-  --r-danger-soft: #f9efee;
-  --r-note: #5a5e8c;
-  --r-note-soft: #f1f0f8;
+  --r-danger-soft: #f9ecea;
+  --r-note: #7a5a3f;
+  --r-note-soft: #f5ecdd;
 
-  --r-code-bg: #f5f6f2;
-  --r-code-border: #e2e4de;
-  --r-code-text: #26313d;
+  --r-code-bg: #ece5d8;
+  --r-code-border: rgba(36, 31, 26, 0.12);
+  --r-code-text: #2c251f;
 
-  --r-nav-bg: rgba(247, 247, 244, 0.86);
-  --r-selection: rgba(82, 125, 170, 0.18);
+  --r-nav-bg: rgba(244, 239, 230, 0.86);
+  --r-selection: rgba(158, 59, 43, 0.16);
 
-  --r-shadow-sm: 0 1px 2px rgba(24, 28, 20, 0.05);
-  --r-shadow-md: 0 6px 18px -6px rgba(24, 28, 20, 0.13);
-  --r-shadow-lift: 0 10px 28px -14px rgba(24, 28, 20, 0.2);
+  --r-shadow-sm: 0 1px 2px rgba(36, 31, 26, 0.05);
+  --r-shadow-md: 0 6px 18px -6px rgba(36, 31, 26, 0.12);
+  --r-shadow-lift: 0 10px 28px -14px rgba(36, 31, 26, 0.18);
 
   /* 材质：首屏点阵、卡片顶部受光边、键帽投影 */
-  --r-dot: rgba(106, 115, 127, 0.2);
-  --r-edge-highlight: rgba(255, 255, 255, 0.8);
-  --r-key-shadow: rgba(24, 28, 20, 0.2);
+  --r-dot: rgba(120, 102, 82, 0.16);
+  --r-edge-highlight: rgba(255, 252, 245, 0.9);
+  --r-key-shadow: rgba(36, 31, 26, 0.18);
 
   /* 焦点环：键盘导航统一用它，别让浏览器默认的蓝框混进来 */
   --r-focus-ring: color-mix(in srgb, var(--r-accent) 72%, transparent);
+  --r-focus: var(--r-focus-ring);
+
+  /* ---- 纸张质感（只在浅色模式开启，暗色模式全部清零） ----
+     点阵是稀疏的纤维方向点，纤维是两条极淡的斜向细纹，
+     噪点遮罩由 custom.css 铺在 body::after 上，multiply 混色。 */
+  --r-paper-dot: rgba(120, 102, 82, 0.15);
+  --r-paper-dot-size: 26px;
+  --r-paper-fiber: rgba(120, 102, 82, 0.05);
+  --r-paper-grain-opacity: 0.035;
 
   /* ---- 字体（三层：display 衬线 / sans 正文 / mono 技术信息） ---- */
-  --r-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong",
+  /* 中文标题与正文优先衬线（人文学术感）；英文 UI 标签 / 数字 / 路径 / 代码
+     由 --r-font-sans 与 --r-font-mono 承担，见 custom.css 的排版分派。 */
+  --r-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
     "SimSun", Georgia, "Times New Roman", serif;
   --r-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
@@ -202,7 +216,7 @@
   --vp-code-block-bg: var(--r-code-bg);
   --vp-code-bg: var(--r-bg-muted);
   --vp-code-color: var(--r-code-text);
-  --vp-code-line-highlight-color: rgba(82, 125, 170, 0.08);
+  --vp-code-line-highlight-color: rgba(158, 59, 43, 0.08);
   --vp-code-copy-code-bg: var(--r-bg-surface);
   --vp-code-copy-code-hover-bg: var(--r-bg-muted);
   --vp-code-copy-code-border-color: var(--r-border);
@@ -230,56 +244,65 @@
 }
 
 .dark {
-  --r-bg-page: #14171b; /* 深石墨，不用纯黑 */
-  --r-bg-surface: #1b1f25;
-  --r-bg-muted: #232830;
-  --r-bg-subtle: #191d22;
-  --r-bg-warm: #221f19;
-  --r-quote-bg: #1c2027;
+  /* 暗色：深暖灰炭 + 柔和陶土橙。层级只靠明度差与细边，不靠阴影。 */
+  --r-bg-page: #1f1e1b;
+  --r-bg-surface: #262521;
+  --r-bg-muted: #2e2c27; /* 次级抬升：输入框、代码底、表头 */
+  --r-bg-subtle: #232220;
+  --r-bg-warm: #2b2823;
+  --r-quote-bg: #242320;
 
-  --r-text-1: #e6e9ee;
-  --r-text-2: #a7b0bc;
-  --r-text-3: #8b94a1;
+  --r-text-1: #e8e4dc;
+  --r-text-2: #b3ada2;
+  --r-text-3: #857f75;
 
-  --r-border: #2b3138;
-  --r-border-strong: #414a55;
-  --r-control-border: #666e7b;
+  --r-border: rgba(232, 228, 220, 0.09);
+  --r-border-strong: rgba(232, 228, 220, 0.18);
+  --r-control-border: rgba(232, 228, 220, 0.3);
 
-  --r-accent: #83a9d2;
-  --r-accent-strong: #a3c2e2;
-  --r-accent-subtle: #1f2c3a;
-  --r-link: #9cbbda;
+  --r-accent: #d97757; /* Claude 陶土橙：主按钮 / 品牌小标 / 激活态 */
+  --r-accent-strong: #d97757;
+  --r-accent-subtle: rgba(217, 119, 87, 0.14);
+  --r-link: #dd8a6c; /* 压到 6.3:1，正文链接也够 AA */
+  --r-link-hover: #e79c81;
+  --r-on-accent: #1b1916;
 
-  --r-code-bg: #191d22;
-  --r-code-border: #29303a;
-  --r-code-text: #d8e0ea;
+  --r-code-bg: #2e2c27;
+  --r-code-border: rgba(232, 228, 220, 0.08);
+  --r-code-text: #ded8cd;
 
-  --r-live: #8fc9a8;
-  --r-live-soft: rgba(143, 201, 168, 0.16);
+  --r-live: #93bf94;
+  --r-live-soft: rgba(147, 191, 148, 0.14);
 
-  --r-success: #7fb894;
-  --r-success-soft: #1b2a22;
-  --r-warning: #d3a763;
-  --r-warning-soft: #2b2618;
-  --r-danger: #d99a97;
-  --r-danger-soft: #2e2120;
-  --r-note: #a5a8d6;
-  --r-note-soft: #23253a;
+  --r-success: #8fbf94;
+  --r-success-soft: #1d2720;
+  --r-warning: #d9a86a;
+  --r-warning-soft: #2b2519;
+  --r-danger: #d9948f;
+  --r-danger-soft: #2c2120;
+  --r-note: #c9a887;
+  --r-note-soft: #2a241c;
 
-  --r-nav-bg: rgba(20, 23, 27, 0.84);
-  --r-selection: rgba(131, 169, 210, 0.24);
+  --r-nav-bg: rgba(31, 30, 27, 0.86);
+  --r-selection: rgba(217, 119, 87, 0.22);
 
-  --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --r-shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.56);
-  --r-shadow-lift: 0 12px 30px -14px rgba(0, 0, 0, 0.68);
+  --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --r-shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  --r-shadow-lift: 0 10px 26px -14px rgba(0, 0, 0, 0.6);
 
-  --r-dot: rgba(148, 163, 184, 0.16);
-  --r-edge-highlight: rgba(255, 255, 255, 0.06);
-  --r-key-shadow: rgba(0, 0, 0, 0.5);
+  --r-dot: rgba(232, 228, 220, 0.08);
+  --r-edge-highlight: rgba(255, 255, 255, 0.04);
+  --r-key-shadow: rgba(0, 0, 0, 0.45);
 
-  --vp-code-line-highlight-color: rgba(131, 169, 210, 0.12);
-  --vp-button-brand-text: #10161d;
-  --vp-button-brand-hover-text: #10161d;
+  /* 暗色不强调纸感：点阵、纤维、噪点全部关掉 */
+  --r-paper-dot: transparent;
+  --r-paper-fiber: transparent;
+  --r-paper-grain-opacity: 0;
+
+  /* 实心陶土按钮上的字用暖炭色（暗字 5.1:1），不用纯白 */
+  --vp-code-line-highlight-color: rgba(217, 119, 87, 0.1);
+  --vp-button-brand-text: #1b1916;
+  --vp-button-brand-hover-text: #1b1916;
 }
 
 /* 中文排版：只在中文语境启用标点挤压会更稳，这里保持浏览器默认，
@@ -302,6 +325,8 @@ html {
    「栏目标签、H1 上的短横线、当前目录项、卡片悬停边」等指路元素，
    正文、代码、公式一律不跟着变色。 */
 
+/* 四个栏目同一明度、只错开暖色相：学习＝朱砂、研究＝酒红、工程＝赭石、知识＝苔绿。
+   四色都落在暖侧，避免再出现石板蓝一类的冷色指路元素。 */
 .sec-learn {
   --r-sec-accent: var(--r-accent);
   --r-sec-link: var(--r-link);
@@ -309,37 +334,38 @@ html {
 }
 
 .sec-research {
-  --r-sec-accent: #4a5f86;
-  --r-sec-link: #405073;
-  --r-sec-soft: #eef0f6;
+  --r-sec-accent: #7b4a52;
+  --r-sec-link: #6e3f47;
+  --r-sec-soft: #f6ebec;
 }
 
 .sec-build {
-  --r-sec-accent: #7a6543;
-  --r-sec-link: #6b5735;
-  --r-sec-soft: #f5f1e8;
+  --r-sec-accent: #8a6a3a;
+  --r-sec-link: #7a5c30;
+  --r-sec-soft: #f5efe2;
 }
 
 .sec-knowledge {
-  --r-sec-accent: #48685f;
-  --r-sec-link: #3e5b53;
-  --r-sec-soft: #edf2ef;
+  /* 橄榄苔绿：刻意压成 R>G>B，避免在纸底上读成冷绿 */
+  --r-sec-accent: #556b4b;
+  --r-sec-link: #47593f;
+  --r-sec-soft: #edf0e6;
 }
 
 .dark .sec-research {
-  --r-sec-accent: #9fb0cf;
-  --r-sec-link: #b0c0dc;
-  --r-sec-soft: #1e2431;
+  --r-sec-accent: #c99fa4;
+  --r-sec-link: #d3b0b4;
+  --r-sec-soft: #2a2325;
 }
 
 .dark .sec-build {
-  --r-sec-accent: #c9b181;
-  --r-sec-link: #d6c299;
-  --r-sec-soft: #26231a;
+  --r-sec-accent: #cdb789;
+  --r-sec-link: #d8c49c;
+  --r-sec-soft: #2a2620;
 }
 
 .dark .sec-knowledge {
-  --r-sec-accent: #9cc0b2;
-  --r-sec-link: #aecdbc;
-  --r-sec-soft: #1b2523;
+  --r-sec-accent: #b2c7a3;
+  --r-sec-link: #c2d3b4;
+  --r-sec-soft: #262b20;
 }

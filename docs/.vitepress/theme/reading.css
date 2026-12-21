@@ -450,7 +450,7 @@
   margin: 2px 4px 2px 0;
   padding: 1px 9px;
   border: 1px solid var(--r-border);
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--r-bg-subtle);
   font-size: 12.5px;
   color: var(--r-text-secondary);
@@ -480,7 +480,7 @@
 /* 纯白底 PNG 在深石墨背景上会炸眼。给一层浅纸色衬底 + 细描边，
    图形本身配色不动，视觉上变成"插图版面上的一页纸"。 */
 .dark .vp-doc img[src*="/learn/circuit-programming/figures/"] {
-  background: #fdfdfc;
+  background: #faf6ee; /* 暖纸衬底（不用纯白，跟浅色模式的象牙纸同一族） */
   border: 1px solid var(--r-border);
   border-radius: 4px;
   padding: 6px;

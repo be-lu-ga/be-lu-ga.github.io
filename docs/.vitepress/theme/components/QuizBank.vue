@@ -266,7 +266,7 @@ onMounted(() => {
   flex: none;
   font-size: 0.74rem;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
 }
@@ -327,10 +327,10 @@ onMounted(() => {
 
 .quiz-btn {
   padding: 7px 16px;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid var(--vp-c-brand-1);
   background: var(--vp-c-brand-1);
-  color: #fff;
+  color: var(--r-on-accent);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
