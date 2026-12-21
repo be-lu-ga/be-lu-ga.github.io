@@ -23,6 +23,8 @@ import {
   saveScroll,
   takeResumeTarget
 } from './resume'
+import { onBookmarksChanged } from './bookmarks'
+import { mountBookmarkButtons, syncBookmarkButtons } from './bookmark-buttons'
 
 // 在默认主题上叠加样式与全局页脚（Layout.vue）
 export default {
@@ -199,6 +201,9 @@ export default {
 
     onMounted(() => {
       enhanceStm32Tables()
+      mountBookmarkButtons()
+      // 收藏状态只存本地：按钮改动、其它标签页改动后统一重画
+      onBookmarksChanged(syncBookmarkButtons)
       recordWhenRouted()
       // 水合完成后补发一次搜索点击，接住 transformHead 里提前记下的 Ctrl+K /
       // 搜索按钮点击；正常水合后的操作仍由 VitePress 自己的监听处理。
@@ -213,6 +218,7 @@ export default {
       () =>
         nextTick(() => {
           enhanceStm32Tables()
+          mountBookmarkButtons()
           recordOnce()
         }),
       { flush: 'post' }

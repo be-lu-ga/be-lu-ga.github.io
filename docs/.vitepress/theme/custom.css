@@ -565,3 +565,278 @@ html.is-theme-switching *::after {
 ::selection {
   background-color: var(--r-selection);
 }
+
+/* --------------------------------------------------------------------------
+   9. 书签：正文标题旁的小按钮 + 「书签」页
+
+   按钮跟着 h2 走、只在悬停/聚焦时显形，免得每个小节都挂一个灰疙瘩；
+   触屏没有 hover，所以 (hover: none) 下常驻半透明。状态只有两档：
+   aria-pressed=true 表示已收藏（朱砂描边 + 淡底 + 实心图标）。
+   -------------------------------------------------------------------------- */
+
+.bm-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin-left: 10px;
+  padding: 0;
+  vertical-align: 2px;
+  font: inherit;
+  font-size: 0;
+  line-height: 0;
+  color: var(--r-text-3);
+  background: transparent;
+  border: 1px solid var(--r-border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.vp-doc h2:hover .bm-toggle,
+.vp-doc h2:focus-within .bm-toggle,
+.bm-toggle:focus-visible,
+.bm-toggle[aria-pressed='true'] {
+  opacity: 1;
+}
+
+.bm-toggle:hover {
+  color: var(--r-accent);
+  border-color: var(--r-accent);
+}
+
+.bm-toggle[aria-pressed='true'] {
+  color: var(--r-accent);
+  border-color: var(--r-accent);
+  background: var(--r-accent-subtle);
+}
+
+.bm-toggle[aria-pressed='true'] svg path {
+  fill: currentColor;
+}
+
+.bm-toggle:focus-visible {
+  outline: 2px solid var(--r-focus-ring);
+  outline-offset: 2px;
+}
+
+.bm-toggle.is-pulse {
+  animation: bm-pulse 0.42s ease;
+}
+
+@keyframes bm-pulse {
+  55% {
+    transform: scale(1.16);
+  }
+}
+
+@media (hover: none) {
+  .bm-toggle,
+  .vp-doc h2:hover .bm-toggle {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-toggle,
+  .bm-toggle.is-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .bm-toggle {
+    display: none !important;
+  }
+}
+
+/* 「书签」页本体：窄栏、按页面分组、每条一行；竖条沿用首页 ledger 的朱砂记号 */
+.bm-page-view {
+  max-width: 780px;
+  margin: 6px 0 64px;
+}
+
+.bm-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+.bm-bar p {
+  margin: 0;
+}
+
+.bm-sum {
+  color: var(--r-text-2);
+  font-size: var(--r-fs-small);
+}
+
+.bm-sum strong {
+  color: var(--r-accent);
+  font-size: 1.45em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bm-sum-hint {
+  color: var(--r-text-3);
+}
+
+.bm-clear {
+  flex: none;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: var(--r-fs-micro);
+  color: var(--r-text-3);
+  background: transparent;
+  border: 1px solid var(--r-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.bm-clear:hover {
+  color: var(--r-danger);
+  border-color: var(--r-danger);
+  background: var(--r-danger-soft);
+}
+
+.bm-empty {
+  margin: 44px 0;
+  color: var(--r-text-3);
+  font-size: var(--r-fs-small);
+  line-height: 2;
+}
+
+.bm-group {
+  margin-top: 36px;
+}
+
+.bm-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+.bm-group-title {
+  font-family: var(--r-font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--r-text-1);
+  text-decoration: none;
+}
+
+.bm-group-title:hover {
+  color: var(--r-accent);
+}
+
+.bm-group-label,
+.bm-group-count {
+  font-size: var(--r-fs-micro);
+  letter-spacing: 0.08em;
+  color: var(--r-text-3);
+}
+
+.bm-group-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.bm-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+.bm-row:last-child {
+  border-bottom: none;
+}
+
+.bm-row-link {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--r-text-1);
+  text-decoration: none;
+}
+
+.bm-row-mark {
+  width: 3px;
+  height: 1.05em;
+  flex: none;
+  background: var(--r-accent);
+  border-radius: 1px;
+  opacity: 0.55;
+}
+
+.bm-row-link:hover {
+  color: var(--r-accent);
+}
+
+.bm-row-link:hover .bm-row-mark {
+  opacity: 1;
+}
+
+.bm-row-time {
+  flex: none;
+  font-size: var(--r-fs-micro);
+  color: var(--r-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.bm-row-drop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--r-text-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bm-row-drop:hover {
+  color: var(--r-danger);
+  border-color: var(--r-danger);
+  background: var(--r-danger-soft);
+}
+
+.bm-row-drop:focus-visible,
+.bm-clear:focus-visible {
+  outline: 2px solid var(--r-focus-ring);
+  outline-offset: 2px;
+}
