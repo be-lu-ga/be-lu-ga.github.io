@@ -25,3 +25,6 @@ audit/
 /.vitepress/
 # 题解「进阶解法」补丁脚本的本地工作区（一次性脚本，不入库）
 .pta-check/
+
+# 本轮的验收截图（只在本地对照用，不进站点）
+docs/public/shots/

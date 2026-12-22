@@ -58,7 +58,7 @@
 
   --r-code-bg: #ece5d8;
   --r-code-border: rgba(36, 31, 26, 0.12);
-  --r-code-text: #2c251f;
+  --r-code-text: #1f1a15;
 
   --r-nav-bg: rgba(244, 239, 230, 0.86);
   --r-selection: rgba(158, 59, 43, 0.16);
@@ -244,21 +244,22 @@
 }
 
 .dark {
-  /* 暗色：深暖灰炭 + 柔和陶土橙。层级只靠明度差与细边，不靠阴影。 */
-  --r-bg-page: #1f1e1b;
-  --r-bg-surface: #262521;
-  --r-bg-muted: #2e2c27; /* 次级抬升：输入框、代码底、表头 */
-  --r-bg-subtle: #232220;
-  --r-bg-warm: #2b2823;
-  --r-quote-bg: #242320;
+  /* 暗色：中性炭黑底 + 抬升一档的表面。层级靠明度差，不靠 1px 全包围框；
+     底色去掉黄褐偏色，表面的差别承担原来边框的活儿。 */
+  --r-bg-page: #1a1a19;
+  --r-bg-surface: #242422; /* 卡面：比底亮 10 阶，够了 */
+  --r-bg-muted: #2e2e2c; /* 次级抬升：输入框、代码底、表头 */
+  --r-bg-subtle: #202020;
+  --r-bg-warm: #282826;
+  --r-quote-bg: #212120;
 
-  --r-text-1: #e8e4dc;
-  --r-text-2: #b3ada2;
-  --r-text-3: #857f75;
+  --r-text-1: #e9e9e4;
+  --r-text-2: #a9a9a3;
+  --r-text-3: #7c7c76;
 
-  --r-border: rgba(232, 228, 220, 0.09);
-  --r-border-strong: rgba(232, 228, 220, 0.18);
-  --r-control-border: rgba(232, 228, 220, 0.3);
+  --r-border: rgba(233, 233, 228, 0.07);
+  --r-border-strong: rgba(233, 233, 228, 0.13);
+  --r-control-border: rgba(233, 233, 228, 0.26);
 
   --r-accent: #d97757; /* Claude 陶土橙：主按钮 / 品牌小标 / 激活态 */
   --r-accent-strong: #d97757;
@@ -267,12 +268,12 @@
   --r-link-hover: #e79c81;
   --r-on-accent: #1b1916;
 
-  --r-code-bg: #2e2c27;
+  --r-code-bg: #2e2e2c;
   --r-code-border: rgba(232, 228, 220, 0.08);
-  --r-code-text: #ded8cd;
+  --r-code-text: #ede8dd;
 
-  --r-live: #93bf94;
-  --r-live-soft: rgba(147, 191, 148, 0.14);
+  --r-live: #8c8c86;
+  --r-live-soft: rgba(140, 140, 134, 0.14);
 
   --r-success: #8fbf94;
   --r-success-soft: #1d2720;
@@ -283,7 +284,7 @@
   --r-note: #c9a887;
   --r-note-soft: #2a241c;
 
-  --r-nav-bg: rgba(31, 30, 27, 0.86);
+  --r-nav-bg: rgba(26, 26, 25, 0.88);
   --r-selection: rgba(217, 119, 87, 0.22);
 
   --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -291,7 +292,7 @@
   --r-shadow-lift: 0 10px 26px -14px rgba(0, 0, 0, 0.6);
 
   --r-dot: rgba(232, 228, 220, 0.08);
-  --r-edge-highlight: rgba(255, 255, 255, 0.04);
+  --r-edge-highlight: rgba(255, 255, 255, 0.05);
   --r-key-shadow: rgba(0, 0, 0, 0.45);
 
   /* 暗色不强调纸感：点阵、纤维、噪点全部关掉 */
