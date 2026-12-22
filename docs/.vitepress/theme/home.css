@@ -219,10 +219,10 @@
 
 .r-ledger {
   padding: var(--r-space-4) var(--r-space-6) var(--r-space-3);
-  border: 1px solid var(--r-border);
+  border: 0; /* 不要全包围 1px 框：靠表面差 + 顶部一道极轻高光收边 */
   border-radius: var(--r-radius-md);
   background: var(--r-bg-surface);
-  box-shadow: var(--r-shadow-sm);
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
 }
 
 .r-ledger-head {
@@ -323,9 +323,9 @@
 
 .r-title {
   margin: 6px 0 0;
-  font-family: var(--r-font-serif);
+  font-family: var(--r-font-sans); /* 中文标题回无衬线：衬线只留给英文主标 */
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 500; /* 层级靠字号，不靠加粗 */
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--r-text-1);
@@ -351,7 +351,7 @@
   padding: 0;
   list-style: none;
   background-color: var(--r-border);
-  border: 1px solid var(--r-border);
+  border: 0; /* 只留格间 1px 缝当分隔，外圈不再包一道框 */
   border-radius: var(--r-radius-md);
   overflow: hidden;
 }
@@ -407,7 +407,7 @@
 .r-entry-name {
   margin: var(--r-space-2) 0 0;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500; /* 层级靠字号，不靠加粗 */
   color: var(--r-text-1);
 }
 
@@ -465,7 +465,7 @@
   padding: 0;
   list-style: none;
   background-color: var(--r-border);
-  border: 1px solid var(--r-border);
+  border: 0; /* 同 .r-entries：外圈框去掉，只留行间缝 */
   border-radius: var(--r-radius-md);
   overflow: hidden;
 }
@@ -515,7 +515,7 @@
 .r-course-name {
   margin: 0;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500; /* 层级靠字号，不靠加粗 */
   letter-spacing: -0.005em;
   color: var(--r-text-1);
 }

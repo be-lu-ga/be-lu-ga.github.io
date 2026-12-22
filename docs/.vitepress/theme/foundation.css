@@ -788,20 +788,16 @@ body {
 }
 
 .rysta-home .r-resume-item { min-width: 0; }
-.rysta-home .r-resume-item.is-current .r-resume-pct { color: var(--r-accent); }
 
+/* 卡片改成上中下三段竖排：正文 / 脚注行（路径 + 继续阅读）/ 进度条。
+   百分比绝对定位在右上角，不占正文流，三张卡的标题、脚注、进度条才能同高对齐。 */
 .rysta-home .r-resume-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'main side'
-    'bar  bar';
-  align-items: center;
-  column-gap: 20px;
-  row-gap: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: 20px 22px;
-  border: 1px solid var(--r-border);
+  padding: 22px 24px;
+  border: 0; /* 卡片靠表面差立起来，不用 1px 全包围框 */
   border-radius: var(--r-radius-md);
   background: var(--r-bg-surface);
   box-shadow: inset 0 1px 0 var(--r-edge-highlight);
@@ -810,41 +806,47 @@ body {
 }
 
 .rysta-home .r-resume-main {
-  grid-area: main;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
+  padding-right: 48px; /* 给右上角百分比让位 */
 }
 
-/* 右栏：大号百分比 + 「继续阅读」提示，把卡片右侧填住 */
-.rysta-home .r-resume-side {
-  grid-area: side;
+/* 脚注行：左边等宽路径，右边「继续阅读」，钉在同一基线上 */
+.rysta-home .r-resume-foot {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  min-width: 96px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .rysta-home .r-resume-pct {
+  position: absolute;
+  top: 22px;
+  right: 24px;
   display: flex;
   align-items: baseline;
   font-family: var(--r-font-mono);
-  font-size: 26px;
+  font-size: 13px;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
-  color: var(--r-text-1);
+  color: var(--r-text-3);
 }
 
 .rysta-home .r-resume-pct-unit {
   margin-left: 1px;
-  font-size: 12px;
+  font-size: 10.5px;
   letter-spacing: 0;
   color: var(--r-text-3);
 }
 
 .rysta-home .r-resume-cue {
+  flex: none;
+  white-space: nowrap; /* 路径变长时 cue 不许折行，否则箭头被挤到第二行 */
   font-family: var(--r-font-mono);
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -853,15 +855,19 @@ body {
   transition: color var(--r-dur) var(--r-ease);
 }
 
-.rysta-home .r-resume-link:hover .r-resume-cue { color: var(--r-accent); }
+.rysta-home .r-resume-link:hover .r-resume-cue { color: var(--r-text-1); }
 
 .rysta-home .r-resume-link:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
+  background: color-mix(in srgb, var(--r-bg-surface) 92%, #ffffff 8%);
   box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-md);
   transform: translateY(-2px);
 }
 
-.rysta-home .r-resume-item.is-current .r-resume-link { border-color: var(--r-border-strong); }
+/* 当前卡不再改底色：浅色下 surface 与 muted 混合正好撞回页面底色，
+   卡片会「陷」进背景里。现在三张卡同表面，靠橙色进度条 + 更亮的标题区分。 */
+.rysta-home .r-resume-item.is-current .r-resume-link {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
 
 .rysta-home .r-resume-where {
   font-size: 11px;
@@ -874,19 +880,19 @@ body {
 .rysta-home .r-resume-name {
   margin-top: 7px;
   font-family: var(--r-font-sans);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500; /* 不再靠加粗分层，当前卡靠表面亮度区分 */
   line-height: 1.4;
   color: var(--r-text-1);
 }
 
-.rysta-home .r-resume-item:not(.is-current) .r-resume-name { font-size: 14.5px; }
-.rysta-home .r-resume-link:hover .r-resume-name { color: var(--r-link); }
+.rysta-home .r-resume-item:not(.is-current) .r-resume-name { color: var(--r-text-2); }
+.rysta-home .r-resume-link:hover .r-resume-name { color: var(--r-text-1); }
 
 .rysta-home .r-resume-meta {
-  margin-top: 7px;
-  font-size: 12px;
-  color: var(--r-text-3);
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--r-text-2);
 }
 
 /* 上次停在第几节：节号用等宽小字，标题压一行，放不下就省略 */
@@ -904,7 +910,7 @@ body {
   flex: none;
   font-family: var(--r-font-mono);
   font-size: 11.5px;
-  color: var(--r-accent);
+  color: var(--r-text-3);
 }
 .rysta-home .r-resume-section-title {
   min-width: 0;
@@ -914,21 +920,25 @@ body {
 }
 
 .rysta-home .r-resume-path {
-  margin-top: 8px;
+  min-width: 0;
   font-family: var(--r-font-mono);
-  font-size: 11px;
-  color: var(--r-text-3);
+  font-size: 10.5px;
+  color: var(--r-text-2); /* 3.6:1 太弱，提到 text-2（暗底≈4.8:1、纸底≈7:1） */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color var(--r-dur) var(--r-ease);
 }
+
+.rysta-home .r-resume-link:hover .r-resume-path { color: var(--r-text-1); }
 
 /* 进度条横在卡片底部，从左端拉到右端，把中段空档一起填掉 */
 .rysta-home .r-resume-bar {
-  grid-area: bar;
   display: block;
+  flex: none;
   width: 100%;
-  height: 3px;
+  height: 2px;
+  margin-top: 10px;
   border-radius: 999px;
   background-color: var(--r-bg-muted);
   overflow: hidden;
@@ -938,7 +948,14 @@ body {
   display: block;
   height: 100%;
   border-radius: inherit;
+  background-color: var(--r-text-3);
+  opacity: 0.5; /* 非当前卡：中性进度条，橙色不外溢 */
+}
+
+/* 只有「当前正在读」那张留陶土橙 */
+.rysta-home .r-resume-item.is-current .r-resume-bar > span {
   background-color: var(--r-accent);
+  opacity: 0.9;
 }
 
 @media (max-width: 1080px) {
@@ -948,4 +965,7 @@ body {
 @media (max-width: 720px) {
   .rysta-home .r-hero + .r-resume { margin-top: 32px; }
   .rysta-home .r-resume-list { grid-template-columns: minmax(0, 1fr); }
+  .rysta-home .r-resume-link { padding: 18px 18px; }
+  .rysta-home .r-resume-main { padding-right: 40px; }
+  .rysta-home .r-resume-pct { top: 18px; right: 18px; }
 }

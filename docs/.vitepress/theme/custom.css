@@ -106,7 +106,6 @@ html.dark {
   --vp-code-copy-code-active-text: var(--r-accent);
   --vp-code-tab-bg: var(--r-bg-muted);
   --vp-code-tab-active-bar-color: var(--r-accent);
-
   /* 外壳底色 */
   --vp-nav-bg-color: var(--r-nav-bg);
   --vp-sidebar-bg-color: var(--r-bg-page);
@@ -293,8 +292,7 @@ html.dark {
 /* 暗色模式：连 1px 的投影也去掉，只留边框 */
 .dark .learn-card,
 .dark .pdf-card,
-.dark .la-download,
-.dark .r-ledger {
+.dark .la-download {
   box-shadow: none;
 }
 
@@ -321,12 +319,12 @@ html.dark {
   border-left-color: var(--r-danger);
 }
 
-/* 账目式统计栏：去掉胶囊，换成左侧短竖条 + 行间细线 */
+/* 账目式统计栏：去掉胶囊与全包围框，换成左侧短竖条 + 行间细线 + 顶部一道高光 */
 .r-ledger {
-  border: 1px solid var(--r-border);
+  border: 0;
   border-radius: var(--r-radius-sm);
   background-color: var(--r-surface);
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
 }
 
 .r-ledger-head {
@@ -350,7 +348,7 @@ html.dark {
   color: var(--r-text-3);
 }
 
-/* 短竖条：2px × 10px，弱于文字，作为账目行的领标 */
+/* 短竖条：2px × 10px，中性低对比度 —— 曾经一列都是陶土橘，像一排小彩灯 */
 .r-ledger-list dt::before {
   content: '';
   position: absolute;
@@ -359,8 +357,8 @@ html.dark {
   width: 2px;
   height: 10px;
   border-radius: 1px;
-  background-color: var(--r-accent);
-  opacity: 0.55;
+  background-color: var(--r-text-3);
+  opacity: 0.45;
 }
 
 .r-ledger-list dd {
@@ -425,6 +423,13 @@ html.dark {
   border-radius: 2px;
 }
 
+/* 代码块兜底色：shiki 没覆盖到的括号/分号也要亮成正文色，
+   别继承正文弱化色（--r-text-2），否则黑色 ∕ 括号又糊回去 */
+.vp-doc div[class*='language-'] pre,
+.vp-doc div[class*='language-'] code {
+  color: var(--r-code-text);
+}
+
 .vp-doc :not(pre) > code:hover {
   color: var(--r-accent);
 }
@@ -478,13 +483,17 @@ body::after {
 .vp-doc h4,
 .vp-doc h5,
 .vp-doc h6,
-.vp-doc blockquote,
+.vp-doc blockquote {
+  font-family: var(--r-font-serif);
+}
+
+/* 首页正文一律无衬线：衬线角色只留给英文主标 .r-display 与文档标题 */
 .r-lead,
 .r-sec-note,
 .r-entry-desc,
 .r-pick-why,
 .r-footer-desc {
-  font-family: var(--r-font-serif);
+  font-family: var(--r-font-sans);
 }
 
 /* 英文 UI 标签、编号、路径：无衬线，字距收紧 */

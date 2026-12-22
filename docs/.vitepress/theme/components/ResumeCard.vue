@@ -62,18 +62,18 @@ function onOpen(entry: ResumeEntry): void {
           <span class="r-resume-main">
             <span class="r-resume-where">{{ entry.label || resumeLabel(entry.path) }}</span>
             <span class="r-resume-name">{{ entry.title }}</span>
+            <span class="r-resume-meta">{{ when(entry.updatedAt) }}读到这里</span>
             <span v-if="entry.section" class="r-resume-section">
               <span class="r-resume-section-no">第 {{ entry.section.index }} 节</span>
               <span class="r-resume-section-title">{{ entry.section.title }}</span>
             </span>
-            <span class="r-resume-meta">{{ when(entry.updatedAt) }}读到这里</span>
-            <span class="r-resume-path">{{ entry.path }}</span>
           </span>
-          <span class="r-resume-side">
-            <span class="r-resume-pct">
-              <span class="r-resume-pct-num">{{ Math.round(entry.percent * 100) }}</span
-              ><span class="r-resume-pct-unit" aria-hidden="true">%</span>
-            </span>
+          <span class="r-resume-pct">
+            <span class="r-resume-pct-num">{{ Math.round(entry.percent * 100) }}</span
+            ><span class="r-resume-pct-unit" aria-hidden="true">%</span>
+          </span>
+          <span class="r-resume-foot">
+            <span class="r-resume-path">{{ entry.path }}</span>
             <span class="r-resume-cue">继续阅读 <span aria-hidden="true">→</span></span>
           </span>
           <span class="r-resume-bar" aria-hidden="true">
