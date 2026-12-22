@@ -33,7 +33,8 @@ $DerivedPaths = @(
   'content/pta',
   'docs/c/pta',
   'docs/public/c/pta-images',
-  'docs/.vitepress/data/backlinks.json'
+  'docs/.vitepress/data/backlinks.json',
+  'docs/.vitepress/data/site-stats.json'   # 首页/PTA 概览的通过数，构建时重算，必须一起提交
 )
 
 function Step([string]$Text) { Write-Host ""; Write-Host "▸ $Text" -ForegroundColor Cyan }

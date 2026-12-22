@@ -1,8 +1,8 @@
 {
   "pta": {
     "total": 348,
-    "ac": 53,
-    "unsubmitted": 295,
+    "ac": 62,
+    "unsubmitted": 286,
     "unknown": 0,
     "snapshot": "2026-12-16",
     "sets": [
@@ -16,15 +16,15 @@
       {
         "name": "计算导论与程序设计2026习题集",
         "total": 103,
-        "ac": 35,
-        "unsubmitted": 68,
+        "ac": 42,
+        "unsubmitted": 61,
         "unknown": 0
       },
       {
         "name": "2026新增作业集",
         "total": 15,
-        "ac": 13,
-        "unsubmitted": 2,
+        "ac": 15,
+        "unsubmitted": 0,
         "unknown": 0
       },
       {
