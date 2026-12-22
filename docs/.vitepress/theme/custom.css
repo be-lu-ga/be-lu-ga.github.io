@@ -271,10 +271,9 @@ html.dark {
    3. 卡片与账目式统计栏
    -------------------------------------------------------------------------- */
 
-/* 卡片统一：细边 + 纸面底，不用厚阴影；暗色更低对比，靠明度差分层 */
-.r-entry,
-.r-course,
-.r-pick,
+/* 卡片统一：细边 + 纸面底，不用厚阴影；暗色更低对比，靠明度差分层。
+   首页的 .r-entry / .r-course / .r-pick 由 home.css 自己定义（账目表框架 +
+   精选小卡），不套这一层，免得相邻格叠出双线、文字贴到细线上。 */
 .learn-card,
 .pdf-card,
 .la-download {
@@ -285,9 +284,6 @@ html.dark {
     transform 180ms ease;
 }
 
-.r-entry:hover,
-.r-course:hover,
-.r-pick:hover,
 .learn-card:hover,
 .pdf-card:hover {
   border-color: var(--r-border-strong);
@@ -295,9 +291,6 @@ html.dark {
 }
 
 /* 暗色模式：连 1px 的投影也去掉，只留边框 */
-.dark .r-entry,
-.dark .r-course,
-.dark .r-pick,
 .dark .learn-card,
 .dark .pdf-card,
 .dark .la-download,
