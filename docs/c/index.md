@@ -1,12 +1,12 @@
 ---
 type: index
 domain: learn
-description: C 语言课程总览：11 章复习笔记、PTA 题解与 3 篇速查专题。
+description: C 语言课程总览：11 章复习笔记、PTA 题解、3 篇速查专题与 40 题型多解笔记。
 ---
 
 # 💻 计算导论与程序设计（C 语言）
 
-这门课的资料分三类：**复习笔记**（按课件整理的 11 章笔记、易错点总表和配套速查）、**PTA 题解**（3 个题集共 343 题）和**专题**（格式说明符、数学函数、字符串函数三份速查表）。本页列出每类资料的内容，最后是一条复习路线；左侧栏按同样的三组组织，在任何笔记或题解页都能直接切换。
+这门课的资料分四类：**复习笔记**（按课件整理的 11 章笔记、易错点总表和配套速查）、**PTA 题解**（3 个题集共 343 题）、**专题**（格式说明符、数学函数、字符串函数三份速查表）和一份**40 题型多解笔记**（独立成页的 HTML 卡片）。本页列出每类资料的内容，最后是一条复习路线；左侧栏按同样的三组组织，在任何笔记或题解页都能直接切换。
 
 ## 📝 复习笔记
 
@@ -57,6 +57,19 @@ description: C 语言课程总览：11 章复习笔记、PTA 题解与 3 篇速�
 | [格式说明符](/c/topics/format-spec) | 数据类型 × 格式符对照表 |
 | [数学函数](/c/topics/math-func) | `math.h` 常用数学函数一览与易错点 |
 | [字符串函数](/c/topics/string-func) | `string.h` 常用字符串函数一览与易错点 |
+
+## 🃏 题型多解笔记
+
+<div class="learn c-handout">
+<div class="learn-cards">
+<a class="learn-card" href="/c/c-language-40-patterns.html" target="_blank" rel="noopener">
+<span class="learn-kicker">Handout · 期末 &amp; PTA</span>
+<h2>C 语言期末 &amp; PTA 上机 · 40 题型多解笔记</h2>
+<p>40 个题型的多种解法、代码、方法对照与常见坑，按六阶段学习路线排列；独立 HTML，打开即读。</p>
+<span class="learn-go">打开笔记 <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div>
 
 ## 🔗 跨课程主题
 
