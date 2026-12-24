@@ -53,3 +53,12 @@
   white-space: nowrap;
 }
 
+/* C 课程页的「40 题型多解笔记」卡片：复用学习总览的卡片样式，
+   只有一张卡时占满正文宽度，避免被三列网格压窄。 */
+.vp-doc .c-handout .learn-cards {
+  margin: 20px 0 8px;
+}
+.vp-doc .c-handout .learn-card {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
