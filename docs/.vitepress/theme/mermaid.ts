@@ -36,9 +36,9 @@ function readToken(styles: CSSStyleDeclaration, name: string, fallback: string):
 /** 把主题的 --r-* token 翻译成 mermaid 的 themeVariables（暖纸色 / 暗色炭黑各一套）。 */
 function buildConfig(dark: boolean): MermaidConfig {
   const root = getComputedStyle(document.documentElement)
-  // 画布用暖纸底（--r-mermaid-canvas），节点用更亮的奶油纸（--r-mermaid-node），避免纯白底
-  const bg = readToken(root, '--r-mermaid-canvas', dark ? '#20201f' : '#f0ebe1')
-  const muted = readToken(root, '--r-mermaid-node', dark ? '#2e2e2c' : '#faf9f5')
+  // 画布用 Rysta 页面纸底（--r-bg-page），方框内用代码块同色（--r-code-bg）
+  const bg = readToken(root, '--r-bg-page', dark ? '#1a1a19' : '#f4efe6')
+  const muted = readToken(root, '--r-code-bg', dark ? '#2e2e2c' : '#ece5d8')
   const text = readToken(root, '--r-text-1', dark ? '#e9e9e4' : '#241f1a')
   const text2 = readToken(root, '--r-text-2', dark ? '#a9a9a3' : '#5c5247')
   const border = readToken(root, '--r-border-strong', dark ? 'rgba(233,233,228,.13)' : 'rgba(36,31,26,.26)')

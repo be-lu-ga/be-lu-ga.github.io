@@ -53,15 +53,28 @@
   white-space: nowrap;
 }
 
-/* Mermaid 暖纸画布与节点配色：画布比正文纸底略暖、节点用更亮的暖奶油色分层，
-   不用纯白/近白底。mermaid.ts 读取同一组变量作为 themeVariables，保证描边标签底色一致。 */
+/* Mermaid 画布与节点配色：画布直接沿用 Rysta 页面纸底（--r-bg-page + 同款点阵/纸纤维纹），
+   方框内用代码块同款暖米色（--r-code-bg）。mermaid.ts 读取变量作 themeVariables。 */
 :root {
-  --r-mermaid-canvas: #f0ebe1;
-  --r-mermaid-node: #faf9f5;
+  --r-mermaid-canvas: var(--r-bg-page, #f4efe6);
+  --r-mermaid-node: var(--r-code-bg, #ece5d8);
 }
 html.dark {
-  --r-mermaid-canvas: #20201f;
-  --r-mermaid-node: #2e2e2c;
+  --r-mermaid-canvas: var(--r-bg-page, #1a1a19);
+  --r-mermaid-node: var(--r-code-bg, #2e2e2c);
+}
+
+/* 与 custom.css body 完全一致的纸纹两层：稀疏点阵 + 极淡斜向纤维纹（暗色变量为透明自动隐藏） */
+.vp-doc .language-mermaid.rst-mermaid,
+.rst-mermaid-modal__viewport {
+  background-image:
+    radial-gradient(var(--r-paper-dot, rgba(120, 102, 82, 0.15)) 0.6px, transparent 0.9px),
+    repeating-linear-gradient(
+      115deg,
+      var(--r-paper-fiber, rgba(120, 102, 82, 0.05)) 0 1px,
+      transparent 1px 7px
+    );
+  background-size: var(--r-paper-dot-size, 26px) var(--r-paper-dot-size, 26px), auto;
 }
 
 /* Mermaid 图解（docs/.vitepress/theme/mermaid.ts 把 ```mermaid 代码块渲染成 SVG 后
@@ -73,7 +86,7 @@ html.dark {
   overflow-x: auto;
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-lg);
-  background-color: var(--r-mermaid-canvas, #f0ebe1);
+  background-color: var(--r-bg-page, #f4efe6);
   text-align: center;
   cursor: zoom-in;
 }
@@ -126,7 +139,7 @@ html.dark {
   width: min(1400px, 100%);
   height: min(92vh, 100%);
   border-radius: 12px;
-  background: var(--r-mermaid-canvas, #f0ebe1);
+  background: var(--r-bg-page, #f4efe6);
   border: 1px solid var(--r-border, rgba(36, 31, 26, 0.14));
   overflow: hidden;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
@@ -174,7 +187,7 @@ html.dark {
   overflow: auto;
   padding: 16px;
   text-align: center;
-  background: var(--r-mermaid-canvas, #f0ebe1);
+  background-color: var(--r-bg-page, #f4efe6);
 }
 .rst-mermaid-modal__canvas {
   margin: 0 auto;
