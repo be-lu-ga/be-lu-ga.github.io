@@ -132,9 +132,9 @@ html.dark {
 }
 
 .dark {
-  /* 暗色下 brand 改成陶土橙实心 + 暖炭字 */
-  --vp-button-brand-bg: var(--r-accent-strong);
-  --vp-button-brand-border: var(--r-accent-strong);
+  /* 暗色下 brand 改成陶土橙实心 + 暖炭字（accent 与 accent-strong 同值，都指向 #d97757） */
+  --vp-button-brand-bg: var(--r-accent);
+  --vp-button-brand-border: var(--r-accent);
   --vp-button-brand-hover-bg: #e08a68;
   --vp-button-brand-hover-border: #e08a68;
   --vp-button-brand-active-bg: #cf6b4c;
