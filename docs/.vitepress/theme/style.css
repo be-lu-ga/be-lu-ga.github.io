@@ -53,12 +53,24 @@
   white-space: nowrap;
 }
 
-/* C 课程页的「40 题型多解笔记」卡片：复用学习总览的卡片样式，
-   只有一张卡时占满正文宽度，避免被三列网格压窄。 */
-.vp-doc .c-handout .learn-cards {
-  margin: 20px 0 8px;
+/* Mermaid 图解（docs/.vitepress/theme/mermaid.ts 把 ```mermaid 代码块渲染成 SVG 后
+   放进同一个 .language-mermaid 容器）：宽图横向滚动、居中、去掉代码块底色与按钮。 */
+.vp-doc .language-mermaid.rst-mermaid {
+  margin: 20px 0;
+  padding: 16px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-lg);
+  background-color: var(--r-bg-surface);
+  text-align: center;
 }
-.vp-doc .c-handout .learn-card {
-  flex: 1 1 100%;
+.vp-doc .language-mermaid.rst-mermaid svg {
+  display: inline-block;
   max-width: 100%;
+  height: auto;
+}
+/* 渲染失败时退回可读的源码块（mermaid.ts 保留 <pre><code> 并标 data-mermaid-error） */
+.vp-doc .language-mermaid[data-mermaid-error="1"] pre {
+  margin: 0;
+  background-color: transparent;
 }
