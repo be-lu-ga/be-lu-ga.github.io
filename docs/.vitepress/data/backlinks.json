@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 536,
-    "contentEdges": 1890,
+    "pages": 537,
+    "contentEdges": 1891,
     "relatedEdges": 298,
-    "targets": 536,
+    "targets": 537,
     "unresolved": 0
   },
   "index": {
@@ -105,6 +105,19 @@
           "anchors": [],
           "texts": [
             "附录 A 十一章易错点总表"
+          ]
+        }
+      ]
+    },
+    "/c/notes/c-language-40-patterns": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言期末 & PTA 上机 · 40 题型多解笔记（图解增强版）"
           ]
         }
       ]

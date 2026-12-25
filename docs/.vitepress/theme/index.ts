@@ -25,6 +25,7 @@ import {
 } from './resume'
 import { onBookmarksChanged } from './bookmarks'
 import { mountBookmarkButtons, syncBookmarkButtons } from './bookmark-buttons'
+import { renderMermaid } from './mermaid'
 
 // 在默认主题上叠加样式与全局页脚（Layout.vue）
 export default {
@@ -205,6 +206,8 @@ export default {
       // 收藏状态只存本地：按钮改动、其它标签页改动后统一重画
       onBookmarksChanged(syncBookmarkButtons)
       recordWhenRouted()
+      // ```mermaid 代码块 → SVG（按需动态加载 mermaid；没有图解的页面不会加载）
+      void renderMermaid()
       // 水合完成后补发一次搜索点击，接住 transformHead 里提前记下的 Ctrl+K /
       // 搜索按钮点击；正常水合后的操作仍由 VitePress 自己的监听处理。
       ;(window as any).__RST_SEARCH_READY__ = true
@@ -220,6 +223,7 @@ export default {
           enhanceStm32Tables()
           mountBookmarkButtons()
           recordOnce()
+          void renderMermaid()
         }),
       { flush: 'post' }
     )
