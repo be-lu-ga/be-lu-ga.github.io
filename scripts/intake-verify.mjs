@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * T3.4 知识接入自动验收（一条命令跑完 6 项）。
+ * T3.4 知识接入自动验收。
  *
  *   1. VitePress 构建            npm run build:docs
  *   2. 元数据                    npm run check:metadata
@@ -12,6 +12,7 @@
  *   8. 移动端 viewport 标记      build 出的 html 都要带 viewport meta
  *   9. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
  *   10. 移动端实测（可选）       --mobile 且装了 playwright 时用 390×844 实测横向溢出
+ *   11. 公式渲染                 按 mjx-container 统计 MathJax 错误
  *
  * 移动端实测走临时 HTTP 静态服务器（见 serveDist 的注释）：file:// 下 VitePress
  * 的绝对资源路径全部失效，样式表一张都加载不上，量出的是假溢出。
@@ -26,6 +27,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { load } from 'cheerio'
 import { loadContext, scanDuplicates } from './knowledge-intake.mjs'
 import { checkCodeFences } from './kb-codelang.mjs'
 
@@ -238,6 +240,26 @@ async function checkMobile() {
   return ok
 }
 
+function checkMath() {
+  const problems = []
+  let formulas = 0
+  for (const file of readdirSync(DIST, { recursive: true })) {
+    if (!file.endsWith('.html')) continue
+    const html = readFileSync(join(DIST, file), 'utf8')
+    formulas += html.match(/<mjx-container\b/g)?.length ?? 0
+    if (!html.includes('data-mjx-error')) continue
+    // SVG 与辅助 MathML 会重复标记同一错误，按外层容器计数。
+    const errors = load(html)('mjx-container:has([data-mjx-error])')
+    if (errors.length) problems.push(`${file}：${errors.length} 处`)
+  }
+  if (!formulas) problems.push('未找到任何 MathJax 公式')
+  const ok = problems.length === 0
+  const output = problems.join('；') || `${formulas} 个公式，0 处错误`
+  results.push({ label: '公式渲染', ok, output })
+  console.log(`[math] ${output}`)
+  return ok
+}
+
 function checkViewportMeta() {
   const pages = ['index.html', 'knowledge/index.html', 'c/notes/ch01.html', 'concepts/ring-buffer.html']
   const missing = pages.filter((page) => {
@@ -318,6 +340,7 @@ async function main() {
   ok = checkSearchIndex() && ok
   ok = checkCodeFencesGate() && ok
   ok = checkViewportMeta() && ok
+  ok = checkMath() && ok
   ok = checkRepoHygiene() && ok
   ok = (await checkMobile()) && ok
 

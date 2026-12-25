@@ -27,7 +27,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 <# VitePress 会把 Markdown 编译成 Vue 模板，正文里裸露的 `<`（如 `#include <stdio.h>`、`a<b`）会被当成 HTML 标签导致构建报错。
-   这里在「围栏代码块 / 行内代码」之外，把非 HTML 标签名的 `<xxx` 转义成 `&lt;xxx`，真正的 HTML 标签（<br> <details> <sub> …）保留。 #>
+   只在普通文本中转义非 HTML 标签名的 `<xxx`；代码原样保留，公式由 MathJax 处理。 #>
 $knownTags = [Collections.Generic.HashSet[string]]::new([string[]]@(
   'html','head','body','div','span','p','br','hr','img','a','details','summary','sub','sup','kbd','table','thead','tbody','tfoot',
   'tr','td','th','ul','ol','li','b','i','em','strong','code','pre','center','font','u','s','small','mark','h1','h2','h3','h4','h5','h6',
@@ -35,36 +35,52 @@ $knownTags = [Collections.Generic.HashSet[string]]::new([string[]]@(
   'style','script','del','ins','abbr','cite','q','var','samp','tt','ruby','rt','rp','wbr','noscript','iframe'
 ), [StringComparer]::OrdinalIgnoreCase)
 
+function Protect-Math([string]$tex) {
+  # 不做 HTML 全局解码。TeX 命令后的空格防止和变量名连成 \ltn。
+  $tex.Replace('&lt;', '\lt ').Replace('&gt;', '\gt ')
+}
+
 function Protect-Markdown([string]$md) {
-  $escapeTag = [System.Text.RegularExpressions.MatchEvaluator]{
+  # 从左向右一次匹配完整的代码跨度或公式，避免在其内部再次处理 < 和 {{。
+  $inline = [regex]'(?<code>(?<ticks>`+)(?!`).*?(?<!`)\k<ticks>(?!`))|(?<math>(?<!\\)\$(?![\s$])(?:\\.|[^$\\])+(?<!\s)\$(?![0-9]))|<(?<slash>/?)(?<tag>[A-Za-z][A-Za-z0-9]*)|\{\{'
+  $protectInline = [System.Text.RegularExpressions.MatchEvaluator]{
     param($m)
-    if ($knownTags.Contains($m.Groups[2].Value)) { $m.Value } else { '&lt;' + $m.Groups[1].Value + $m.Groups[2].Value }
+    if ($m.Groups['code'].Success) { return $m.Value }
+    if ($m.Groups['math'].Success) { return Protect-Math $m.Value }
+    if ($m.Value -eq '{{') { return '&#123;&#123;' }
+    if ($knownTags.Contains($m.Groups['tag'].Value)) { return $m.Value }
+    '&lt;' + $m.Value.Substring(1)
   }
   $sb = [Text.StringBuilder]::new($md.Length + 256)
-  $inFence = $false
+  $fence = ''
+  $inMath = $false
   foreach ($line in [regex]::Split($md, '\r?\n')) {
-    if ($line -match '^\s*(```|~~~)') { $inFence = -not $inFence; [void]$sb.Append($line).Append("`n"); continue }
-    if ($inFence) { [void]$sb.Append($line).Append("`n"); continue }
+    if ($fence) {
+      if ($line -match ('^\s*' + $fence + '+\s*$')) { $fence = '' }
+      [void]$sb.Append($line).Append("`n"); continue
+    }
+    if ($inMath -or $line -match '^\s*\$\$') {
+      $body = if ($inMath) { $line } else { $line -replace '^\s*\$\$', '' }
+      $inMath = $body -notmatch '\$\$\s*$'
+      [void]$sb.Append((Protect-Math $line)).Append("`n"); continue
+    }
+    if ($line -match '^\s*(`{3,}|~{3,})') {
+      $fence = $Matches[1]
+      [void]$sb.Append($line).Append("`n"); continue
+    }
     # 源文件里残留的 <li>（PTA 题面常见，且通常不带 </li>）：交给 Vue 编译会报 "Element is missing end tag"。
     # 改写成 Markdown 列表项，容器标签 <ul>/<ol> 直接去掉，前后补空行让列表独立成块。
     if ($line -match '^\s*<li>\s?(.*)$') {
       $item = ($Matches[1] -replace '\s*</li>\s*$', '').TrimEnd()
       if ($sb.Length -and -not $sb.ToString().EndsWith("`n`n")) { [void]$sb.Append("`n") }
-      [void]$sb.Append('- ').Append($item).Append("`n"); continue
+      $line = '- ' + $item
     }
     if ($line -match '^\s*</?[uo]l[^>]*>\s*$') {
       if ($sb.Length -and -not $sb.ToString().EndsWith("`n`n")) { [void]$sb.Append("`n") }
       [void]$sb.Append("`n"); continue
     }
     if ($line -match '^\s*</li>\s*$') { continue }
-    $parts = [regex]::Split($line, '(`[^`]*`)')      # 偶数下标 = 行内代码之外
-    for ($i = 0; $i -lt $parts.Length; $i++) {
-      if ($i % 2 -eq 0) {
-        $parts[$i] = [regex]::Replace($parts[$i], '<(/?)([A-Za-z][A-Za-z0-9]*)', $escapeTag)
-        $parts[$i] = $parts[$i].Replace('{{', '&#123;&#123;')
-      }
-    }
-    [void]$sb.Append(($parts -join '')).Append("`n")
+    [void]$sb.Append($inline.Replace($line, $protectInline)).Append("`n")
   }
   $sb.ToString()
 }

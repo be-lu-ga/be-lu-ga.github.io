@@ -22,7 +22,7 @@
   },
   "stats": {
     "pages": 537,
-    "contentEdges": 1891,
+    "contentEdges": 1893,
     "relatedEdges": 298,
     "targets": 537,
     "unresolved": 0
@@ -12079,6 +12079,14 @@
           ]
         },
         {
+          "source": "/knowledge/topics/interrupt-and-concurrency",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "定时采样"
+          ]
+        },
+        {
           "source": "/rc-embedded/",
           "count": 1,
           "anchors": [],
@@ -12404,6 +12412,14 @@
     "/rc-embedded/examples/toggle-switch": {
       "related": [],
       "content": [
+        {
+          "source": "/knowledge/topics/interrupt-and-concurrency",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "延时消抖"
+          ]
+        },
         {
           "source": "/rc-embedded/",
           "count": 1,

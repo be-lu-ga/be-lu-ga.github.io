@@ -30,7 +30,7 @@ const SECTIONS = [
   { prefix: '/research/architecture/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '体系结构' },
   { prefix: '/research/tinyml/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: 'TinyML' },
   { prefix: '/research/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '研究总览' },
-  { prefix: '/projects/', cls: 'sec-build', en: 'BUILD', zh: '构建', sub: '项目档案' },
+  { prefix: '/projects/', cls: 'sec-build', en: 'BUILD', zh: '项目', sub: '开源项目导读' },
   { prefix: '/learn/linear-algebra/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '线性代数' },
   { prefix: '/learn/mathematical-analysis/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '数学分析' },
   { prefix: '/learn/english/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '英语' },
@@ -83,17 +83,22 @@ export function domainLabel(value) {
   return typeof value === 'string' ? (DOMAIN_LABELS[value] ?? value) : ''
 }
 
-/** @type {Map<string, string> | null} */
-let titleCache = null
+/**
+ * @typedef {{ route: string, title: string, updated: string }} Update
+ * @type {{ titles: Map<string, string>, recent: Update[] } | null}
+ */
+let catalogCache = null
 
 /**
  * 路由 → 标题。backlinks.json 只记路由，不记标题，所以这里扫一遍 markdown：
  * 优先 frontmatter.title，其次正文第一个一级标题，最后退回文件名。
- * @returns {Map<string, string>}
+ * 顺手取正文的 updated，避免同步文件或重新构建时把所有页面误报为更新。
  */
-function titles() {
-  if (titleCache) return titleCache
-  const map = new Map()
+function catalog() {
+  if (catalogCache) return catalogCache
+  const titles = new Map()
+  /** @type {Update[]} */
+  const recent = []
   for (const relFile of listMarkdownFiles(DOCS_ROOT)) {
     const source = fs.readFileSync(path.join(DOCS_ROOT, '..', relFile), 'utf8')
     const { data, body } = parseFrontmatter(source)
@@ -102,10 +107,16 @@ function titles() {
       (typeof data.title === 'string' && data.title) ||
       heading ||
       path.basename(relFile).replace(/\.md$/, '')
-    map.set(normalizeRoute(toRoute(relFile)), title)
+    const route = normalizeRoute(toRoute(relFile))
+    titles.set(route, title)
+    if (sectionFor(route) && !route.endsWith('/') && !route.includes('/_') && data.type !== 'index' &&
+        typeof data.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.updated)) {
+      recent.push({ route, title, updated: data.updated })
+    }
   }
-  titleCache = map
-  return map
+  recent.sort((a, b) => b.updated.localeCompare(a.updated))
+  catalogCache = { titles, recent: recent.slice(0, 3) }
+  return catalogCache
 }
 
 /** @type {{ index: Record<string, { related?: string[]; content?: { source: string; count: number }[] }> } | null} */
@@ -129,6 +140,7 @@ const MAX_RELATED = 8
  * @property {string} relativePath
  * @property {Record<string, any>} frontmatter
  * @property {Record<string, number | string>} [stats]
+ * @property {Update[]} [recent]
  * @property {any} [docMeta]
  * @property {{ total: number, content: { route: string, title: string, count: number }[], related: { route: string, title: string }[] }} [backlinks]
  */
@@ -155,7 +167,10 @@ export function injectPageContext(pageData, stats) {
 
   // 首页是 Vue 组件、正文不经 Markdown，__KBSTAT: 占位符没有替换入口：
   // 直接把整份计数随 pageData 下发，组件自己按 key 取，其它页面不背这份数据。
-  if (route === '/' && stats) pageData.stats = stats
+  if (route === '/') {
+    if (stats) pageData.stats = stats
+    pageData.recent = catalog().recent
+  }
 
   // 2) 眉标数据：只在有值的页面给，前端据此决定是否渲染
   const docMeta = {
@@ -169,7 +184,7 @@ export function injectPageContext(pageData, stats) {
   // 3) 反向链接：只送这一页相关的一小份
   const entry = backlinks().index[route]
   if (!entry) return
-  const titleOf = (r) => titles().get(normalizeRoute(r)) ?? r
+  const titleOf = (r) => catalog().titles.get(normalizeRoute(r)) ?? r
   const incoming = (entry.content ?? []).slice(0, MAX_BACKLINKS)
   const related = (entry.related ?? []).slice(0, MAX_RELATED)
   if (incoming.length === 0 && related.length === 0) return
