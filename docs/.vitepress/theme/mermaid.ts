@@ -36,8 +36,9 @@ function readToken(styles: CSSStyleDeclaration, name: string, fallback: string):
 /** 把主题的 --r-* token 翻译成 mermaid 的 themeVariables（暖纸色 / 暗色炭黑各一套）。 */
 function buildConfig(dark: boolean): MermaidConfig {
   const root = getComputedStyle(document.documentElement)
-  const bg = readToken(root, '--r-bg-surface', dark ? '#242422' : '#fbf8f2')
-  const muted = readToken(root, '--r-bg-muted', dark ? '#2e2e2c' : '#ece5d8')
+  // 画布用暖纸底（--r-mermaid-canvas），节点用更亮的奶油纸（--r-mermaid-node），避免纯白底
+  const bg = readToken(root, '--r-mermaid-canvas', dark ? '#20201f' : '#f0ebe1')
+  const muted = readToken(root, '--r-mermaid-node', dark ? '#2e2e2c' : '#faf9f5')
   const text = readToken(root, '--r-text-1', dark ? '#e9e9e4' : '#241f1a')
   const text2 = readToken(root, '--r-text-2', dark ? '#a9a9a3' : '#5c5247')
   const border = readToken(root, '--r-border-strong', dark ? 'rgba(233,233,228,.13)' : 'rgba(36,31,26,.26)')
@@ -174,7 +175,9 @@ function ensureThemeObserver(): void {
       if (dark === lastDark) return
       lastDark = dark
       const blocks = Array.from(document.querySelectorAll<HTMLElement>('.vp-doc .rst-mermaid[data-mermaid-source]'))
-      void renderBlocks(blocks, true)
+      void renderBlocks(blocks, true).then(() => {
+        if (lightbox && !lightbox.root.hidden) void renderIntoLightbox(lightbox)
+      })
     }, 120)
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -206,11 +209,14 @@ interface LightboxState {
   naturalW: number
   naturalH: number
   zoom: number
+  sourceText: string
+  originBlock: HTMLElement | null
   lastFocus: HTMLElement | null
   prevBodyOverflow: string
 }
 
 let lightbox: LightboxState | null = null
+let lightboxSeq = 0
 
 function ensureLightbox(): LightboxState {
   if (lightbox) return lightbox
@@ -246,6 +252,8 @@ function ensureLightbox(): LightboxState {
     naturalW: 0,
     naturalH: 0,
     zoom: 1,
+    sourceText: '',
+    originBlock: null,
     lastFocus: null,
     prevBodyOverflow: ''
   }
@@ -312,10 +320,42 @@ function ensureLightbox(): LightboxState {
 
 function closeLightbox(): void {
   if (!lightbox || lightbox.root.hidden) return
+  lightboxSeq++ // 作废尚未完成的弹层渲染，避免关闭后又插入 SVG
   lightbox.root.hidden = true
   lightbox.canvas.innerHTML = ''
   document.body.style.overflow = lightbox.prevBodyOverflow
   if (lightbox.lastFocus && lightbox.lastFocus.isConnected) lightbox.lastFocus.focus()
+}
+
+/**
+ * 弹层用独立 id 重新渲染一份 SVG（而不是去掉 id 的克隆）：
+ * Mermaid 生成的 <style> 规则全部写成 `#<svgId> ...` 作用域选择器，
+ * 一旦去掉根节点 id，节点填充/描边/连线样式全部失效，退化成黑块。
+ */
+async function renderIntoLightbox(state: LightboxState): Promise<void> {
+  const ticket = ++lightboxSeq
+  const source = state.sourceText.trim()
+  const id = `rst-mermaid-modal-${++renderSeq}`
+  try {
+    if (source) {
+      const mermaid = await loadMermaid()
+      mermaid.initialize(buildConfig(lastDark))
+      const { svg } = await mermaid.render(id, source)
+      cleanupTemp(id)
+      if (ticket !== lightboxSeq || state.root.hidden) return
+      state.canvas.innerHTML = svg
+      return
+    }
+  } catch (error) {
+    cleanupTemp(id)
+    console.error('[mermaid] 弹层图解渲染失败，回退到保留 id 的克隆', error)
+  }
+  if (ticket !== lightboxSeq || state.root.hidden) return
+  const originSvg = state.originBlock?.querySelector<SVGSVGElement>('svg')
+  if (!originSvg) return
+  state.canvas.innerHTML = ''
+  // 回退克隆必须保留原 id，否则 <style> 里的 #id 选择器失效
+  state.canvas.appendChild(originSvg.cloneNode(true))
 }
 
 function openLightbox(block: HTMLElement): void {
@@ -328,19 +368,26 @@ function openLightbox(block: HTMLElement): void {
   state.naturalW = vb[2] > 0 ? vb[2] : renderedW
   state.naturalH = vb[3] > 0 ? vb[3] : state.naturalW * ratio
   state.sourceSvg = svgEl
+  state.originBlock = block
+  state.sourceText = block.dataset.mermaidSource ?? block.querySelector('code')?.textContent ?? ''
   state.lastFocus = block
   state.prevBodyOverflow = document.body.style.overflow
-
-  const clone = svgEl.cloneNode(true) as SVGSVGElement
-  clone.removeAttribute('id')
   state.canvas.innerHTML = ''
-  state.canvas.appendChild(clone)
 
   state.root.hidden = false
   document.body.style.overflow = 'hidden'
-  const internal = state as LightboxState & { applyZoom: (n: number) => void; fitZoom: () => number }
-  internal.applyZoom(internal.fitZoom())
   state.root.querySelector<HTMLButtonElement>('button[data-act="close"]')?.focus()
+  void renderIntoLightbox(state).then(() => {
+    if (state.root.hidden || !state.canvas.querySelector('svg')) return
+    const currentSvg = state.canvas.querySelector<SVGSVGElement>('svg')!
+    const cvb = (currentSvg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number)
+    if (cvb[2] > 0 && cvb[3] > 0) {
+      state.naturalW = cvb[2]
+      state.naturalH = cvb[3]
+    }
+    const internal = state as LightboxState & { applyZoom: (n: number) => void; fitZoom: () => number }
+    internal.applyZoom(internal.fitZoom())
+  })
 }
 
 function bindLightboxTrigger(block: HTMLElement): void {

@@ -53,6 +53,17 @@
   white-space: nowrap;
 }
 
+/* Mermaid 暖纸画布与节点配色：画布比正文纸底略暖、节点用更亮的暖奶油色分层，
+   不用纯白/近白底。mermaid.ts 读取同一组变量作为 themeVariables，保证描边标签底色一致。 */
+:root {
+  --r-mermaid-canvas: #f0ebe1;
+  --r-mermaid-node: #faf9f5;
+}
+html.dark {
+  --r-mermaid-canvas: #20201f;
+  --r-mermaid-node: #2e2e2c;
+}
+
 /* Mermaid 图解（docs/.vitepress/theme/mermaid.ts 把 ```mermaid 代码块渲染成 SVG 后
    放进同一个 .language-mermaid 容器）：SVG 按原始像素 1:1 显示（不缩字），
    宽图在容器内横向滑动，点击可放大查看。 */
@@ -62,7 +73,7 @@
   overflow-x: auto;
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-lg);
-  background-color: var(--r-bg-surface);
+  background-color: var(--r-mermaid-canvas, #f0ebe1);
   text-align: center;
   cursor: zoom-in;
 }
@@ -115,7 +126,7 @@
   width: min(1400px, 100%);
   height: min(92vh, 100%);
   border-radius: 12px;
-  background: var(--r-bg-surface, #fbf8f2);
+  background: var(--r-mermaid-canvas, #f0ebe1);
   border: 1px solid var(--r-border, rgba(36, 31, 26, 0.14));
   overflow: hidden;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
@@ -163,6 +174,7 @@
   overflow: auto;
   padding: 16px;
   text-align: center;
+  background: var(--r-mermaid-canvas, #f0ebe1);
 }
 .rst-mermaid-modal__canvas {
   margin: 0 auto;
