@@ -54,7 +54,8 @@
 }
 
 /* Mermaid 图解（docs/.vitepress/theme/mermaid.ts 把 ```mermaid 代码块渲染成 SVG 后
-   放进同一个 .language-mermaid 容器）：宽图横向滚动、居中、去掉代码块底色与按钮。 */
+   放进同一个 .language-mermaid 容器）：SVG 按原始像素 1:1 显示（不缩字），
+   宽图在容器内横向滑动，点击可放大查看。 */
 .vp-doc .language-mermaid.rst-mermaid {
   margin: 20px 0;
   padding: 16px 12px;
@@ -63,14 +64,110 @@
   border-radius: var(--r-radius-lg);
   background-color: var(--r-bg-surface);
   text-align: center;
+  cursor: zoom-in;
+}
+.vp-doc .language-mermaid.rst-mermaid:focus-visible {
+  outline: 2px solid var(--r-accent);
+  outline-offset: 2px;
 }
 .vp-doc .language-mermaid.rst-mermaid svg {
   display: inline-block;
-  max-width: 100%;
+  max-width: none;
   height: auto;
+}
+.vp-doc .language-mermaid.rst-mermaid[data-mermaid-wide="1"]::before {
+  content: '图解较宽，可左右滑动 · 点击放大查看';
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--r-text-2, #5c5247);
+  text-align: right;
+}
+@media print {
+  .vp-doc .language-mermaid.rst-mermaid svg {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
 }
 /* 渲染失败时退回可读的源码块（mermaid.ts 保留 <pre><code> 并标 data-mermaid-error） */
 .vp-doc .language-mermaid[data-mermaid-error="1"] pre {
   margin: 0;
   background-color: transparent;
+}
+
+/* Mermaid 点击放大弹层 */
+.rst-mermaid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 18, 16, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.rst-mermaid-modal[hidden] {
+  display: none;
+}
+.rst-mermaid-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1400px, 100%);
+  height: min(92vh, 100%);
+  border-radius: 12px;
+  background: var(--r-bg-surface, #fbf8f2);
+  border: 1px solid var(--r-border, rgba(36, 31, 26, 0.14));
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+}
+.rst-mermaid-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--r-border, rgba(36, 31, 26, 0.14));
+  background: var(--r-bg-muted, #ece5d8);
+}
+.rst-mermaid-modal__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r-text-1, #241f1a);
+}
+.rst-mermaid-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rst-mermaid-modal__actions button {
+  padding: 4px 12px;
+  border: 1px solid var(--r-border-strong, rgba(36, 31, 26, 0.26));
+  border-radius: 6px;
+  background: var(--r-bg-surface, #fbf8f2);
+  color: var(--r-text-1, #241f1a);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.rst-mermaid-modal__actions button:hover {
+  border-color: var(--r-accent, #b23e2a);
+}
+.rst-mermaid-modal__zoom {
+  min-width: 48px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--r-text-2, #5c5247);
+}
+.rst-mermaid-modal__viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  text-align: center;
+}
+.rst-mermaid-modal__canvas {
+  margin: 0 auto;
+}
+.rst-mermaid-modal__canvas svg {
+  display: block;
+  margin: 0 auto;
 }

@@ -54,7 +54,7 @@ function buildConfig(dark: boolean): MermaidConfig {
       darkMode: dark,
       background: bg,
       fontFamily,
-      fontSize: '14px',
+      fontSize: '16px',
       primaryColor: muted,
       primaryTextColor: text,
       primaryBorderColor: border,
@@ -100,14 +100,15 @@ function buildConfig(dark: boolean): MermaidConfig {
     flowchart: {
       htmlLabels: true,
       curve: 'basis',
-      // 宽图（如三次翻转、KMP 前缀函数）按容器宽度等比缩小，不出现横向滚动
-      useMaxWidth: true,
+      // 不用 useMaxWidth 把宽图压进正文宽度：1600px 的横向图缩到 750px 字只剩 6px。
+      // 统一按原始像素（1:1）输出，窄图不放大、宽图在容器内横向滑动，并可点击放大查看。
+      useMaxWidth: false,
       padding: 12,
       nodeSpacing: 34,
       rankSpacing: 44
     },
-    state: { useMaxWidth: true },
-    sequence: { useMaxWidth: true }
+    state: { useMaxWidth: false },
+    sequence: { useMaxWidth: false }
   }
 }
 
@@ -135,6 +136,8 @@ async function renderOne(mermaid: MermaidApi, block: HTMLElement, dark: boolean,
     block.classList.add('rst-mermaid')
     block.dataset.mermaidRendered = '1'
     block.removeAttribute('data-mermaid-error')
+    applyNaturalSize(block)
+    bindLightboxTrigger(block)
   } catch (error) {
     block.dataset.mermaidRendered = '0'
     block.dataset.mermaidError = '1'
@@ -177,9 +180,189 @@ function ensureThemeObserver(): void {
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 }
 
+/** 让 SVG 以原始像素（1:1）显示；超出容器内宽时标记为宽图，走横向滚动而不是缩字。 */
+function applyNaturalSize(block: HTMLElement): void {
+  const svgEl = block.querySelector<SVGSVGElement>('svg')
+  if (!svgEl) return
+  const vb = (svgEl.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number)
+  const attrW = Number.parseFloat(svgEl.getAttribute('width') || '')
+  const naturalW = vb[2] > 0 ? vb[2] : Number.isFinite(attrW) ? attrW : block.clientWidth
+  svgEl.style.width = `${Math.ceil(naturalW)}px`
+  svgEl.style.maxWidth = 'none'
+  svgEl.style.height = 'auto'
+  const style = getComputedStyle(block)
+  const padX = (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0)
+  const innerW = block.clientWidth - padX
+  block.dataset.mermaidWide = naturalW > innerW + 1 ? '1' : '0'
+}
+
+// ── 点击放大（Lightbox）─────────────────────────────────────────────────────
+interface LightboxState {
+  root: HTMLDivElement
+  canvas: HTMLDivElement
+  viewport: HTMLDivElement
+  zoomLabel: HTMLSpanElement
+  sourceSvg: SVGSVGElement | null
+  naturalW: number
+  naturalH: number
+  zoom: number
+  lastFocus: HTMLElement | null
+  prevBodyOverflow: string
+}
+
+let lightbox: LightboxState | null = null
+
+function ensureLightbox(): LightboxState {
+  if (lightbox) return lightbox
+  const root = document.createElement('div')
+  root.className = 'rst-mermaid-modal'
+  root.hidden = true
+  root.innerHTML = `
+    <div class="rst-mermaid-modal__dialog" role="dialog" aria-modal="true" aria-label="图解大图预览">
+      <div class="rst-mermaid-modal__bar">
+        <span class="rst-mermaid-modal__title">图解预览</span>
+        <div class="rst-mermaid-modal__actions">
+          <button type="button" data-act="out" aria-label="缩小图解">−</button>
+          <span class="rst-mermaid-modal__zoom" aria-live="polite">100%</span>
+          <button type="button" data-act="in" aria-label="放大图解">+</button>
+          <button type="button" data-act="fit">适应窗口</button>
+          <button type="button" data-act="close" aria-label="关闭图解预览">关闭 ✕</button>
+        </div>
+      </div>
+      <div class="rst-mermaid-modal__viewport"></div>
+    </div>`
+
+  const canvas = document.createElement('div')
+  canvas.className = 'rst-mermaid-modal__canvas'
+  const viewport = root.querySelector<HTMLDivElement>('.rst-mermaid-modal__viewport')!
+  viewport.appendChild(canvas)
+
+  const state: LightboxState = {
+    root,
+    canvas,
+    viewport,
+    zoomLabel: root.querySelector<HTMLSpanElement>('.rst-mermaid-modal__zoom')!,
+    sourceSvg: null,
+    naturalW: 0,
+    naturalH: 0,
+    zoom: 1,
+    lastFocus: null,
+    prevBodyOverflow: ''
+  }
+
+  const applyZoom = (next: number) => {
+    state.zoom = Math.min(5, Math.max(0.2, next))
+    state.canvas.style.width = `${Math.round(state.naturalW * state.zoom)}px`
+    const svgEl = state.canvas.querySelector<SVGSVGElement>('svg')
+    if (svgEl) {
+      svgEl.style.width = `${Math.round(state.naturalW * state.zoom)}px`
+      svgEl.style.height = `${Math.round(state.naturalH * state.zoom)}px`
+      svgEl.style.maxWidth = 'none'
+    }
+    state.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`
+  }
+
+  const fitZoom = (): number => {
+    const vw = viewport.clientWidth || window.innerWidth - 48
+    const vh = viewport.clientHeight || window.innerHeight - 120
+    return Math.min(1.6, (vw - 32) / state.naturalW, (vh - 32) / state.naturalH)
+  }
+
+  root.addEventListener('click', (e) => {
+    if (e.target === root) {
+      closeLightbox()
+      return
+    }
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]')
+    if (!btn) return
+    const act = btn.dataset.act
+    if (act === 'close') closeLightbox()
+    else if (act === 'in') applyZoom(state.zoom * 1.25)
+    else if (act === 'out') applyZoom(state.zoom / 1.25)
+    else if (act === 'fit') applyZoom(fitZoom())
+  })
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      closeLightbox()
+    } else if (e.key === 'Tab') {
+      const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('button'))
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (!first || !last) return
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+  })
+
+  // 内部方法挂到 state 上供 open 调用
+  ;(state as LightboxState & { applyZoom: (n: number) => void; fitZoom: () => number }).applyZoom = applyZoom
+  ;(state as LightboxState & { fitZoom: () => number }).fitZoom = fitZoom
+
+  document.body.appendChild(root)
+  lightbox = state
+  return state
+}
+
+function closeLightbox(): void {
+  if (!lightbox || lightbox.root.hidden) return
+  lightbox.root.hidden = true
+  lightbox.canvas.innerHTML = ''
+  document.body.style.overflow = lightbox.prevBodyOverflow
+  if (lightbox.lastFocus && lightbox.lastFocus.isConnected) lightbox.lastFocus.focus()
+}
+
+function openLightbox(block: HTMLElement): void {
+  const svgEl = block.querySelector<SVGSVGElement>('svg')
+  if (!svgEl) return
+  const state = ensureLightbox()
+  const vb = (svgEl.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number)
+  const renderedW = svgEl.getBoundingClientRect().width || block.clientWidth || 600
+  const ratio = vb[2] > 0 && vb[3] > 0 ? vb[3] / vb[2] : svgEl.getBoundingClientRect().height / renderedW || 0.6
+  state.naturalW = vb[2] > 0 ? vb[2] : renderedW
+  state.naturalH = vb[3] > 0 ? vb[3] : state.naturalW * ratio
+  state.sourceSvg = svgEl
+  state.lastFocus = block
+  state.prevBodyOverflow = document.body.style.overflow
+
+  const clone = svgEl.cloneNode(true) as SVGSVGElement
+  clone.removeAttribute('id')
+  state.canvas.innerHTML = ''
+  state.canvas.appendChild(clone)
+
+  state.root.hidden = false
+  document.body.style.overflow = 'hidden'
+  const internal = state as LightboxState & { applyZoom: (n: number) => void; fitZoom: () => number }
+  internal.applyZoom(internal.fitZoom())
+  state.root.querySelector<HTMLButtonElement>('button[data-act="close"]')?.focus()
+}
+
+function bindLightboxTrigger(block: HTMLElement): void {
+  if (block.dataset.mermaidZoomBound === '1') return
+  block.dataset.mermaidZoomBound = '1'
+  block.tabIndex = 0
+  block.setAttribute('role', 'button')
+  block.setAttribute('aria-label', '放大查看 Mermaid 图解')
+  block.title = '点击放大查看'
+  block.addEventListener('click', () => openLightbox(block))
+  block.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      openLightbox(block)
+    }
+  })
+}
+
 /** 扫描当前页面的 mermaid 代码块并渲染成 SVG。没有代码块时什么都不做（也不会加载 mermaid）。 */
 export async function renderMermaid(): Promise<void> {
   if (typeof window === 'undefined' || typeof document === 'undefined') return
+  closeLightbox()
   const blocks = Array.from(document.querySelectorAll<HTMLElement>(BLOCK_SELECTOR)).filter(
     (block) => block.dataset.mermaidRendered !== '1'
   )

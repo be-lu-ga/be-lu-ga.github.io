@@ -26,7 +26,7 @@ updated: 2026-12-25
 | 六、文件与综合 | **32 → 33 → 34 → 37 → 35 → 36 → 38 → 39 → 40** | 状态机、缓冲区、持久化、函数指针，向工程收尾 | 5 天 |
 
 ```mermaid
-flowchart LR
+flowchart TB
     S1["阶段一：查找与数组<br/>1 → 17 → 2 → 4 → 3 → 5<br/>（3天 · 边界与双指针）"]
     S2["阶段二：数值算法<br/>9 → 8 → 10 → 11 → 7<br/>（3天 · 溢出与位运算）"]
     S3["阶段三：递归与分治<br/>16 → 13 → 14 → 15 → 12 → 6<br/>（4天 · 调用栈与回溯）"]
@@ -740,7 +740,7 @@ long long max_sub_kadane(int a[], int n) {
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
     I["遍历到 a[i]"] --> Judge{"前一段累加和 cur > 0 ?"}
     Judge -- "是 (有正贡献)" --> Keep["延续：cur = cur + a[i]"]
     Judge -- "否 (拖后腿)" --> Reset["重启：cur = a[i]"]
@@ -2729,7 +2729,7 @@ void rotate_naive(int a[], int n, int k) {
 左移 `k` 位 = 把前 `k` 个与后 `n−k` 个**交换位置**。做法：前段翻转、后段翻转、整体翻转。
 
 ```mermaid
-flowchart LR
+flowchart TD
     S0["原数组 (k = 2)<br/>[ 1  2 | 3  4  5 ]"]
     -->|"① 翻转前 k 个 [0, k-1]"| S1["[ 2  1 | 3  4  5 ]"]
     -->|"② 翻转后 n-k 个 [k, n-1]"| S2["[ 2  1 | 5  4  3 ]"]
@@ -3248,7 +3248,7 @@ flowchart LR
         direction LR
         p0["0: a<br/>pi=0"] --- p1["1: b<br/>pi=0"] --- p2["2: a<br/>pi=1"] --- p3["3: b<br/>pi=2"] --- p4["4: a<br/>pi=3"] --- p5["5: c<br/>pi=0"] --- p6["6: a<br/>pi=1"]
     end
-    p5 -.->|"在 index 5 失配<br/>查 pi[4] = 3，跳到 index 3"| p3
+    p5 -.->|"index 5 失配<br/>查 pi[4]=3 → 跳到 3"| p3
 ```
 
 `pi[4] = 3` 表示 `"ababa"` 的最长相等前后缀是 `"aba"`（长度 3）。文本读到 `"ababac"` 与模式 `"ababaca"` 在第 6 位失配时，`"ababa"` 的后缀 `"aba"` 就是模式前缀 `"aba"`，模式直接跳到 `k = 3` 继续比，而不是回到 0。
