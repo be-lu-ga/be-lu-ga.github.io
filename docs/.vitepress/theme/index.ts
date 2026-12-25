@@ -17,15 +17,26 @@ import StickScene from './components/StickScene.vue'
 import ResumeCard from './components/ResumeCard.vue'
 import {
   isResumeCandidate,
-  readResume,
   rememberPage,
   resumeLabel,
   saveScroll,
-  takeResumeTarget
+  takeResumeTarget,
+  type ResumeEntry
 } from './resume'
+import { documentPath } from './page-path'
 import { onBookmarksChanged } from './bookmarks'
 import { mountBookmarkButtons, syncBookmarkButtons } from './bookmark-buttons'
 import { renderMermaid } from './mermaid'
+
+// VitePress 切页会重新合并 head，重新读取当前标签以免更新到已移除的节点。
+function syncBrandTheme() {
+  const root = document.documentElement
+  const icon = root.classList.contains('dark') ? '/brand/favicon-dark.svg' : '/brand/favicon.svg'
+  const link = document.getElementById('rysta-icon')
+  if (link && link.getAttribute('href') !== icon) link.setAttribute('href', icon)
+  const background = getComputedStyle(root).getPropertyValue('--r-bg-page').trim()
+  if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
+}
 
 // 在默认主题上叠加样式与全局页脚（Layout.vue）
 export default {
@@ -48,6 +59,7 @@ export default {
       const dark = document.documentElement.classList.contains('dark')
       if (dark === lastDark) return
       lastDark = dark
+      syncBrandTheme()
       document.documentElement.classList.add('is-theme-switching')
       if (themeTimer !== undefined) window.clearTimeout(themeTimer)
       themeTimer = window.setTimeout(() => {
@@ -85,86 +97,71 @@ export default {
       })
     }
 
-    // 「接着上次读」：每个正文页登记一次（标题 + 栏目），滚动时更新进度。
-    // 点首页卡片进来时，按 sessionStorage 里的目标把页面滚回上次位置；
-    // 布局会被图片/字体撑高，所以重试几次直到能滚到目标高度。
-    // 路由切完 VitePress 会把滚动重置回顶部，图片和字体又把页高撑开，
-    // 所以按递增延迟补落几次（每次都按当时页高重算）。用户一自己滚就停手，
-    // 恢复期间也不记账，免得把中间位置写回存储。
-    let restoring = false
-    const restoreResumePosition = (path: string) => {
-      if (takeResumeTarget() !== path) return
-      const entry = readResume().find((item) => item.path === path)
-      if (!entry || entry.scrollY <= 0) return
-      restoring = true
-      let cancelled = false
-      const cancel = () => {
-        cancelled = true
-        restoring = false
-      }
+    const readingLine = 120
+    let activePath = ''
+    let scrollTimer: number | undefined
+    let cancelRestore: (() => void) | undefined
+
+    // 路由先回顶，随后字体、图片还可能改变排版。每次按新布局重新定位，
+    // 用户接管滚动或离开本页时，一并取消剩余重试和监听器。
+    const restoreResumePosition = (entry: ResumeEntry) => {
+      if (entry.scrollY <= 0) return
+      const { section } = entry
       const apply = () => {
-        if (cancelled) return
+        const heading = section?.id && document.getElementById(section.id)
+        const top = heading && typeof section?.offset === 'number'
+          ? window.scrollY + heading.getBoundingClientRect().top + section.offset - readingLine
+          : entry.scrollY
         const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-        window.scrollTo({ top: Math.min(entry.scrollY, max), behavior: 'auto' })
+        window.scrollTo({ top: Math.max(0, Math.min(top, max)), behavior: 'instant' })
       }
-      const delays = [80, 200, 420, 760, 1200, 1800]
-      delays.forEach((delay) => window.setTimeout(apply, delay))
-      window.setTimeout(() => {
+      const listeners = new AbortController()
+      const frame = requestAnimationFrame(apply)
+      const timers = [200, 420, 760, 1200].map((delay) => window.setTimeout(apply, delay))
+      const cancel = () => {
+        cancelAnimationFrame(frame)
+        timers.forEach((timer) => window.clearTimeout(timer))
+        listeners.abort()
+        cancelRestore = undefined
+      }
+      cancelRestore = cancel
+      timers.push(window.setTimeout(() => {
         apply()
-        restoring = false
-      }, 2000)
-      window.addEventListener('wheel', cancel, { once: true, passive: true })
-      window.addEventListener('touchstart', cancel, { once: true, passive: true })
-      window.addEventListener('keydown', cancel, { once: true })
+        cancel()
+      }, 2000))
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, cancel, { signal: listeners.signal, passive: true })
+      }
     }
 
     const recordCurrentPage = () => {
-      const path = route.path
-      if (!isResumeCandidate(path)) return
+      const path = documentPath(route.path)
+      const target = takeResumeTarget()
+      if (!isResumeCandidate(path) || route.data.isNotFound || route.data.frontmatter.type === 'index') return
+      activePath = path
       const heading = document.querySelector<HTMLHeadingElement>('.vp-doc h1')
       // 标题里可能带零宽空格（VitePress 的 h1 尾部就有），清掉省得卡片里出现透明字符
       const title =
         heading?.textContent?.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/#$/, '').trim() ||
         document.title.split(' | ')[0] ||
         ''
-      rememberPage(path, title, resumeLabel(path))
-      restoreResumePosition(path)
+      const entry = rememberPage(path, title, resumeLabel(path))
+      if (target === path) restoreResumePosition(entry)
     }
 
-    // 硬加载时 SSR 先出内容，router 要等水合完成才把 route.path 落到真实路径；
-    // 在那之前它是 '/'（会被当成首页跳过）。导航数据很大时这一步可能要几秒，
-    // 所以首屏用「每页只登记一次 + 最多等 15 秒」的轮询兜底，之后的切页由 watch 接住。
-    let recordedFor = ''
-    const recordOnce = (): boolean => {
-      const path = route.path
-      if (!isResumeCandidate(path)) return false
-      if (recordedFor === path) return true
-      recordedFor = path
-      recordCurrentPage()
-      return true
-    }
-    const recordWhenRouted = () => {
-      let tries = 0
-      const tick = () => {
-        if (recordOnce()) return
-        tries += 1
-        if (tries < 300) window.setTimeout(tick, 50)
-      }
-      tick()
-    }
-
-    // 「上次停在第几节」：取视口上方 120px 处最近的一级小标题（h2/h3），
-    // 序号按该页标题的先后顺序数，正文没有小标题时就不写这个字段。
-    const readSection = (): { index: number; title: string } | undefined => {
+    // 小节定位用稳定的 id，序号和标题只供卡片显示。
+    const readSection = (): ResumeEntry['section'] => {
       const nodes = Array.from(
         document.querySelectorAll<HTMLElement>('.vp-doc h2, .vp-doc h3')
       )
       if (nodes.length === 0) return undefined
-      const line = window.scrollY + 120
       let index = -1
+      let offset = 0
       for (let i = 0; i < nodes.length; i += 1) {
-        const top = nodes[i].getBoundingClientRect().top + window.scrollY
-        if (top <= line) index = i
+        const top = nodes[i].getBoundingClientRect().top
+        if (top > readingLine) break
+        index = i
+        offset = readingLine - top
       }
       if (index < 0) return undefined
       const title = (nodes[index].textContent || '')
@@ -172,22 +169,31 @@ export default {
         .replace(/#$/, '')
         .trim()
       if (!title) return undefined
-      return { index: index + 1, title }
+      return { index: index + 1, title, id: nodes[index].id, offset }
     }
 
     const saveCurrentScroll = () => {
-      if (restoring) return
-      const path = route.path
-      if (!isResumeCandidate(path)) return
+      if (!activePath || cancelRestore) return
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
       const y = window.scrollY
-      saveScroll(path, max > 0 ? Math.min(1, y / max) : 0, y, readSection())
+      // 手机站名不固定。点击它时地址已变、正文还没换，导航引起的回顶不属于旧文章。
+      if (y === 0 && documentPath(location.pathname) !== activePath) return
+      saveScroll(activePath, max > 0 ? Math.min(1, y / max) : 0, y, readSection())
     }
-    let scrollTimer: number | undefined
+    // 同步监听在旧正文被替换之前执行；即使下一站是首页也必须结束本次访问。
+    watch(() => route.path, () => {
+      if (scrollTimer !== undefined) {
+        window.clearTimeout(scrollTimer)
+        scrollTimer = undefined
+        saveCurrentScroll()
+      }
+      cancelRestore?.()
+      activePath = ''
+    }, { flush: 'sync' })
     window.addEventListener(
       'scroll',
       () => {
-        if (scrollTimer !== undefined) return
+        if (!activePath || cancelRestore || scrollTimer !== undefined) return
         scrollTimer = window.setTimeout(() => {
           scrollTimer = undefined
           saveCurrentScroll()
@@ -201,11 +207,12 @@ export default {
     })
 
     onMounted(() => {
+      syncBrandTheme()
       enhanceStm32Tables()
       mountBookmarkButtons()
       // 收藏状态只存本地：按钮改动、其它标签页改动后统一重画
       onBookmarksChanged(syncBookmarkButtons)
-      recordWhenRouted()
+      recordCurrentPage()
       // ```mermaid 代码块 → SVG（按需动态加载 mermaid；没有图解的页面不会加载）
       void renderMermaid()
       // 水合完成后补发一次搜索点击，接住 transformHead 里提前记下的 Ctrl+K /
@@ -220,9 +227,10 @@ export default {
       () => route.path,
       () =>
         nextTick(() => {
+          syncBrandTheme()
           enhanceStm32Tables()
           mountBookmarkButtons()
-          recordOnce()
+          recordCurrentPage()
           void renderMermaid()
         }),
       { flush: 'post' }

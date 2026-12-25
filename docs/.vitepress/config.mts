@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stm32Markdown } from './plugins/stm32-markdown.mts'
 import { injectPageContext } from './page-context.mts'
+import { listMarkdownFiles, toRoute } from './data/metadata.mjs'
 import { warmDark, warmLight } from './shiki-warm.mts'
 
 /**
@@ -385,29 +386,30 @@ export default defineConfig({
   },
 
   head: [
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/brand/favicon-32x32.png' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/brand/favicon-16x16.png' }],
+    ['link', { id: 'rysta-icon', rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/brand/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
-    // 多尺寸 ICO 作为旧浏览器 / 部分启动器 / RSS 阅读器的兜底
-    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
-        // 窗色只给浅色一种：页面默认浅色，若按 (prefers-color-scheme: dark) 再挂一个
-        // 深色窗色，安卓系统深色模式下地址栏会发黑，和浅色页面割裂。用户切到暗色后
-        // 地址栏保持暖白，但页面本身是暗的，不影响可读性。
-        ['meta', { name: 'theme-color', content: '#f4efe6' }],
-        // 默认浅色，不跟随系统暗色：安卓系统深色模式会把首次访问的浅色直接带进暗色。
-        // VitePress 的开关实际只写 light / auto 两种值（auto = 跟随系统），所以不能靠
-        // "值是不是 dark" 判断用户选没选过暗色；用一次性标记 rysta-theme-default
-        // 保证只给改造前的老访客（light/dark 之外的值）翻成浅色一次，
-        // 之后用户在开关里自己选的 light / auto 原样保留，选暗色在刷新后会一直生效。
-        [
-          'script',
-          {},
-          "try{var k='vitepress-theme-appearance',m='rysta-theme-default',v=localStorage.getItem(k);if(!localStorage.getItem(m)){if(v!=='dark'&&v!=='light')localStorage.setItem(k,'light');localStorage.setItem(m,'1')}}catch(e){}"
-        ]
+    // 静态页默认浅色，挂载后图标及窗色跟随站内开关，而非操作系统。
+    ['meta', { name: 'theme-color', content: '#f4efe6' }],
+    // 只在首次访问时设默认值，保留访客主动选择的主题。
+    [
+      'script',
+      {},
+      "try{var k='vitepress-theme-appearance',m='rysta-theme-default',v=localStorage.getItem(k);if(!localStorage.getItem(m)){if(v!=='dark'&&v!=='light')localStorage.setItem(k,'light');localStorage.setItem(m,'1')}}catch(e){}"
+    ]
   ],
 
   // VitePress 不读配置文件里的 build 键，Vite 的构建选项要放在 vite.build 里
   vite: {
+    // 只下发目录页与静态 HTML 的例外列表，不把整张文档表打进客户端。
+    define: {
+      __RYSTA_INDEX_ROUTES__: JSON.stringify(listMarkdownFiles(docsRoot)
+        .filter((file) => file.endsWith('/index.md')).map(toRoute)),
+      __RYSTA_PUBLIC_HTML__: JSON.stringify(fs.readdirSync(path.join(docsRoot, 'public'), { recursive: true })
+        .filter((file) => file.endsWith('.html')).map((file) => '/' + file.replaceAll('\\', '/')))
+    },
     // 逐页渲染开始前把 dist 里的页面目录串行建好，见文件顶部 precreatePageDirs 注释
     plugins: [precreatePageDirsPlugin()],
     server: {
@@ -491,10 +493,8 @@ export default defineConfig({
   },
 
   themeConfig: {
-    // 导航字标：R 徽标 + RYSTA；与首页 Hero / 页脚共用同一份新徽标，明暗主题均适用。
-    // 站点 <title> 仍用自然大小写
     siteTitle: 'RYSTA',
-    logo: '/brand/rysta-logo.png',
+    logo: { light: '/brand/rysta-mark.svg', dark: '/brand/rysta-mark-dark.svg', alt: '' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
 
     // 一级导航：Learn（课程选择）、Build（项目档案）、Research（论文与调研）、知识网络。

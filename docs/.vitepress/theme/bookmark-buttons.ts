@@ -10,6 +10,7 @@
  * 显示都一致。
  */
 import { isBookmarked, toggleBookmark } from './bookmarks'
+import { documentPath } from './page-path'
 import { resumeLabel } from './resume'
 
 const BTN = 'bm-toggle'
@@ -29,7 +30,7 @@ function cleanTitle(el: Element | null): string {
 }
 
 function currentPath(): string {
-  return location.pathname
+  return documentPath(location.pathname)
 }
 
 function pageTitle(): string {

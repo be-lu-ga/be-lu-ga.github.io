@@ -31,7 +31,7 @@ const groups = computed(() => {
   return [...map.values()]
 })
 
-const href = (item: BookmarkEntry) => `${item.path}#${item.hash}`
+const href = (item: BookmarkEntry) => `${item.path}#${encodeURIComponent(item.hash)}`
 
 const when = (at: number) => {
   const date = new Date(at)

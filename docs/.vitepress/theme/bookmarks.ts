@@ -5,9 +5,10 @@
  * 键是 path#hash，所以同一节重复收藏会被替换而不是叠加。
  * 首页、书签页本身不产生书签；外部 PDF/HTML 整页跳转时 theme 的 JS 不运行，也就收不进来。
  */
+import { documentPath, sectionId } from './page-path'
 
 export type BookmarkEntry = {
-  /** 页面路径，例如 /c/notes/ch02.html */
+  /** 页面路径，例如 /c/notes/ch02 */
   path: string
   /** 小节锚点 id，例如 '2.3-数组'（不含 #） */
   hash: string
@@ -30,7 +31,7 @@ export const BOOKMARK_EVENT = 'rysta:bookmarks-changed'
 const LIMIT = 800
 
 export function bookmarkKey(path: string, hash: string): string {
-  return `${path}#${hash}`
+  return `${documentPath(path)}#${sectionId(hash)}`
 }
 
 function isEntry(value: unknown): value is BookmarkEntry {
@@ -53,23 +54,31 @@ export function readBookmarks(): BookmarkEntry[] {
     if (!raw) return []
     const parsed: unknown = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
-    return parsed
-      .filter(isEntry)
-      .filter((entry) => entry.path && entry.hash)
-      .sort((a, b) => b.at - a.at)
-      .slice(0, LIMIT)
+    const unique = new Map<string, BookmarkEntry>()
+    let migrated = false
+    for (const entry of parsed.filter(isEntry).sort((a, b) => b.at - a.at)) {
+      const path = documentPath(entry.path)
+      const hash = sectionId(entry.hash)
+      if (!path || !hash) continue
+      const key = `${path}#${hash}`
+      if (path !== entry.path || hash !== entry.hash || unique.has(key)) migrated = true
+      if (!unique.has(key)) unique.set(key, { ...entry, path, hash })
+    }
+    const list = [...unique.values()].slice(0, LIMIT)
+    if (migrated) write(list, false)
+    return list
   } catch {
     return []
   }
 }
 
-function write(list: BookmarkEntry[]): void {
+function write(list: BookmarkEntry[], notify = true): void {
   try {
     localStorage.setItem(STORE, JSON.stringify(list.slice(0, LIMIT)))
   } catch {
     // 隐私模式 / 配额满：静默失败，界面上按钮保持原状即可
   }
-  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(BOOKMARK_EVENT))
+  if (notify && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(BOOKMARK_EVENT))
 }
 
 export function isBookmarked(path: string, hash: string): boolean {
@@ -87,7 +96,7 @@ export function toggleBookmark(entry: Omit<BookmarkEntry, 'at'> & { at?: number 
     write(list)
     return false
   }
-  list.unshift({ ...entry, at: entry.at ?? Date.now() })
+  list.unshift({ ...entry, path: documentPath(entry.path), hash: sectionId(entry.hash), at: entry.at ?? Date.now() })
   write(list)
   return true
 }

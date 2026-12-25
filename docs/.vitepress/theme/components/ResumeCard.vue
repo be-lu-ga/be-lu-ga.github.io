@@ -1,16 +1,9 @@
 <script setup lang="ts">
-/**
- * 首页「接着上次读」：最近 3 个正文页，主卡带滚动进度。
- * 数据全在浏览器本地（localStorage），首访为空时整块不渲染。
- */
-import { onMounted, ref } from 'vue'
-import { readResume, resumeLabel, setResumeTarget, type ResumeEntry } from '../resume'
+import { ref } from 'vue'
+import { setResumeTarget, type ResumeEntry } from '../resume'
 
-const entries = ref<ResumeEntry[]>([])
-
-onMounted(() => {
-  entries.value = readResume()
-})
+defineProps<{ entries: ResumeEntry[] }>()
+const expanded = ref(false)
 
 function when(ts: number): string {
   const diff = Date.now() - ts
@@ -37,45 +30,42 @@ function barWidth(percent: number): string {
   return `${Math.max(3, Math.round(Math.min(1, percent) * 100))}%`
 }
 
-function onOpen(entry: ResumeEntry): void {
+function onOpen(event: MouseEvent, entry: ResumeEntry): void {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   setResumeTarget(entry.path)
 }
 </script>
 
 <template>
-  <section v-if="entries.length" class="r-sec r-resume" aria-labelledby="r-resume-title">
-    <p class="r-label">Pick up where you left off</p>
-    <h2 class="r-title" id="r-resume-title">接着上次读</h2>
-    <ul class="r-resume-list">
-      <li
-        v-for="(entry, index) in entries"
-        :key="entry.path"
-        class="r-resume-item"
-        :class="{ 'is-current': index === 0 }"
+  <section class="r-resume" aria-labelledby="r-resume-title">
+    <div class="r-resume-head">
+      <h1 class="r-title" id="r-resume-title">继续阅读</h1>
+      <button
+        v-if="entries.length > 1"
+        type="button"
+        aria-controls="r-resume-list"
+        :aria-expanded="expanded"
+        @click="expanded = !expanded"
       >
+        {{ expanded ? '收起' : `另 ${entries.length - 1} 篇` }}
+        <span class="vpi-chevron-down" aria-hidden="true"></span>
+      </button>
+    </div>
+    <ul id="r-resume-list">
+      <li v-for="(entry, index) in entries" v-show="!index || expanded" :key="entry.path">
         <a
           class="r-resume-link"
           :href="entry.path"
-          :aria-label="`${entry.title}${entry.section ? `，第 ${entry.section.index} 节 ${entry.section.title}` : ''}，${percentText(entry.percent)}，${when(entry.updatedAt)}`"
-          @click="onOpen(entry)"
+          :aria-label="`继续阅读：${entry.title}，${entry.section?.title || ''}，${percentText(entry.percent)}，${when(entry.updatedAt)}`"
+          @click="onOpen($event, entry)"
         >
           <span class="r-resume-main">
-            <span class="r-resume-where">{{ entry.label || resumeLabel(entry.path) }}</span>
             <span class="r-resume-name">{{ entry.title }}</span>
-            <span class="r-resume-meta">{{ when(entry.updatedAt) }}读到这里</span>
-            <span v-if="entry.section" class="r-resume-section">
-              <span class="r-resume-section-no">第 {{ entry.section.index }} 节</span>
-              <span class="r-resume-section-title">{{ entry.section.title }}</span>
-            </span>
+            <span v-if="entry.section" class="r-resume-section">{{ entry.section.title }}</span>
           </span>
-          <span class="r-resume-pct">
-            <span class="r-resume-pct-num">{{ Math.round(entry.percent * 100) }}</span
-            ><span class="r-resume-pct-unit" aria-hidden="true">%</span>
-          </span>
-          <span class="r-resume-foot">
-            <span class="r-resume-path">{{ entry.path }}</span>
-            <span class="r-resume-cue">继续阅读 <span aria-hidden="true">→</span></span>
-          </span>
+          <span class="r-resume-meta">{{ when(entry.updatedAt) }}</span>
+          <span class="r-resume-pct">{{ Math.round(entry.percent * 100) }}%</span>
+          <span class="vpi-arrow-right" aria-hidden="true"></span>
           <span class="r-resume-bar" aria-hidden="true">
             <span :style="{ width: barWidth(entry.percent) }"></span>
           </span>

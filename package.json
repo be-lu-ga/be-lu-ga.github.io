@@ -16,6 +16,8 @@
     "gen:backlinks": "node scripts/gen-backlinks.mjs",
     "check:backlinks": "node scripts/check-backlinks.mjs",
     "test:backlinks": "node --test scripts/backlinks.test.mjs",
+    "test:sync": "node --test scripts/sync-content.test.mjs",
+    "test:reading": "node --test scripts/reading.test.mjs",
     "intake": "node scripts/knowledge-intake.mjs",
     "intake:audit": "node scripts/knowledge-intake.mjs --audit",
     "intake:verify": "node scripts/intake-verify.mjs",
@@ -23,6 +25,7 @@
     "check:layout": "node scripts/check-layout.mjs"
   },
   "devDependencies": {
+    "cheerio": "1.0.0-rc.10",
     "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "^11.17.2",
     "vitepress": "^1.6.0",

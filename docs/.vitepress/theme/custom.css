@@ -177,7 +177,7 @@ html.dark {
 
 .VPNavBarTitle .title {
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   color: var(--r-text-1);
 }
 
@@ -267,12 +267,10 @@ html.dark {
 }
 
 /* --------------------------------------------------------------------------
-   3. 卡片与账目式统计栏
+   3. 卡片与文档元信息
    -------------------------------------------------------------------------- */
 
-/* 卡片统一：细边 + 纸面底，不用厚阴影；暗色更低对比，靠明度差分层。
-   首页的 .r-entry / .r-course / .r-pick 由 home.css 自己定义（账目表框架 +
-   精选小卡），不套这一层，免得相邻格叠出双线、文字贴到细线上。 */
+/* 首页的精选和栏目由 home.css 自己定义。 */
 .learn-card,
 .pdf-card,
 .la-download {
@@ -319,54 +317,6 @@ html.dark {
   border-left-color: var(--r-danger);
 }
 
-/* 账目式统计栏：去掉胶囊与全包围框，换成左侧短竖条 + 行间细线 + 顶部一道高光 */
-.r-ledger {
-  border: 0;
-  border-radius: var(--r-radius-sm);
-  background-color: var(--r-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
-}
-
-.r-ledger-head {
-  border-bottom: 1px solid var(--r-border);
-}
-
-.r-ledger-list > div {
-  border-bottom: 1px solid color-mix(in srgb, var(--r-border) 55%, transparent);
-}
-
-.r-ledger-list > div:last-child {
-  border-bottom: 0;
-}
-
-.r-ledger-list dt {
-  position: relative;
-  padding-left: 11px;
-  font-family: var(--r-font-sans);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--r-text-3);
-}
-
-/* 短竖条：2px × 10px，中性低对比度 —— 曾经一列都是陶土橘，像一排小彩灯 */
-.r-ledger-list dt::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 2px;
-  height: 10px;
-  border-radius: 1px;
-  background-color: var(--r-text-3);
-  opacity: 0.45;
-}
-
-.r-ledger-list dd {
-  font-family: var(--r-font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-
 /* 文档元信息行：把中点「·」换成 1px 细竖线，弱化胶囊感 */
 .r-doc-facts {
   font-family: var(--r-font-sans);
@@ -382,13 +332,6 @@ html.dark {
   margin-right: var(--r-space-3);
   vertical-align: -1px;
   background-color: var(--r-border-strong);
-}
-
-/* 课程卡里的指标行同理：无衬线 + 等宽数字 */
-.r-metrics {
-  font-family: var(--r-font-sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--r-text-2);
 }
 
 /* 胶囊降圆角（PDF 徽标、知识点标签） */
@@ -487,34 +430,14 @@ body::after {
   font-family: var(--r-font-serif);
 }
 
-/* 首页正文一律无衬线：衬线角色只留给英文主标 .r-display 与文档标题 */
-.r-lead,
-.r-sec-note,
-.r-entry-desc,
-.r-pick-why,
-.r-footer-desc {
-  font-family: var(--r-font-sans);
-}
-
-/* 英文 UI 标签、编号、路径：无衬线，字距收紧 */
-.r-label,
-.r-entry-en,
+/* 英文 UI 标签与路径 */
 .r-doc-en,
 .r-doc-path,
-.r-entry-idx,
-.r-course-no,
-.r-ledger-head,
-.r-metrics,
-.r-btn,
-.VPNavBarMenuLink,
-.r-hint,
-.r-masthead {
+.VPNavBarMenuLink {
   font-family: var(--r-font-sans);
 }
 
 /* 数字一律等宽对齐 */
-.r-ledger-list dd,
-.r-metrics,
 .r-doc-facts,
 .r-spec td,
 .r-table td {
@@ -523,7 +446,6 @@ body::after {
 
 /* 路径与版本号保持等宽 */
 .r-doc-path,
-.r-ledger-ver,
 code,
 kbd {
   font-family: var(--r-font-mono);
