@@ -14,25 +14,53 @@
  * frontmatter.pageClass，默认主题根节点会带上它。
  */
 import DefaultTheme from 'vitepress/theme'
-import { useData } from 'vitepress'
+import { computed, onMounted, onUnmounted, provide } from 'vue'
+import { dataSymbol, useData, type DefaultTheme as Theme } from 'vitepress'
 import BackToTop from './components/BackToTop.vue'
 import Backlinks from './components/Backlinks.vue'
 import DocHeader from './components/DocHeader.vue'
 import HomePage from './components/HomePage.vue'
+import ReadingProgress from './components/ReadingProgress.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const { Layout } = DefaultTheme
-const { frontmatter } = useData()
+const data = useData<Theme.Config>()
+const { frontmatter, page } = data
+
+// 侧栏由 VitePress 自己处理 Esc；顶栏菜单需要把焦点交还给展开按钮。
+function closeNav(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('#localsearch-input')) return
+  const menu = document.querySelector<HTMLButtonElement>('.VPNavBarHamburger[aria-expanded="true"]')
+  if (menu) {
+    menu.click()
+    menu.focus({ preventScroll: true })
+  }
+}
+onMounted(() => window.addEventListener('keydown', closeNav))
+onUnmounted(() => window.removeEventListener('keydown', closeNav))
+
+// 让默认主题的侧栏、移动抽屉和上下篇使用同一份页级导航，不修改跨请求共享的站点配置。
+provide(dataSymbol, {
+  ...data,
+  theme: computed(() => {
+    const sidebar = (page.value as { ptaSidebar?: Theme.SidebarItem[] }).ptaSidebar
+    return sidebar ? { ...data.theme.value, sidebar } : data.theme.value
+  })
+})
 </script>
 
 <template>
   <Layout>
+    <template #layout-top>
+      <ReadingProgress v-if="!page.isNotFound && !page.relativePath.endsWith('index.md') && frontmatter.type !== 'index'" />
+    </template>
+
     <template #home-hero-before>
       <HomePage />
     </template>
 
     <template #doc-before>
-      <DocHeader v-if="!frontmatter.home" />
+      <DocHeader />
     </template>
 
     <template #doc-after>

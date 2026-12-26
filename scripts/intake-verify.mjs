@@ -260,6 +260,64 @@ function checkMath() {
   return ok
 }
 
+// 以读者看到的题集目录为准，不复用构建器内部的题目列表。
+function checkReadingNavigation() {
+  const problems = []
+  const homeBytes = statSync(join(DIST, 'index.html')).size
+  if (homeBytes > 100_000) problems.push(`首页 ${homeBytes} B，超过 100 KB`)
+  const sidebar = path => {
+    const doc = load(readFileSync(join(DIST, path), 'utf8'))
+    return doc('.VPSidebar a').map((_, a) => decodeURI(a.attribs.href)).get()
+  }
+  const notes = join(DIST, 'c/notes')
+  let maxNotes = 0
+  for (const file of readdirSync(notes).filter(name => /^ch\d+\.html$/.test(name))) {
+    const count = sidebar(`c/notes/${file}`).length
+    maxNotes = Math.max(count, maxNotes)
+    if (!count || count > 22) problems.push(`${file} 侧栏 ${count} 项`)
+  }
+  if (!maxNotes) problems.push('没有找到 C 笔记侧栏')
+
+  const { pta } = JSON.parse(readFileSync(join(ROOT, 'docs/.vitepress/data/site-stats.json'), 'utf8'))
+  const seen = new Set()
+  let maxQuestions = 0
+  for (const set of pta.sets) {
+    const base = `/c/pta/${set.name}/`
+    const doc = load(readFileSync(join(DIST, base, 'index.html'), 'utf8'))
+    const groups = new Map()
+    for (const link of doc('main .vp-doc table a[href]').toArray()) {
+      const path = decodeURI(new URL(link.attribs.href, `https://site.test${base}`).pathname)
+      if (!path.startsWith(base) || !path.endsWith('.html')) continue
+      const group = path.slice(0, path.lastIndexOf('/'))
+      if (!groups.has(group)) groups.set(group, [])
+      groups.get(group).push(path)
+    }
+    for (const paths of groups.values()) {
+      for (const [i, path] of paths.entries()) {
+        if (seen.has(path)) problems.push(`目录重复：${path}`)
+        seen.add(path)
+        if (!existsSync(join(DIST, path))) {
+          problems.push(`题解缺失：${path}`)
+          continue
+        }
+        const links = sidebar(path)
+        maxQuestions = Math.max(maxQuestions, links.length)
+        const expected = paths.slice(Math.max(0, i - 2), i + 3)
+        const actual = links.filter(href => href.endsWith('.html'))
+        if (links.length > 7 || actual.length !== expected.length || actual.some((href, j) => href !== expected[j])) {
+          problems.push(`邻题顺序或数量异常：${path}`)
+        }
+      }
+    }
+  }
+  if (seen.size !== pta.total) problems.push(`目录 ${seen.size} 题，预期 ${pta.total} 题`)
+  const ok = problems.length === 0
+  const output = problems.join('；') || `首页 ${homeBytes} B，笔记侧栏最多 ${maxNotes} 项，${seen.size} 道题顺序一致，题解侧栏最多 ${maxQuestions} 项`
+  results.push({ label: '首页与阅读导航', ok, output })
+  console.log(`[navigation] ${output}`)
+  return ok
+}
+
 function checkViewportMeta() {
   const pages = ['index.html', 'knowledge/index.html', 'c/notes/ch01.html', 'concepts/ring-buffer.html']
   const missing = pages.filter((page) => {
@@ -340,6 +398,7 @@ async function main() {
   ok = checkSearchIndex() && ok
   ok = checkCodeFencesGate() && ok
   ok = checkViewportMeta() && ok
+  ok = checkReadingNavigation() && ok
   ok = checkMath() && ok
   ok = checkRepoHygiene() && ok
   ok = (await checkMobile()) && ok

@@ -75,14 +75,62 @@ body {
   line-height: 1.6;
 }
 
+#app .VPSidebarItem .link {
+  min-height: 34px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+#app .VPSidebarItem .link .text {
+  padding: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#app .VPSidebarItem .link:is(:hover, :focus-visible) {
+  background: var(--r-bg-muted);
+}
+
+#app .VPSidebarItem.is-active > .item > .link {
+  background: var(--r-brand-soft);
+}
+
+@media (max-width: 959px), (pointer: coarse) {
+  #app .VPSidebar .VPSidebarItem .link,
+  #app .VPLocalNav :is(.menu, .VPLocalNavOutlineDropdown button),
+  #app .VPNavBar :is(.VPNavBarHamburger, .DocSearch-Button),
+  #app .VPNavScreen .VPSocialLink,
+  #app .vp-doc div[class*='language-'] > button.copy {
+    min-height: var(--r-touch);
+  }
+  /* 加大触摸区域，保留原开关的轨道和滑块比例。 */
+  #app .VPNav .VPSwitchAppearance::before {
+    content: "";
+    position: absolute;
+    inset: 50% -3px auto;
+    height: var(--r-touch);
+    transform: translateY(-50%);
+  }
+  #app .VPLocalNavOutlineDropdown { padding-block: 0; }
+  #app .VPLocalNavOutlineDropdown .outline-link { min-height: var(--r-touch); }
+}
+@media (max-width: 959px) {
+  #app .VPSidebar:not(.open) { visibility: hidden; }
+}
+
 .VPSidebarItem.level-0 > .item > .text {
   font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--r-text-2);
 }
 
-.VPSidebarItem.is-active > .item .text {
+#app .VPSidebarItem.level-0 > .item > .link {
+  min-height: 36px;
+}
+
+#app .VPSidebarItem.is-active > .item .text {
   color: var(--r-link);
   font-weight: 600;
 }
@@ -95,7 +143,7 @@ body {
 .VPSidebarItem.is-active > .item > .link::before {
   content: "";
   position: absolute;
-  left: -12px;
+  left: 0;
   top: 22%;
   height: 56%;
   width: 2px;
@@ -138,7 +186,7 @@ body {
 .VPDocAsideOutline .outline-title {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   color: var(--r-text-3);
 }
 
@@ -151,10 +199,10 @@ body {
   transition: color var(--r-dur) var(--r-ease);
 }
 
-.VPDocAsideOutline .outline-link:hover,
-.VPDocAsideOutline .outline-link.active {
+#app .VPDocAsideOutline .outline-link:is(:hover, :focus-visible, .active) {
   color: var(--r-link);
 }
+#app .VPDocAsideOutline .outline-link.active { font-weight: 600; }
 
 .VPDocAsideOutline .outline-marker {
   width: 2px;
@@ -198,7 +246,8 @@ body {
 .vp-doc h2 {
   font-family: var(--r-font-serif);
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
@@ -206,14 +255,15 @@ body {
 .vp-doc h4 {
   font-family: var(--r-font-sans);
   font-weight: 600;
-  letter-spacing: -0.002em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
 .vp-doc h5,
 .vp-doc h6 {
   font-family: var(--r-font-sans);
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .vp-doc h1 {

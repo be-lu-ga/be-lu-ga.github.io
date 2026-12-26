@@ -22,24 +22,24 @@ const DOCS_ROOT = path.resolve(DATA_DIR, '..', '..')
 
 /** 栏目定义：前缀（长的在前，先匹配先命中）。 */
 const SECTIONS = [
-  { prefix: '/knowledge/maps/', cls: 'sec-knowledge', en: 'KNOWLEDGE · MAP', zh: '知识网络', sub: '知识地图' },
-  { prefix: '/knowledge/topics/', cls: 'sec-knowledge', en: 'KNOWLEDGE · TOPIC', zh: '知识网络', sub: '跨课程专题' },
-  { prefix: '/knowledge/', cls: 'sec-knowledge', en: 'KNOWLEDGE', zh: '知识网络', sub: '知识入口' },
-  { prefix: '/concepts/', cls: 'sec-knowledge', en: 'KNOWLEDGE · CONCEPT', zh: '知识网络', sub: '概念卡' },
-  { prefix: '/research/ai-core/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: 'AI 核心' },
-  { prefix: '/research/architecture/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '体系结构' },
-  { prefix: '/research/tinyml/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: 'TinyML' },
-  { prefix: '/research/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '研究总览' },
-  { prefix: '/projects/', cls: 'sec-build', en: 'BUILD', zh: '项目', sub: '开源项目导读' },
-  { prefix: '/learn/linear-algebra/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '线性代数' },
-  { prefix: '/learn/mathematical-analysis/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '数学分析' },
-  { prefix: '/learn/english/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '英语' },
-  { prefix: '/learn/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '学习总览' },
-  { prefix: '/c/notes/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'C 语言复习笔记' },
-  { prefix: '/c/pta/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'PTA 题解' },
-  { prefix: '/c/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'C 语言' },
-  { prefix: '/stm32/', cls: 'sec-learn', en: 'LEARN · EMBEDDED', zh: '嵌入式', sub: 'STM32' },
-  { prefix: '/rc-embedded/', cls: 'sec-learn', en: 'LEARN · ROBOTICS', zh: '机器人队', sub: '嵌入式培训' }
+  { prefix: '/knowledge/maps/', cls: 'sec-knowledge', en: 'KNOWLEDGE · MAP', zh: '知识网络', sub: '知识地图', href: '/knowledge/' },
+  { prefix: '/knowledge/topics/', cls: 'sec-knowledge', en: 'KNOWLEDGE · TOPIC', zh: '知识网络', sub: '跨课程专题', href: '/knowledge/' },
+  { prefix: '/knowledge/', cls: 'sec-knowledge', en: 'KNOWLEDGE', zh: '知识网络', sub: '知识入口', href: '/knowledge/' },
+  { prefix: '/concepts/', cls: 'sec-knowledge', en: 'KNOWLEDGE · CONCEPT', zh: '知识网络', sub: '概念卡', href: '/knowledge/' },
+  { prefix: '/research/ai-core/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: 'AI 核心', href: '/research/' },
+  { prefix: '/research/architecture/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '体系结构', href: '/research/' },
+  { prefix: '/research/tinyml/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: 'TinyML', href: '/research/' },
+  { prefix: '/research/', cls: 'sec-research', en: 'RESEARCH', zh: '研究', sub: '研究总览', href: '/research/' },
+  { prefix: '/projects/', cls: 'sec-build', en: 'BUILD', zh: '项目', sub: '开源项目导读', href: '/projects/' },
+  { prefix: '/learn/linear-algebra/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '线性代数', href: '/learn/' },
+  { prefix: '/learn/mathematical-analysis/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '数学分析', href: '/learn/' },
+  { prefix: '/learn/english/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '英语资料', href: '/learn/' },
+  { prefix: '/learn/', cls: 'sec-learn', en: 'LEARN', zh: '学习', sub: '学习总览', href: '/learn/' },
+  { prefix: '/c/notes/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'C 语言复习笔记', href: '/c/' },
+  { prefix: '/c/pta/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'PTA 题解', href: '/c/' },
+  { prefix: '/c/', cls: 'sec-learn', en: 'LEARN', zh: '计算导论', sub: 'C 语言', href: '/learn/' },
+  { prefix: '/stm32/', cls: 'sec-learn', en: 'LEARN · EMBEDDED', zh: '嵌入式', sub: 'STM32', href: '/learn/' },
+  { prefix: '/rc-embedded/', cls: 'sec-learn', en: 'LEARN · ROBOTICS', zh: '机器人队', sub: '嵌入式培训', href: '/learn/' }
 ]
 
 /** @param {string} route */
@@ -174,7 +174,12 @@ export function injectPageContext(pageData, stats) {
 
   // 2) 眉标数据：只在有值的页面给，前端据此决定是否渲染
   const docMeta = {
-    section: section ? { en: section.en, zh: section.zh, sub: section.sub } : null,
+    section: section ? {
+      en: section.en, zh: section.zh, sub: section.sub,
+      href: section.href === route ? undefined : section.href,
+      subHref: section.prefix !== route && section.prefix !== section.href && catalog().titles.has(section.prefix)
+        ? section.prefix : undefined
+    } : null,
     type: typeLabel(frontmatter.type),
     domain: domainLabel(frontmatter.domain),
     status: typeof frontmatter.status === 'string' ? frontmatter.status : ''

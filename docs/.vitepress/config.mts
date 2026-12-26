@@ -1,4 +1,4 @@
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { defineConfig, type DefaultTheme, type MarkdownRenderer } from 'vitepress'
 import type { RenderRule } from 'markdown-it'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -14,7 +14,7 @@ import { warmDark, warmLight } from './shiki-warm.mts'
  *   docs/learn/index.md 学习入口：三条主线的三选一页
  *   docs/c/index.md    C 语言课程总览
  *   docs/c/notes/      复习笔记（pandoc 转换，npm run notes）
- *   docs/c/pta/        PTA 题解（npm run sync 从 output\pta 同步，派生内容）
+ *   docs/c/pta/        PTA 题解（npm run sync 从 content\pta 同步，派生内容）
  *   docs/public/c/     原版 HTML / 专题页 / 题面图片：静态文件，不进路由表，访问路径 /c/<文件名>
  *   docs/stm32/        STM32 教程（从 github.com/zhuguang-ZFG/STM32 导入，CC BY 4.0，
  *                      脚本 tools/import-stm32.mjs；派生内容，勿手改，改脚本后重跑）
@@ -203,7 +203,8 @@ function buildNotesSidebar(): DefaultTheme.SidebarItem[] {
 const SETS: Record<string, string> = {
   '计算导论与程序设计2026习题集': '计算导论与程序设计 2026 习题集',
   '数据结构实验指导C语言版': '数据结构实验指导（C 语言版）',
-  '2026新增作业集': '2026 新增作业集'
+  '2026新增作业集': '2026 新增作业集',
+  '2026-t2-第二次机考': '2026-t2 第二次机考'
 }
 const SET_ORDER = Object.keys(SETS)
 /** 题集在侧栏里的次序：在 SETS 里按键的顺序，不在的排在最后 */
@@ -276,46 +277,120 @@ function titleOf(file: string): string {
   return m ? m[1].trim() : path.basename(file, '.md')
 }
 
-function linkOf(file: string): string {
-  const rel = path.relative(docsRoot, file).split(path.sep).join('/')
-  return rel === 'index.md' ? '/' : '/' + rel.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+type PtaQuestion = { text: string; link: string }
+type PtaGroup = { name: string; anchor: string; questions: PtaQuestion[] }
+type PtaSet = { label: string; route: string; groups: PtaGroup[] }
+
+/** 题号不一定按文件名排序。沿用总览表的顺序和 VitePress 实际生成的小节锚点。 */
+function buildPtaCatalog(md: MarkdownRenderer): PtaSet[] {
+  if (!fs.existsSync(ptaRoot)) return []
+  const dirs = fs.readdirSync(ptaRoot)
+    .filter(d => fs.existsSync(path.join(ptaRoot, d, 'index.md')))
+    .sort((a, b) => setRank(a) - setRank(b) || byName(a, b))
+
+  return dirs.map((dir) => {
+    const setDir = path.join(ptaRoot, dir)
+    const route = `/c/pta/${dir}/`
+    const groups = new Map<string, PtaGroup>()
+    const tokens = md.parse(fs.readFileSync(path.join(setDir, 'index.md'), 'utf8'), {})
+    let anchor = ''
+    for (const token of tokens) {
+      if (token.type === 'heading_open' && token.tag === 'h2') anchor = token.attrGet('id') ?? ''
+      for (const child of token.children ?? []) {
+        if (child.type !== 'link_open') continue
+        const href = decodeURI(child.attrGet('href') ?? '').replace(/^\.\//, '')
+        if (!/^[^/]+\/[^/]+\.md$/.test(href) || href.startsWith('../')) continue
+        const name = href.split('/')[0]
+        if (!groups.has(name)) groups.set(name, { name, anchor, questions: [] })
+        const text = titleOf(path.join(setDir, href))
+        groups.get(name)!.questions.push({ text, link: route + href.slice(0, -3) })
+      }
+    }
+    return { label: SETS[dir] ?? dir, route, groups: [...groups.values()] }
+  })
 }
 
-/** 扫描 docs/c/pta 自动生成侧栏：题集 → 题型（折叠）→ 题目 */
-function buildPtaSidebar(): DefaultTheme.SidebarItem[] {
-  if (!fs.existsSync(ptaRoot)) return []
-  const sidebar: DefaultTheme.SidebarItem[] = []
-  const dirs = fs.readdirSync(ptaRoot).filter(d => fs.existsSync(path.join(ptaRoot, d, 'index.md')))
-    .sort((a, b) => setRank(a) - setRank(b) || byName(a, b))
-  for (const dir of dirs) {
-    const setDir = path.join(ptaRoot, dir)
-    const groups: DefaultTheme.SidebarItem[] = []
-    for (const sub of fs.readdirSync(setDir).sort(byName)) {
-      const subDir = path.join(setDir, sub)
-      if (!fs.statSync(subDir).isDirectory()) continue
-      const files = fs.readdirSync(subDir).filter(f => f.endsWith('.md')).sort(byName)
-      if (!files.length) continue
-      groups.push({
-        text: `${sub}（${files.length}）`,
-        collapsed: true,
-        items: files.map(f => ({ text: titleOf(path.join(subDir, f)), link: linkOf(path.join(subDir, f)) }))
-      })
-    }
+/** 普通 C 页面只保留课程、笔记、PTA 总览和专题入口。 */
+function buildCBaseSidebar(): DefaultTheme.SidebarItem[] {
+  return [
+    { text: '💻 课程总览', link: '/c/' },
+    { text: '📝 复习笔记', collapsed: false, items: buildNotesSidebar() },
+    { text: 'PTA 题解', link: '/c/pta/' },
+    { text: '📚 专题', collapsed: true, items: [...TOPIC_PAGES] }
+  ]
+}
 
-    sidebar.push({
-      text: `${SETS[dir] ?? dir}`,
+function buildPtaOverviewSidebar(sets: PtaSet[]): DefaultTheme.SidebarItem[] {
+  return [
+    { text: '← C 课程总览', link: '/c/' },
+    {
+      text: 'PTA 题集',
       collapsed: false,
-      items: [{ text: '📋 题集总览', link: linkOf(path.join(setDir, 'index.md')) }, ...groups]
-    })
+      items: sets.map((set) => ({ text: set.label, link: set.route }))
+    }
+  ]
+}
+
+function buildPtaSetSidebar(set: PtaSet): DefaultTheme.SidebarItem[] {
+  return [
+    { text: '← PTA 题集总览', link: '/c/pta/' },
+    { text: set.label, link: set.route },
+    {
+      text: '按题型进入',
+      collapsed: false,
+      items: set.groups.map((group) => ({
+        text: `${group.name}（${group.questions.length}）`,
+        link: `${set.route}#${group.anchor}`
+      }))
+    }
+  ]
+}
+
+function buildPtaQuestionSidebar(set: PtaSet, group: PtaGroup, index: number): DefaultTheme.SidebarItem[] {
+  const start = Math.max(0, index - 2)
+  const end = Math.min(group.questions.length, index + 3)
+  return [
+    { text: '← PTA 题集总览', link: '/c/pta/' },
+    { text: set.label, link: `${set.route}#${group.anchor}`, docFooterText: set.label },
+    {
+      text: `${group.name} · ${index + 1}/${group.questions.length}`,
+      collapsed: false,
+      items: group.questions.slice(start, end)
+    }
+  ]
+}
+
+// 只保留在构建端。写入 themeConfig 会把所有邻题重复内联到全站每一页。
+const ptaSidebars = new Map<string, DefaultTheme.SidebarItem[]>()
+let ptaCatalog: PtaSet[] = []
+function preparePtaNavigation(md: MarkdownRenderer) {
+  ptaCatalog = buildPtaCatalog(md)
+  ptaSidebars.clear()
+  ptaSidebars.set('/c/pta/', buildPtaOverviewSidebar(ptaCatalog))
+  for (const set of ptaCatalog) {
+    ptaSidebars.set(set.route, buildPtaSetSidebar(set))
+    for (const group of set.groups) {
+      for (const [index, question] of group.questions.entries()) {
+        ptaSidebars.set(question.link, buildPtaQuestionSidebar(set, group, index))
+      }
+    }
   }
-  return sidebar
 }
 
 /**
  * 中文友好的分词：CJK 逐字成词，英文/数字按整词，这样「指针数组」能命中含「指针」「数组」的页面。
  */
-function tokenize(text: string): string[] {
+function tokenize(text: string, field?: string): string[] {
   const out: string[] = []
+  // 查询与主标题保留完整题号。正文样例、目录和小节路径不额外加权。
+  if (!field || field === 'title') {
+    const number = text.trimStart().match(/^\d{1,2}-\d+(?=\s|$)/)?.[0]
+    if (number) {
+      out.push(number)
+      // 标题仍能按单个数字检索；查询不再把 7 和 1 单独计入目录、样例的得分。
+      if (!field) text = text.trimStart().slice(number.length)
+    }
+  }
   for (const seg of text.split(/[\s\p{P}\p{S}]+/u)) {
     if (!seg) continue
     if (/[\u3400-\u9fff]/.test(seg)) {
@@ -343,6 +418,13 @@ export default defineConfig({
   // 反向链接不再整张索引下发浏览器，单页只带自己那一小份。
   transformPageData(pageData) {
     injectPageContext(pageData as unknown as Parameters<typeof injectPageContext>[0], STAT_TOKENS)
+    if (pageData.relativePath.startsWith('c/pta/')) {
+      const route = toRoute(pageData.relativePath)
+      const ptaSidebar = ptaSidebars.get(route)
+      if (!ptaSidebar) throw new Error(`PTA 题集目录未收录：${route}`)
+      Object.assign(pageData, { ptaSidebar })
+      if (route === '/c/pta/') Object.assign(pageData, { ptaCatalog })
+    }
   },
 
   // 正文里的 __KBSTAT:<key>__ 换成 scripts/kb-stats.mjs 派生的真数字；
@@ -378,7 +460,7 @@ export default defineConfig({
   window.addEventListener('click', function (event) {
     var target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest('#local-search button') && queue()) event.preventDefault();
+    if (target.closest('#local-search button, .r-tools button') && queue()) event.preventDefault();
   }, true);
 })();`
       ]
@@ -392,7 +474,7 @@ export default defineConfig({
     ['link', { id: 'rysta-icon', rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/brand/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
     // 静态页默认浅色，挂载后图标及窗色跟随站内开关，而非操作系统。
-    ['meta', { name: 'theme-color', content: '#f4efe6' }],
+    ['meta', { name: 'theme-color', content: '#f9f9f5' }],
     // 只在首次访问时设默认值，保留访客主动选择的主题。
     [
       'script',
@@ -452,11 +534,13 @@ export default defineConfig({
         const symbol = new state.Token('html_inline', '', 0)
         symbol.content = '&ZeroWidthSpace;'
         const space = new state.Token('text', '', 0)
-        space.content = ' '
+        const set = state.tokens[idx].tag === 'h1' && state.env?.ptaSearchSet
+        space.content = set ? ` · ${set} ` : ' '
         inline.children.push(space, linkOpen, symbol, new state.Token('link_close', 'a', -1))
       }
     },
     config(md) {
+      preparePtaNavigation(md)
       // transformHtml 只替换构建出来的 HTML，SPA 切页用的是 markdown 编译出来的 chunk，
       // 那里面还是 __KBSTAT:<key>__ 原文 —— 从章节页返回首页时就会露出占位符，
       // 长串把首页的表格挤成一行一个字。所以解析前先把占位符换掉，两条路径都干净。
@@ -509,16 +593,7 @@ export default defineConfig({
 
     // 每门课一个前缀项；首页（/）不显示侧栏
     sidebar: {
-      '/c/': [
-        { text: '💻 课程总览', link: '/c/' },
-        { text: '📝 复习笔记', collapsed: false, items: buildNotesSidebar() },
-        { text: '🧩 PTA 题解', collapsed: true, items: buildPtaSidebar() },
-        {
-          text: '📚 专题',
-          collapsed: true,
-          items: [...TOPIC_PAGES]
-        }
-      ],
+      '/c/': buildCBaseSidebar(),
       '/stm32/': buildStm32Sidebar(),
       '/rc-embedded/': [
         { text: '🤖 课程总览', link: '/rc-embedded/' },
@@ -713,7 +788,17 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
-        miniSearch: { options: { tokenize } },
+        // 只给搜索用的渲染结果补题集名；页面标题和已生成的锚点保持原样。
+        _render(src, env, md) {
+          const set = /^c\/pta\/([^/]+)\/[^/]+\/[^/]+\.md$/.exec(env.relativePath)?.[1]
+          if (set) Object.assign(env, { ptaSearchSet: SETS[set] ?? set })
+          const html = md.render(src, env)
+          return env.frontmatter?.search === false ? '' : html
+        },
+        miniSearch: {
+          options: { tokenize },
+          searchOptions: { fuzzy: (term: string) => term.includes('-') ? false : 0.2 }
+        },
         translations: {
           button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
           modal: {

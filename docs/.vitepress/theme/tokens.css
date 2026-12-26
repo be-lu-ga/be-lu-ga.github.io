@@ -13,33 +13,29 @@
    明暗两套只改 :root 与 .dark 里的色板值，语义层与映射层写一次即可。 */
 
 :root {
-  /* ---- 色板 · 浅色（暖白象牙纸：微暖纸底、深墨字、朱砂点缀） ---- */
-  --r-bg-page: #f4efe6; /* 微暖象牙纸，页面底色 */
-  --r-bg-surface: #fbf8f2; /* 卡片 / 表面，比纸底亮一档 */
-  --r-bg-muted: #ece5d8; /* 次级抬升：代码底、输入框、表头 */
-  --r-bg-subtle: #f8f4ec;
+  /* ---- 色板 · 浅色（纸白、墨色、陶土红） ---- */
+  --r-bg-page: #f9f9f5;
+  --r-bg-surface: #fffefa;
+  --r-bg-muted: #edf0ea;
+  --r-bg-subtle: #f4f5f0;
   --r-bg-warm: #efe7d8; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
   --r-quote-bg: #f7f2e8;
 
-  --r-text-1: #241f1a;
-  --r-text-2: #5c5247;
-  --r-text-3: #756a5c;
+  --r-text-1: #202725;
+  --r-text-2: #515b57;
+  --r-text-3: #656e69;
 
-  --r-border: rgba(36, 31, 26, 0.14);
-  --r-border-strong: rgba(36, 31, 26, 0.26);
+  --r-border: rgba(32, 39, 37, 0.16);
+  --r-border-strong: rgba(32, 39, 37, 0.3);
   /* 控件边框（输入框、搜索框、可聚焦区域）：WCAG 1.4.11 要求 ≥3:1，
      所以单独一档；--r-border-strong 只用于表格头线、键帽这类装饰性细线。 */
-  --r-control-border: #7a6e60;
+  --r-control-border: #7a827d;
 
-  --r-accent: #b23e2a;
+  --r-accent: #b3472b;
   --r-accent-strong: #7f2e20;
   --r-accent-subtle: #f7eae1;
-  /* 正文链接 / 激活项专用：朱砂在纸底上 5.1:1，正文 AA 够用；
-     accent 仍用于图标、边框、填充等非文字元素。 */
-  --r-link: #b23e2a;
+  --r-link: #a43e24;
   --r-link-hover: #7f2e20;
-  /* 实心强调按钮上的字色：浅色模式用白（#b23e2a 上 5.8:1），
-     暗色模式换成暖炭（#d97757 上 5.1:1），不用刺眼纯白。 */
   --r-on-accent: #ffffff;
 
   /* 状态灯：LIVE 用低饱和苔绿，和朱砂同亮度，不抢正文 */
@@ -56,11 +52,11 @@
   --r-note: #7a5a3f;
   --r-note-soft: #f5ecdd;
 
-  --r-code-bg: #ece5d8;
+  --r-code-bg: var(--r-bg-muted);
   --r-code-border: rgba(36, 31, 26, 0.12);
   --r-code-text: #1f1a15;
 
-  --r-nav-bg: rgba(244, 239, 230, 0.86);
+  --r-nav-bg: rgba(249, 249, 245, 0.92);
   --r-selection: rgba(178, 62, 42, 0.16);
 
   --r-shadow-sm: 0 1px 2px rgba(36, 31, 26, 0.05);
@@ -73,16 +69,16 @@
   --r-key-shadow: rgba(36, 31, 26, 0.18);
 
   /* 焦点环：键盘导航统一用它，别让浏览器默认的蓝框混进来 */
-  --r-focus-ring: color-mix(in srgb, var(--r-accent) 72%, transparent);
+  --r-focus-ring: var(--r-link);
   --r-focus: var(--r-focus-ring);
 
   /* ---- 纸张质感（只在浅色模式开启，暗色模式全部清零） ----
      点阵是稀疏的纤维方向点，纤维是两条极淡的斜向细纹，
      噪点遮罩由 custom.css 铺在 body::after 上，multiply 混色。 */
-  --r-paper-dot: rgba(120, 102, 82, 0.15);
+  --r-paper-dot: rgba(79, 92, 86, 0.09);
   --r-paper-dot-size: 26px;
   --r-paper-fiber: rgba(120, 102, 82, 0.05);
-  --r-paper-grain-opacity: 0.035;
+  --r-paper-grain-opacity: 0.025;
 
   /* ---- 字体（三层：display 衬线 / sans 正文 / mono 技术信息） ---- */
   /* 中文标题用无衬线重字重（Windows 下宋体大字号显旧、小字号发虚）；
@@ -97,7 +93,7 @@
     "SFMono-Regular", "Menlo", monospace;
 
   /* ---- 字号 / 行高（依据已确认的决策 3 与任务书 3.4） ---- */
-  --r-fs-display: clamp(34px, 4.2vw, 50px); /* 只给首页品牌主标与栏目大标题 */
+  --r-fs-display: 48px;
   --r-fs-body: 16.5px;
   --r-fs-lead: 17.5px;
   --r-fs-small: 14px;
@@ -113,9 +109,8 @@
   --r-lh-tight: 1.35;
   --r-lh-heading: 1.25;
 
-  /* 字距：字标与标签拉开、大标题收紧 */
-  --r-tracking-display: -0.02em;
-  --r-tracking-label: 0.12em;
+  --r-tracking-display: 0;
+  --r-tracking-label: 0;
 
   /* ---- 间距：4px 基准 ---- */
   --r-space-1: 4px;
@@ -127,6 +122,7 @@
   --r-space-12: 48px;
   --r-space-16: 64px;
   --r-space-24: 96px;
+  --r-touch: 44px;
 
   /* ---- 圆角 / 描边 / 动效（学术向：小圆角、细描边、克制动效） ---- */
   --r-radius-sm: 3px;
@@ -257,11 +253,11 @@
 
   --r-text-1: #e9e9e4;
   --r-text-2: #a9a9a3;
-  --r-text-3: #7c7c76;
+  --r-text-3: #999f99;
 
-  --r-border: rgba(233, 233, 228, 0.07);
-  --r-border-strong: rgba(233, 233, 228, 0.13);
-  --r-control-border: rgba(233, 233, 228, 0.26);
+  --r-border: rgba(233, 233, 228, 0.15);
+  --r-border-strong: rgba(233, 233, 228, 0.25);
+  --r-control-border: #808682;
 
   --r-accent: #d97757; /* Claude 陶土橙：主按钮 / 品牌小标 / 激活态 */
   --r-accent-strong: #d97757;

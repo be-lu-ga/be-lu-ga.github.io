@@ -110,6 +110,11 @@ if (Test-Path $NotesDir) {
 
 # 2) 题解 Markdown（只取「目录内含同名 .md 索引页」的题集目录，自动跳过 anno/solutions/tools 等流水线目录）
 if (-not (Test-Path $PtaDir)) { throw "PTA 目录不存在：$PtaDir" }
+# 总入口是手写的 VitePress 页面，不经过题面转义。
+$overview = Join-Path $PtaDir 'index.md'
+if (Test-Path -LiteralPath $overview -PathType Leaf) {
+  Copy-Item -LiteralPath $overview -Destination $ptaOut
+}
 $fileLink = 'file:///' + ($NotesDir -replace '\\', '/') + '/'
 
 # 2a) 复习笔记锚点 → 所在章节（docs/c/notes/<slug>.md 里的 {#id}），用来把题解里的「复习笔记」链接改指 Markdown 版

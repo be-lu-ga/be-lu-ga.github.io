@@ -17,6 +17,12 @@ function openSearch() {
   document.querySelector<HTMLButtonElement>('#local-search button')?.click()
 }
 
+const shortcuts = [
+  { title: 'PTA 题解检索', short: 'PTA 查题', href: '/c/pta/' },
+  { title: 'C 语言易错点速查', short: 'C 速查', href: '/c/notes/appendix-a' },
+  { title: '串口丢数据排查', short: '串口调试', href: '/knowledge/topics/communication-and-buffers' }
+]
+
 const courses = [
   { title: 'C 语言与程序设计', path: '/c/', quick: '易错点总表', href: '/c/notes/appendix-a' },
   { title: 'STM32 嵌入式', path: '/stm32/', quick: '从开箱到点灯', href: '/stm32/onramp/00-from-box-to-blink' },
@@ -30,24 +36,30 @@ const courses = [
 </script>
 
 <template>
-  <div id="top" class="r-home">
+  <div id="top" class="r-home" :class="{ 'r-return': entries.length }">
     <ResumeCard v-if="entries.length" :entries="entries" />
     <header class="r-hero">
-      <div class="r-masthead">
-        <component :is="entries.length ? 'span' : 'h1'" class="r-display" lang="en"><span class="r-initial">R</span>ysta</component>
-        <span class="r-masthead-rule" aria-hidden="true"></span>
-        <nav class="r-tools" aria-label="阅读工具">
-          <button type="button" @click="openSearch">
-            <span class="vpi-search" aria-hidden="true"></span>搜索全站
-          </button>
-          <a href="/bookmarks/">我的书签</a>
-        </nav>
-      </div>
+      <component :is="entries.length ? 'span' : 'h1'" class="r-display" lang="en"><span class="r-initial">R</span>ysta</component>
       <div v-if="!entries.length" class="r-intro">
-        <p class="r-tagline" lang="en">Think clearly. <em>Build deeply.</em></p>
         <p class="r-lead">C 语言 · 电路 · 嵌入式系统</p>
+        <p class="r-tagline" lang="en">Think clearly. <em>Build deeply.</em></p>
       </div>
+      <nav class="r-tools" aria-label="阅读工具">
+        <button type="button" aria-haspopup="dialog" @click="openSearch">
+          <span class="vpi-search" aria-hidden="true"></span>搜索笔记、题解与概念
+        </button>
+        <a href="/bookmarks/">书签</a>
+      </nav>
     </header>
+
+    <nav class="r-hero-actions" aria-label="快捷入口">
+      <a v-for="(item, index) in shortcuts" :key="item.href" :href="item.href">
+        <span class="r-course-no" aria-hidden="true">0{{ index + 1 }}</span>
+        <span class="r-action-full">{{ item.title }}</span>
+        <span class="r-action-short">{{ item.short }}</span>
+        <span class="vpi-arrow-right" aria-hidden="true"></span>
+      </a>
+    </nav>
 
     <section v-if="entries.length && recent.length" class="r-sec r-recent" aria-labelledby="r-recent-title">
       <h2 id="r-recent-title" class="r-title">最近更新</h2>
@@ -61,8 +73,6 @@ const courses = [
         </li>
       </ul>
     </section>
-
-    <HomeSelections v-if="!entries.length" />
 
     <section class="r-sec" aria-labelledby="r-library-title">
       <div class="r-sec-head">
@@ -80,6 +90,8 @@ const courses = [
       </ul>
     </section>
 
+    <HomeSelections />
+
     <nav class="r-sec" aria-labelledby="r-explore-title">
       <h2 id="r-explore-title" class="r-title">全部栏目</h2>
       <div class="r-entries">
@@ -89,8 +101,6 @@ const courses = [
         <a class="sec-build" href="/projects/"><span lang="en">Build</span>开源项目导读</a>
       </div>
     </nav>
-
-    <HomeSelections v-if="entries.length" />
 
     <footer class="r-footer">
       <ul class="r-ledger" aria-label="收录统计">

@@ -4,7 +4,7 @@
     "ac": 62,
     "unsubmitted": 286,
     "unknown": 0,
-    "snapshot": "2026-12-23",
+    "snapshot": "2026-12-26",
     "sets": [
       {
         "name": "数据结构实验指导C语言版",
@@ -85,14 +85,14 @@
     "concepts": 5
   },
   "maturity": {
-    "pages": 566,
+    "pages": 567,
     "withStatus": 36,
     "seedling": 20,
     "growing": 15,
     "evergreen": 1,
-    "missing": 530,
+    "missing": 531,
     "derived": {
-      "seedling": 21,
+      "seedling": 22,
       "growing": 471,
       "evergreen": 38
     },
@@ -200,7 +200,7 @@
     ]
   },
   "site": {
-    "pages": 566,
+    "pages": 567,
     "publicPages": 0
   }
 }

@@ -37,6 +37,7 @@ const LABELS: Record<string, string> = {
 }
 
 export function resumeLabel(path: string): string {
+  if (path.startsWith('/c/pta/')) return LABELS.pta
   const segment = path.split('/').filter(Boolean)[0] ?? ''
   const label = LABELS[segment] ?? segment
   return label || '知识库'

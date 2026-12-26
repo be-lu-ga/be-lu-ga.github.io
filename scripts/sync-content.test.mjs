@@ -42,9 +42,12 @@ test('PTA 同步区分普通文本、TeX、行内代码和围栏', async (t) => 
     '',
     code
   ].join('\n')
+  const overview = '# PTA 题解\n\n<PtaFinder />\n'
+  writeFileSync(join(pta, 'index.md'), overview)
   writeFileSync(join(pta, 'sample/index.md'), input)
   execFileSync('pwsh', ['-NoProfile', '-File', 'sync-content.ps1', '-NotesDir', temp,
     '-PtaDir', pta, '-Docs', docs, '-SkipVueCheck'], { cwd: root })
+  assert.equal(readFileSync(join(docs, 'c/pta/index.md'), 'utf8'), overview)
   const result = readFileSync(join(docs, 'c/pta/sample/index.md'), 'utf8')
   assert.equal(result, input.replace('i<n &lt; <br> {{x}}', 'i&lt;n &lt; <br> &#123;&#123;x}}')
     .replace('i&lt;j&lt;k', 'i\\lt j\\lt k').replace('x&lt;n', 'x\\lt n') + '\n')

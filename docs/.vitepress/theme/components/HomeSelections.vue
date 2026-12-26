@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const shortcuts = [
-  { text: '查一道 PTA 题', href: '/c/#\u{1F9E9}-pta-题解' },
-  { text: '从电路读到 ADC', href: '/knowledge/topics/signal-impedance-sampling' },
-  { text: '看串口为什么丢数据', href: '/knowledge/topics/communication-and-buffers' }
-]
-
 const picks = [
   {
     section: 'research', kind: '论文精读', title: 'Transformer', href: '/research/ai-core/transformer',
@@ -22,14 +16,8 @@ const picks = [
 </script>
 
 <template>
-  <nav class="r-hero-actions" aria-label="快捷入口">
-    <a v-for="item in shortcuts" :key="item.href" :href="item.href">
-      {{ item.text }} <span class="vpi-arrow-right" aria-hidden="true"></span>
-    </a>
-  </nav>
-
   <section class="r-sec" aria-labelledby="r-featured-title">
-    <h2 id="r-featured-title" class="r-title">值得先看的三页</h2>
+    <h2 id="r-featured-title" class="r-title">精选阅读</h2>
     <ul class="r-selected">
       <li v-for="pick in picks" :key="pick.href" class="r-pick" :class="`sec-${pick.section}`">
         <a :href="pick.href">

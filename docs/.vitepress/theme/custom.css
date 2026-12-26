@@ -477,6 +477,11 @@ html.is-theme-switching *::after {
 
 /* 尊重系统「减少动态效果」 */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  #app *, #app *::before, #app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
   html.is-theme-switching,
   html.is-theme-switching *,
   html.is-theme-switching *::before,
@@ -576,11 +581,13 @@ html.is-theme-switching *::after {
   }
 }
 
-@media (hover: none) {
-  .bm-toggle,
-  .vp-doc h2:hover .bm-toggle {
-    opacity: 0.55;
+@media (hover: none), (pointer: coarse) {
+  .bm-toggle, .bm-row-drop, .r-to-top {
+    min-width: var(--r-touch);
+    min-height: var(--r-touch);
   }
+  .bm-toggle { opacity: 1; vertical-align: middle; }
+  .bm-clear, .bm-row-link { min-height: var(--r-touch); }
 }
 
 @media (prefers-reduced-motion: reduce) {

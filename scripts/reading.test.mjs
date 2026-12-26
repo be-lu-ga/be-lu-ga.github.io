@@ -63,8 +63,12 @@ describe('首页首屏', { concurrency: true }, () => {
     await checkBrand(false)
     await page.locator('.VPSwitchAppearance:visible').click()
     await checkBrand(true)
-    await page.locator('.r-hero-actions a').nth(1).click()
+    await page.locator('.r-lab').click()
     await page.locator('.vp-doc h1').waitFor()
+    await page.waitForFunction(() => {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      return target && target.getBoundingClientRect().top < innerHeight
+    })
     await checkBrand(true)
     await page.reload()
     await page.waitForFunction(() => window.__RST_SEARCH_READY__)
@@ -83,15 +87,22 @@ describe('首页首屏', { concurrency: true }, () => {
         assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= viewport.height, `${selector} 不在首屏`)
       }
       assert.equal(await page.locator('.r-resume').count(), 0)
+      assert.equal(await page.locator('.r-reading-progress').count(), 0)
       assert.equal(await page.locator('.r-selected a').count(), 3)
       assert.equal(await page.locator('.r-course').count(), 8)
       await inView('.r-hero-actions')
-      await inView('.r-pick')
+      await inView('.r-course')
+      const course = await page.locator('.r-course').first().boundingBox()
+      assert.ok(course.y <= 700, `第一门课从 ${course.y}px 开始`)
+      const shortcuts = await page.locator('.r-hero-actions a').evaluateAll(links =>
+        links.map(link => ({ y: link.getBoundingClientRect().top, h: link.getBoundingClientRect().height })))
+      assert.equal(shortcuts.length, 3)
+      assert.ok(shortcuts.every(link => link.y === shortcuts[0].y && link.h >= 44))
       await page.locator('.r-hero-actions a').first().click()
-      await page.waitForFunction(() => {
-        const heading = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-        return heading?.textContent.includes('PTA') && heading.getBoundingClientRect().top < innerHeight
-      })
+      await page.waitForURL('**/c/pta/')
+      await page.locator('.pta-search input').waitFor()
+      await inView('.pta-set')
+      assert.equal(await page.locator('.pta-set').count(), 4)
 
       await page.evaluate((key) => {
         const rows = ['04', '05', '06'].map((id, i) => ({
@@ -105,6 +116,8 @@ describe('首页首屏', { concurrency: true }, () => {
       await inView('.r-resume-link')
       await inView('.r-tools')
       await inView('.r-recent a')
+      assert.equal(await page.locator('.r-resume-section:visible').innerText(), '4.3 循环结构')
+      assert.equal(await page.locator('.r-resume-pct:visible').innerText(), '30%')
       assert.equal(await page.locator('.r-resume-link:visible').count(), 1)
       assert.equal(await page.locator('.r-resume-link:visible').getAttribute('href'), chapter)
       const dates = await page.locator('.r-recent time').allTextContents()
@@ -120,7 +133,163 @@ describe('首页首屏', { concurrency: true }, () => {
       await page.keyboard.press('Escape')
       await page.locator('.r-tools a').click()
       await page.waitForURL('**/bookmarks/')
+      await page.getByRole('heading', { name: '我的书签', level: 1 }).waitFor()
       assert.equal((await stored(page, history)).length, 3)
+    })
+  }
+
+  test('快捷入口直达课程与专题，手机菜单用 Escape 关闭并返回焦点', async (t) => {
+    const page = await open(t, mobile, '/')
+    const menu = page.locator('.VPNavBarHamburger')
+    await menu.click()
+    await page.locator('.VPNavScreen a').first().focus()
+    await page.keyboard.press('Escape')
+    await page.locator('.VPNavScreen').waitFor({ state: 'detached' })
+    assert.ok(await menu.evaluate(el => document.activeElement === el))
+    for (const path of ['/c/notes/appendix-a', '/knowledge/topics/communication-and-buffers']) {
+      await page.locator(`.r-hero-actions a[href="${path}"]`).click()
+      await page.locator('.vp-doc h1').waitFor()
+      assert.equal(new URL(page.url()).pathname.replace(/\.html$/, ''), path)
+      await page.goBack()
+      await page.locator('.r-hero-actions').waitFor()
+    }
+  })
+
+  test('明暗切换后刷新保持主题', async (t) => {
+    const page = await open(t, desktop, '/')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const backgrounds = new Set()
+    for (const dark of [false, true]) {
+      await page.setViewportSize(desktop)
+      if (dark) {
+        await page.locator('.VPSwitchAppearance:visible').click()
+        await page.reload()
+        await page.waitForFunction(() => window.__RST_SEARCH_READY__)
+      }
+      assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), dark)
+      backgrounds.add(await page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+    }
+    assert.equal(backgrounds.size, 2)
+  })
+})
+
+describe('C 课程导航', () => {
+  test('首页全站搜索按完整题号命中，显示题集但不改正文标题', async (t) => {
+    const page = await open(t, desktop, '/')
+    assert.ok(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('localSearchIndex'))))
+    await page.locator('.r-tools button').click()
+    const input = page.locator('#localsearch-input')
+    await input.fill('7-1')
+    const first = page.locator('.VPLocalSearchBox .result').first()
+    await first.waitFor()
+    assert.match(await first.locator('.title.main').innerText(), /^7-1\s.*计算导论.*习题集/)
+    await input.press('Enter')
+    const title = page.locator('.vp-doc h1')
+    await title.waitFor()
+    assert.match(await title.innerText(), /^7-1\s/)
+    assert.doesNotMatch(await title.innerText(), /习题集/)
+    assert.equal(await page.locator('.r-doc-parent').last().getAttribute('href'), '/c/pta/')
+  })
+
+  test('章节切换重算字数，滚动进度跟随正文并在总览隐藏', async (t) => {
+    const page = await open(t)
+    const sidebar = page.locator('.VPSidebar')
+    assert.ok(await sidebar.locator('a').count() <= 22)
+    assert.equal(await sidebar.locator('a[href*="/c/pta/"]').count(), 1)
+    const words = page.locator('.r-doc-words')
+    const initial = await words.innerText()
+    assert.equal(initial, '2.3 万字')
+    const section = '43-循环结构'
+    const bookmark = page.locator(`.bm-toggle[data-hash="${section}"]`)
+    await bookmark.click()
+    const y = await page.evaluate(id =>
+      Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY - 80), section)
+    assert.equal((await saveAt(page, y)).section.id, section)
+    await home(page)
+    await resume(page, y)
+    assert.equal(await bookmark.getAttribute('aria-pressed'), 'true')
+    assert.equal((await stored(page, marks)).length, 1)
+    await page.keyboard.press('ArrowDown')
+    await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2))
+    await page.waitForFunction(() => {
+      const line = document.querySelector('.r-reading-progress span')
+      return Math.abs(line.getBoundingClientRect().width / innerWidth - 0.5) < 0.01
+    })
+    await sidebar.locator('a[href*="/c/notes/ch05"]').click()
+    await page.waitForFunction(old => {
+      const next = document.querySelector('.r-doc-words')?.innerText
+      return next && next !== old && document.querySelector('.r-reading-progress span').getBoundingClientRect().width < 1
+    }, initial)
+    const changed = await words.innerText()
+    assert.equal(changed, '1.6 万字')
+    await page.reload()
+    assert.equal(await words.innerText(), changed)
+    assert.equal(await page.locator('.r-doc-parent').getAttribute('href'), '/c/')
+    await sidebar.locator('a[href="/c/pta/"]').click()
+    await page.locator('.pta-search').waitFor()
+    assert.equal(await words.count(), 0)
+    assert.equal(await page.locator('.r-reading-progress').count(), 0)
+    assert.equal((await stored(page, marks)).length, 1)
+    await page.locator('.r-doc-parent').click()
+    await page.waitForURL('**/c/')
+  })
+
+  for (const viewport of [desktop, mobile]) {
+    test(`${viewport.width}px：题号检索、前后题、抽屉和浏览器后退`, async (t) => {
+      const page = await open(t, viewport, '/c/pta/')
+      const input = page.getByRole('searchbox', { name: '搜索 PTA 题解' })
+      await input.fill('不存在的题目')
+      assert.equal(await page.locator('.pta-count').innerText(), '找到 0 道题')
+      await input.fill('7-1')
+      const first = page.locator('.pta-result').first()
+      assert.match(await first.innerText(), /^7-1\s/)
+      assert.match(await first.locator('.pta-source').innerText(), /计算导论.*习题集.*编程题/)
+      assert.ok(await page.locator('.pta-result strong').filter({ hasText: /^7-10\s/ }).count())
+      await input.press('Enter')
+      await page.locator('.vp-doc h1').filter({ hasText: /^7-1\s/ }).waitFor()
+      const sidebar = page.locator('.VPSidebar')
+      const menu = page.locator('.VPLocalNav .menu')
+      const bookmark = page.locator('.bm-toggle').first()
+      await bookmark.click()
+      assert.equal(await bookmark.getAttribute('aria-pressed'), 'true')
+      if (viewport === mobile) {
+        await menu.click()
+        await page.locator('.VPSidebar.open').waitFor()
+        await page.keyboard.press('Escape')
+        await page.locator('.VPSidebar.open').waitFor({ state: 'detached' })
+        assert.ok(await menu.evaluate(el => el === document.activeElement))
+        await menu.click()
+      }
+      const active = sidebar.locator('.is-active > .item a')
+      await active.waitFor()
+      assert.match(await active.innerText(), /^7-1\s/)
+      assert.equal(await sidebar.locator('a').count(), 5)
+      const next = sidebar.locator('a').filter({ hasText: /^7-2\s/ })
+      await page.keyboard.press('Tab')
+      await next.focus()
+      assert.ok(await next.evaluate(el => parseFloat(getComputedStyle(el).outlineWidth) >= 2))
+      await page.keyboard.press('Enter')
+      await page.locator('.vp-doc h1').filter({ hasText: /^7-2\s/ }).waitFor()
+      assert.equal(await sidebar.locator('a').count(), 6)
+      assert.equal(await page.locator('.VPSidebar.open').count(), 0)
+      assert.match(await page.locator('.pager-link.prev .title').innerText(), /^7-1\s/)
+      assert.match(await page.locator('.pager-link.next .title').innerText(), /^7-3\s/)
+      assert.equal((await stored(page, history))[0].label, 'PTA 题解')
+      await page.goBack()
+      await page.locator('.vp-doc h1').filter({ hasText: /^7-1\s/ }).waitFor()
+      assert.equal(await bookmark.getAttribute('aria-pressed'), 'true')
+      assert.equal((await stored(page, marks)).length, 1)
+      await page.goBack()
+      await input.waitFor()
+      assert.equal(await input.inputValue(), '7-1')
+      await input.fill('')
+      await page.locator('.pta-set').nth(1).locator('.pta-groups a').nth(1).click()
+      await page.waitForFunction(() => {
+        const title = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        return title?.innerText.includes('编程题') && title.getBoundingClientRect().top < innerHeight
+      })
+      assert.equal(await sidebar.locator('a').count(), 5)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     })
   }
 })
