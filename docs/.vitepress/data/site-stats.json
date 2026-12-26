@@ -1,9 +1,9 @@
 {
   "pta": {
-    "total": 348,
+    "total": 353,
     "ac": 62,
     "unsubmitted": 286,
-    "unknown": 0,
+    "unknown": 5,
     "snapshot": "2026-12-26",
     "sets": [
       {
@@ -26,6 +26,13 @@
         "ac": 15,
         "unsubmitted": 0,
         "unknown": 0
+      },
+      {
+        "name": "2026-t2-第三次机考",
+        "total": 5,
+        "ac": 0,
+        "unsubmitted": 0,
+        "unknown": 5
       },
       {
         "name": "2026-t2-第二次机考",
@@ -85,31 +92,31 @@
     "concepts": 5
   },
   "maturity": {
-    "pages": 567,
+    "pages": 573,
     "withStatus": 36,
     "seedling": 20,
     "growing": 15,
     "evergreen": 1,
-    "missing": 531,
+    "missing": 537,
     "derived": {
       "seedling": 22,
-      "growing": 471,
+      "growing": 477,
       "evergreen": 38
     },
     "queue": [
       {
         "page": "/c/notes/ch04",
-        "inbound": 191,
+        "inbound": 197,
+        "derived": "growing"
+      },
+      {
+        "page": "/c/notes/ch06",
+        "inbound": 90,
         "derived": "growing"
       },
       {
         "page": "/stm32/v1-drivers/10-interrupts-nvic-exti",
         "inbound": 89,
-        "derived": "growing"
-      },
-      {
-        "page": "/c/notes/ch06",
-        "inbound": 87,
         "derived": "growing"
       },
       {
@@ -200,7 +207,7 @@
     ]
   },
   "site": {
-    "pages": 567,
+    "pages": 573,
     "publicPages": 0
   }
 }

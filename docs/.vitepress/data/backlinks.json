@@ -21,10 +21,10 @@
     ]
   },
   "stats": {
-    "pages": 538,
-    "contentEdges": 1893,
+    "pages": 544,
+    "contentEdges": 1907,
     "relatedEdges": 298,
-    "targets": 537,
+    "targets": 543,
     "unresolved": 0
   },
   "index": {
@@ -777,6 +777,50 @@
             "4.5 二维数组",
             "4.6 字符数组和字符串",
             "第 4 章"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-2 merge_repeated-合并连续重复字符",
+          "count": 1,
+          "anchors": [
+            "46-%E5%AD%97%E7%AC%A6%E6%95%B0%E7%BB%84%E5%92%8C%E5%AD%97%E7%AC%A6%E4%B8%B2"
+          ],
+          "texts": [
+            "第 4 章 §4.6 字符数组和字符串"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-3 count_above_average-高于平均步数",
+          "count": 1,
+          "anchors": [
+            "44-%E4%B8%80%E7%BB%B4%E6%95%B0%E7%BB%84"
+          ],
+          "texts": [
+            "第 4 章 §4.4 一维数组"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-4 count_target_stores-达标门店计数",
+          "count": 2,
+          "anchors": [
+            "44-%E4%B8%80%E7%BB%B4%E6%95%B0%E7%BB%84",
+            "45-%E4%BA%8C%E7%BB%B4%E6%95%B0%E7%BB%84"
+          ],
+          "texts": [
+            "第 4 章 §4.4 一维数组",
+            "第 4 章 §4.5 二维数组"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-5 find_days-最少天数达标区间",
+          "count": 2,
+          "anchors": [
+            "43-%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84",
+            "44-%E4%B8%80%E7%BB%B4%E6%95%B0%E7%BB%84"
+          ],
+          "texts": [
+            "第 4 章 §4.3 循环结构",
+            "第 4 章 §4.4 一维数组"
           ]
         },
         {
@@ -2888,6 +2932,36 @@
           ]
         },
         {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-2 merge_repeated-合并连续重复字符",
+          "count": 1,
+          "anchors": [
+            "63-%E6%8C%87%E9%92%88%E4%B8%8E%E5%AD%97%E7%AC%A6%E4%B8%B2"
+          ],
+          "texts": [
+            "第 6 章 §6.3 指针与字符串"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-3 count_above_average-高于平均步数",
+          "count": 1,
+          "anchors": [
+            "64-%E6%8C%87%E9%92%88%E4%BD%9C%E4%B8%BA%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0"
+          ],
+          "texts": [
+            "第 6 章 §6.4 指针作为函数参数"
+          ]
+        },
+        {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-5 find_days-最少天数达标区间",
+          "count": 1,
+          "anchors": [
+            "64-%E6%8C%87%E9%92%88%E4%BD%9C%E4%B8%BA%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0"
+          ],
+          "texts": [
+            "第 6 章 §6.4 指针作为函数参数"
+          ]
+        },
+        {
           "source": "/c/pta/2026-t2-第二次机考/函数题/6-2 2026-t2-2-字符串选择复制",
           "count": 3,
           "anchors": [
@@ -3549,6 +3623,16 @@
           ]
         },
         {
+          "source": "/c/pta/2026-t2-第三次机考/函数题/6-1 all_passed-两门课都及格",
+          "count": 1,
+          "anchors": [
+            "71-%E7%BB%93%E6%9E%84%E4%BD%93"
+          ],
+          "texts": [
+            "第 7 章 §7.1 结构体"
+          ]
+        },
+        {
           "source": "/c/pta/2026-t2-第二次机考/函数题/6-1 2026-t2-1-两点距离",
           "count": 1,
           "anchors": [
@@ -3885,6 +3969,84 @@
           "anchors": [],
           "texts": [
             "配套速查页的覆盖说明"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "2026-t2 第三次机考（补充题集）"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/函数题/6-1 all_passed-两门课都及格": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/pta/2026-t2-第三次机考/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "两门课都及格（all_passed）"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/函数题/6-2 merge_repeated-合并连续重复字符": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/pta/2026-t2-第三次机考/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "合并连续重复字符（merge_repeated）"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/函数题/6-3 count_above_average-高于平均步数": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/pta/2026-t2-第三次机考/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "高于平均步数（count_above_average）"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/函数题/6-4 count_target_stores-达标门店计数": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/pta/2026-t2-第三次机考/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "达标门店计数（count_target_stores）"
+          ]
+        }
+      ]
+    },
+    "/c/pta/2026-t2-第三次机考/函数题/6-5 find_days-最少天数达标区间": {
+      "related": [],
+      "content": [
+        {
+          "source": "/c/pta/2026-t2-第三次机考/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "最少天数达标区间（find_days）"
           ]
         }
       ]

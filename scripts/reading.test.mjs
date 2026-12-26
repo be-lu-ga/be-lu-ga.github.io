@@ -102,7 +102,7 @@ describe('首页首屏', { concurrency: true }, () => {
       await page.waitForURL('**/c/pta/')
       await page.locator('.pta-search input').waitFor()
       await inView('.pta-set')
-      assert.equal(await page.locator('.pta-set').count(), 4)
+      assert.equal(await page.locator('.pta-set').count(), 5)
 
       await page.evaluate((key) => {
         const rows = ['04', '05', '06'].map((id, i) => ({
@@ -181,7 +181,8 @@ describe('C 课程导航', () => {
     const input = page.locator('#localsearch-input')
     await input.fill('7-1')
     const first = page.locator('.VPLocalSearchBox .result').first()
-    await first.waitFor()
+    // 全站搜索索引约 10 MB，预览服务较慢时需要超过 Playwright 默认的 10 秒。
+    await first.waitFor({ timeout: 45_000 })
     assert.match(await first.locator('.title.main').innerText(), /^7-1\s.*计算导论.*习题集/)
     await input.press('Enter')
     const title = page.locator('.vp-doc h1')
