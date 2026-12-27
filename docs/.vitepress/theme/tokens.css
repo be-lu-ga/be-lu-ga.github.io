@@ -1,8 +1,12 @@
-/* Rysta 2.0 · 设计 Token（T1 建立 · T4 补齐语义层）
+/* Rysta 2.0 · 设计 Token（全站颜色、字体、圆角与 VitePress 映射的唯一实现层，
+   色值与用法以根目录 DESIGN.md 注册表为准）
    ------------------------------------------------
-   这里是全站唯一的颜色 / 字体 / 间距 / 版式来源。
-   业务样式一律引用 --r-*；需要覆盖 VitePress 默认主题时，
-   在下方「映射层」把 --vp-* 指向 --r-*，不要在组件里硬编码色值。
+   这里是全站唯一的颜色 / 字体 / 间距 / 圆角 / 版式来源。
+   业务样式一律引用 --r-*；VitePress 的 --vp-* 全部在下方「映射层」指向 --r-*，
+   custom.css 及其他样式文件不再重复声明任何 --vp-c-* / --vp-button-* 色值。
+   2026-12-27 起浅色色板对齐《计算导论期末复习手册》：
+   暖纸 #f0eee6 / 三阶墨 / 陶土橘三阶（tone #d97757 装饰、deep #a44727 文字、soft #f5dfd3 淡底），
+   赭 / 青灰 / 梅作章节与提示语义色；绿色只表达正确/成功。
 
    三层结构（T4 起）：
      1) 色板层  --r-bg-* / --r-text-* / --r-accent-* …：明暗各一套原始色值；
@@ -13,81 +17,106 @@
    明暗两套只改 :root 与 .dark 里的色板值，语义层与映射层写一次即可。 */
 
 :root {
-  /* ---- 色板 · 浅色（暖米纸、深棕墨、陶土红；参考复习手册的暖色纸感） ---- */
+  color-scheme: only light;
+  scrollbar-color: var(--r-border-strong) transparent;
+
+  /* ---- 色板 · 浅色（暖纸、三阶墨、陶土橘；2026-12-27 手册体系） ---- */
   --r-bg-page: #f0eee6;
   --r-bg-surface: #faf9f5;
-  --r-bg-muted: #ebe5d9;
+  --r-bg-muted: #e7e2d7;
   --r-bg-subtle: #f5f1e8;
-  --r-bg-warm: #f5e7dc; /* 淡桃暖底：引用块、提示与图注 */
-  --r-quote-bg: #f5ece0;
+  --r-bg-warm: #f3e6cb; /* 赭色暖纸底：STM32 引用块、图注、暖提示 */
+  --r-quote-bg: #f7e8dd; /* 通用引用 / 默认 callout 底 */
 
   --r-text-1: #191714;
   --r-text-2: #3b3731;
   --r-text-3: #726b60;
 
-  --r-border: rgba(25, 23, 20, 0.16);
-  --r-border-strong: rgba(25, 23, 20, 0.3);
+  --r-border: #d9d1c2;
+  --r-border-strong: #c3b8a6;
   /* 控件边框（输入框、搜索框、可聚焦区域）：WCAG 1.4.11 要求 ≥3:1，
      所以单独一档；--r-border-strong 只用于表格头线、键帽这类装饰性细线。 */
   --r-control-border: #7f7464;
 
-  /* 陶土橙在纸底上加深一档，保证小字号强调与白字按钮都过 AA。 */
-  --r-accent: #b34c2d;
-  --r-accent-strong: #8d361f;
-  --r-accent-active: #742b18;
+  /* 陶土橘三阶：tone 只做装饰（浅色不承载文字），deep 承载文字 / 链接 / 按钮，
+     soft 只做淡底。三者不许缺档，也不许拿 tone 直接当正文色。 */
+  --r-accent: #d97757;
+  --r-accent-strong: #a44727;
+  --r-accent-active: #8e3c20;
+  --r-accent-hover: #8e3c20; /* 实心按钮 hover：浅色与按下态同值，暗色提亮一档 */
   --r-accent-subtle: #f5dfd3;
   --r-link: #a44727;
-  --r-link-hover: #82351f;
-  --r-on-accent: #fffaf2;
+  --r-link-hover: #8e3c20;
+  --r-on-accent: #fffaf3;
 
-  /* 状态灯：LIVE 用低饱和苔绿，和陶土红同亮度，不抢正文 */
-  --r-live: #55704f;
-  --r-live-soft: rgba(85, 112, 79, 0.14);
+  /* 章节与提示语义色：赭 / 青灰 / 梅各三阶（tone / deep / soft）。
+     绿色只表达正确/成功，不做装饰强调。 */
+  --r-ochre: #b3843b;
+  --r-ochre-deep: #7d5a24;
+  --r-ochre-soft: #f3e6cb;
+  --r-slate: #3f6073;
+  --r-slate-deep: #2e4c5c;
+  --r-slate-soft: #e0e9ec;
+  --r-plum: #7d5364;
+  --r-plum-deep: #623c4d;
+  --r-plum-soft: #efe1e6;
 
-  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和、落在暖色侧 */
-  --r-success: #3f6b4a;
-  --r-success-soft: #e9eddf;
-  --r-warning: #8a5a1e;
+  /* 状态灯：LIVE 用低饱和青绿，和陶土橘同亮度，不抢正文 */
+  --r-live: #40594a;
+  --r-live-soft: rgba(64, 89, 74, 0.14);
+
+  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和；绿色只用于正确/成功 */
+  --r-success: #40594a;
+  --r-success-soft: #f1f4ef;
+  --r-warning: #7d5a24;
   --r-warning-soft: #f3e6cb;
-  --r-danger: #93423f;
-  --r-danger-soft: #f7e5da;
-  --r-note: #7a5a3f;
-  --r-note-soft: #f2eadc;
+  --r-danger: #a44727;
+  --r-danger-soft: #fbebe3;
+  --r-note: #623c4d;
+  --r-note-soft: #efe1e6;
 
-  /* 代码块是参考图里的深咖墨色卡片；行内代码仍走浅纸芯片，两者不能共用文字色。 */
+  /* 代码块固定深咖底；行内代码走浅面芯片，两者不能共用文字色。 */
   --r-code-bg: #221f1b;
   --r-code-border: #38332c;
   --r-code-text: #f1eadc;
   --r-code-muted: #a89c8c;
-  --r-code-highlight: rgba(217, 119, 87, 0.12);
-  --r-code-inline-bg: #f7f3eb;
+  --r-code-highlight: rgba(217, 119, 87, 0.08);
+  --r-code-inline-bg: #f5f1e8;
   --r-code-inline-text: #3b3731;
 
   --r-nav-bg: rgba(240, 238, 230, 0.9);
   --r-selection: #f0cdb9;
+  --r-backdrop: color-mix(in srgb, var(--r-code-bg) 42%, transparent);
 
-  --r-shadow-sm: 0 1px 2px rgba(29, 24, 17, 0.06);
-  --r-shadow-md: 0 8px 22px rgba(29, 24, 17, 0.1);
-  --r-shadow-lift: 0 12px 32px rgba(29, 24, 17, 0.14);
+  --r-shadow-sm: 0 1px 2px rgba(43, 34, 24, 0.06);
+  --r-shadow-md: 0 8px 22px -10px rgba(43, 34, 24, 0.1);
+  --r-shadow-lift: 0 14px 34px -14px rgba(43, 34, 24, 0.14);
 
   /* 材质：首屏点阵、卡片顶部受光边、键帽投影 */
   --r-dot: rgba(93, 74, 52, 0.14);
   --r-edge-highlight: rgba(255, 252, 245, 0.72);
-  --r-key-shadow: rgba(29, 24, 17, 0.18);
+  --r-key-shadow: rgba(43, 34, 24, 0.18);
 
-  /* 焦点环：键盘导航统一用它，别让浏览器默认的蓝框混进来 */
-  --r-focus-ring: var(--r-link);
+  /* 焦点环：accent-deep 以 72% 不透明度混合；键盘导航统一用它 */
+  --r-focus-ring: color-mix(in srgb, var(--r-link) 72%, transparent);
   --r-focus: var(--r-focus-ring);
 
   /* ---- 纸张质感（只在浅色模式开启，暗色模式全部清零） ----
      暖纸底上叠极淡的陶土/赭石径向色晕、稀疏细点与噪点；
      斜纤维关掉，避免底纹抢正文。噪点由 custom.css 铺在 body::after 上。 */
-  --r-paper-glow-left: rgba(217, 119, 87, 0.07);
-  --r-paper-glow-right: rgba(179, 132, 59, 0.045);
+  --r-paper-glow-left: color-mix(in srgb, var(--r-accent) 7%, transparent);
+  --r-paper-glow-right: color-mix(in srgb, var(--r-ochre) 4.5%, transparent);
   --r-paper-dot: rgba(93, 74, 52, 0.07);
   --r-paper-dot-size: 26px;
   --r-paper-fiber: transparent;
   --r-paper-grain-opacity: 0.035;
+
+  /* ---- 固定浅色场景（不随暗色切换）：STM32 手绘动画舞台、打印与白底插图衬纸 ---- */
+  --r-paper-fixed: #faf9f5;
+  --r-paper-fixed-dot: #d9d1c2;
+  --r-print-paper: #ffffff;
+  --r-print-ink: #191714;
+  --r-print-code-bg: #f5f1e8;
 
   /* ---- 字体（三层：display 衬线 / sans 正文 / mono 技术信息） ---- */
   /* 中文标题用无衬线重字重（Windows 下宋体大字号显旧、小字号发虚）；
@@ -178,7 +207,8 @@
   --r-text-muted: var(--r-text-3);
 
   --r-brand: var(--r-accent);
-  --r-brand-hover: var(--r-accent-strong);
+  --r-brand-text: var(--r-accent-strong);
+  --r-brand-hover: var(--r-accent-active);
   --r-brand-soft: var(--r-accent-subtle);
 
   --r-code-background: var(--r-code-bg);
@@ -200,7 +230,7 @@
   --vp-c-gutter: var(--r-border);
 
   --vp-c-brand-1: var(--r-link);
-  --vp-c-brand-2: var(--r-accent-strong);
+  --vp-c-brand-2: var(--r-link-hover);
   --vp-c-brand-3: var(--r-accent-strong);
   --vp-c-brand-soft: var(--r-accent-subtle);
 
@@ -208,35 +238,97 @@
   --vp-c-default-soft: var(--r-bg-muted);
 
   --vp-c-tip-1: var(--r-link);
+  --vp-c-tip-2: var(--r-link);
+  --vp-c-tip-3: var(--r-accent-subtle);
   --vp-c-tip-soft: var(--r-accent-subtle);
   --vp-c-note-1: var(--r-note);
+  --vp-c-note-2: var(--r-note);
+  --vp-c-note-3: var(--r-note-soft);
   --vp-c-note-soft: var(--r-note-soft);
-  --vp-c-important-1: var(--r-note);
-  --vp-c-important-soft: var(--r-note-soft);
+  --vp-c-important-1: var(--r-plum-deep);
+  --vp-c-important-2: var(--r-plum-deep);
+  --vp-c-important-3: var(--r-plum-soft);
+  --vp-c-important-soft: var(--r-plum-soft);
   --vp-c-warning-1: var(--r-warning);
+  --vp-c-warning-2: var(--r-warning);
+  --vp-c-warning-3: var(--r-warning-soft);
   --vp-c-warning-soft: var(--r-warning-soft);
   --vp-c-danger-1: var(--r-danger);
+  --vp-c-danger-2: var(--r-danger);
+  --vp-c-danger-3: var(--r-danger-soft);
   --vp-c-danger-soft: var(--r-danger-soft);
+
+  /* VitePress 默认色阶：indigo / purple / green / yellow / red 全部换成暖侧语义色。
+     gray-1 最深、gray-8 最浅；green 只表达成功，不做装饰。 */
+  --vp-c-gray-1: var(--r-text-1);
+  --vp-c-gray-2: var(--r-text-2);
+  --vp-c-gray-3: var(--r-text-3);
+  --vp-c-gray-soft: var(--r-border);
+  --vp-c-gray-2-soft: var(--r-accent-subtle);
+  --vp-c-indigo-1: var(--r-link);
+  --vp-c-indigo-2: var(--r-accent-strong);
+  --vp-c-indigo-3: var(--r-accent-strong);
+  --vp-c-indigo-soft: var(--r-accent-subtle);
+  --vp-c-purple-1: var(--r-plum-deep);
+  --vp-c-purple-2: var(--r-plum-deep);
+  --vp-c-purple-3: var(--r-plum-deep);
+  --vp-c-purple-soft: var(--r-plum-soft);
+  --vp-c-green-1: var(--r-success);
+  --vp-c-green-2: var(--r-success);
+  --vp-c-green-3: var(--r-success);
+  --vp-c-green-soft: var(--r-success-soft);
+  --vp-c-yellow-1: var(--r-warning);
+  --vp-c-yellow-2: var(--r-warning);
+  --vp-c-yellow-3: var(--r-warning);
+  --vp-c-yellow-soft: var(--r-warning-soft);
+  --vp-c-red-1: var(--r-danger);
+  --vp-c-red-2: var(--r-danger);
+  --vp-c-red-3: var(--r-danger);
+  --vp-c-red-soft: var(--r-danger-soft);
 
   /* 代码 */
   --vp-code-block-bg: var(--r-code-bg);
+  --vp-code-block-divider-color: var(--r-code-border);
   --vp-code-bg: var(--r-code-inline-bg);
   --vp-code-color: var(--r-code-inline-text);
   --vp-code-line-highlight-color: var(--r-code-highlight);
-  --vp-code-copy-code-bg: var(--r-bg-surface);
-  --vp-code-copy-code-hover-bg: var(--r-bg-muted);
-  --vp-code-copy-code-border-color: var(--r-border);
+  --vp-code-line-number-color: var(--r-code-muted);
+  --vp-code-copy-code-bg: var(--r-code-bg);
+  --vp-code-copy-code-hover-bg: var(--r-code-border);
+  --vp-code-copy-code-border-color: var(--r-code-border);
+  --vp-code-copy-code-hover-border-color: var(--r-code-border);
+  --vp-code-copy-code-active-text: var(--r-code-text);
+  --vp-code-tab-bg: var(--r-bg-muted);
+  --vp-code-tab-active-bar-color: var(--r-accent);
 
-  /* 按钮 / 标注：实心按钮用 accent（白字 5.81:1），hover 落 accent-strong（9.07:1）。
-     注意 custom.css 最后加载会覆盖这一段——那边才是实际生效的按钮映射。 */
-  --vp-button-brand-bg: var(--r-accent);
+  /* 外壳底色 */
+  --vp-nav-bg-color: var(--r-nav-bg);
+  --vp-sidebar-bg-color: var(--r-bg-page);
+  --vp-local-nav-bg-color: var(--r-bg-page);
+  --vp-backdrop-bg-color: var(--r-backdrop);
+
+  /* 按钮 · 实心主按钮：浅色下 tone 只做装饰，底用 accent-deep（on-accent 5.76:1），
+     hover / active 落 accent-hover / accent-active（6.42:1）。 */
+  --vp-button-brand-bg: var(--r-accent-strong);
   --vp-button-brand-border: transparent;
   --vp-button-brand-text: var(--r-on-accent);
-  --vp-button-brand-hover-bg: var(--r-accent-strong);
+  --vp-button-brand-hover-bg: var(--r-accent-hover);
   --vp-button-brand-hover-border: transparent;
   --vp-button-brand-hover-text: var(--r-on-accent);
   --vp-button-brand-active-bg: var(--r-accent-active);
   --vp-button-brand-active-border: transparent;
+
+  /* 按钮 · 幽灵按钮：sheet 底 + ink-soft 字 + hairline-strong 边（DESIGN.html .btn-ghost），
+     hover 只把边和字换成 accent-deep，不填淡底。 */
+  --vp-button-alt-bg: var(--r-bg-surface);
+  --vp-button-alt-border: var(--r-border-strong);
+  --vp-button-alt-text: var(--r-text-2);
+  --vp-button-alt-hover-bg: var(--r-bg-surface);
+  --vp-button-alt-hover-border: var(--r-accent-strong);
+  --vp-button-alt-hover-text: var(--r-accent-strong);
+  --vp-button-alt-active-bg: var(--r-bg-muted);
+  --vp-button-alt-active-border: var(--r-control-border);
+  --vp-button-alt-active-text: var(--r-text-1);
 
   /* 首页 Hero：默认主题给名字加了渐变，这里收掉 */
   --vp-home-hero-name-color: var(--r-text-1);
@@ -251,8 +343,11 @@
 }
 
 .dark {
+  color-scheme: only dark;
+  scrollbar-color: var(--r-border-strong) transparent;
+
   /* 暗色：中性炭黑底 + 抬升一档的表面。层级靠明度差，不靠 1px 全包围框；
-     底色去掉黄褐偏色，表面的差别承担原来边框的活儿。 */
+     色值严格对齐根 DESIGN.md 注册表的「暗色值」列。 */
   --r-bg-page: #1a1a19;
   --r-bg-surface: #242422; /* 卡面：比底亮 10 阶，够了 */
   --r-bg-muted: #2e2e2c; /* 次级抬升：输入框、代码底、表头 */
@@ -262,29 +357,30 @@
 
   --r-text-1: #e9e9e4;
   --r-text-2: #a9a9a3;
-  --r-text-3: #999f99;
+  --r-text-3: #8b8b84;
 
-  --r-border: rgba(233, 233, 228, 0.15);
-  --r-border-strong: rgba(233, 233, 228, 0.25);
-  --r-control-border: #808682;
+  --r-border: rgba(233, 233, 228, 0.07);
+  --r-border-strong: rgba(233, 233, 228, 0.13);
+  --r-control-border: rgba(233, 233, 228, 0.42);
 
-  --r-accent: #d97757; /* Claude 陶土橙：主按钮 / 品牌小标 / 激活态 */
+  --r-accent: #d97757; /* 暗色下 accent 可承载文字与按钮底（5.58:1） */
   --r-accent-strong: #d97757;
   --r-accent-active: #cf6b4c;
+  --r-accent-hover: #e08a68; /* 实心按钮 hover 提亮 */
   --r-accent-subtle: rgba(217, 119, 87, 0.14);
-  --r-link: #dd8a6c; /* 压到 6.3:1，正文链接也够 AA */
+  --r-link: #dd8a6c; /* 6.57:1，正文链接也够 AA */
   --r-link-hover: #e79c81;
   --r-on-accent: #1b1916;
 
   --r-code-bg: #2e2e2c;
-  --r-code-border: rgba(232, 228, 220, 0.08);
+  --r-code-border: #3a3a38;
   --r-code-text: #ede8dd;
   --r-code-muted: #a8a296;
   --r-code-highlight: rgba(217, 119, 87, 0.1);
   --r-code-inline-bg: var(--r-bg-muted);
   --r-code-inline-text: var(--r-code-text);
 
-  --r-live: #8c8c86;
+  --r-live: #9e9e96;
   --r-live-soft: rgba(140, 140, 134, 0.14);
 
   --r-success: #8fbf94;
@@ -296,8 +392,20 @@
   --r-note: #c9a887;
   --r-note-soft: #2a241c;
 
+  /* 章节与提示语义色 · 暗色三阶 */
+  --r-ochre: #cdb789;
+  --r-ochre-deep: #d9a86a;
+  --r-ochre-soft: #2b2519;
+  --r-slate: #7fa9d6;
+  --r-slate-deep: #a9c7d6;
+  --r-slate-soft: #1d262b;
+  --r-plum: #c99fa4;
+  --r-plum-deep: #d3b0b4;
+  --r-plum-soft: #2a2325;
+
   --r-nav-bg: rgba(26, 26, 25, 0.88);
   --r-selection: rgba(217, 119, 87, 0.22);
+  --r-backdrop: color-mix(in srgb, var(--r-code-bg) 60%, transparent);
 
   --r-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --r-shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
@@ -314,10 +422,16 @@
   --r-paper-glow-left: transparent;
   --r-paper-glow-right: transparent;
 
-  /* 实心陶土按钮上的字用暖炭色（暗字 5.1:1），不用纯白 */
-  --vp-code-line-highlight-color: rgba(217, 119, 87, 0.1);
-  --vp-button-brand-text: #1b1916;
-  --vp-button-brand-hover-text: #1b1916;
+  /* 暗色：accent 可作实心按钮底，字用暖炭 on-accent（5.62:1），不用纯白；
+     其余语义映射（色阶、幽灵按钮、backdrop）都走上面的 --r-*，只需覆盖这几档。 */
+  --r-focus-ring: color-mix(in srgb, var(--r-accent) 72%, transparent);
+  --r-focus: var(--r-focus-ring);
+  --vp-code-line-highlight-color: var(--r-code-highlight);
+  --vp-c-brand-2: var(--r-link-hover);
+  --vp-c-brand-3: var(--r-accent);
+  --vp-button-brand-bg: var(--r-accent);
+  --vp-button-brand-hover-bg: var(--r-accent-hover);
+  --vp-button-brand-active-bg: var(--r-accent-active);
 }
 
 /* 中文排版：只在中文语境启用标点挤压会更稳，这里保持浏览器默认，
@@ -336,12 +450,9 @@ html {
 }
 
 /* ---------- 栏目色：Layout.vue 在根节点挂 sec-* 类 ----------
-   四个栏目共用同一套明度与饱和度，只错开色相。区分作用仅限
-   「栏目标签、H1 上的短横线、当前目录项、卡片悬停边」等指路元素，
-   正文、代码、公式一律不跟着变色。 */
-
-/* 四个栏目同一明度、只错开暖色相：学习＝陶土、研究＝梅紫、工程＝赭石、知识＝苔绿。
-   色相取自参考页的 accent 家族，全部落在暖侧。 */
+   每个栏目成套三阶（tone / deep / soft），区分作用仅限「栏目标签、H1 上的短横线、
+   当前目录项、卡片悬停边」等指路元素，正文、代码、公式一律不跟着变色。
+   学习＝陶土橘、研究＝梅、工程＝赭、知识＝青灰；绿色只给正确/成功，不做装饰强调。 */
 .sec-learn {
   --r-sec-accent: var(--r-accent);
   --r-sec-link: var(--r-link);
@@ -349,38 +460,19 @@ html {
 }
 
 .sec-research {
-  --r-sec-accent: #7d5364;
-  --r-sec-link: #623c4d;
-  --r-sec-soft: #efe1e6;
+  --r-sec-accent: var(--r-plum);
+  --r-sec-link: var(--r-plum-deep);
+  --r-sec-soft: var(--r-plum-soft);
 }
 
 .sec-build {
-  --r-sec-accent: #b3843b;
-  --r-sec-link: #7d5a24;
-  --r-sec-soft: #f3e6cb;
+  --r-sec-accent: var(--r-ochre);
+  --r-sec-link: var(--r-ochre-deep);
+  --r-sec-soft: var(--r-ochre-soft);
 }
 
 .sec-knowledge {
-  /* 橄榄苔绿：刻意压成 R>G>B，避免在纸底上读成冷绿 */
-  --r-sec-accent: #556b4b;
-  --r-sec-link: #47593f;
-  --r-sec-soft: #edf0e6;
-}
-
-.dark .sec-research {
-  --r-sec-accent: #c99fa4;
-  --r-sec-link: #d3b0b4;
-  --r-sec-soft: #2a2325;
-}
-
-.dark .sec-build {
-  --r-sec-accent: #cdb789;
-  --r-sec-link: #d8c49c;
-  --r-sec-soft: #2a2620;
-}
-
-.dark .sec-knowledge {
-  --r-sec-accent: #b2c7a3;
-  --r-sec-link: #c2d3b4;
-  --r-sec-soft: #262b20;
+  --r-sec-accent: var(--r-slate);
+  --r-sec-link: var(--r-slate-deep);
+  --r-sec-soft: var(--r-slate-soft);
 }

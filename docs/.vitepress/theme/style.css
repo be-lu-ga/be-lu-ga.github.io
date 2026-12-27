@@ -56,20 +56,20 @@
 /* Mermaid 画布与节点配色：画布沿用暖纸底；节点单独用奶白抬升面，
    不能跟着代码卡改成深咖底，否则深色节点文字会失去对比。 */
 :root {
-  --r-mermaid-canvas: var(--r-bg-page, #f0eee6);
-  --r-mermaid-node: var(--r-bg-surface, #faf9f5);
+  --r-mermaid-canvas: var(--r-bg-page);
+  --r-mermaid-node: var(--r-bg-surface);
 }
 html.dark {
-  --r-mermaid-canvas: var(--r-bg-page, #1a1a19);
-  --r-mermaid-node: var(--r-bg-muted, #2e2e2c);
+  --r-mermaid-canvas: var(--r-bg-page);
+  --r-mermaid-node: var(--r-bg-muted);
 }
 
 /* 画布沿用纸面的细点颗粒；浅色 body 的局部径向色晕属于页面底，不重复画进图里。 */
 .vp-doc .language-mermaid.rst-mermaid,
 .rst-mermaid-modal__viewport {
   background-image:
-    radial-gradient(var(--r-paper-dot, rgba(93, 74, 52, 0.07)) 0.6px, transparent 0.9px);
-  background-size: var(--r-paper-dot-size, 26px) var(--r-paper-dot-size, 26px);
+    radial-gradient(var(--r-paper-dot) 0.6px, transparent 0.9px);
+  background-size: var(--r-paper-dot-size) var(--r-paper-dot-size);
 }
 
 /* Mermaid 图解（docs/.vitepress/theme/mermaid.ts 把 ```mermaid 代码块渲染成 SVG 后
@@ -81,12 +81,12 @@ html.dark {
   overflow-x: auto;
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-lg);
-  background-color: var(--r-bg-page, #f4efe6);
+  background-color: var(--r-mermaid-canvas);
   text-align: center;
   cursor: zoom-in;
 }
 .vp-doc .language-mermaid.rst-mermaid:focus-visible {
-  outline: 2px solid var(--r-accent);
+  outline: 2px solid var(--r-accent-strong);
   outline-offset: 2px;
 }
 .vp-doc .language-mermaid.rst-mermaid svg {
@@ -99,7 +99,7 @@ html.dark {
   display: block;
   margin-bottom: 8px;
   font-size: 12px;
-  color: var(--r-text-2, #5c5247);
+  color: var(--r-text-2);
   text-align: right;
 }
 @media print {
@@ -119,7 +119,7 @@ html.dark {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(20, 18, 16, 0.62);
+  background: var(--r-backdrop);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,11 +133,11 @@ html.dark {
   flex-direction: column;
   width: min(1400px, 100%);
   height: min(92vh, 100%);
-  border-radius: 12px;
-  background: var(--r-bg-page, #f0eee6);
-  border: 1px solid var(--r-border, rgba(25, 23, 20, 0.16));
+  border-radius: var(--r-radius-xl);
+  background: var(--r-bg-page);
+  border: 1px solid var(--r-border);
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--r-shadow-lift);
 }
 .rst-mermaid-modal__bar {
   display: flex;
@@ -145,13 +145,13 @@ html.dark {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--r-border, rgba(25, 23, 20, 0.16));
-  background: var(--r-bg-muted, #ebe5d9);
+  border-bottom: 1px solid var(--r-border);
+  background: var(--r-bg-muted);
 }
 .rst-mermaid-modal__title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--r-text-1, #191714);
+  color: var(--r-text-1);
 }
 .rst-mermaid-modal__actions {
   display: flex;
@@ -160,29 +160,34 @@ html.dark {
 }
 .rst-mermaid-modal__actions button {
   padding: 4px 12px;
-  border: 1px solid var(--r-border-strong, rgba(25, 23, 20, 0.3));
-  border-radius: 6px;
-  background: var(--r-bg-surface, #faf9f5);
-  color: var(--r-text-1, #191714);
+  border: 1px solid var(--r-border-strong);
+  border-radius: var(--r-radius-sm);
+  background: var(--r-bg-surface);
+  color: var(--r-text-1);
   font-size: 14px;
   line-height: 1.5;
   cursor: pointer;
 }
 .rst-mermaid-modal__actions button:hover {
-  border-color: var(--r-accent, #b34c2d);
+  border-color: var(--r-accent-strong);
+  color: var(--r-link);
+}
+.rst-mermaid-modal__actions button:focus-visible {
+  outline: 2px solid var(--r-focus-ring);
+  outline-offset: 2px;
 }
 .rst-mermaid-modal__zoom {
   min-width: 48px;
   text-align: center;
   font-size: 13px;
-  color: var(--r-text-2, #3b3731);
+  color: var(--r-text-2);
 }
 .rst-mermaid-modal__viewport {
   flex: 1;
   overflow: auto;
   padding: 16px;
   text-align: center;
-  background-color: var(--r-bg-page, #f0eee6);
+  background-color: var(--r-bg-page);
 }
 .rst-mermaid-modal__canvas {
   margin: 0 auto;

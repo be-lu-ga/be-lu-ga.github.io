@@ -1,235 +1,188 @@
-# Rysta 2.0 设计系统（T1）
+# Rysta 2.0 设计系统 · c-kb 落地规范
 
-> 状态：**已落地；2026-12-27 按复习手册重校准浅色暖纸配色**。本文件是后续维护的唯一视觉参照。
-> 相关文件：`docs/.vitepress/theme/tokens.css`（Token 与 VitePress 映射）、`docs/.vitepress/theme/foundation.css`（基础样式）、`docs/.vitepress/theme/stm32.css`（STM32 作用域）。
-> 设计决策见文末「决策记录」，与用户 2026-12-07 的 10 项确认一致。
-
----
-
-## 1. 原则
-
-1. **读优先于装饰**：任何样式都要先回答「它让文字更好读了吗」。
-2. **一个来源**：颜色、字号、间距只写在 `tokens.css`；组件样式引用 `--r-*`，不出现硬编码色值。
-3. **扩展而非重写**：只覆盖 VitePress 默认主题的选择器，不另起一套布局组件。
-4. **两套主题一次写**：明暗差异只在 `:root` 与 `.dark` 的 `--r-*` 里，其余规则只写一次。
-5. **作用域优先**：STM32 的「书页感」全部收在 `.stm32` 下，不污染 C 课程与首页。
+> 状态：**已按根规范落地（2026-12-28 全站样式重写）**。
+> 意图层唯一来源是工作区根目录的 [`DESIGN.md`](../../DESIGN.md) 与执行样张 [`DESIGN.html`](../../DESIGN.html)；本文件只说明 **c-kb 文档站如何落地**，与根规范冲突时以根规范为准。
+> 实现层：`docs/.vitepress/theme/tokens.css`（色板、字体、圆角、间距与 VitePress 映射）、`config.mts`（站点 head）。
 
 ---
 
-## 2. 颜色
+## 1. 分层与单一真源
 
-### 2.1 语义色板
-
-浅色主题以暖米纸 `#f0eee6`、深棕墨 `#191714`、陶土橙 `#b34c2d` 为主轴；参考页的梅紫与赭石用于研究和工程栏目。代码块是独立的深咖墨色卡片，行内代码保持浅纸芯片，不能共用文字色。
-
-| Token | 含义 | Light | Dark |
-| --- | --- | --- | --- |
-| `--r-bg-page` | 页面底（暖米纸） | `#f0eee6` | `#1a1a19` |
-| `--r-bg-surface` | 卡片 / 浮层 / Mermaid 节点 | `#faf9f5` | `#242422` |
-| `--r-bg-muted` | 次级底（输入、悬停） | `#ebe5d9` | `#2e2e2c` |
-| `--r-bg-subtle` | 更浅的分区块 | `#f5f1e8` | `#202020` |
-| `--r-bg-warm` | 淡桃暖底（引用/图注） | `#f5e7dc` | `#282826` |
-| `--r-text-1` | 正文主色（深棕墨） | `#191714` | `#e9e9e4` |
-| `--r-text-2` | 次级说明 | `#3b3731` | `#a9a9a3` |
-| `--r-text-3` | 图注 / 元信息 | `#726b60` | `#999f99` |
-| `--r-border` | 常规分隔线 | `rgba(25,23,20,.16)` | `rgba(233,233,228,.15)` |
-| `--r-border-strong` | 表格/装饰描边 | `rgba(25,23,20,.30)` | `rgba(233,233,228,.25)` |
-| `--r-control-border` | 表单控件描边 | `#7f7464` | `#808682` |
-| `--r-accent` | 品牌强调（图标、边框、填充） | `#b34c2d` | `#d97757` |
-| `--r-accent-strong` | 强调的深一档（hover） | `#8d361f` | `#d97757` |
-| `--r-accent-active` | 实心按钮按下态 | `#742b18` | `#cf6b4c` |
-| `--r-accent-subtle` | 强调的浅底（选中、tip 底） | `#f5dfd3` | `rgba(217,119,87,.14)` |
-| `--r-link` | **文字**链接与激活项 | `#a44727` | `#dd8a6c` |
-| `--r-code-bg` | 代码块深咖卡底 | `#221f1b` | `#2e2e2c` |
-| `--r-code-text` | 代码块正文 | `#f1eadc` | `#ede8dd` |
-| `--r-code-muted` | 代码语言标签 / 行号 | `#a89c8c` | `#a8a296` |
-| `--r-code-inline-bg` | 行内代码浅底 | `#f7f3eb` | `#2e2e2c` |
-| `--r-code-inline-text` | 行内代码文字 | `#3b3731` | `#ede8dd` |
-
-### 2.2 为什么文字链接与代码文字不直接用 accent / code-text
-
-- `--r-accent #b34c2d` 在纸底上为 **4.53:1**，可承担标题短横线、图标、边框、focus 环与足够的强调文字；在淡陶土浅底 `#f5dfd3` 上为 4.11:1，所以 tip 标题与所有普通文字链接改用 `--r-link #a44727`（纸底 5.15:1、浅底 4.67:1）。
-- 代码块换到深咖底后，`--r-code-text` 是暖奶油色；行内代码仍在浅纸底，必须用 `--r-code-inline-text`。Mermaid 节点使用 `--r-bg-surface`，不跟随代码块变深。
-- 参考页的亮陶土橙 `#d97757` 在纸底上仅 2.69:1，只保留在暗色主题；浅色主题用同色相加深的陶土色。
-
-### 2.3 对比度实测（WCAG 2.1 AA，已逐项验证）
-
-| 配对 | 比值 | 结论 |
+| 文件 | 只负责 | 不负责 |
 | --- | --- | --- |
-| 浅色 text-1 / page | 15.40:1 | ✅ |
-| 浅色 text-2 / page | 10.17:1 | ✅ |
-| 浅色 text-3 / page | 4.53:1 | ✅ |
-| 浅色 accent / page | 4.53:1 | ✅ |
-| 浅色 link / page | 5.15:1 | ✅ |
-| 浅色 link / accent-subtle | 4.67:1 | ✅ |
-| 暖白字 / accent、accent-strong、accent-active | 5.07 / 7.54 / 9.62:1 | ✅ |
-| 浅色 tip / note 标题 / 各自浅底 | 4.67 / 5.23:1 | ✅ |
-| 浅色 important / warning / danger 标题 | 5.04 / 4.77 / 5.56:1 | ✅ |
-| 浅色代码正文 / 代码卡 | 13.71:1 | ✅ |
-| 浅色语法 token 最低（注释）/ 代码卡 | 6.09:1 | ✅ |
-| 暗色 text-1 / page | 14.30:1 | ✅ |
-| 暗色 link / page | 6.57:1 | ✅ |
-| 暗色代码正文 / 代码卡 | 11.14:1 | ✅ |
+| `tokens.css` | 浅/暗色板、语义别名、字号/间距/圆角/阴影、**全部 `--vp-*` 颜色映射**、按钮与提示框的 VitePress 变量、栏目色 `.sec-*` | 具体元素样式 |
+| `style.css` | Mermaid 缩放画布与灯箱（颜色全部读 token） | 色值 |
+| `stm32.css` | `.stm32` 作用域：引用块暖纸、表格、图注、打印；`--book-*` 全部映射 token | 第二套色值；ST 专属衬线标题（已移除） |
+| `foundation.css` | 导航/侧栏/目录/正文排版/标题/链接/引用/列表/代码/表格/提示框/页脚/滚动条/焦点环 | 色值字面量 |
+| `learn.css` | `/learn/` 卡片、线性代数资料卡、数学 PDF 资料卡 | 色值字面量 |
+| `reading.css` | 阅读进度、回到顶部、文末反链、站点地图、知识栏小件 | 色值字面量 |
+| `home.css` | 首页 Hero、续读、最近更新、课程索引 | 色值字面量 |
+| `custom.css` | 搜索框/主题开关装饰、纸纹、工具类、主题切换过渡、书签 UI | 任何 `--vp-*` 重复映射、正文元素重复样式 |
+| `mermaid.ts` | 从 `getComputedStyle(document.documentElement)` 读取 `--r-*` 生成 Mermaid 主题变量 | 颜色常量 |
+| `components/QuizBank.vue` | 做题卡（scoped 样式只写 `--r-*`） | `--vp-*` 颜色变量、色值 |
+| `index.ts` | 主题切换、`meta theme-color` 跟随 `--r-bg-page` | 色值 |
 
-容器色在浅色下都做过加深处理；暗色色板与组件样式保持原有设计，本次未改动。浅色代码语法由 `shiki-warm.mts` 的 `warmLight` 自声明，所有 token 对深咖底均 ≥6:1。
+三条硬规则：
 
-### 2.4 映射到 VitePress
-
-`tokens.css` 把基础 `--vp-c-*` 指向 `--r-*`，`custom.css` 最后接管 VitePress 的 purple / important、代码与按钮映射。**不要在组件里直接写死色值**；纯色应进入 `tokens.css`，只有 VitePress 的 `--vp-*` 映射层引用 `--r-*`。
+1. **颜色、字体、圆角、间距只写在 `tokens.css`**。任何 `.css` / `.vue` / `.ts` 里不出现 `#hex`、`rgb()/rgba()`、`hsl()` 或 `color-mix()` 色值字面量；`--vp-c-*`、`--vp-button-*` 只允许出现在 `tokens.css`。
+2. **业务样式只写语义名 `--r-*`**；VitePress 外壳需要的 `--vp-*` 映射集中在 `tokens.css`，组件不再直接引用 `--vp-c-*`。
+3. **明暗两套只改 `:root` 与 `.dark` 的色板值**；语义层、映射层与组件规则只写一次。组件里不再出现 `.dark` 覆盖色值的补丁（固定浅色场景 `--r-paper-fixed*` 与打印 `--r-print-*` 除外）。
 
 ---
 
-## 3. 字体
+## 2. 颜色（c-kb 落地值）
 
-### 3.1 三套字体栈
+根 `DESIGN.md` 的「Token 注册表」是唯一完整清单；下表是 c-kb `tokens.css` 对齐后的关键值（浅 / 暗）：
 
-```css
---r-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
---r-font-sans:  Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
---r-font-mono:  "JetBrains Mono", "Cascadia Code", "Sarasa Mono SC", Consolas, monospace;
-```
-
-不引入任何网络字体文件（站点已有的 14 个 Inter woff2 来自 VitePress 默认主题，未增删）。
-
-### 3.2 分工
-
-| 场景 | 字体 |
-| --- | --- |
-| 文章 H1–H4、首页 Hero 名称、区块标题 | 宋体栈（`--r-font-serif`） |
-| 正文、列表、界面、导航、侧栏、TOC、按钮 | 无衬线栈（`--r-font-sans`） |
-| 代码、行内代码、kbd | 等宽栈（`--r-font-mono`） |
-| STM32 页面 H1–H4 | 宋体栈（标题的「书页感」） |
-| STM32 正文 | **无衬线栈**（决策 2：不再用衬线做正文） |
-
-### 3.3 字号与行高
-
-| 用途 | Token | 值 | 行高 |
+| 语义 | Token | 浅色 | 暗色 |
 | --- | --- | --- | --- |
-| 正文 | `--r-fs-body` | 16.5px | 1.8 |
-| 小号 | `--r-fs-small` | 14px | 1.7 |
-| 图注/元信息 | `--r-fs-caption` | 13px | 1.6 |
-| H1 | `--r-fs-h1` | 40px | 1.25 |
-| H2 | `--r-fs-h2` | 28px | 1.35 |
-| H3 | `--r-fs-h3` | 21px | 1.5 |
-| H4 | `--r-fs-h4` | 17.5px | 1.55 |
-| 代码 | `--r-fs-code` | 13.5px | 1.65 |
+| 页面底（暖纸） | `--r-bg-page` | `#f0eee6` | `#1a1a19` |
+| 卡面 / 浮层 / Mermaid 节点 | `--r-bg-surface` | `#faf9f5` | `#242422` |
+| 纸深 / 输入 / 表头 | `--r-bg-muted` | `#e7e2d7` | `#2e2e2c` |
+| 浅面 / 内嵌块 | `--r-bg-subtle` | `#f5f1e8` | `#202020` |
+| 暖纸底（STM32 引用/图注） | `--r-bg-warm` | `#f3e6cb` | `#282826` |
+| 通用引用 / 默认提示底 | `--r-quote-bg` | `#f7e8dd` | `#212120` |
+| 主墨 / 次墨 / 辅助墨 | `--r-text-1/2/3` | `#191714` / `#3b3731` / `#726b60` | `#e9e9e4` / `#a9a9a3` / `#8b8b84` |
+| 装饰线 / 强调线 | `--r-border` / `--r-border-strong` | `#d9d1c2` / `#c3b8a6` | `rgba(233,233,228,.07)` / `.13` |
+| 可交互控件边框 | `--r-control-border` | `#7f7464` | `rgba(233,233,228,.42)` |
+| 陶土橘 tone（只装饰） | `--r-accent` | `#d97757` | `#d97757` |
+| 陶土橘 deep（文字/链接/按钮） | `--r-accent-strong` | `#a44727` | `#d97757` |
+| 按钮 hover / active | `--r-accent-hover` / `--r-accent-active` | `#8e3c20` / `#8e3c20` | `#e08a68` / `#cf6b4c` |
+| 淡底 | `--r-accent-subtle` | `#f5dfd3` | `rgba(217,119,87,.14)` |
+| 正文链接 / hover | `--r-link` / `--r-link-hover` | `#a44727` / `#8e3c20` | `#dd8a6c` / `#e79c81` |
+| 赭（易错/提示） | `--r-ochre` / `--ochre-deep` / `--ochre-soft` | `#b3843b` / `#7d5a24` / `#f3e6cb` | `#cdb789` / `#d9a86a` / `#2b2519` |
+| 青灰（考试/图解） | `--r-slate` / `--slate-deep` / `--slate-soft` | `#3f6073` / `#2e4c5c` / `#e0e9ec` | `#7fa9d6` / `#a9c7d6` / `#1d262b` |
+| 梅（拓展/注记） | `--r-plum` / `--plum-deep` / `--plum-soft` | `#7d5364` / `#623c4d` / `#efe1e6` | `#c99fa4` / `#d3b0b4` / `#2a2325` |
+| 状态色 | `--r-success/warning/danger/note` | `#40594a` / `#7d5a24` / `#a44727` / `#623c4d` | `#8fbf94` / `#d9a86a` / `#d9948f` / `#c9a887` |
+| 代码块 | `--r-code-bg` / `--r-code-text` / `--r-code-muted` / `--r-code-border` | `#221f1b` / `#f1eadc` / `#a89c8c` / `#38332c` | `#2e2e2c` / `#ede8dd` / `#a8a296` / `#3a3a38` |
+| 行内代码 | `--r-code-inline-bg` / `--r-code-inline-text` | `#f5f1e8` / `#3b3731` | `#2e2e2c` / `#ede8dd` |
+| 模态遮罩 | `--r-backdrop` | `color-mix(code-bg 42%, transparent)` | `color-mix(code-bg 60%, transparent)` |
+| 固定浅色纸面 | `--r-paper-fixed` / `--r-paper-fixed-dot` | `#faf9f5` / `#d9d1c2` | **不翻转**，仍 `#faf9f5` / `#d9d1c2` |
+| 打印 | `--r-print-paper` / `--r-print-ink` / `--r-print-code-bg` | `#ffffff` / `#191714` / `#f5f1e8` | **不翻转**，固定浅色打印 |
 
-移动端（≤768px）正文降为 16px，H1 32px、H2 24px、H3 19px；≤640px 再各降 1–2px。标题一律 `text-wrap: balance`，段首不缩进（`text-indent: 0`）。
+使用边界：
+
+- **tone 只装饰、deep 才承载文字、soft 只做淡底**：`--r-accent` 不用于任何文字、链接、提示标题或浅色按钮底；文字/链接/交互一律 `--r-accent-strong` / `--r-link`。暗色下 `--r-accent-strong` 本身等于 `#d97757`，组件仍写语义名，不按明暗分支。
+- 可交互控件边框一律 `--r-control-border`（≥3:1）；`--r-border-strong` 只做 decorative 分隔线/幽灵按钮描边。
+- 链接必须带下划线（`text-decoration: underline`，默认 1px，offset 2–3px）；hover 转 `--r-link-hover` 且保留/加粗下划线。不能只靠颜色区分。
+- 代码块固定深底 + 暖字；行内代码独立浅面芯片；两者不共用文字色。Mermaid 节点用 `--r-bg-surface`（暗色为抬升面），不跟代码块变深。
+- 绿色只表达「正确/成功」，不做装饰；青灰只做考试/图解/知识语义，不做主强调。
+- 栏目色 `.sec-learn/research/build/knowledge` 在 `tokens.css` 中成套映射到陶土橘/梅/赭/青灰三阶，组件只读 `--r-sec-accent/link/soft`。
 
 ---
 
-## 4. 间距、圆角、边框、阴影、动效
+## 3. 字体与字号
 
-- **间距**：4px 基准 —— `--r-space-1/2/3/4/6/8/12/16/24` = 4/8/12/16/24/32/48/64/96。
-- **圆角**：`--r-radius-sm 4` / `md 6` / `lg 8` / `xl 12`。卡片用 lg，代码块用 md，行内代码用 sm。
-- **边框**：统一 1px `--r-border`；表格内线用 1px `--r-border`，外框 `--r-border-strong`。
-- **阴影**：只用两级 —— `--r-shadow-sm`（浮起 1px）与 `--r-shadow-md`（浮层）。**没有大投影**。
-- **动效**：`--r-dur 160ms` + `--r-ease cubic-bezier(.4,0,.2,1)`；只用于颜色、边框、透明度，不做位移或缩放动画。
+| 角色 | 字体栈 | 用法 |
+| --- | --- | --- |
+| sans | `--r-font-sans`（Inter / PingFang SC / Microsoft YaHei / Noto Sans SC / system-ui） | 正文、UI、**所有中文标题**、标签、按钮 |
+| serif | `--r-font-serif`（Songti SC / Noto Serif SC / Georgia…） | 仅英文品牌主标（首页 `Rysta` 72px、导航/页脚 `RYSTA` 字标）与参考页品牌行 |
+| mono | `--r-font-mono`（JetBrains Mono / Cascadia Code / Sarasa Mono SC / Consolas） | 代码、行内代码、路径、版本号、时间戳、键帽、数字列 |
+
+- **中文标题一律 sans 700**：`h1 38 / h2 27 / h3 19.5`（700），`h4 17 / h5 15 / h6 13.5`（600）。`stm32.css` 不再把 H1–H6 改回宋体；全站标题与正文同源。
+- 文章正文 16.5px / lh 1.8；lead 17.5 / 1.75；small 14 / 1.6；caption 13 / 1.55；micro 11.5 / 1.5；label 11.5 / 600 / 0.12em / 全大写；代码 13.5 / lh 1.6。
+- 首页品牌主标（英文 `Rysta`）可用 serif 72px，移动端 48px；tagline 等英文说明句走 sans，不用小字号衬线。
+- 不新增网络字体文件；仅沿用 VitePress 自带 Inter。
+
+---
+
+## 4. 圆角、边框、阴影、动效
+
+- **圆角**：`--r-radius-sm 3` / `md 5` / `lg 7` / `xl 10`。文档站全部止于 10px：
+  - 卡片：`lg`（learn / PDF / 资料卡）；阅读/交互面板与提示框：`sm`；代码块：`md`；行内代码、键帽、tag、徽标：`sm`（胶囊 badge 可用 `999px`）；按钮：`sm`；模态对话框：`xl`。
+  - 不再使用旧值 4/6/8/12。独立浮起大卡片才用 `lg`，行内元素与按钮不用 `lg/xl`。
+- **描边**：统一 1px；结构分隔 `--r-border`，强调分隔 `--r-border-strong`，可聚焦控件 `--r-control-border`，代码块 `--r-code-border`。表格只保留横线（表头与行线），去掉整行格线。
+- **阴影**：`--r-shadow-sm`（卡片静止）、`--r-shadow-lift`（卡片 hover / 浮层）；`--r-shadow-md` 留给下拉/浮层。模态遮罩用 `--r-backdrop`，弹窗用 `--r-shadow-lift`。浅色阴影用暖棕，暗色用低透明黑。
+- **动效**：`--r-dur 160ms` + `--r-ease cubic-bezier(0.4,0,0.2,1)`；只过渡颜色、边框、阴影/透明度，不做位移或缩放；`prefers-reduced-motion` 下关闭过渡与阴影变化。
+- **焦点**：全站统一 `outline: 2px solid var(--r-focus-ring); outline-offset: 2px;`（个别组件 offset 3px），禁止只换颜色或 `outline:none` 无替代。
+- **六态**：按钮、链接、卡片、输入框按 default / hover / active / focus-visible / disabled / loading 验收；disabled 用 `opacity:.5` 或灰字 + `cursor:not-allowed`，loading 保持布局稳定。
 
 ---
 
 ## 5. 布局
 
-### 5.1 桌面三栏（≥1280px）
-
-```
-┌───────────────────────────── 导航 60px ─────────────────────────────┐
-├── 侧栏 256 ──┬────── 正文 780 ──────┬── 目录 208 ──┬── 余量 ──┤
-│              │                      │              │          │
-└──────────────┴──────────────────────┴──────────────┴──────────┘
-                        版心上限 1440px
-```
-
-- `--r-sidebar-width: 256px`、`--r-content-width: 780px`、`--r-aside-width: 208px`、`--vp-nav-height: 60px`。
-- 1280–1439px 之间不做固定 780，改用 `calc(100vw - 560px)` 让正文随窗口收放。
-- 960–1279px：目录收起（VitePress 原生），正文仍 780。
-- <960px：侧栏变抽屉，正文满宽（`#app .VPDoc .content-container` 解除上限）。
-- 覆盖方法：默认主题的 688px 是带 `data-v` 的 scoped CSS，**必须用 `#app` 前缀**（见 `foundation.css` 第 2 段）。
-
-### 5.2 首页
-
-- 版心上限 `--r-home-width: 1200px`（默认主题 1152，只做小幅收敛）。
-- Hero：名称 52px 宋体、文案 30px、tagline 16px；不铺满整屏、不加背景图。
-- Feature 卡片：2 列（≤768 变 1 列），12px 圆角，`--r-shadow-sm`，图标底 `--r-accent-subtle`。
+- 桌面三栏：导航 60px、侧栏 256px、正文 780px、右侧目录 208px、版心上限 1440px；首页版心上限 1200px。
+- 1280–1439px 正文用 `calc(100vw - 560px)`；<960px 侧栏变抽屉、正文满宽；<768px 移动端栅格收为单列。
+- 默认主题 scoped 规则需 `#app` 前缀提特异性（见 `foundation.css`）。
+- `.VPDocAside .spacer` 是 flex 占位元素，不得上色（历史踩坑）。
 
 ---
 
-## 6. 组件规范（都已在 `foundation.css` 落地）
+## 6. 组件落地要点
 
-| 组件 | 关键规则 | 位置 |
+| 组件 | 规则 | 位置 |
 | --- | --- | --- |
-| 顶部导航 | 60px 高、半透明 `--r-nav-bg` + 12px 模糊、底部 1px 线、菜单 13.5px/500、激活用 `--r-link` | §2 |
-| 侧栏 | 256px、页面底直接作背景、分组标题 12.5px 大写、当前项 `--r-link` + 600、缩进 8/16/24 | §2 |
-| 右侧目录 | 208px、条目 13px、激活 2px 滑块 + `--r-link`、`scroll-padding-top` 补偿 60px 导航 | §2 |
-| 正文容器 | 780px、上下 48px 起、H2 距上块 40px、H3 32px | §3 |
-| 链接 | `--r-link`、下划线 34% 透明、hover 实线 + accent-strong | §3 |
-| 列表 | 无序 `·` 16px 缩进、有序数字对齐、嵌套第二层起缩进 20px | §3 |
-| 引用块 | 2px accent 左边线、`--r-bg-muted` 底、右侧圆角 6px、次级字色 | §3 |
-| 提示框 | 圆角 8px、左右 1px 边、标题 14px/600 + 容器色、正文次级色 | §6 |
-| 代码块 | `--r-code-bg`、1px 边、8px 圆角、13.5px/1.65、横向滚动、复制按钮右上、`tabindex=0` | §4 |
-| 行内代码 | `--r-bg-muted`、4px 圆角、`--r-code-text`、13px | §4 |
-| 表格 | 全宽、表头 `--r-bg-muted`、单元格 12/14 padding、`--r-border` 内线、窄屏允许横滚 | §5 |
-| 折叠块 | 6px 圆角、hover 标题变 `--r-link`、`summary` 前三角保留 | §6 |
-| 图片 | 自动 `border-radius 6`、1px 边、最大宽 100%、图注 13px/次级、居中 | §6 |
-| 文档页脚 | 上一篇/下一篇卡片、12px 内边距、hover 边线变 accent | §7 |
-| 首页 | Hero + Feature 收敛（结构改造留到 T2） | §8 |
-| 页脚 | 上边框、13px、居中、次级色 | §9 |
-
-### STM32 专属（`stm32.css`）
-
-- 只保留「书页感」：暖色引用块、衬线标题、`--book-*` 变量映射到 Token（不再有第二套色值）。
-- 正文改无衬线、行高 1.8、`text-align: left`（原来两端对齐在 CJK 长文里易出大空隙）。
-- 内容宽随 `--r-content-width`（780），不再用 46rem。
-- 表格横滚容器、参考表可聚焦、`reference-index` 可打印展开等原生能力全部保留。
+| 导航 | 60px、`--r-nav-bg` 模糊、底部 hairline；菜单 13.5px、次级色；hover/active 转 `--r-link` + 底线下划线；当前栏目标记 `--r-accent` 2px 短线；品牌字标 serif | `foundation.css` |
+| 侧栏 / 目录 | 页面底、分组标题 12.5px/600；当前项 `--r-link` 600 + 左侧 `--r-accent` 2px 指示条；链接 radius `md`；目录 marker `--r-accent` | `foundation.css` |
+| 标题 | 全站 sans 700（h4–h6 600），`--r-text-1`；h2 下边线 hairline | `foundation.css` |
+| 链接 | `--r-link`、下划线 1px 常显；hover `--r-link-hover` + 2px；focus-visible 统一环 | `foundation.css` |
+| 引用块 | `--r-quote-bg` 或 STM32 `--r-bg-warm`、左 3px `--r-accent-strong`、radius `sm`、padding 14/16 | `foundation.css` / `stm32.css` |
+| 提示框 | 通用底 `--r-quote-bg`；tip/note/important/warning/danger/success 各用 `*-soft` 底 + 同语义文字 + 左边 3px 同色条；radius `sm`；padding 14/16；标题 600 | `foundation.css` |
+| 代码块 | 深咖底、`--r-code-text`、radius `md`、padding 14/16、13.5px/1.6、无大阴影；语言标签 `--r-code-muted`；复制按钮 `--r-code-bg` + `--r-code-border`，hover 边框亮一档 | `foundation.css` / `stm32.css` |
+| 行内代码 | `--r-code-inline-bg` 浅面、`--r-code-inline-text`、radius `sm`、9px 内边距 | `foundation.css` / `stm32.css` |
+| 表格 | 表头 `--r-bg-muted` + `--r-text-2` 13px；仅横线（`--r-border`）；隔行 `--r-bg-subtle`；末行无线；容器横滚 | `foundation.css` / `stm32.css` |
+| 卡片（learn / PDF / 资料卡） | `--r-bg-surface`、hairline 边、radius `lg`、静止 `--r-shadow-sm`、hover 边 `--r-accent-strong` + `--r-shadow-lift`；不再位移 | `learn.css` |
+| 标签 / kicker | sans 11.5px/600/0.12em 大写、`--r-text-2`；胶囊 tag 用 `--r-accent-subtle` 底 + `--r-accent-strong` 字 | `learn.css` / `QuizBank.vue` |
+| 做题卡 QuizBank | 面板 `--r-quote-bg` + hairline + radius `sm`；选项白面（`--r-bg-surface`）控件边 `--r-control-border`、radius `sm`、hover 边 `--r-accent-strong`；选中/正确/错误分别用 accent-subtle / success-soft / danger-soft；按钮六态与焦点环齐全；scoped 样式只用 `--r-*` | `components/QuizBank.vue` |
+| 书签 | 按钮边 `--r-control-border`、radius `sm`；hover/active/强调用 `--r-accent-strong`/`--r-link`；危险操作 hover 仅 `--r-danger` 文字/边框；标题 sans；mark 用 `--r-accent` 装饰条 | `custom.css` |
+| Mermaid | 画布 `--r-bg-page`、节点 `--r-bg-surface`、文字 `--r-text-1/2`、边 `--r-control-border`、强调 `--r-accent-strong`；灯箱/复制按钮/缩放条全读 token；`--r-backdrop` 遮罩 | `mermaid.ts` / `style.css` |
+| 首页 | 品牌字标 serif；Hero 动作、续读进度（填充 `--r-accent-strong`）、ledger 全部 `--r-*`；工具按钮 ghost 风格 | `home.css` |
+| 搜索 / 主题开关 | `--r-bg-surface` 底、`--r-control-border` 输入边、`--r-accent-strong` hover 边、kbd `--r-border-strong`；只保留装饰性覆盖 | `custom.css` |
 
 ---
 
-## 7. 明暗模式
+## 7. 明暗、纸纹与打印
 
-- 三态：`auto`（跟随系统）/ `light` / `dark`，沿用 DefaultTheme 的 `VPSwitchAppearance` 与 `localStorage.vitepress-theme-appearance`。
-- 防闪烁靠 VitePress 注入的早期脚本（`<html class="dark">` 在首帧前写好），未新增机制。
-- 代码高亮用自声明的 shiki 双主题（`warmLight` / `warmDark`），随 `class="dark"` 切换：浅色模式是深咖代码卡上的暖奶油与陶土橙语法，暗色模式保持炭灰底陶土语法。
-- 浅色背景是暖米纸加极淡陶土/赭石径向色晕、细点与噪点；斜向纤维关闭。暗色仍沿用原炭灰底。
-- 图片不做明暗反转；数学公式（MathJax SVG）自适应 `currentColor`。
-
----
-
-## 8. 已知偏差与后续阶段
-
-| 项 | 现状 | 计划 |
-| --- | --- | --- |
-| 首页仍是默认 hero 结构 | 视觉已收敛，信息架构未动 | T2 重构 Hero/Search/Research Areas/Current Work/Footer |
-| 回到顶部 | 桌面端仍无按钮（只有移动端目录下拉里有） | T4 新建 ~30 行组件，先确认内置能力不足 |
-| 移动端 C 页两列表格 | 仍会被挤成逐字竖排 | T3 给 C 课程也加横滚容器（当前只有 STM32 插件的表格带 `.table-scroll`） |
-| Logo | 只有 3 个方向草图（`_tmp/t1/logo-directions.html`），未定稿 | 选定方向后补 16/24/32/48/96 五档 + favicon + og:image |
-| 中文标题字体 | Windows 上回退到 SimSun | 不引入字体文件；如未来要思源宋体，需评估体积后再定 |
-| 搜索弹窗 | 仍是默认样式，跟随 token 的少量变量 | T4 再调（不改结构） |
+- 默认浅色（首次访问强制 light）；VitePress 三态开关保留；`meta theme-color` 初始 `#f0eee6`，挂载后由 `index.ts` 读 `--r-bg-page` 跟随切换。
+- 浅色纸纹：body 叠极淡陶土/赭石径向色晕（`--r-paper-glow-left/right`）、`--r-paper-dot` @26px 点阵、`body::after` 噪点 `--r-paper-grain-opacity: .035`；纤维关闭。暗色上述全部为 `transparent/0`，不画纸纹、不加 1px 全包围框。
+- 固定浅色场景：STM32 手绘舞台 `.book-scene` 用 `--r-paper-fixed` + `--r-paper-fixed-dot`；暗色白底插图衬底同样用 `--r-paper-fixed`，不随主题翻转。
+- 打印/PDF：`@media print` 页面白底 `--r-print-paper`、墨 `--r-print-ink`、代码/表头/隔行浅底 `--r-print-code-bg`；暗色打印覆盖同样落固定浅色 token；隐藏交互按钮、展开折叠、表格允许断页。
+- 代码语法由 `shiki-warm.mts` 驱动：浅色/暗色两主题都保持深咖底暖字；token 不另造。
 
 ---
 
-## 9. 维护手册
+## 8. 维护与验收
 
-1. **改颜色**：先改 `tokens.css` 的 `--r-*`；代码语法要同步改 `shiki-warm.mts`，VitePress 旧色阶的最终接管在 `custom.css`。正文强调色、代码块文字、行内代码/Mermaid 节点是三套独立用途，不能共用一个颜色。
-2. **改宽度**：`--r-content-width` / `--r-sidebar-width` / `--r-aside-width` 一处生效；若默认主题另有固定值（如 `.content-container` 的 688px），检查 `foundation.css` 第 2 段的 `#app` 覆盖是否需要同步。
-3. **加新组件样式**：先看 `foundation.css` 是否已有同类规则，再决定追加段落；不要新建第二份 Token。
-4. **三个坑（都踩过）**：
-   - `.VPDocAside .spacer` 是 `flex-grow` 占位元素，**不能上色**，否则目录下方出现一大块实心灰块。
-   - 默认主题布局规则带 `data-v` 作用域，普通选择器覆盖不住，用 `#app` 提特异性。
-   - 改了主题 CSS 后 `npm run build:docs` 会清空 `dist`，**必须重启 `vitepress preview`**（sirv 在启动时索引目录），否则预览页拿不到新哈希的 CSS，会以裸 HTML 呈现。
+改样式顺序：**先根 `DESIGN.md` 注册表（新增 token 必须先登记）→ `node tools/design/check-tokens.mjs` → `tokens.css` → 组件样式 → 真实页面（浅/暗/移动）目测**。
+
+每次改完跑：
+
+```powershell
+node tools/design/check-tokens.mjs
+cd c-kb
+npm run build:docs
+```
+
+并把构建后 `docs/.vitepress/dist` 用 `npm run preview:docs` 起服务，在浅色与暗色各看一页真实文章、`/learn/` 与首页（Mermaid 图、代码块、表格、提示框、QuizBank 书签）；`npm run build:docs` 会清空 `dist`，改了主题后必须重启 preview（sirv 启动时索引目录）。
+
+色值/Audit 命令（在 `c-kb/docs/.vitepress/theme`）：
+
+```powershell
+# 除 tokens.css 外，任何颜色字面量或 --vp-c-* 都应为空
+Get-ChildItem -Recurse -Include *.css,*.vue,*.ts | Where-Object Name -ne 'tokens.css' |
+  Select-String -Pattern '--vp-c-|--vp-button-|#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\('
+```
 
 ---
 
-## 10. 决策记录（用户 2026-12-07 确认）
+## 9. 2026-12-28 对齐记录
+
+- 根规范补齐 c-kb 所需派生 token 注册：`accent-hover`、`code-highlight`、`backdrop`、`paper-glow-left/right`、`paper-dot-size`、`paper-fixed`、`paper-fixed-dot`、`print-paper/ink/code-bg`；`check-tokens.mjs` 通过（主 47 / 派生 22）。
+- `tokens.css`：`color-scheme`/滚动条色、`--r-backdrop`、`--r-accent-hover`、`--r-brand-2/3`、代码/导航/侧栏/提示框/按钮全量 `--vp-*` 映射；`.dark` 只覆盖色板与必要按钮档。
+- `custom.css`：793 行压到约 400 行，只留搜索/开关装饰、纸纹、工具类、切换过渡、书签 UI；删除重复映射、衬线正文与重复卡片规则。
+- `foundation.css` / `stm32.css` / `style.css` / `reading.css` / `home.css` / `learn.css` / `QuizBank.vue` / `mermaid.ts`：颜色字面量清零，标题全部 sans，圆角归 3/5/7/10，控件边框换 `--r-control-border`，链接下划线常显，提示框语义类补全，卡片 hover 去位移，打印改固定浅色 token。
+- `config.mts` 初始 `theme-color` 从旧 `#f9f9f5` 改为暖纸 `#f0eee6`。
+
+---
+
+## 10. 决策记录（与根规范同步）
 
 | # | 决策 |
 | --- | --- |
-| 1 | 品牌强调：Light 陶土 `#B34C2D` / Dark 陶土橙 `#D97757`；文字链接另用达标的 `--r-link`（2026-12-27 由早期冷蓝校准为暖纸配色） |
-| 2 | STM32：标题宋体、正文无衬线，保留纸面质感与作用域 |
-| 3 | 正文桌面宽度 780px，窄屏响应式；代码/表格/公式不得撑破 |
-| 4 | 首页首版用 Markdown + 自定义容器，不新增 Vue 组件 |
-| 5 | Logo 先提 3 个方向，选定后做正式版 |
-| 6 | 公式问题走 T0.5，改派生脚本而非生成结果；源不可用则停止 |
-| 7 | 坏锚点加显式稳定锚点，历史链接继续有效 |
-| 8 | 孤儿 HTML 移出 `public/`，保留文件 |
-| 9 | Recently Updated 不在 T2 实现 |
-| 10 | 回到顶部：T4 允许 ~30 行 CREATE，需先确认内置不可行 |
+| 1 | 配色内核：暖纸 `#f0eee6` + 三阶墨 + 陶土橘三阶（tone 装饰 / deep 文字·链接·按钮 / soft 淡底）；赭·青灰·梅语义色；绿色只表达正确/成功；旧朱砂与旧象牙纸退役。 |
+| 2 | 标题全站 sans 700；衬线只给英文品牌主标与品牌字标；mono 只给技术信息。 |
+| 3 | 正文桌面宽 780px；代码/表格/公式不得撑破；窄屏响应式。 |
+| 4 | 统一分层：`tokens.css` 唯一真源；组件只用 `--r-*`；`--vp-*` 颜色映射只在 `tokens.css`。 |
+| 5 | 暗色只服务文档站；讲解页固定浅色；固定浅色纸面与打印用独立 `--r-*` token，不按明暗分支。 |
+| 6 | 圆角/间距/阴影/焦点环按根规范六态验收；不做位移/缩放动画。 |
+| 7 | 新增或改色先改根 `DESIGN.md` 注册表并过 `check-tokens.mjs`，再改 CSS。 |

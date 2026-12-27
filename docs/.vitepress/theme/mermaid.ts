@@ -28,23 +28,22 @@ function loadMermaid(): Promise<MermaidApi> {
   return mermaidPromise
 }
 
-function readToken(styles: CSSStyleDeclaration, name: string, fallback: string): string {
-  const value = styles.getPropertyValue(name).trim()
-  return value || fallback
+function readToken(styles: CSSStyleDeclaration, name: string): string {
+  return styles.getPropertyValue(name).trim()
 }
 
 /** 把主题的 --r-* token 翻译成 mermaid 的 themeVariables（暖纸色 / 暗色炭黑各一套）。 */
 function buildConfig(dark: boolean): MermaidConfig {
   const root = getComputedStyle(document.documentElement)
   // 画布用暖纸底（--r-bg-page）；节点用独立抬升面（--r-bg-surface），不跟随深咖代码卡。
-  const bg = readToken(root, '--r-bg-page', dark ? '#1a1a19' : '#f0eee6')
-  const muted = readToken(root, '--r-bg-surface', dark ? '#242422' : '#faf9f5')
-  const text = readToken(root, '--r-text-1', dark ? '#e9e9e4' : '#191714')
-  const text2 = readToken(root, '--r-text-2', dark ? '#a9a9a3' : '#3b3731')
-  const border = readToken(root, '--r-border-strong', dark ? 'rgba(233,233,228,.25)' : 'rgba(25,23,20,.3)')
-  const accent = readToken(root, '--r-accent', dark ? '#d97757' : '#b34c2d')
-  const accentSubtle = readToken(root, '--r-accent-subtle', dark ? 'rgba(217,119,87,.14)' : '#f5dfd3')
-  const fontFamily = readToken(root, '--r-font-sans', 'system-ui, sans-serif')
+  const bg = readToken(root, '--r-bg-page')
+  const muted = readToken(root, '--r-bg-surface')
+  const text = readToken(root, '--r-text-1')
+  const text2 = readToken(root, '--r-text-2')
+  const border = readToken(root, '--r-control-border')
+  const accent = readToken(root, '--r-accent-strong')
+  const accentSubtle = readToken(root, '--r-accent-subtle')
+  const fontFamily = readToken(root, '--r-font-sans') || 'sans-serif'
 
   return {
     startOnLoad: false,

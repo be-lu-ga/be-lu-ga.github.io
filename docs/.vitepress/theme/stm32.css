@@ -6,17 +6,16 @@
    2) 去掉了上游对全局品牌色 / 全局 :root 变量的覆盖（那会让整站导航换色），
       只保留正文钟意的暖纸色调，品牌色仍用本站默认。 */
 
-/* Rysta 2.0（T1）：书版变量改为引用全站 token，明暗由 tokens.css 统一驱动；
-   正文不再使用衬线字体（决策 2：标题宋体、正文无衬线），纸面暖色只留作引用块底色。 */
+/* Rysta 2.0：书版变量改为引用全站 token，明暗由 tokens.css 统一驱动；
+   标题与正文一律无衬线（根 DESIGN.md 字体规则），纸面暖色只留作引用块底色。 */
 .stm32 {
   --book-ink: var(--r-text-1);
   --book-muted: var(--r-text-2);
   --book-rule: var(--r-border);
-  --book-accent: var(--r-accent);
+  --book-accent: var(--r-accent-strong);
   --book-code: var(--r-code-bg);
   --book-paper: var(--r-bg-surface);
   --book-quote: var(--r-bg-warm);
-  --book-serif: var(--r-font-serif);
   --book-sans: var(--r-font-sans);
   --book-mono: var(--r-font-mono);
 }
@@ -33,16 +32,6 @@
   text-align: justify;
   text-justify: inter-ideograph;
   overflow-wrap: break-word;
-}
-
-/* 标题走宋体（纸面气质由标题承担），表格与图注保持无衬线以便小字号可读 */
-.stm32 .vp-doc h1,
-.stm32 .vp-doc h2,
-.stm32 .vp-doc h3,
-.stm32 .vp-doc h4,
-.stm32 .vp-doc h5,
-.stm32 .vp-doc h6 {
-  font-family: var(--r-font-serif);
 }
 
 .stm32 .vp-doc table,
@@ -94,27 +83,23 @@
 .stm32 .vp-doc blockquote {
   margin: 1.4em 0;
   padding: 0.65em 1.1em;
-  color: #4a4234;
+  color: var(--r-text-2);
   background: var(--book-quote);
-  border-left: 3px solid var(--book-rule);
-}
-
-.dark .stm32 .vp-doc blockquote {
-  color: #cfc8b6;
+  border-left-color: var(--book-accent);
 }
 
 .stm32 .vp-doc pre {
   background: var(--book-code);
-  border: 1px solid var(--book-rule);
-  border-radius: 4px;
-  line-height: 1.55;
+  border: 1px solid var(--r-code-border);
+  border-radius: var(--r-radius-md);
+  line-height: 1.6;
   text-align: left;
-  font-size: 0.86rem;
+  font-size: var(--r-fs-code);
   overflow-wrap: normal;
 }
 
 .stm32 .vp-doc code {
-  border-radius: 3px;
+  border-radius: var(--r-radius-sm);
   font-size: 0.9em;
 }
 
@@ -151,7 +136,7 @@
   margin: 1.4em 0;
   padding: 0.8rem 1rem;
   border: 1px solid var(--book-rule);
-  border-radius: 4px;
+  border-radius: var(--r-radius-md);
 }
 
 .stm32 .vp-doc .reference-index > summary {
@@ -172,7 +157,7 @@
 }
 
 .stm32 .vp-doc .reference-index .table-scroll:focus-visible {
-  outline: 2px solid var(--book-accent);
+  outline: 2px solid var(--r-focus-ring);
   outline-offset: 3px;
 }
 
@@ -193,27 +178,24 @@
 
 .stm32 .vp-doc th,
 .stm32 .vp-doc td {
-  border: 1px solid var(--book-rule);
+  border: 0;
+  border-bottom: 1px solid var(--book-rule);
   padding: 0.45rem 0.65rem;
   vertical-align: top;
   overflow-wrap: break-word;
 }
 
 .stm32 .vp-doc thead th {
-  background: #f3ecdc;
+  background: var(--r-bg-muted);
   font-weight: 600;
 }
 
-.dark .stm32 .vp-doc thead th {
-  background: #2a2620;
-}
-
 .stm32 .vp-doc tbody tr:nth-child(even) {
-  background: #fbf7ec;
+  background: var(--r-bg-subtle);
 }
 
-.dark .stm32 .vp-doc tbody tr:nth-child(even) {
-  background: #211d17;
+.stm32 .vp-doc tbody tr:last-child td {
+  border-bottom: none;
 }
 
 /* 带图注的图：图注取 Markdown 的 alt，点图开原图 */
@@ -227,7 +209,7 @@
   margin: 0 auto;
   max-width: 100%;
   height: auto;
-  border-radius: 4px;
+  border-radius: var(--r-radius-sm);
 }
 
 .stm32 .vp-doc figure.book-figure.fig-s img {
@@ -259,9 +241,9 @@
 /* 手绘动画舞台在深色模式也保持纸色：墨线依赖浅色卡片 */
 .stm32 .vp-doc figure.book-scene {
   border: 1px solid var(--book-rule);
-  border-radius: 8px;
-  background: #fff;
-  background-image: radial-gradient(#e3ddca 1px, transparent 1.2px);
+  border-radius: var(--r-radius-lg);
+  background: var(--r-paper-fixed);
+  background-image: radial-gradient(var(--r-paper-fixed-dot) 1px, transparent 1.2px);
   background-size: 14px 14px;
   padding: 0.9rem 0.6rem 0.5rem;
 }
@@ -282,7 +264,7 @@
 /* 章末测验：答案折叠 */
 .stm32 .vp-doc .quiz {
   border: 1px solid var(--book-rule);
-  border-radius: 6px;
+  border-radius: var(--r-radius-md);
   padding: 1rem 1.15rem;
   margin: 1.8rem 0;
 }
@@ -305,7 +287,7 @@
 
 .stm32 .vp-doc .quiz-answer summary {
   cursor: pointer;
-  color: var(--book-accent);
+  color: var(--r-link);
 }
 
 /* 手机档关掉两端对齐：390px 列宽 + 不可断的行内代码芯片，
@@ -364,8 +346,8 @@
 /* 只打印单章时给出书版栏宽，而不是导航壳 + 被裁的横向视口 */
 @media print {
   .stm32 .vp-doc {
-    color: #26221b;
-    background: #fff;
+    color: var(--r-print-ink);
+    background: var(--r-print-paper);
     text-align: justify;
   }
 
@@ -418,12 +400,12 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     overflow: visible;
-    background: #f4eee0 !important;
-    color: #26221b !important;
+    background: var(--r-print-code-bg) !important;
+    color: var(--r-print-ink) !important;
   }
 
   .stm32 .vp-doc div[class*='language-'] span {
-    color: #26221b !important;
+    color: var(--r-print-ink) !important;
   }
 
   .stm32 .vp-doc button.copy {
@@ -431,15 +413,15 @@
   }
 
   .dark .stm32 .vp-doc blockquote {
-    color: #4a4234;
+    color: var(--r-print-ink);
   }
 
   .dark .stm32 .vp-doc thead th {
-    background: #f3ecdc;
+    background: var(--r-print-code-bg);
   }
 
   .dark .stm32 .vp-doc tbody tr:nth-child(even) {
-    background: #fbf7ec;
+    background: var(--r-print-code-bg);
   }
 
   .stm32 .vp-doc figure.book-figure {

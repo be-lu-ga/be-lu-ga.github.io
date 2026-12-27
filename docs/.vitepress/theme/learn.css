@@ -35,40 +35,39 @@
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-lg);
   background-color: var(--r-bg-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+  box-shadow: var(--r-shadow-sm);
   text-decoration: none !important;
   color: inherit !important;
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
-    box-shadow var(--r-dur) var(--r-ease);
+  transition: border-color var(--r-dur) var(--r-ease), box-shadow var(--r-dur) var(--r-ease);
 }
 
 .learn .learn-card:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-md);
-  transform: translateY(-2px);
+  border-color: var(--r-accent-strong);
+  box-shadow: var(--r-shadow-lift);
 }
 
 .learn .learn-kicker {
   font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--r-text-3);
+  color: var(--r-text-2);
 }
 
 .learn .learn-card h2 {
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 19px;
-  line-height: 1.35;
+  font-size: var(--r-fs-h4);
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--r-text-1);
 }
 
 .learn .learn-card p {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--r-text-2);
 }
 
@@ -82,11 +81,6 @@
 
 .learn .learn-go > span[aria-hidden="true"] {
   display: inline-block;
-  transition: transform 180ms var(--r-ease);
-}
-
-.learn .learn-card:hover .learn-go > span[aria-hidden="true"] {
-  transform: translateX(3px);
 }
 
 /* ---------- 线性代数总览页的局部组件 ---------- */
@@ -106,27 +100,28 @@
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-lg);
   background: var(--r-bg-surface);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+  box-shadow: var(--r-shadow-sm);
   color: inherit !important;
   text-decoration: none !important;
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
-    box-shadow var(--r-dur) var(--r-ease);
+  transition: border-color var(--r-dur) var(--r-ease), box-shadow var(--r-dur) var(--r-ease);
 }
 
 .vp-doc .la-download:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-md);
-  transform: translateY(-2px);
+  border-color: var(--r-accent-strong);
+  box-shadow: var(--r-shadow-lift);
 }
 
 .la-download-kind {
   font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: var(--r-text-3);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-text-2);
 }
 
 .la-download strong {
-  font-size: 16px;
+  font-size: var(--r-fs-h4);
+  font-weight: 600;
   line-height: 1.5;
   color: var(--r-text-1);
 }
@@ -142,32 +137,35 @@
   margin: 34px 0 8px;
   padding: 22px 24px;
   border: 1px solid var(--r-border);
-  border-left: 3px solid var(--r-accent);
-  border-radius: var(--r-radius-lg);
-  background: var(--r-bg-subtle);
+  border-left: 3px solid var(--r-accent-strong);
+  border-radius: var(--r-radius-sm);
+  background: var(--r-quote-bg);
 }
 
 .la-knowledge-kicker {
   display: block;
   margin-bottom: 6px;
   font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: var(--r-text-3);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-text-2);
 }
 
 .vp-doc .la-knowledge h2 {
   margin: 0 0 8px;
   padding: 0;
   border: 0;
-  font-size: 19px;
+  font-size: var(--r-fs-h4);
+  font-weight: 600;
   line-height: 1.4;
   color: var(--r-text-1);
 }
 
 .vp-doc .la-knowledge p {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--r-text-2);
 }
 
@@ -192,17 +190,20 @@
 }
 
 .vp-doc .la-knowledge-links a:hover {
-  border-color: color-mix(in srgb, var(--r-accent) 55%, var(--r-border));
+  border-color: var(--r-accent-strong);
 }
 
 .la-knowledge-tag {
   font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: var(--r-text-3);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-text-2);
 }
 
 .vp-doc .la-knowledge-links strong {
-  font-size: 14.5px;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--r-text-1);
 }
@@ -234,23 +235,21 @@
   gap: 9px;
   min-width: 0;
   padding: 18px 20px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--r-radius-lg, 10px);
-  background-color: var(--vp-c-bg-elv);
-  color: var(--vp-c-text-1) !important;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-lg);
+  background-color: var(--r-bg-surface);
+  color: var(--r-text-1) !important;
   text-decoration: none !important;
-  transition: border-color var(--r-dur) var(--r-ease), transform var(--r-dur) var(--r-ease),
-    box-shadow var(--r-dur) var(--r-ease);
+  transition: border-color var(--r-dur) var(--r-ease), box-shadow var(--r-dur) var(--r-ease);
 }
 
 .vp-doc .pdf-card:hover {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
-  transform: translateY(-2px);
+  border-color: var(--r-accent-strong);
+  box-shadow: var(--r-shadow-lift);
 }
 
 .vp-doc .pdf-card:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--r-focus-ring);
   outline-offset: 2px;
 }
 
@@ -259,41 +258,42 @@
   align-items: center;
   align-self: flex-start;
   max-width: 100%;
-  padding: 2px 9px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 24%, var(--vp-c-divider));
+  padding: 2px 8px;
+  border: 1px solid var(--r-border);
   border-radius: 999px;
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  background-color: var(--r-accent-subtle);
+  color: var(--r-accent-strong);
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.6;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .vp-doc .pdf-card-title {
-  color: var(--vp-c-text-1);
-  font-size: 17px;
+  color: var(--r-text-1);
+  font-size: var(--r-fs-h4);
   font-weight: 600;
   line-height: 1.5;
   transition: color var(--r-dur) var(--r-ease);
 }
 
 .vp-doc .pdf-card:hover .pdf-card-title {
-  color: var(--vp-c-brand-1);
+  color: var(--r-link);
 }
 
 .vp-doc .pdf-card-desc {
-  color: var(--vp-c-text-2);
+  color: var(--r-text-2);
   font-size: 13.5px;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .vp-doc .pdf-card-keywords {
   width: 100%;
   margin-top: auto;
   padding-top: 9px;
-  border-top: 1px dashed var(--vp-c-divider);
-  color: var(--vp-c-text-3);
+  border-top: 1px dashed var(--r-border);
+  color: var(--r-text-3);
   font-size: 12px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -338,9 +338,7 @@
   }
   .learn .learn-card:hover,
   .vp-doc .la-download:hover,
-  .vp-doc .pdf-card:hover {
-    transform: none;
-  }
+  .vp-doc .pdf-card:hover { box-shadow: none; }
 }
 
 /* VitePress 的 .vp-doc li + li 默认给列表项加 8px 上边距，和首页的 grid gap 叠加后，

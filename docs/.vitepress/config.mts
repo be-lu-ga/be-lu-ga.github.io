@@ -474,7 +474,7 @@ export default defineConfig({
     ['link', { id: 'rysta-icon', rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/brand/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/brand/apple-touch-icon.png' }],
     // 静态页默认浅色，挂载后图标及窗色跟随站内开关，而非操作系统。
-    ['meta', { name: 'theme-color', content: '#f9f9f5' }],
+    ['meta', { name: 'theme-color', content: '#f0eee6' }],
     // 只在首次访问时设默认值，保留访客主动选择的主题。
     [
       'script',

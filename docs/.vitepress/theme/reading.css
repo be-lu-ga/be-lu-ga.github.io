@@ -14,7 +14,7 @@
 #app :where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--r-focus-ring);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-radius-sm);
 }
 
 /* 长文滚动位置：不占布局高度，固定在导航下方，颜色只做轻提示。 */
@@ -80,9 +80,10 @@
 }
 
 .r-doc-en {
-  font-family: var(--r-font-mono);
+  font-family: var(--r-font-sans);
   font-size: var(--r-fs-micro);
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--r-link);
   white-space: nowrap;
@@ -106,12 +107,6 @@
   font-size: var(--r-fs-caption);
   color: var(--r-text-muted);
   font-variant-numeric: tabular-nums;
-}
-
-.r-doc-facts > span + span::before {
-  content: '·';
-  margin-right: var(--r-space-3);
-  color: var(--r-border-strong);
 }
 
 .r-doc-type,
@@ -178,7 +173,7 @@
   align-items: baseline;
   gap: var(--r-space-3);
   padding: 6px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--r-border) 60%, transparent);
+  border-bottom: 1px solid var(--r-border);
 }
 
 .r-backlinks-item:last-child {
@@ -257,7 +252,7 @@
 }
 
 .r-backlinks-chip:hover {
-  border-color: var(--r-accent);
+  border-color: var(--r-accent-strong);
   color: var(--r-link);
 }
 
@@ -364,7 +359,7 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid var(--r-border-strong);
+  border: 1px solid var(--r-control-border);
   border-radius: var(--r-radius-sm);
   background: var(--r-bg-surface);
   color: var(--r-text-secondary);
@@ -374,7 +369,7 @@
 }
 
 .r-to-top:hover {
-  border-color: var(--r-accent);
+  border-color: var(--r-accent-strong);
   color: var(--r-link);
 }
 
@@ -453,7 +448,7 @@
   justify-content: space-between;
   gap: var(--r-space-3);
   padding: var(--r-space-2) var(--r-space-3);
-  border: 1px solid color-mix(in srgb, var(--r-accent) 40%, var(--r-border));
+  border: 1px solid var(--r-border-strong);
   border-radius: var(--r-radius-sm);
   background: var(--r-accent-subtle);
 }
@@ -483,7 +478,7 @@
   margin: 2px 4px 2px 0;
   padding: 1px 9px;
   border: 1px solid var(--r-border);
-  border-radius: 3px;
+  border-radius: var(--r-radius-sm);
   background: var(--r-bg-subtle);
   font-size: 12.5px;
   color: var(--r-text-secondary);
@@ -513,9 +508,9 @@
 /* 纯白底 PNG 在深石墨背景上会炸眼。给一层浅纸色衬底 + 细描边，
    图形本身配色不动，视觉上变成"插图版面上的一页纸"。 */
 .dark .vp-doc img[src*="/learn/circuit-programming/figures/"] {
-  background: #faf6ee; /* 暖纸衬底（不用纯白，跟浅色模式的象牙纸同一族） */
+  background: var(--r-paper-fixed); /* 暖纸衬底（固定浅色纸面，不随暗色翻转） */
   border: 1px solid var(--r-border);
-  border-radius: 4px;
+  border-radius: var(--r-radius-sm);
   padding: 6px;
   /* 再压一档亮度：白底在暗色里不至于刺眼，颜色关系不变 */
   filter: brightness(0.9);
@@ -524,7 +519,7 @@
 /* ---------- 窄屏收口 ---------- */
 
 @media (max-width: 767px) {
-  /* 38px 的衬线标题在 390 宽度上会把「Research · 论文与技术调研」拆成
+  /* 38px 的标题在 390 宽度上会把「Research · 论文与技术调研」拆成
      「Research · 论」+「文与技术调研」，缩到 30/24 让标题按词成行 */
   .vp-doc h1 {
     font-size: 30px;

@@ -59,10 +59,29 @@ body {
 .VPNavBarMenuLink {
   font-size: 13.5px;
   font-weight: 500;
+  color: var(--r-text-2);
+}
+
+.VPNavBarMenuLink:hover {
+  color: var(--r-link);
 }
 
 .VPNavBarMenuLink.active {
-  color: var(--r-link);
+  position: relative;
+  color: var(--r-text-1);
+  font-weight: 600;
+}
+
+/* 当前栏目：正文色 + 2px 陶土橘指示条（只做指路，不承载文字） */
+.VPNavBarMenuLink.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-accent);
 }
 
 .VPSidebar {
@@ -79,7 +98,7 @@ body {
   min-height: 34px;
   min-width: 0;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: var(--r-radius-md);
 }
 
 #app .VPSidebarItem .link .text {
@@ -147,7 +166,7 @@ body {
   top: 22%;
   height: 56%;
   width: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-radius-sm);
   background-color: var(--r-accent);
 }
 
@@ -214,11 +233,16 @@ body {
 
 /* 导航字标与首页使用相同的西文衬线。 */
 .VPNavBarTitle .title span {
-  font-family: Georgia, var(--r-font-serif);
+  font-family: var(--r-font-serif);
   font-size: 16px;
   letter-spacing: 0;
   color: var(--r-text-1);
 }
+/* VitePress 内置按钮（若页面用到）：沿用书页级小圆角 */
+.VPButton {
+  border-radius: var(--r-radius-sm);
+}
+
 /* ---------- 3. 正文排版 ---------- */
 
 .vp-doc {
@@ -244,14 +268,21 @@ body {
 
 .vp-doc h1,
 .vp-doc h2 {
-  font-family: var(--r-font-serif);
-  font-weight: 600;
+  font-family: var(--r-font-sans);
+  font-weight: 700;
   letter-spacing: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
-.vp-doc h3,
+.vp-doc h3 {
+  font-family: var(--r-font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
 .vp-doc h4 {
   font-family: var(--r-font-sans);
   font-weight: 600;
@@ -263,6 +294,7 @@ body {
 .vp-doc h5,
 .vp-doc h6 {
   font-family: var(--r-font-sans);
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -312,15 +344,13 @@ body {
   color: var(--r-link);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--r-link) 34%, transparent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color var(--r-dur) var(--r-ease),
-    text-decoration-color var(--r-dur) var(--r-ease);
+  transition: color var(--r-dur) var(--r-ease);
 }
 
 .vp-doc a:hover {
-  color: var(--r-accent-strong);
-  text-decoration-color: currentColor;
+  color: var(--r-link-hover);
 }
 
 .vp-doc li > a,
@@ -336,18 +366,18 @@ body {
 
 .vp-doc blockquote {
   margin: var(--r-space-6) 0;
-  padding: var(--r-space-3) var(--r-space-6);
+  padding: 14px 16px;
   border: 1px solid var(--r-border);
-  border-left: 2px solid var(--r-accent);
-  border-radius: 0 var(--r-radius-md) var(--r-radius-md) 0;
-  background-color: var(--r-bg-subtle);
+  border-left: 3px solid var(--r-accent-strong);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-bg-warm);
   color: var(--r-text-2);
 }
 
 .vp-doc blockquote > p {
   margin: 0.35em 0;
-  font-size: 15.5px;
-  line-height: 1.8;
+  font-size: 0.96em;
+  line-height: 1.6;
   color: inherit;
 }
 
@@ -395,18 +425,18 @@ body {
 .vp-doc div[class*='language-'] {
   margin: var(--r-space-6) 0;
   border: 1px solid var(--r-code-border);
-  border-radius: var(--r-radius-lg);
+  border-radius: var(--r-radius-md);
   background-color: var(--r-code-bg);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight), var(--r-shadow-sm);
+  box-shadow: none;
   overflow: hidden;
 }
 
 .vp-doc div[class*='language-'] pre {
   margin: 0;
-  padding: var(--r-space-4) var(--r-space-6);
+  padding: 14px 16px;
   background-color: transparent;
   font-size: var(--r-fs-code);
-  line-height: 1.72;
+  line-height: 1.6;
 }
 
 .vp-doc div[class*='language-'] code {
@@ -421,19 +451,20 @@ body {
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--r-text-3);
+  color: var(--r-code-muted);
 }
 
 .vp-doc div[class*='language-'] > button.copy {
   top: 6px;
   right: 6px;
-  border: 1px solid var(--r-border);
+  border: 1px solid var(--r-code-border);
   border-radius: var(--r-radius-sm);
-  background-color: var(--r-bg-surface);
+  background-color: var(--r-code-bg);
+  color: var(--r-code-text);
 }
 
 .vp-doc div[class*='language-'] > button.copy:hover {
-  background-color: var(--r-bg-muted);
+  background-color: var(--r-code-border);
 }
 
 /* 复制按钮平时隐去、悬停/键盘聚焦时浮现；触屏没有 hover，保持常显可点 */
@@ -454,7 +485,7 @@ body {
 }
 
 .vp-doc pre::-webkit-scrollbar-thumb {
-  border-radius: 999px;
+  border-radius: var(--r-radius-sm);
   background-color: var(--r-border-strong);
 }
 
@@ -473,22 +504,25 @@ body {
 
 .vp-doc th,
 .vp-doc td {
-  padding: 9px 14px;
+  padding: 10px 11px;
   border: 0;
-  border-top: 1px solid var(--r-border);
   border-bottom: 1px solid var(--r-border);
   text-align: left;
   vertical-align: top;
 }
 
 .vp-doc th {
-  background-color: transparent;
-  border-top: 1px solid var(--r-border-strong);
-  border-bottom: 2px solid var(--r-border-strong);
-  font-size: 12.5px;
+  padding: 9px 11px;
+  background-color: var(--r-bg-muted);
+  border-bottom: 1px solid var(--r-border);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--r-text-3);
+  letter-spacing: 0.01em;
+  color: var(--r-text-2);
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: none;
 }
 
 /* 表格只保留横线：连主题默认的整行底色（--vp-c-bg）也清掉，
@@ -520,19 +554,56 @@ body {
 /* ---------- 6. 提示框 / 折叠块 / 图片 / 图注 ---------- */
 
 .vp-doc .custom-block {
-  padding: var(--r-space-3) var(--r-space-6);
-  border-width: 1px;
-  border-left-width: 3px;
-  border-radius: var(--r-radius-md);
-  box-shadow: inset 0 1px 0 var(--r-edge-highlight);
-  font-size: 15px;
-  line-height: 1.8;
+  padding: 14px 16px;
+  border: 1px solid var(--r-border);
+  border-left: 3px solid var(--r-note);
+  border-radius: var(--r-radius-sm);
+  background-color: var(--r-quote-bg);
+  box-shadow: none;
+  font-size: 0.96em;
+  line-height: 1.6;
 }
 
 .vp-doc .custom-block .custom-block-title {
-  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  color: var(--r-text-1);
+}
+
+/* 提示框语义：竖条只做装饰（tip 用 tone），文字统一正文墨色；
+   绿只给 success，赭给 warning，梅给 note / important。 */
+.vp-doc .custom-block.tip {
+  border-left-color: var(--r-accent);
+  background-color: var(--r-accent-subtle);
+}
+
+.vp-doc .custom-block.info {
+  border-left-color: var(--r-note);
+  background-color: var(--r-quote-bg);
+}
+
+.vp-doc .custom-block.note {
+  border-left-color: var(--r-note);
+  background-color: var(--r-note-soft);
+}
+
+.vp-doc .custom-block.important {
+  border-left-color: var(--r-plum-deep);
+  background-color: var(--r-plum-soft);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--r-warning);
+  background-color: var(--r-warning-soft);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--r-danger);
+  background-color: var(--r-danger-soft);
+}
+
+.vp-doc .custom-block.success {
+  border-left-color: var(--r-success);
+  background-color: var(--r-success-soft);
 }
 
 .vp-doc details {
