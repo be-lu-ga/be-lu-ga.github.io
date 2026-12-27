@@ -386,10 +386,10 @@ body {
   padding: 1px 5px;
   border: 1px solid var(--r-border);
   border-radius: var(--r-radius-sm);
-  background-color: var(--r-bg-muted);
+  background-color: var(--r-code-inline-bg);
   font-family: var(--r-font-mono);
   font-size: 0.86em;
-  color: var(--r-code-text);
+  color: var(--r-code-inline-text);
 }
 
 .vp-doc div[class*='language-'] {

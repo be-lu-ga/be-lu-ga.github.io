@@ -114,12 +114,13 @@
 }
 
 .stm32 .vp-doc code {
-  background: var(--book-code);
   border-radius: 3px;
   font-size: 0.9em;
 }
 
 .stm32 .vp-doc :not(pre) > code {
+  background: var(--r-code-inline-bg);
+  color: var(--r-code-inline-text);
   overflow-wrap: anywhere;
 }
 

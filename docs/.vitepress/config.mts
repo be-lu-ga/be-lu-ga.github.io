@@ -513,8 +513,8 @@ export default defineConfig({
   markdown: {
     // 《C语言复习笔记.html》MathML 经 pandoc 变成 $$…$$，交给 markdown-it-mathjax3 渲染
     math: true,
-    // 代码高亮：shiki 颜色是行内样式，CSS 改不动，所以换一套自声明的暖色主题
-    // （见 shiki-warm.mts；默认的 github-light/dark 关键字是蓝、字符串是藏青）。
+    // 代码高亮：shiki 颜色是行内样式，CSS 改不动，所以自声明暖色主题
+    // （见 shiki-warm.mts；light 为深咖暖语法，dark 为炭灰陶土，不用冷蓝默认）。
     theme: { light: warmLight, dark: warmDark },
     // 标题写成 `## 1.1 节名 {#11-节名}` 保留原 HTML 的锚点 id（PTA 题解里的知识点链接都指向它们）。
     // VitePress 自带的 anchor 插件会把 `{#id}` 也写进 aria-label，这里换成同款实现但标题去掉 {#id}。

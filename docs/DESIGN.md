@@ -1,6 +1,6 @@
 # Rysta 2.0 设计系统（T1）
 
-> 状态：**T1 已落地，等待验收**。本文件是后续 T2–T5 的唯一视觉参照。
+> 状态：**已落地；2026-12-27 按复习手册重校准浅色暖纸配色**。本文件是后续维护的唯一视觉参照。
 > 相关文件：`docs/.vitepress/theme/tokens.css`（Token 与 VitePress 映射）、`docs/.vitepress/theme/foundation.css`（基础样式）、`docs/.vitepress/theme/stm32.css`（STM32 作用域）。
 > 设计决策见文末「决策记录」，与用户 2026-12-07 的 10 项确认一致。
 
@@ -20,51 +20,62 @@
 
 ### 2.1 语义色板
 
+浅色主题以暖米纸 `#f0eee6`、深棕墨 `#191714`、陶土橙 `#b34c2d` 为主轴；参考页的梅紫与赭石用于研究和工程栏目。代码块是独立的深咖墨色卡片，行内代码保持浅纸芯片，不能共用文字色。
+
 | Token | 含义 | Light | Dark |
 | --- | --- | --- | --- |
-| `--r-bg-page` | 页面底 | `#f7f8fa` | `#15181d` |
-| `--r-bg-surface` | 卡片 / 浮层 | `#ffffff` | `#1c2128` |
-| `--r-bg-muted` | 次级底（引用、代码行内） | `#f1f3f6` | `#232a33` |
-| `--r-bg-subtle` | 更浅的分区块 | `#fafbfc` | `#1a1f26` |
-| `--r-bg-warm` | 纸面暖底（STM32 引用/图注） | `#faf8f3` | `#211f1a` |
-| `--r-text-1` | 正文主色 | `#232a33` | `#e4e8ee` |
-| `--r-text-2` | 次级说明 | `#5c6673` | `#a3adba` |
-| `--r-text-3` | 图注 / 元信息 | `#68717d` | `#7a8493` |
-| `--r-border` | 常规分隔线 | `#e4e7ec` | `#2d3540` |
-| `--r-border-strong` | 表格/输入框描边 | `#d0d6df` | `#3c4652` |
-| `--r-accent` | 品牌强调（图标、边框、填充） | `#527daa` | `#83a9d2` |
-| `--r-accent-strong` | 强调的深一档（按钮底、hover） | `#3f688f` | `#a3c2e2` |
-| `--r-accent-subtle` | 强调的浅底（选中、tip 底） | `#edf2f7` | `#1f2c3a` |
-| `--r-link` | **文字**链接与激活项 | `#476f9b` | `#9cbbda` |
+| `--r-bg-page` | 页面底（暖米纸） | `#f0eee6` | `#1a1a19` |
+| `--r-bg-surface` | 卡片 / 浮层 / Mermaid 节点 | `#faf9f5` | `#242422` |
+| `--r-bg-muted` | 次级底（输入、悬停） | `#ebe5d9` | `#2e2e2c` |
+| `--r-bg-subtle` | 更浅的分区块 | `#f5f1e8` | `#202020` |
+| `--r-bg-warm` | 淡桃暖底（引用/图注） | `#f5e7dc` | `#282826` |
+| `--r-text-1` | 正文主色（深棕墨） | `#191714` | `#e9e9e4` |
+| `--r-text-2` | 次级说明 | `#3b3731` | `#a9a9a3` |
+| `--r-text-3` | 图注 / 元信息 | `#726b60` | `#999f99` |
+| `--r-border` | 常规分隔线 | `rgba(25,23,20,.16)` | `rgba(233,233,228,.15)` |
+| `--r-border-strong` | 表格/装饰描边 | `rgba(25,23,20,.30)` | `rgba(233,233,228,.25)` |
+| `--r-control-border` | 表单控件描边 | `#7f7464` | `#808682` |
+| `--r-accent` | 品牌强调（图标、边框、填充） | `#b34c2d` | `#d97757` |
+| `--r-accent-strong` | 强调的深一档（hover） | `#8d361f` | `#d97757` |
+| `--r-accent-active` | 实心按钮按下态 | `#742b18` | `#cf6b4c` |
+| `--r-accent-subtle` | 强调的浅底（选中、tip 底） | `#f5dfd3` | `rgba(217,119,87,.14)` |
+| `--r-link` | **文字**链接与激活项 | `#a44727` | `#dd8a6c` |
+| `--r-code-bg` | 代码块深咖卡底 | `#221f1b` | `#2e2e2c` |
+| `--r-code-text` | 代码块正文 | `#f1eadc` | `#ede8dd` |
+| `--r-code-muted` | 代码语言标签 / 行号 | `#a89c8c` | `#a8a296` |
+| `--r-code-inline-bg` | 行内代码浅底 | `#f7f3eb` | `#2e2e2c` |
+| `--r-code-inline-text` | 行内代码文字 | `#3b3731` | `#ede8dd` |
 
-### 2.2 为什么文字链接不直接用 accent
+### 2.2 为什么文字链接与代码文字不直接用 accent / code-text
 
-`#527daa` 在 `#f7f8fa` 上对比度只有 **4.06:1**，落在 AA 正文标准（4.5:1）之下。所以：
-
-- `--r-accent`（4.06:1）只用于**非文字**元素：图标、2px 左边线、TOC 滑块、focus 环。
-- `--r-link`（**4.92:1**，soft 底 4.64:1）承担所有文字链接、侧栏/TOC 激活态。
-- 两者同一色相族，肉眼上仍是一套蓝；这是「品牌色不变、可读性达标」的折中。
+- `--r-accent #b34c2d` 在纸底上为 **4.53:1**，可承担标题短横线、图标、边框、focus 环与足够的强调文字；在淡陶土浅底 `#f5dfd3` 上为 4.11:1，所以 tip 标题与所有普通文字链接改用 `--r-link #a44727`（纸底 5.15:1、浅底 4.67:1）。
+- 代码块换到深咖底后，`--r-code-text` 是暖奶油色；行内代码仍在浅纸底，必须用 `--r-code-inline-text`。Mermaid 节点使用 `--r-bg-surface`，不跟随代码块变深。
+- 参考页的亮陶土橙 `#d97757` 在纸底上仅 2.69:1，只保留在暗色主题；浅色主题用同色相加深的陶土色。
 
 ### 2.3 对比度实测（WCAG 2.1 AA，已逐项验证）
 
 | 配对 | 比值 | 结论 |
 | --- | --- | --- |
-| text-1 正文 / page | 13.6:1 | ✅ |
-| text-2 次级 / page | 5.5:1 | ✅ |
-| text-3 图注 / page | 4.65:1 | ✅ |
-| link / page | 4.92:1 | ✅ |
-| link / accent-subtle | 4.64:1 | ✅ |
-| 白字 / 按钮 accent-strong | 5.85:1 | ✅ |
-| tip/note 标题 / 浅底 | ≥4.6:1 | ✅ |
-| important / warning / danger 标题 | 5.4 / 5.2 / 6.1 | ✅ |
-| 暗色 text-1 / page | 14.5:1 | ✅ |
-| 暗色 link / page | 8.9:1 | ✅ |
+| 浅色 text-1 / page | 15.40:1 | ✅ |
+| 浅色 text-2 / page | 10.17:1 | ✅ |
+| 浅色 text-3 / page | 4.53:1 | ✅ |
+| 浅色 accent / page | 4.53:1 | ✅ |
+| 浅色 link / page | 5.15:1 | ✅ |
+| 浅色 link / accent-subtle | 4.67:1 | ✅ |
+| 暖白字 / accent、accent-strong、accent-active | 5.07 / 7.54 / 9.62:1 | ✅ |
+| 浅色 tip / note 标题 / 各自浅底 | 4.67 / 5.23:1 | ✅ |
+| 浅色 important / warning / danger 标题 | 5.04 / 4.77 / 5.56:1 | ✅ |
+| 浅色代码正文 / 代码卡 | 13.71:1 | ✅ |
+| 浅色语法 token 最低（注释）/ 代码卡 | 6.09:1 | ✅ |
+| 暗色 text-1 / page | 14.30:1 | ✅ |
+| 暗色 link / page | 6.57:1 | ✅ |
+| 暗色代码正文 / 代码卡 | 11.14:1 | ✅ |
 
-容器色（tip/note/important/warning/danger）在浅色下都做过加深处理；暗色沿用 VitePress 的深底 + 浅字组合，未改动。
+容器色在浅色下都做过加深处理；暗色色板与组件样式保持原有设计，本次未改动。浅色代码语法由 `shiki-warm.mts` 的 `warmLight` 自声明，所有 token 对深咖底均 ≥6:1。
 
 ### 2.4 映射到 VitePress
 
-`tokens.css` 末尾把 `--vp-c-*` 全部指向 `--r-*`：`bg / bg-alt / bg-soft / bg-elv`、`text-1..3`、`divider / border / gutter`、`brand-1..3`、`brand-soft`、`default-*`、`tip / note / important / warning / danger`、`code-*`、`button-brand-*`、`home-hero-*`。**不要在组件里直接写 `--vp-*`**，改 Token 即可全站生效。
+`tokens.css` 把基础 `--vp-c-*` 指向 `--r-*`，`custom.css` 最后接管 VitePress 的 purple / important、代码与按钮映射。**不要在组件里直接写死色值**；纯色应进入 `tokens.css`，只有 VitePress 的 `--vp-*` 映射层引用 `--r-*`。
 
 ---
 
@@ -177,7 +188,8 @@
 
 - 三态：`auto`（跟随系统）/ `light` / `dark`，沿用 DefaultTheme 的 `VPSwitchAppearance` 与 `localStorage.vitepress-theme-appearance`。
 - 防闪烁靠 VitePress 注入的早期脚本（`<html class="dark">` 在首帧前写好），未新增机制。
-- 代码高亮用 shiki 双主题（`github-light` / `github-dark`），随 `class="dark"` 切换，无需改代码块。
+- 代码高亮用自声明的 shiki 双主题（`warmLight` / `warmDark`），随 `class="dark"` 切换：浅色模式是深咖代码卡上的暖奶油与陶土橙语法，暗色模式保持炭灰底陶土语法。
+- 浅色背景是暖米纸加极淡陶土/赭石径向色晕、细点与噪点；斜向纤维关闭。暗色仍沿用原炭灰底。
 - 图片不做明暗反转；数学公式（MathJax SVG）自适应 `currentColor`。
 
 ---
@@ -197,7 +209,7 @@
 
 ## 9. 维护手册
 
-1. **改颜色**：只改 `tokens.css` 的 `--r-*`，`--vp-*` 映射层不用动。
+1. **改颜色**：先改 `tokens.css` 的 `--r-*`；代码语法要同步改 `shiki-warm.mts`，VitePress 旧色阶的最终接管在 `custom.css`。正文强调色、代码块文字、行内代码/Mermaid 节点是三套独立用途，不能共用一个颜色。
 2. **改宽度**：`--r-content-width` / `--r-sidebar-width` / `--r-aside-width` 一处生效；若默认主题另有固定值（如 `.content-container` 的 688px），检查 `foundation.css` 第 2 段的 `#app` 覆盖是否需要同步。
 3. **加新组件样式**：先看 `foundation.css` 是否已有同类规则，再决定追加段落；不要新建第二份 Token。
 4. **三个坑（都踩过）**：
@@ -211,7 +223,7 @@
 
 | # | 决策 |
 | --- | --- |
-| 1 | 品牌主色 Light `#527DAA` / Dark `#83A9D2`，映射到 `--vp-c-brand-*`；文字链接另用达标的 `--r-link` |
+| 1 | 品牌强调：Light 陶土 `#B34C2D` / Dark 陶土橙 `#D97757`；文字链接另用达标的 `--r-link`（2026-12-27 由早期冷蓝校准为暖纸配色） |
 | 2 | STM32：标题宋体、正文无衬线，保留纸面质感与作用域 |
 | 3 | 正文桌面宽度 780px，窄屏响应式；代码/表格/公式不得撑破 |
 | 4 | 首页首版用 Markdown + 自定义容器，不新增 Vue 组件 |

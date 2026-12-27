@@ -13,72 +13,81 @@
    明暗两套只改 :root 与 .dark 里的色板值，语义层与映射层写一次即可。 */
 
 :root {
-  /* ---- 色板 · 浅色（纸白、墨色、陶土红） ---- */
-  --r-bg-page: #f9f9f5;
-  --r-bg-surface: #fffefa;
-  --r-bg-muted: #edf0ea;
-  --r-bg-subtle: #f4f5f0;
-  --r-bg-warm: #efe7d8; /* 纸面感的暖色底，只给 STM32 引用块/图注使用 */
-  --r-quote-bg: #f7f2e8;
+  /* ---- 色板 · 浅色（暖米纸、深棕墨、陶土红；参考复习手册的暖色纸感） ---- */
+  --r-bg-page: #f0eee6;
+  --r-bg-surface: #faf9f5;
+  --r-bg-muted: #ebe5d9;
+  --r-bg-subtle: #f5f1e8;
+  --r-bg-warm: #f5e7dc; /* 淡桃暖底：引用块、提示与图注 */
+  --r-quote-bg: #f5ece0;
 
-  --r-text-1: #202725;
-  --r-text-2: #515b57;
-  --r-text-3: #656e69;
+  --r-text-1: #191714;
+  --r-text-2: #3b3731;
+  --r-text-3: #726b60;
 
-  --r-border: rgba(32, 39, 37, 0.16);
-  --r-border-strong: rgba(32, 39, 37, 0.3);
+  --r-border: rgba(25, 23, 20, 0.16);
+  --r-border-strong: rgba(25, 23, 20, 0.3);
   /* 控件边框（输入框、搜索框、可聚焦区域）：WCAG 1.4.11 要求 ≥3:1，
      所以单独一档；--r-border-strong 只用于表格头线、键帽这类装饰性细线。 */
-  --r-control-border: #7a827d;
+  --r-control-border: #7f7464;
 
-  --r-accent: #b3472b;
-  --r-accent-strong: #7f2e20;
-  --r-accent-subtle: #f7eae1;
-  --r-link: #a43e24;
-  --r-link-hover: #7f2e20;
-  --r-on-accent: #ffffff;
+  /* 陶土橙在纸底上加深一档，保证小字号强调与白字按钮都过 AA。 */
+  --r-accent: #b34c2d;
+  --r-accent-strong: #8d361f;
+  --r-accent-active: #742b18;
+  --r-accent-subtle: #f5dfd3;
+  --r-link: #a44727;
+  --r-link-hover: #82351f;
+  --r-on-accent: #fffaf2;
 
-  /* 状态灯：LIVE 用低饱和苔绿，和朱砂同亮度，不抢正文 */
+  /* 状态灯：LIVE 用低饱和苔绿，和陶土红同亮度，不抢正文 */
   --r-live: #55704f;
   --r-live-soft: rgba(85, 112, 79, 0.14);
 
-  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和、无冷色 */
+  /* 语义状态色（提示框 / 徽标 / 校验信息），全部低饱和、落在暖色侧 */
   --r-success: #3f6b4a;
-  --r-success-soft: #eef2e8;
+  --r-success-soft: #e9eddf;
   --r-warning: #8a5a1e;
-  --r-warning-soft: #f8efdf;
+  --r-warning-soft: #f3e6cb;
   --r-danger: #93423f;
-  --r-danger-soft: #f9ecea;
+  --r-danger-soft: #f7e5da;
   --r-note: #7a5a3f;
-  --r-note-soft: #f5ecdd;
+  --r-note-soft: #f2eadc;
 
-  --r-code-bg: var(--r-bg-muted);
-  --r-code-border: rgba(36, 31, 26, 0.12);
-  --r-code-text: #1f1a15;
+  /* 代码块是参考图里的深咖墨色卡片；行内代码仍走浅纸芯片，两者不能共用文字色。 */
+  --r-code-bg: #221f1b;
+  --r-code-border: #38332c;
+  --r-code-text: #f1eadc;
+  --r-code-muted: #a89c8c;
+  --r-code-highlight: rgba(217, 119, 87, 0.12);
+  --r-code-inline-bg: #f7f3eb;
+  --r-code-inline-text: #3b3731;
 
-  --r-nav-bg: rgba(249, 249, 245, 0.92);
-  --r-selection: rgba(178, 62, 42, 0.16);
+  --r-nav-bg: rgba(240, 238, 230, 0.9);
+  --r-selection: #f0cdb9;
 
-  --r-shadow-sm: 0 1px 2px rgba(36, 31, 26, 0.05);
-  --r-shadow-md: 0 6px 18px -6px rgba(36, 31, 26, 0.12);
-  --r-shadow-lift: 0 10px 28px -14px rgba(36, 31, 26, 0.18);
+  --r-shadow-sm: 0 1px 2px rgba(29, 24, 17, 0.06);
+  --r-shadow-md: 0 8px 22px rgba(29, 24, 17, 0.1);
+  --r-shadow-lift: 0 12px 32px rgba(29, 24, 17, 0.14);
 
   /* 材质：首屏点阵、卡片顶部受光边、键帽投影 */
-  --r-dot: rgba(120, 102, 82, 0.16);
-  --r-edge-highlight: rgba(255, 252, 245, 0.9);
-  --r-key-shadow: rgba(36, 31, 26, 0.18);
+  --r-dot: rgba(93, 74, 52, 0.14);
+  --r-edge-highlight: rgba(255, 252, 245, 0.72);
+  --r-key-shadow: rgba(29, 24, 17, 0.18);
 
   /* 焦点环：键盘导航统一用它，别让浏览器默认的蓝框混进来 */
   --r-focus-ring: var(--r-link);
   --r-focus: var(--r-focus-ring);
 
   /* ---- 纸张质感（只在浅色模式开启，暗色模式全部清零） ----
-     点阵是稀疏的纤维方向点，纤维是两条极淡的斜向细纹，
-     噪点遮罩由 custom.css 铺在 body::after 上，multiply 混色。 */
-  --r-paper-dot: rgba(79, 92, 86, 0.09);
+     暖纸底上叠极淡的陶土/赭石径向色晕、稀疏细点与噪点；
+     斜纤维关掉，避免底纹抢正文。噪点由 custom.css 铺在 body::after 上。 */
+  --r-paper-glow-left: rgba(217, 119, 87, 0.07);
+  --r-paper-glow-right: rgba(179, 132, 59, 0.045);
+  --r-paper-dot: rgba(93, 74, 52, 0.07);
   --r-paper-dot-size: 26px;
-  --r-paper-fiber: rgba(120, 102, 82, 0.05);
-  --r-paper-grain-opacity: 0.025;
+  --r-paper-fiber: transparent;
+  --r-paper-grain-opacity: 0.035;
 
   /* ---- 字体（三层：display 衬线 / sans 正文 / mono 技术信息） ---- */
   /* 中文标题用无衬线重字重（Windows 下宋体大字号显旧、小字号发虚）；
@@ -211,9 +220,9 @@
 
   /* 代码 */
   --vp-code-block-bg: var(--r-code-bg);
-  --vp-code-bg: var(--r-bg-muted);
-  --vp-code-color: var(--r-code-text);
-  --vp-code-line-highlight-color: rgba(178, 62, 42, 0.08);
+  --vp-code-bg: var(--r-code-inline-bg);
+  --vp-code-color: var(--r-code-inline-text);
+  --vp-code-line-highlight-color: var(--r-code-highlight);
   --vp-code-copy-code-bg: var(--r-bg-surface);
   --vp-code-copy-code-hover-bg: var(--r-bg-muted);
   --vp-code-copy-code-border-color: var(--r-border);
@@ -222,11 +231,11 @@
      注意 custom.css 最后加载会覆盖这一段——那边才是实际生效的按钮映射。 */
   --vp-button-brand-bg: var(--r-accent);
   --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-text: var(--r-on-accent);
   --vp-button-brand-hover-bg: var(--r-accent-strong);
   --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #ffffff;
-  --vp-button-brand-active-bg: #6b2418;
+  --vp-button-brand-hover-text: var(--r-on-accent);
+  --vp-button-brand-active-bg: var(--r-accent-active);
   --vp-button-brand-active-border: transparent;
 
   /* 首页 Hero：默认主题给名字加了渐变，这里收掉 */
@@ -261,6 +270,7 @@
 
   --r-accent: #d97757; /* Claude 陶土橙：主按钮 / 品牌小标 / 激活态 */
   --r-accent-strong: #d97757;
+  --r-accent-active: #cf6b4c;
   --r-accent-subtle: rgba(217, 119, 87, 0.14);
   --r-link: #dd8a6c; /* 压到 6.3:1，正文链接也够 AA */
   --r-link-hover: #e79c81;
@@ -269,6 +279,10 @@
   --r-code-bg: #2e2e2c;
   --r-code-border: rgba(232, 228, 220, 0.08);
   --r-code-text: #ede8dd;
+  --r-code-muted: #a8a296;
+  --r-code-highlight: rgba(217, 119, 87, 0.1);
+  --r-code-inline-bg: var(--r-bg-muted);
+  --r-code-inline-text: var(--r-code-text);
 
   --r-live: #8c8c86;
   --r-live-soft: rgba(140, 140, 134, 0.14);
@@ -297,6 +311,8 @@
   --r-paper-dot: transparent;
   --r-paper-fiber: transparent;
   --r-paper-grain-opacity: 0;
+  --r-paper-glow-left: transparent;
+  --r-paper-glow-right: transparent;
 
   /* 实心陶土按钮上的字用暖炭色（暗字 5.1:1），不用纯白 */
   --vp-code-line-highlight-color: rgba(217, 119, 87, 0.1);
@@ -324,8 +340,8 @@ html {
    「栏目标签、H1 上的短横线、当前目录项、卡片悬停边」等指路元素，
    正文、代码、公式一律不跟着变色。 */
 
-/* 四个栏目同一明度、只错开暖色相：学习＝朱砂、研究＝酒红、工程＝赭石、知识＝苔绿。
-   四色都落在暖侧，避免再出现石板蓝一类的冷色指路元素。 */
+/* 四个栏目同一明度、只错开暖色相：学习＝陶土、研究＝梅紫、工程＝赭石、知识＝苔绿。
+   色相取自参考页的 accent 家族，全部落在暖侧。 */
 .sec-learn {
   --r-sec-accent: var(--r-accent);
   --r-sec-link: var(--r-link);
@@ -333,15 +349,15 @@ html {
 }
 
 .sec-research {
-  --r-sec-accent: #7b4a52;
-  --r-sec-link: #6e3f47;
-  --r-sec-soft: #f6ebec;
+  --r-sec-accent: #7d5364;
+  --r-sec-link: #623c4d;
+  --r-sec-soft: #efe1e6;
 }
 
 .sec-build {
-  --r-sec-accent: #8a6a3a;
-  --r-sec-link: #7a5c30;
-  --r-sec-soft: #f5efe2;
+  --r-sec-accent: #b3843b;
+  --r-sec-link: #7d5a24;
+  --r-sec-soft: #f3e6cb;
 }
 
 .sec-knowledge {

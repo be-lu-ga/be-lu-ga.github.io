@@ -1,5 +1,5 @@
 /* ==========================================================================
-   custom.css · 双模式皮肤层（浅色暖象牙纸 / 暗色 Claude 炭灰陶土）
+   custom.css · 双模式皮肤层（浅色暖米纸与深咖代码卡 / 暗色炭灰陶土）
 
    这一层只做四件事，色值一律引用 tokens.css 的 --r-* 变量：
      1. 接管 VitePress 自带的 --vp-c-* 色阶（indigo / purple / 冷灰），
@@ -33,7 +33,7 @@ html.dark {
      Chrome「自动深色」都不会再对我们这层暖纸配色做渲染层反相；
      用户主动切暗色时由 html.dark 接管为 only dark。 */
   color-scheme: only light;
-  --vp-c-white: #ffffff;
+  --vp-c-white: #fffaf2;
   --vp-c-black: #14120f;
   --vp-c-gray-1: var(--r-text-1);
   --vp-c-gray-2: var(--r-text-2);
@@ -48,10 +48,10 @@ html.dark {
   --vp-c-indigo-3: var(--r-accent-strong);
   --vp-c-indigo-soft: var(--r-accent-subtle);
 
-  --vp-c-purple-1: #7b4a52;
-  --vp-c-purple-2: #8d5a62;
-  --vp-c-purple-3: #6e3f47;
-  --vp-c-purple-soft: #f6ebec;
+  --vp-c-purple-1: #7d5364;
+  --vp-c-purple-2: #8f5f70;
+  --vp-c-purple-3: #623c4d;
+  --vp-c-purple-soft: #efe1e6;
 
   --vp-c-green-1: var(--r-success);
   --vp-c-green-2: var(--r-live);
@@ -69,8 +69,8 @@ html.dark {
   --vp-c-red-soft: var(--r-danger-soft);
 
   /* 语义色阶：tip = 朱砂、note = 暖褐、important = 酒红、warning = 赭黄、danger = 陶红 */
-  --vp-c-tip-1: var(--r-accent);
-  --vp-c-tip-2: var(--r-accent);
+  --vp-c-tip-1: var(--r-link);
+  --vp-c-tip-2: var(--r-link);
   --vp-c-tip-3: var(--r-accent-subtle);
   --vp-c-tip-soft: var(--r-accent-subtle);
 
@@ -79,10 +79,10 @@ html.dark {
   --vp-c-note-3: var(--r-note-soft);
   --vp-c-note-soft: var(--r-note-soft);
 
-  --vp-c-important-1: #7b4a52;
-  --vp-c-important-2: #8d5a62;
-  --vp-c-important-3: #f6ebec;
-  --vp-c-important-soft: #f6ebec;
+  --vp-c-important-1: #7d5364;
+  --vp-c-important-2: #8f5f70;
+  --vp-c-important-3: #efe1e6;
+  --vp-c-important-soft: #efe1e6;
 
   --vp-c-warning-1: var(--r-warning);
   --vp-c-warning-2: var(--r-warning);
@@ -97,30 +97,30 @@ html.dark {
   /* 代码块 */
   --vp-code-block-bg: var(--r-code-bg);
   --vp-code-block-divider-color: var(--r-code-border);
-  --vp-code-color: var(--r-code-text);
-  --vp-code-bg: var(--r-code-bg);
-  --vp-code-line-highlight-color: var(--r-accent-subtle);
-  --vp-code-line-number-color: var(--r-text-3);
+  --vp-code-color: var(--r-code-inline-text);
+  --vp-code-bg: var(--r-code-inline-bg);
+  --vp-code-line-highlight-color: var(--r-code-highlight);
+  --vp-code-line-number-color: var(--r-code-muted);
   --vp-code-copy-code-bg: var(--r-bg-muted);
   --vp-code-copy-code-hover-bg: var(--r-bg-surface);
-  --vp-code-copy-code-active-text: var(--r-accent);
+  --vp-code-copy-code-active-text: var(--r-code-text);
   --vp-code-tab-bg: var(--r-bg-muted);
   --vp-code-tab-active-bar-color: var(--r-accent);
   /* 外壳底色 */
   --vp-nav-bg-color: var(--r-nav-bg);
   --vp-sidebar-bg-color: var(--r-bg-page);
   --vp-local-nav-bg-color: var(--r-bg-page);
-  --vp-backdrop-bg-color: rgba(36, 31, 26, 0.42);
+  --vp-backdrop-bg-color: rgba(25, 23, 20, 0.42);
 
-  /* 实心主按钮：朱砂底 + 白字 */
+  /* 实心主按钮：陶土底 + 暖白字 */
   --vp-button-brand-bg: var(--r-accent);
   --vp-button-brand-border: var(--r-accent);
   --vp-button-brand-text: var(--r-on-accent);
   --vp-button-brand-hover-bg: var(--r-accent-strong);
   --vp-button-brand-hover-border: var(--r-accent-strong);
   --vp-button-brand-hover-text: var(--r-on-accent);
-  --vp-button-brand-active-bg: #6b2418;
-  --vp-button-brand-active-border: #6b2418;
+  --vp-button-brand-active-bg: var(--r-accent-active);
+  --vp-button-brand-active-border: var(--r-accent-active);
 
   /* 次按钮：纸面描边 */
   --vp-button-alt-bg: transparent;
@@ -137,8 +137,8 @@ html.dark {
   --vp-button-brand-border: var(--r-accent);
   --vp-button-brand-hover-bg: #e08a68;
   --vp-button-brand-hover-border: #e08a68;
-  --vp-button-brand-active-bg: #cf6b4c;
-  --vp-button-brand-active-border: #cf6b4c;
+  --vp-button-brand-active-bg: var(--r-accent-active);
+  --vp-button-brand-active-border: var(--r-accent-active);
   --vp-button-alt-bg: transparent;
   --vp-button-alt-border: var(--r-border-strong);
   --vp-button-alt-text: var(--r-text-1);
@@ -156,7 +156,7 @@ html.dark {
   --vp-c-important-soft: #2a2325;
 
   --vp-backdrop-bg-color: rgba(10, 9, 8, 0.6);
-  --vp-button-brand-active-bg: #cf6b4c;
+  --vp-button-brand-active-bg: var(--r-accent-active);
   --vp-button-alt-hover-bg: rgba(217, 119, 87, 0.12);
 }
 
@@ -352,7 +352,7 @@ html.dark {
 
 .vp-doc div[class*='language-'] > span.lang {
   font-family: var(--r-font-sans);
-  color: var(--r-text-3);
+  color: var(--r-code-muted);
   opacity: 1;
 }
 
@@ -361,8 +361,8 @@ html.dark {
 }
 
 .vp-doc :not(pre) > code {
-  background-color: var(--r-bg-muted);
-  color: var(--r-code-text);
+  background-color: var(--r-code-inline-bg);
+  color: var(--r-code-inline-text);
   border-radius: 2px;
 }
 
@@ -383,16 +383,13 @@ html.dark {
 
 body {
   background-color: var(--r-bg-page);
-  /* 两层：稀疏点阵（纸纤维方向）+ 极淡斜向纤维纹 */
+  /* 暖纸底：左侧陶土、右侧赭石的极淡色晕 + 细点颗粒；不再铺抢眼的斜纹 */
   background-image:
-    radial-gradient(var(--r-paper-dot) 0.6px, transparent 0.9px),
-    repeating-linear-gradient(
-      115deg,
-      var(--r-paper-fiber) 0 1px,
-      transparent 1px 7px
-    );
-  background-size: var(--r-paper-dot-size) var(--r-paper-dot-size), auto;
-  background-attachment: fixed, fixed;
+    radial-gradient(1100px 520px at 12% -8%, var(--r-paper-glow-left), transparent 68%),
+    radial-gradient(900px 560px at 96% 18%, var(--r-paper-glow-right), transparent 70%),
+    radial-gradient(var(--r-paper-dot) 0.6px, transparent 0.9px);
+  background-size: auto, auto, var(--r-paper-dot-size) var(--r-paper-dot-size);
+  background-attachment: fixed, fixed, fixed;
 }
 
 /* 噪点遮罩：固定铺满视口，multiply 混色，不吃指针事件。
