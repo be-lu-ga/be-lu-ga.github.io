@@ -217,7 +217,8 @@ function setRank(dir: string): number {
 const TOPIC_PAGES: { text: string; link: string }[] = [
   { text: '格式说明符', link: '/c/topics/format-spec' },
   { text: '数学函数', link: '/c/topics/math-func' },
-  { text: '字符串函数', link: '/c/topics/string-func' }
+  { text: '字符串函数', link: '/c/topics/string-func' },
+  { text: '头文件 · 函数 · 关键字', link: '/c/topics/c-headers-functions-keywords' }
 ]
 
 /** 机器人队培训（2026 秋）：课件 6 讲，按推荐阅读顺序 */

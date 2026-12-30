@@ -17,7 +17,7 @@ updated: 2026-12-17
   <a class="learn-card" href="/c/">
     <span class="learn-kicker">Course · 计算导论</span>
     <h2>C 语言与程序设计</h2>
-    <p>11 章复习笔记、4 个题集共 __KBSTAT:pta.total__ 道 PTA 题解（已通过 __KBSTAT:pta.ac__）、3 篇速查专题：考试与写代码的底子。</p>
+    <p>11 章复习笔记、4 个题集共 __KBSTAT:pta.total__ 道 PTA 题解（已通过 __KBSTAT:pta.ac__）、4 篇速查专题：考试与写代码的底子。</p>
     <span class="learn-go">进入 C 语言 <span aria-hidden="true">→</span></span>
   </a>
   <a class="learn-card" href="/stm32/">

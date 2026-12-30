@@ -21,16 +21,24 @@
     ]
   },
   "stats": {
-    "pages": 544,
-    "contentEdges": 1907,
-    "relatedEdges": 298,
-    "targets": 543,
+    "pages": 545,
+    "contentEdges": 1914,
+    "relatedEdges": 303,
+    "targets": 544,
     "unresolved": 0
   },
   "index": {
     "/c/": {
       "related": [],
       "content": [
+        {
+          "source": "/c/topics/c-headers-functions-keywords",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言课程总览"
+          ]
+        },
         {
           "source": "/knowledge/",
           "count": 3,
@@ -240,6 +248,7 @@
     },
     "/c/notes/ch03": {
       "related": [
+        "/c/topics/c-headers-functions-keywords",
         "/projects/ai-from-first-principles"
       ],
       "content": [
@@ -8627,8 +8636,31 @@
         }
       ]
     },
-    "/c/topics/format-spec": {
+    "/c/topics/c-headers-functions-keywords": {
       "related": [],
+      "content": [
+        {
+          "source": "/c/",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "头文件、函数与关键字"
+          ]
+        },
+        {
+          "source": "/c/notes/extras",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "头文件、函数与关键字"
+          ]
+        }
+      ]
+    },
+    "/c/topics/format-spec": {
+      "related": [
+        "/c/topics/c-headers-functions-keywords"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -8645,11 +8677,21 @@
           "texts": [
             "格式说明符"
           ]
+        },
+        {
+          "source": "/c/topics/c-headers-functions-keywords",
+          "count": 2,
+          "anchors": [],
+          "texts": [
+            "格式说明符"
+          ]
         }
       ]
     },
     "/c/topics/math-func": {
-      "related": [],
+      "related": [
+        "/c/topics/c-headers-functions-keywords"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -8661,6 +8703,14 @@
         },
         {
           "source": "/c/notes/extras",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "数学函数"
+          ]
+        },
+        {
+          "source": "/c/topics/c-headers-functions-keywords",
           "count": 1,
           "anchors": [],
           "texts": [
@@ -8670,7 +8720,9 @@
       ]
     },
     "/c/topics/string-func": {
-      "related": [],
+      "related": [
+        "/c/topics/c-headers-functions-keywords"
+      ],
       "content": [
         {
           "source": "/c/",
@@ -8683,6 +8735,14 @@
         {
           "source": "/c/notes/extras",
           "count": 1,
+          "anchors": [],
+          "texts": [
+            "字符串函数"
+          ]
+        },
+        {
+          "source": "/c/topics/c-headers-functions-keywords",
+          "count": 2,
           "anchors": [],
           "texts": [
             "字符串函数"
@@ -9197,8 +9257,18 @@
       ]
     },
     "/knowledge/topics/c-syntax-to-pointers": {
-      "related": [],
+      "related": [
+        "/c/topics/c-headers-functions-keywords"
+      ],
       "content": [
+        {
+          "source": "/c/topics/c-headers-functions-keywords",
+          "count": 1,
+          "anchors": [],
+          "texts": [
+            "C 语言：从语法到指针"
+          ]
+        },
         {
           "source": "/knowledge/",
           "count": 1,
