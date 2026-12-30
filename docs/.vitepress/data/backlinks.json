@@ -8698,7 +8698,7 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "数学函数"
+            "数学函数（详解）"
           ]
         },
         {
@@ -8706,15 +8706,15 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "数学函数"
+            "数学函数（详解）"
           ]
         },
         {
           "source": "/c/topics/c-headers-functions-keywords",
-          "count": 1,
+          "count": 2,
           "anchors": [],
           "texts": [
-            "数学函数"
+            "数学函数（详解）"
           ]
         }
       ]
@@ -8729,7 +8729,7 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "字符串函数"
+            "字符串函数（详解）"
           ]
         },
         {
@@ -8737,7 +8737,7 @@
           "count": 1,
           "anchors": [],
           "texts": [
-            "字符串函数"
+            "字符串函数（详解）"
           ]
         },
         {
@@ -8745,7 +8745,7 @@
           "count": 2,
           "anchors": [],
           "texts": [
-            "字符串函数"
+            "字符串函数（详解）"
           ]
         }
       ]

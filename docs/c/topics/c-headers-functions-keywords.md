@@ -71,7 +71,7 @@ related:
 | `void *memset(void *s, int c, size_t n)`<br>`int memcmp(const void *s1, const void *s2, size_t n)` | 按字节填充 / 比较 | `memset` 按**字节**填 `(unsigned char)c`；`memset(p, 1, n)` 不是把整数设成 1 |
 
 ::: tip 更细的原型与例子
-字符串函数逐条示例见[字符串函数](/c/topics/string-func)，格式符见[格式说明符](/c/topics/format-spec)。
+字符串函数的逐条原型与演示示例见[字符串函数（详解）](/c/topics/string-func)，数学函数的试算参考值与易错点见[数学函数（详解）](/c/topics/math-func)，格式符见[格式说明符](/c/topics/format-spec)。
 :::
 
 ### 3. 内存管理与通用工具 · `<stdlib.h>`
@@ -268,7 +268,7 @@ int main(void)
 ## 关联
 
 - [格式说明符](/c/topics/format-spec)
-- [数学函数](/c/topics/math-func)
-- [字符串函数](/c/topics/string-func)
+- [数学函数（详解）](/c/topics/math-func)
+- [字符串函数（详解）](/c/topics/string-func)
 - [C 语言：从语法到指针](/knowledge/topics/c-syntax-to-pointers)
 - [C 语言课程总览](/c/)

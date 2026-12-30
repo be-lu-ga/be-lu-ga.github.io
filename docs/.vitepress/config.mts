@@ -216,8 +216,8 @@ function setRank(dir: string): number {
 /** 专题页：已转成 Markdown，走站内路由（docs/c/topics/） */
 const TOPIC_PAGES: { text: string; link: string }[] = [
   { text: '格式说明符', link: '/c/topics/format-spec' },
-  { text: '数学函数', link: '/c/topics/math-func' },
-  { text: '字符串函数', link: '/c/topics/string-func' },
+  { text: '数学函数（详解）', link: '/c/topics/math-func' },
+  { text: '字符串函数（详解）', link: '/c/topics/string-func' },
   { text: '头文件 · 函数 · 关键字', link: '/c/topics/c-headers-functions-keywords' }
 ]
 
