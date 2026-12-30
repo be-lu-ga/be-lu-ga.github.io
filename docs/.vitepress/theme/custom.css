@@ -184,7 +184,31 @@ html.is-theme-switching *::after {
   fill: currentColor;
 }
 
-.bm-toggle:focus-visible {
+/* 文案由样式提供，保持目录、复制的正文和续读标题干净。 */
+.vp-doc .r-study-link {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 0 7px;
+  min-height: 24px;
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-sm);
+  color: var(--r-text-2);
+  font: 500 12px/1 var(--r-font-sans);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vp-doc .r-study-link::before { content: '＋ 加入今日'; }
+.vp-doc .r-study-link:is(:hover, :focus-visible) {
+  color: var(--r-link);
+  border-color: currentColor;
+  background: var(--r-accent-subtle);
+}
+
+.bm-toggle:focus-visible, .vp-doc .r-study-link:focus-visible {
   outline: 2px solid var(--r-focus-ring);
   outline-offset: 2px;
 }
@@ -200,7 +224,7 @@ html.is-theme-switching *::after {
 }
 
 @media (hover: none), (pointer: coarse) {
-  .bm-toggle, .bm-row-drop, .r-to-top {
+  .bm-toggle, .bm-row-drop, .r-to-top, .vp-doc .r-study-link {
     min-width: var(--r-touch);
     min-height: var(--r-touch);
   }
@@ -217,7 +241,7 @@ html.is-theme-switching *::after {
 }
 
 @media print {
-  .bm-toggle {
+  .bm-toggle, .vp-doc .r-study-link {
     display: none !important;
   }
 }

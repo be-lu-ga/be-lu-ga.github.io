@@ -25,7 +25,7 @@ import {
 } from './resume'
 import { documentPath } from './page-path'
 import { onBookmarksChanged } from './bookmarks'
-import { mountBookmarkButtons, syncBookmarkButtons } from './bookmark-buttons'
+import { mountBookmarkButtons, mountStudyLinks, syncBookmarkButtons } from './bookmark-buttons'
 import { renderMermaid } from './mermaid'
 
 // VitePress 切页会重新合并 head，重新读取当前标签以免更新到已移除的节点。
@@ -146,6 +146,7 @@ export default {
         document.title.split(' | ')[0] ||
         ''
       const entry = rememberPage(path, title, resumeLabel(path))
+      mountStudyLinks(path, title)
       if (target === path) restoreResumePosition(entry)
     }
 

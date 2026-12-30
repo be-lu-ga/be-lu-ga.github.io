@@ -296,6 +296,37 @@ describe('C 课程导航', () => {
 })
 
 describe('阅读回归', { concurrency: true }, () => {
+  test('加入今日携带文章和小节，切页后更新链接且不混入标题或书签', async (t) => {
+    const page = await open(t, desktop, `${chapter}.html?from=test#41-顺序结构`)
+    const heading = page.locator('h2[id="43-循环结构"]')
+    const link = heading.getByRole('link', { name: /加入今日/ })
+    assert.equal(await link.count(), 1)
+    const target = new URL(await link.getAttribute('href'))
+    assert.equal(target.origin, 'https://rysta-terminal.pages.dev')
+    assert.equal(target.search, '')
+    assert.match(target.hash, /^#study\?/)
+    const params = new URLSearchParams(target.hash.slice(7))
+    assert.equal(params.get('source'), encodeURI(`https://rysta.pages.dev${chapter}#43-循环结构`))
+    assert.equal(params.get('title'), '第四章 运行控制与数组 · 4.3 循环结构')
+    assert.doesNotMatch(await heading.textContent(), /加入今日/)
+    assert.equal(await heading.locator('.header-anchor').getAttribute('href'), '#43-循环结构')
+    await heading.locator('.bm-toggle').click()
+    assert.equal((await stored(page, marks))[0].section, '4.3 循环结构')
+    await page.context().route('https://rysta-terminal.pages.dev/**', route => route.fulfill({ body: '终端' }))
+    const [popup] = await Promise.all([page.waitForEvent('popup'), link.press('Enter')])
+    assert.equal(popup.url(), target.href)
+    assert.equal(await popup.evaluate(() => window.opener === null && !document.referrer), true)
+    await popup.close()
+    await page.locator('.VPSidebar a[href*="/c/notes/ch05"]').first().click()
+    const section = page.locator('.vp-doc h3[id="511-为什么要用函数"] .r-study-link')
+    await section.waitFor()
+    assert.equal(new URLSearchParams(new URL(await section.getAttribute('href')).hash.slice(7)).get('source'),
+      encodeURI('https://rysta.pages.dev/c/notes/ch05#511-为什么要用函数'))
+    await page.locator('.VPSidebar a[href="/c/pta/"]').click()
+    await page.locator('.pta-search').waitFor()
+    assert.equal(await page.locator('.r-study-link').count(), 0)
+  })
+
   for (const viewport of [desktop, mobile]) {
     test(`${viewport.width}px：直达、同页续读、书签往返、刷新、主动滚动`, async (t) => {
       const page = await open(t, viewport)

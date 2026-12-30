@@ -43,6 +43,28 @@ function pageTitle(): string {
   )
 }
 
+/** 只传文章和小节；终端打开可编辑的今日任务，确认后才保存。 */
+export function mountStudyLinks(path: string, title: string): void {
+  const source = new URL('https://rysta.pages.dev')
+  source.pathname = path
+  document.querySelectorAll<HTMLElement>('.vp-doc :is(h1,h2,h3)[id]').forEach((heading) => {
+    if (!heading.id || heading.querySelector('.r-study-link')) return
+    const section = cleanTitle(heading)
+    if (!section) return
+    source.hash = heading.id
+    const text = heading.tagName === 'H1' ? section : `${title.slice(0, 60)} · ${section}`
+    const params = new URLSearchParams({ source: source.href, title: text.slice(0, 100) })
+    const link = document.createElement('a')
+    link.className = 'r-study-link'
+    link.href = `https://rysta-terminal.pages.dev/#study?${params}`
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.title = '在 Rysta 的数字终端新建今日任务（新标签页）'
+    link.setAttribute('aria-label', `加入今日：${section}（新标签页）`)
+    heading.appendChild(link)
+  })
+}
+
 function paint(btn: HTMLButtonElement, hash: string, section: string): void {
   const on = isBookmarked(currentPath(), hash)
   btn.setAttribute('aria-pressed', on ? 'true' : 'false')

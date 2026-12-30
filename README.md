@@ -3,6 +3,7 @@
 按课程与领域组织的个人知识空间：C 语言课程笔记与 PTA 题解、47 章 STM32 教程、机器人队嵌入式培训、英语四六级复习资料、五个项目档案、一套 Topic / Concept / MOC 知识网络，以及按方向组织的 Research 论文精读。用 [VitePress](https://vitepress.dev) 构建。
 
 - **正式站**：<https://rysta.pages.dev>
+- **加入今日**：在文章标题或二、三级小节旁点「＋ 加入今日」，新标签页会打开 Rysta 的数字终端，预填标题和原文锚点，确认保存后才创建任务。
 - **英语四六级**：<https://rysta.pages.dev/learn/english/>
 - 早期由 GitHub Pages 发布（`be-lu-ga.github.io`），2026-12 起停用，旧入口不再维护。
 
