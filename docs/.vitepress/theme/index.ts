@@ -27,6 +27,7 @@ import { documentPath } from './page-path'
 import { onBookmarksChanged } from './bookmarks'
 import { mountBookmarkButtons, mountStudyLinks, syncBookmarkButtons } from './bookmark-buttons'
 import { renderMermaid } from './mermaid'
+import { installMathCopy } from './math-copy'
 
 // VitePress 切页会重新合并 head，重新读取当前标签以免更新到已移除的节点。
 function syncBrandTheme() {
@@ -49,6 +50,9 @@ export default {
     app.component('ResumeCard', ResumeCard)
 
     if (typeof window === 'undefined') return
+
+    // 公式是 SVG 字形，拖选不到；点击公式复制 LaTeX 源码（跨页导航后继续生效）
+    installMathCopy()
 
     // 主题切换过渡：只切主题的那一小段时间给 html 挂 .is-theme-switching，
     // 让颜色变化平滑过渡（custom.css 第 7 节）。平时不常驻全局 transition，

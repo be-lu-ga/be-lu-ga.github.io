@@ -726,6 +726,48 @@ body {
   overflow-wrap: normal;
 }
 
+/* 公式点击复制（见 theme/math-copy.ts）：字形是 SVG，拖选不到，整块点击即复制 LaTeX 源码。 */
+.vp-doc mjx-container[data-tex] {
+  cursor: copy;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.vp-doc mjx-container[data-tex]:hover,
+.vp-doc mjx-container[data-tex]:focus-visible {
+  background-color: var(--r-selection);
+}
+
+.vp-doc mjx-container[data-tex]:focus-visible {
+  outline: 2px solid var(--r-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 复制结果提示：常驻 live region，内容出现时淡入，1.8 秒后淡出 */
+.math-copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--r-text-1);
+  color: var(--r-bg-page);
+  font-size: var(--r-fs-small);
+  line-height: 1.4;
+  box-shadow: var(--r-shadow-lift);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.math-copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .vp-doc figure {
   margin: var(--r-space-8) 0;
 }

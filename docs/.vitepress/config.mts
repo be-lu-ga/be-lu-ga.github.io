@@ -574,6 +574,27 @@ export default defineConfig({
       // STM32 教程带来的扩展：图注 <figure>、表格横向滚动、图片宽高与懒加载、
       // <!-- stick-scene --> → <StickScene>。只在 /stm32/ 生效（用相对路径判断）。
       stm32Markdown(md, { base: '/', docsRoot, scenes: stm32Scenes })
+
+      // 公式点击复制：markdown-it-mathjax3 把 TeX 渲染成 MathJax SVG，字形全是 <path>，
+      // 浏览器里没有可拖选的文字节点。把 TeX 源码写进 mjx-container 的 data-tex，
+      // 客户端 theme/math-copy.ts 监听点击 / 回车后写入剪贴板（VitePress 只给块级公式
+      // 加了 tabindex，行内公式保持不可聚焦，避免每个变量都变成 Tab 停靠点）。
+      const escapeAttr = (value: string) =>
+        value
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '&#10;')
+      for (const rule of ['math_inline', 'math_block'] as const) {
+        const renderMath = md.renderer.rules[rule]
+        if (!renderMath) continue
+        md.renderer.rules[rule] = (tokens, idx, options, env, self) => {
+          const html = renderMath(tokens, idx, options, env, self)
+          const tex = escapeAttr((tokens[idx].content ?? '').trim())
+          return html.replace(/^<mjx-container\b/, (tag) => `${tag} data-tex="${tex}"`)
+        }
+      }
     }
   },
 
