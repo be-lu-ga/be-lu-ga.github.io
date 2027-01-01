@@ -39,7 +39,7 @@ const courses = [
   <div id="top" class="r-home" :class="{ 'r-return': entries.length }">
     <ResumeCard v-if="entries.length" :entries="entries" />
     <header class="r-hero">
-      <component :is="entries.length ? 'span' : 'h1'" class="r-display" lang="en"><span class="r-initial">R</span>ysta</component>
+      <component :is="entries.length ? 'span' : 'h1'" class="r-display" lang="en"><span class="r-initial" aria-hidden="true"></span>Rysta</component>
       <div v-if="!entries.length" class="r-intro">
         <p class="r-lead">C 语言 · 电路 · 嵌入式系统</p>
         <p class="r-tagline" lang="en">Think clearly. <em>Build deeply.</em></p>

@@ -63,14 +63,13 @@
   white-space: nowrap;
 }
 
-/* 首字母与导航共用图形，保留完整可选中的站名。 */
+/* 图标与导航共用，站名保留为完整文本。 */
 .r-initial {
   display: inline-block;
-  overflow: hidden;
-  width: 0.77em;
+  width: 0.8em;
   height: 0.8em;
   vertical-align: -0.075em;
-  color: transparent;
+  margin-right: 0.16em;
   background: url('/brand/rysta-mark.svg') center / contain no-repeat;
 }
 .dark .r-initial { background-image: url('/brand/rysta-mark-dark.svg'); }
@@ -87,7 +86,7 @@
 }
 .r-lead { font-size: 16px; line-height: 1.6; }
 @media print, (forced-colors: active) {
-  .r-home .r-initial { display: inline; color: inherit; background: none; }
+  .r-home .r-initial { display: none; }
 }
 
 .r-hero-actions, .r-selected, .r-entries {
