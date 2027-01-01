@@ -29,7 +29,7 @@ param(
   [switch]$NoPush,       # 不推送
   [string]$SiteRoot = 'C:\Users\Rysta\Documents\deepseek-harness\default-workspace\c-kb',
   [string]$PtaBat = 'D:\日常学习\计算导论与程序设计\刷新PTA状态.bat',
-  [string]$SiteUrl = 'https://be-lu-ga.github.io/'
+  [string]$SiteUrl = 'https://rysta.pages.dev/'
 )
 
 $ErrorActionPreference = 'Stop'

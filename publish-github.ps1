@@ -4,7 +4,7 @@
   把 c-kb 推送到 GitHub 并开启 GitHub Pages。
 
 .DESCRIPTION
-  建仓库 be-lu-ga.github.io → 配 origin → 推送 main → Pages 发布源设为 Actions。
+  建仓库 rysta-knowledge-hub → 配 origin → 推送 main → Pages 发布源设为 Actions。
   需要一份有效的 classic token（勾选 repo + workflow）。
 
 .EXAMPLE
@@ -17,7 +17,7 @@
 param(
   [string]$Token = $env:GH_TOKEN,
   [string]$Owner = 'be-lu-ga',
-  [string]$Repo  = 'be-lu-ga.github.io',
+  [string]$Repo  = 'rysta-knowledge-hub',
   [string]$Branch = 'main'
 )
 

@@ -1,7 +1,7 @@
 name: Publish archive redirect to GitHub Pages
 
-# 背景：这是 <用户名>.github.io 用户站仓库，GitHub 不允许直接停用 Pages
-# （DELETE /pages 返回 422）。因此把旧站替换为一个最小的归档跳转页：
+# 背景：仓库原为 <用户名>.github.io 用户站，2027-01 更名为 rysta-knowledge-hub 后
+# Pages 地址变为 https://be-lu-ga.github.io/rysta-knowledge-hub/。旧站已替换为最小的归档跳转页：
 # 不再承载任何内容，只把访问者送到正式站 https://rysta.pages.dev/。
 on:
   workflow_dispatch:

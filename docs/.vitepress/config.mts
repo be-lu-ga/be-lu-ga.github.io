@@ -601,7 +601,7 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'RYSTA',
     logo: { light: '/brand/rysta-mark.svg', dark: '/brand/rysta-mark-dark.svg', alt: '' },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/be-lu-ga.github.io' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/be-lu-ga/rysta-knowledge-hub' }],
 
     // 一级导航：Learn（课程选择）、Build（项目档案）、Research（论文与调研）、知识网络。
     // 具体笔记、PTA 题解、专题都在课程/知识侧栏里，进板块后再切换，避免顶层堆一排同级项。

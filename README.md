@@ -6,6 +6,7 @@
 - **加入今日**：在文章标题或二、三级小节旁点「＋ 加入今日」，新标签页会打开 Rysta 的数字终端，预填标题和原文锚点，确认保存后才创建任务。
 - **公式复制**：数学公式是 SVG 字形，拖选不到；点一下公式（或 Tab 聚焦块级公式后按回车）即可复制 LaTeX 源码，底部会出现「已复制公式源码」提示。
 - **英语四六级**：<https://rysta.pages.dev/learn/english/>
+- **源码仓库**：<https://github.com/be-lu-ga/rysta-knowledge-hub>（2027-01 由 `be-lu-ga.github.io` 更名）
 - 早期由 GitHub Pages 发布（`be-lu-ga.github.io`），2026-12 起停用，旧入口不再维护。
 
 ## 站点结构

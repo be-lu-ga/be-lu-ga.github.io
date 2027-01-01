@@ -8,7 +8,7 @@ Rysta 2.0 采用三个相互隔离的发布环境。任何改动都必须遵守�
 | --- | --- | --- | --- | --- |
 | Production | https://rysta.pages.dev | Cloudflare Pages 项目 `rysta` | 唯一正式生产站 | `push main` → `.github/workflows/deploy-cloudflare-pages.yml` |
 | Preview | https://feature-rysta-2-0.rysta-preview.pages.dev | Cloudflare Pages 项目 `rysta-preview` | 开发与验收（按分支别名） | `push feature/**` → `.github/workflows/deploy-preview.yml` |
-| Archive | https://be-lu-ga.github.io | GitHub Pages（`built`，来源 `main` 分支 workflow） | 历史归档，冻结不再更新 | 仅 `workflow_dispatch`（`.github/workflows/deploy.yml`） |
+| Archive | https://be-lu-ga.github.io/rysta-knowledge-hub/ | GitHub Pages（`built`，来源 `main` 分支 workflow） | 历史归档，冻结不再更新 | 仅 `workflow_dispatch`（`.github/workflows/pages-archive.yml`） |
 
 ## 规则
 
