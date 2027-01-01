@@ -12,7 +12,7 @@
  *   8. 移动端 viewport 标记      build 出的 html 都要带 viewport meta
  *   9. 仓库卫生                  content/pta 源头在不在；单文件 > 10 MB 警告、> 90 MB 失败
  *   10. 移动端实测（可选）       --mobile 且装了 playwright 时用 390×844 实测横向溢出
- *   11. 公式渲染                 按 mjx-container 统计 MathJax 错误
+ *   11. 公式渲染                 统计 KaTeX 及回退的 MathJax 公式，检查渲染错误
  *
  * 移动端实测走临时 HTTP 静态服务器（见 serveDist 的注释）：file:// 下 VitePress
  * 的绝对资源路径全部失效，样式表一张都加载不上，量出的是假溢出。
@@ -246,13 +246,13 @@ function checkMath() {
   for (const file of readdirSync(DIST, { recursive: true })) {
     if (!file.endsWith('.html')) continue
     const html = readFileSync(join(DIST, file), 'utf8')
-    formulas += html.match(/<mjx-container\b/g)?.length ?? 0
+    formulas += html.match(/<mjx-container\b|<span class="tex-formula"/g)?.length ?? 0
     if (!html.includes('data-mjx-error')) continue
     // SVG 与辅助 MathML 会重复标记同一错误，按外层容器计数。
     const errors = load(html)('mjx-container:has([data-mjx-error])')
     if (errors.length) problems.push(`${file}：${errors.length} 处`)
   }
-  if (!formulas) problems.push('未找到任何 MathJax 公式')
+  if (!formulas) problems.push('未找到任何 KaTeX 或 MathJax 公式')
   const ok = problems.length === 0
   const output = problems.join('；') || `${formulas} 个公式，0 处错误`
   results.push({ label: '公式渲染', ok, output })

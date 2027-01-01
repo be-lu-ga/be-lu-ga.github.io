@@ -1,0 +1,50 @@
+.spoiler {
+  color: transparent;
+  background: var(--r-text-2, var(--muted));
+  border-radius: 3px;
+  padding: 0 .2em;
+  transition: background-color .15s, color .15s;
+}
+.spoiler:hover, .spoiler:focus-visible {
+  color: inherit;
+  background: var(--r-bg-muted, var(--faint));
+}
+:is(.post-body, .vp-doc) .github-card {
+  display: grid;
+  gap: .4em;
+  padding: 16px 20px;
+  margin: 1.25em 0;
+  border: 1px solid var(--r-border-strong, var(--line));
+  border-radius: 8px;
+  background: var(--r-bg-surface, var(--solid));
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+:is(.post-body, .vp-doc) .github-card:hover { border-color: currentColor; }
+.github-card small { color: var(--r-text-2, var(--muted)); font-size: 13px; }
+.article-code {
+  margin: 1.25em 0;
+  overflow: hidden;
+  border: 1px solid var(--r-border, var(--line));
+  border-radius: 8px;
+}
+.article-code .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  background: var(--r-bg-muted, var(--faint));
+  font: 600 12px/1.4 var(--r-font-mono, monospace);
+  text-transform: uppercase;
+}
+.article-code .code-bar button { font: 500 13px/1.4 system-ui, sans-serif; min-height: 40px; padding: 0 4px; }
+.article-code .code-bar button:hover { text-decoration: underline; }
+.article-code pre, [data-article-code] pre { margin: 0; max-width: 100%; overflow: auto; }
+.article-code .expressive-code pre { border: 0; border-radius: 0; }
+.article-code summary { cursor: pointer; }
+.vp-doc .article-code details { margin: 0; padding: 0; border: 0; background: none; }
+.vp-doc .article-code details summary { padding: 0; }
+.article-code .ec-line .code { white-space: pre; }

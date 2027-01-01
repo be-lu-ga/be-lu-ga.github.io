@@ -11,6 +11,9 @@ import './reading.css'
 import './home.css'
 // 皮肤层：必须在所有基础样式之后引入，才压得住 VitePress 自带的 --vp-c-* 色阶
 import './custom.css'
+import 'katex/dist/katex.min.css'
+import './article.css'
+import { enhanceArticle } from './article.js'
 import Layout from './Layout.vue'
 import QuizBank from './components/QuizBank.vue'
 import StickScene from './components/StickScene.vue'
@@ -51,7 +54,7 @@ export default {
 
     if (typeof window === 'undefined') return
 
-    // 公式是 SVG 字形，拖选不到；点击公式复制 LaTeX 源码（跨页导航后继续生效）
+    // 点击公式复制 LaTeX 源码（跨页导航后继续生效）
     installMathCopy()
 
     // 主题切换过渡：只切主题的那一小段时间给 html 挂 .is-theme-switching，
@@ -213,6 +216,7 @@ export default {
 
     onMounted(() => {
       syncBrandTheme()
+      enhanceArticle(document)
       enhanceStm32Tables()
       mountBookmarkButtons()
       // 收藏状态只存本地：按钮改动、其它标签页改动后统一重画
@@ -233,6 +237,7 @@ export default {
       () =>
         nextTick(() => {
           syncBrandTheme()
+          enhanceArticle(document)
           enhanceStm32Tables()
           mountBookmarkButtons()
           recordCurrentPage()

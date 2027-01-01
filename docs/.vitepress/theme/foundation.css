@@ -631,8 +631,7 @@ body {
 }
 
 /* 长公式、宽矩阵：只让公式自身横向滚动，不能把正文或页面撑宽。
-   本站启用的是 markdown-it-mathjax3（输出 mjx-container），同时保留
-   .katex-display 规则，若未来切换为 KaTeX 或混排旧稿也能生效。 */
+   KaTeX 与旧稿的 MathJax 公式均限制在正文宽度内。 */
 .vp-doc mjx-container[display="true"] {
   display: block;
   max-width: 100%;
@@ -689,7 +688,8 @@ body {
    行内容器设为 inline，此时 max-width / overflow 不生效，会把整页撑宽；
    改成可限宽的 inline-block，让公式自己在 390px 屏内横向滚动。
    表格单元格例外：仍由外层表格负责横向滚动，避免单元格内出现小滚动条。 */
-.vp-doc mjx-container:not([display="true"]) {
+.vp-doc mjx-container:not([display="true"]),
+.vp-doc .tex-formula > .katex {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
@@ -717,7 +717,8 @@ body {
 }
 
 .vp-doc td > mjx-container:not([display="true"]),
-.vp-doc th > mjx-container:not([display="true"]) {
+.vp-doc th > mjx-container:not([display="true"]),
+.vp-doc :is(td, th) > .tex-formula > .katex {
   max-width: none;
   overflow: visible;
 }
@@ -726,19 +727,19 @@ body {
   overflow-wrap: normal;
 }
 
-/* 公式点击复制（见 theme/math-copy.ts）：字形是 SVG，拖选不到，整块点击即复制 LaTeX 源码。 */
-.vp-doc mjx-container[data-tex] {
+/* 公式点击复制（见 theme/math-copy.ts）：整块点击即复制 LaTeX 源码。 */
+.vp-doc :is(mjx-container, .tex-formula)[data-tex] {
   cursor: copy;
   border-radius: 4px;
   transition: background-color 0.15s ease;
 }
 
-.vp-doc mjx-container[data-tex]:hover,
-.vp-doc mjx-container[data-tex]:focus-visible {
+.vp-doc :is(mjx-container, .tex-formula)[data-tex]:hover,
+.vp-doc :is(mjx-container, .tex-formula)[data-tex]:focus-visible {
   background-color: var(--r-selection);
 }
 
-.vp-doc mjx-container[data-tex]:focus-visible {
+.vp-doc :is(mjx-container, .tex-formula)[data-tex]:focus-visible {
   outline: 2px solid var(--r-focus-ring);
   outline-offset: 2px;
 }

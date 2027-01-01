@@ -1,9 +1,7 @@
 /**
  * 公式点击复制。
  *
- * markdown-it-mathjax3 的公式是 MathJax SVG：字形是 <path>，没有可拖选的文字节点；
- * 旁边给读屏器的 MathML 又带 user-select:none。构建时 config.mts 把 TeX 源码写进
- * mjx-container 的 data-tex，这里负责「点击整块公式 / 回车」复制源码到剪贴板。
+ * 构建时给 KaTeX 和 MathJax 公式写入 data-tex，点击或回车复制原始源码。
  */
 
 const TOAST_CLASS = 'math-copy-toast'
@@ -63,7 +61,7 @@ async function copyFormula(source: string): Promise<void> {
 
 function formulaHost(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null
-  return target.closest<HTMLElement>('mjx-container[data-tex]')
+  return target.closest<HTMLElement>('.tex-formula[data-tex], mjx-container[data-tex]')
 }
 
 /** 全局挂载一次（enhanceApp 里调用）；跨页导航后监听器继续生效 */

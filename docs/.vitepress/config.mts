@@ -7,6 +7,8 @@ import { stm32Markdown } from './plugins/stm32-markdown.mts'
 import { injectPageContext } from './page-context.mts'
 import { listMarkdownFiles, toRoute } from './data/metadata.mjs'
 import { warmDark, warmLight } from './shiki-warm.mts'
+import katex from 'katex'
+import { articleSyntax } from './theme/article.js'
 
 /**
  * 站点结构：一门课一个一级目录（docs/<课程>/），首页与 /learn/ 入口页是入口。
@@ -512,7 +514,7 @@ export default defineConfig({
   },
 
   markdown: {
-    // 《C语言复习笔记.html》MathML 经 pandoc 变成 $$…$$，交给 markdown-it-mathjax3 渲染
+    // 保留旧稿的公式分词和 MathJax 回退，常规公式用 KaTeX 渲染。
     math: true,
     // 代码高亮：shiki 颜色是行内样式，CSS 改不动，所以自声明暖色主题
     // （见 shiki-warm.mts；light 为深咖暖语法，dark 为炭灰陶土，不用冷蓝默认）。
@@ -541,6 +543,7 @@ export default defineConfig({
       }
     },
     config(md) {
+      md.use(articleSyntax)
       preparePtaNavigation(md)
       // transformHtml 只替换构建出来的 HTML，SPA 切页用的是 markdown 编译出来的 chunk，
       // 那里面还是 __KBSTAT:<key>__ 原文 —— 从章节页返回首页时就会露出占位符，
@@ -575,10 +578,7 @@ export default defineConfig({
       // <!-- stick-scene --> → <StickScene>。只在 /stm32/ 生效（用相对路径判断）。
       stm32Markdown(md, { base: '/', docsRoot, scenes: stm32Scenes })
 
-      // 公式点击复制：markdown-it-mathjax3 把 TeX 渲染成 MathJax SVG，字形全是 <path>，
-      // 浏览器里没有可拖选的文字节点。把 TeX 源码写进 mjx-container 的 data-tex，
-      // 客户端 theme/math-copy.ts 监听点击 / 回车后写入剪贴板（VitePress 只给块级公式
-      // 加了 tabindex，行内公式保持不可聚焦，避免每个变量都变成 Tab 停靠点）。
+      // 两种渲染器都保留原始 TeX，供 theme/math-copy.ts 点击复制。
       const escapeAttr = (value: string) =>
         value
           .replace(/&/g, '&amp;')
@@ -590,9 +590,16 @@ export default defineConfig({
         const renderMath = md.renderer.rules[rule]
         if (!renderMath) continue
         md.renderer.rules[rule] = (tokens, idx, options, env, self) => {
-          const html = renderMath(tokens, idx, options, env, self)
-          const tex = escapeAttr((tokens[idx].content ?? '').trim())
-          return html.replace(/^<mjx-container\b/, (tag) => `${tag} data-tex="${tex}"`)
+          const source = tokens[idx].content.trim()
+          const tex = escapeAttr(source)
+          const displayMode = rule === 'math_block'
+          try {
+            const html = katex.renderToString(source, { displayMode, strict: 'ignore', trust: false })
+            return `<span v-pre class="tex-formula" data-tex="${tex}"${displayMode ? ' tabindex="0"' : ''}>${html}</span>`
+          } catch {
+            return renderMath(tokens, idx, options, env, self)
+              .replace(/^<mjx-container\b/, (tag) => `${tag} data-tex="${tex}"`)
+          }
         }
       }
     }

@@ -4,10 +4,17 @@
 
 - **正式站**：<https://rysta.pages.dev>
 - **加入今日**：在文章标题或二、三级小节旁点「＋ 加入今日」，新标签页会打开 Rysta 的数字终端，预填标题和原文锚点，确认保存后才创建任务。
-- **公式复制**：数学公式是 SVG 字形，拖选不到；点一下公式（或 Tab 聚焦块级公式后按回车）即可复制 LaTeX 源码，底部会出现「已复制公式源码」提示。
+- **公式复制**：点一下公式（或 Tab 聚焦块级公式后按回车）即可复制 LaTeX 源码，底部会出现「已复制公式源码」提示。
 - **英语四六级**：<https://rysta.pages.dev/learn/english/>
 - **源码仓库**：<https://github.com/be-lu-ga/rysta-knowledge-hub>（2027-01 由 `be-lu-ga.github.io` 更名）
 - 早期由 GitHub Pages 发布（`be-lu-ga.github.io`），2026-12 起停用，旧入口不再维护。
+
+## 文章排版
+
+- 提示块：单独写一行 `> [!NOTE]`，下一行写 `> 正文`。类型还支持 `TIP`、`IMPORTANT`、`WARNING`、`CAUTION`。
+- 仓库卡片：单独写一行 `::github{repo="owner/repo"}`，打开文章时向 GitHub 请求 Star、Fork 和许可证；请求失败时保留仓库链接。
+- 代码：围栏起始行写 `` ```js collapse={2-3} ``，折叠第 2 至 3 行；多段用 `collapse={1-2,4-5}`。复制按钮包含折叠部分。Mermaid 和代码组选用原生渲染。
+- 公式：行内用 `$x^2$`，独立公式用两行 `$$` 包住公式正文。隐藏文字用 `:spoiler[答案]`，悬停或键盘聚焦时显示。
 
 ## 站点结构
 
